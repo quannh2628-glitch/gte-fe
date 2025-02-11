@@ -1,0 +1,12 @@
+.table-layout {
+  @apply w-full h-full;
+  @apply flex flex-col;
+  .table-header {
+    @apply flex items-center justify-between;
+    @apply p-2;
+  }
+
+  .table-content {
+    @apply flex-1;
+  }
+}

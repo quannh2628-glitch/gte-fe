@@ -11,8 +11,8 @@ export const routes: Routes = [
     path: '',
     component: MainLayoutComponent,
     children: [
-      { path: 'dashboard', component: HeaderComponent },
-      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: 'category', loadChildren: () => import('./feature/category/category.module').then((m) => m.CategoryModule)},
+      { path: '', redirectTo: 'category', pathMatch: 'full' },
     ],
   },
   {

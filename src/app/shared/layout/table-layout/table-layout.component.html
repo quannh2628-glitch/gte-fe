@@ -1,1 +1,13 @@
-<p>table-layout works!</p>
+<div class="table-layout">
+  <div class="table-header">
+    <div class="left">
+      <ng-container *ngTemplateOutlet="headerLeftTemplate"></ng-container>
+    </div>
+    <div class="right">
+      <ng-container *ngTemplateOutlet="headerRightTemplate"></ng-container>
+    </div>
+  </div>
+  <div class="table-content">
+    <ng-container *ngTemplateOutlet="contentTemplate"></ng-container>
+  </div>
+</div>
