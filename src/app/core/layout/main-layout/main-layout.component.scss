@@ -1,0 +1,14 @@
+.app {
+  @apply w-full h-full;
+  @apply flex flex-col;
+  .content {
+    @apply flex flex-1;
+    .navigation {
+      @apply w-[200px];
+    }
+
+    .main {
+      @apply flex-1;
+    }
+  }
+}

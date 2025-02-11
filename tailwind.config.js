@@ -5,7 +5,11 @@ module.exports = {
     "./node_modules/primeng/**/*.{js,ts,css,scss}" // Hỗ trợ PrimeNG
   ],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        sans: ['Rubik', 'sans-serif']
+      }
+    },
   },
   plugins: [require('tailwindcss-primeui')]
 }
