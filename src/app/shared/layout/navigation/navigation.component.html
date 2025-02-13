@@ -1,1 +1,25 @@
-<p>navigation works!</p>
+<div class="navigation">
+  <ng-container *ngFor="let menu of navigationList">
+    <div class="menu">
+      <div class="item">
+        <div class="flex justify-between items-center py-1">
+          <div class="flex items-center">
+            <mat-icon>{{ menu.icon }}</mat-icon>
+            &nbsp;
+            {{ menu.label }}
+          </div>
+          <ng-container *ngIf="menu.items?.length != 0">
+            <mat-icon>expand_more</mat-icon>
+          </ng-container>
+        </div>
+      </div>
+      <ng-container *ngIf="menu.items?.length != 0">
+        <div class="sub-item">
+          <ng-container *ngFor="let sub of menu.items">
+            <div class="pl-4 py-1">{{ sub.label }}</div>
+          </ng-container>
+        </div>
+      </ng-container>
+    </div>
+  </ng-container>
+</div>

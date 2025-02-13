@@ -1,4 +1,4 @@
-import { AfterContentInit, Component, ContentChildren, QueryList, TemplateRef } from '@angular/core';
+import { AfterContentInit, Component, ContentChildren, Input, QueryList, TemplateRef } from '@angular/core';
 import { AppTemplate } from '../../directive/app-template';
 
 @Component({
@@ -7,6 +7,7 @@ import { AppTemplate } from '../../directive/app-template';
   styleUrl: './table-layout.component.scss',
 })
 export class TableLayoutComponent implements AfterContentInit {
+  @Input() tableName = '';
   headerLeftTemplate: TemplateRef<any> | null;
   headerRightTemplate: TemplateRef<any> | null;
   contentTemplate: TemplateRef<any> | null;

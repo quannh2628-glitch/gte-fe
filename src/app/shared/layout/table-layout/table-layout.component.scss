@@ -1,6 +1,12 @@
 .table-layout {
   @apply w-full h-full;
   @apply flex flex-col;
+  .table-name {
+    @apply border-b;
+    @apply p-2;
+    @apply text-lg font-semibold;
+
+  }
   .table-header {
     @apply flex items-center justify-between;
     @apply p-2;

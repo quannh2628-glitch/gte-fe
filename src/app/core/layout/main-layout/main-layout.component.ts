@@ -3,11 +3,12 @@ import { RouterOutlet } from '@angular/router';
 import { Button } from 'primeng/button';
 import { HeaderComponent } from '../../../shared/layout/header/header.component';
 import { NavigationComponent } from '../../../shared/layout/navigation/navigation.component';
+import { SharedModule } from '../../../shared/shared.module';
 
 @Component({
   selector: 'app-main-layout',
   standalone: true,
-  imports: [HeaderComponent, NavigationComponent, RouterOutlet, Button],
+  imports: [SharedModule, RouterOutlet, Button],
   templateUrl: './main-layout.component.html',
   styleUrl: './main-layout.component.scss',
 })

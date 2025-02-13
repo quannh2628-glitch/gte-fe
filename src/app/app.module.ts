@@ -10,7 +10,7 @@ import { NavigationComponent } from './shared/layout/navigation/navigation.compo
 
 @NgModule({
   declarations: [AppComponent],
-  imports: [BrowserModule, BrowserAnimationsModule, AppRoutes, HeaderComponent, NavigationComponent],
+  imports: [BrowserModule, BrowserAnimationsModule, AppRoutes],
   providers: [providePrimeNG({ theme: { preset: Aura } })],
   bootstrap: [AppComponent],
 })

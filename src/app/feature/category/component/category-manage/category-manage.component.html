@@ -1,6 +1,17 @@
-<app-table-layout>
+<app-table-layout tableName="Category management">
   <ng-template appTemplate="header_left">
     <div>Category Management</div>
+  </ng-template>
+  <ng-template appTemplate="header_left">
+    <div class="flex items-center gap-2">
+      <span>Category List</span>
+      <p-dropdown
+        [options]="categoryList"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Select a category"
+      ></p-dropdown>
+    </div>
   </ng-template>
   <ng-template appTemplate="header_right">
     <p-button label="Add new"></p-button>
