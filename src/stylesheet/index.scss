@@ -1,4 +1,6 @@
 @import "variables";
+@import "button";
+@import "dropdown";
 
 * {
   padding: 0;
@@ -6,9 +8,16 @@
   box-sizing: border-box;
 }
 
+@layer base {
+  html {
+    font-size: 14px;
+  }
+}
+
 body {
   font-family: 'Rubik', sans-serif;
   width: 100vw;
   height: 100vh;
 }
+
 

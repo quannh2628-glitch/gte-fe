@@ -1,6 +1,11 @@
 import { CommonModule, NgTemplateOutlet } from '@angular/common';
 import { NgModule } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { MatIcon, MatIconModule } from '@angular/material/icon';
+import { ButtonModule } from 'primeng/button';
+import { Checkbox } from 'primeng/checkbox';
+import { OverlayPanelModule } from 'primeng/overlaypanel';
+import { TableModule } from 'primeng/table';
 import { TableComponent } from './component/table/table.component';
 import { AppTemplate } from './directive/app-template';
 import { FormLayoutComponent } from './layout/form-layout/form-layout.component';
@@ -19,7 +24,7 @@ const components = [
 
 @NgModule({
   declarations: [...components],
-  imports: [CommonModule, NgTemplateOutlet, MatIconModule],
+  imports: [CommonModule, NgTemplateOutlet, MatIconModule, TableModule, ButtonModule, Checkbox, FormsModule, OverlayPanelModule],
   providers: [],
   bootstrap: [],
   exports: [...components],

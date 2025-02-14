@@ -6,7 +6,7 @@
     <div class="flex items-center gap-2">
       <span>Category List</span>
       <p-dropdown
-        [options]="categoryList"
+        [options]="categoryTypeList"
         optionLabel="label"
         optionValue="value"
         placeholder="Select a category"
@@ -14,7 +14,11 @@
     </div>
   </ng-template>
   <ng-template appTemplate="header_right">
-    <p-button label="Add new"></p-button>
+    <div class="flex gap-2">
+    <p-button severity="info"  icon="pi pi-plus" label="Add new" styleClass="py-1"></p-button>
+    <p-button severity="info" icon="pi pi-pencil" label="Edit"></p-button>
+    <p-button severity="danger" icon="pi pi-trash" label="Delete"></p-button>
+    </div>
   </ng-template>
   <ng-template appTemplate="content">
     <div>Table</div>

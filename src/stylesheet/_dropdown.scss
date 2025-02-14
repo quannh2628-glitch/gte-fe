@@ -1,0 +1,7 @@
+.p-component {
+  &.p-dropdown {
+    .p-select-label {
+      @apply py-1 px-3;
+    }
+  }
+}

@@ -26,7 +26,10 @@
     "paths": {
       "@model/*": [
         "src/app/shared/model/*"
-      ]
+      ],
+      "@enum/*": [
+        "src/app/shared/enums/*"
+      ],
     },
     "baseUrl": "./"
   },
