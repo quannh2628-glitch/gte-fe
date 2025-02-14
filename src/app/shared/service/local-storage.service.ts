@@ -10,4 +10,17 @@ export class LocalStorageService {
   setUser(user: UserModel) {
     localStorage.setItem(USER, JSON.stringify(user));
   }
+
+  getUser(): UserModel | null {
+    const strUser = localStorage.getItem(USER);
+    if (!strUser) {
+      return null;
+    }
+    return JSON.parse(strUser);
+  }
+
+  getJWTToken(): string {
+    const user = this.getUser();
+    return user ? user.jwToken : '';
+  }
 }

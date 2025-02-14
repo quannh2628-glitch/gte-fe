@@ -1,6 +1,12 @@
 .form {
   .field {
     &.error {
+      .label {
+        color: red;
+      }
+      .p-inputtext {
+        border: 1px solid red;
+      }
       .message {
         display: block;
       }

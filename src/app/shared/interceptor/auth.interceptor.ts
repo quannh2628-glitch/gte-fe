@@ -1,0 +1,47 @@
+import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Router } from '@angular/router';
+import { LoadingService } from '@service/loading.service';
+import { LocalStorageService } from '@service/local-storage.service';
+import { catchError, finalize, Observable, throwError } from 'rxjs';
+
+@Injectable()
+export class AuthInterceptor implements HttpInterceptor {
+  totalRequests = 0;
+  completeRequests = 0;
+
+  constructor(
+    private router: Router,
+    private loader: LoadingService,
+    private localStorageService: LocalStorageService,
+  ) {}
+
+  intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+    if (req.url.startsWith('assets/icon')) {
+      return next.handle(req);
+    }
+    const token = this.localStorageService.getJWTToken();
+    if (!token) {
+      this.router.navigate(['/auth/login']);
+    }
+    const requestHeader = {
+      Authorization: `Bearer ${token}`,
+    };
+    req = req.clone({
+      setHeaders: requestHeader,
+    });
+    this.loader.show();
+    this.totalRequests++;
+    return next.handle(req).pipe(
+      catchError((x) => throwError(x)),
+      finalize(() => {
+        this.completeRequests++;
+        if (this.completeRequests === this.totalRequests) {
+          setTimeout(() => this.loader.hide(), 200);
+          this.totalRequests = 0;
+          this.completeRequests = 0;
+        }
+      }),
+    );
+  }
+}

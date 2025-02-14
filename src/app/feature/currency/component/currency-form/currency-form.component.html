@@ -1,9 +1,9 @@
-<app-form-layout [visible]="visible" pageTitle="Add new Currency" (close)="onClose()" (save)="onSave()" layoutWidth="50%">
+<app-form-layout [visible]="visible" pageTitle="Add new Currency" (close)="onClose()" (save)="onSave()" layoutWidth="25%">
   <ng-template appTemplate="content">
-    <div class="form">
-      <div class="field w-[75%] m-auto grid grid-cols-4" [class.error]="submitted && name.errors?.['required']">
-        <label class="col-span-1 require">Name</label>
-        <div class="col-span-3">
+    <div class="form" [formGroup]="mForm">
+      <div class="field m-auto grid grid-cols-8" [class.error]="submitted && name.errors?.['required']">
+        <label class="label require col-span-1">Name</label>
+        <div class="col-span-7">
           <input pInputText class="w-full" [formControl]="name" />
           <p class="message">This field is required</p>
         </div>

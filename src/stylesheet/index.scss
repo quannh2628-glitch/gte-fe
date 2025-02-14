@@ -1,9 +1,9 @@
-@import "variables";
-@import "util";
-@import "button";
-@import "input";
-@import "dropdown";
-@import "dialog";
+@import 'variables';
+@import 'util';
+@import 'button';
+@import 'input';
+@import 'dropdown';
+@import 'dialog';
 * {
   padding: 0;
   margin: 0;
@@ -21,5 +21,3 @@ body {
   width: 100vw;
   height: 100vh;
 }
-
-

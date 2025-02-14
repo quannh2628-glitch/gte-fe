@@ -1,5 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { ApiResponseModel } from '@model/base/api-response.model';
+import { CurrencyService } from '@service/currency.service';
 
 @Component({
   selector: 'app-currency-form',
@@ -9,14 +11,18 @@ import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms'
 export class CurrencyFormComponent {
   @Input() visible = false;
   @Output() visibleChange = new EventEmitter();
-  mFrom: FormGroup;
+  mForm: FormGroup;
   submitted = false;
+
   get name() {
-    return this.mFrom.get('name') as FormControl;
+    return this.mForm.get('name') as FormControl;
   }
 
-  constructor(fb: FormBuilder) {
-    this.mFrom = fb.group({
+  constructor(
+    private fb: FormBuilder,
+    private currencyService: CurrencyService,
+  ) {
+    this.mForm = this.fb.group({
       name: ['', [Validators.required]],
     });
   }
@@ -25,5 +31,13 @@ export class CurrencyFormComponent {
     this.visibleChange.emit(false);
   }
 
-  onSave() {}
+  onSave() {
+    this.submitted = true;
+    if (this.mForm.invalid) {
+      return;
+    }
+    this.currencyService.create(this.mForm.value).subscribe((res: ApiResponseModel) => {
+      console.log(res);
+    });
+  }
 }
