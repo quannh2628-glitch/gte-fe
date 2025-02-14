@@ -1,6 +1,5 @@
 import { ColumnType } from '@enum/column.type';
 
-
 export interface TableColumModel {
   field: string;
   label: string;

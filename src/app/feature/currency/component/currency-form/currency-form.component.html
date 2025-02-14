@@ -1,0 +1,13 @@
+<app-form-layout [visible]="visible" pageTitle="Add new Currency" (close)="onClose()" (save)="onSave()" layoutWidth="50%">
+  <ng-template appTemplate="content">
+    <div class="form">
+      <div class="field w-[75%] m-auto grid grid-cols-4" [class.error]="submitted && name.errors?.['required']">
+        <label class="col-span-1 require">Name</label>
+        <div class="col-span-3">
+          <input pInputText class="w-full" [formControl]="name" />
+          <p class="message">This field is required</p>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>

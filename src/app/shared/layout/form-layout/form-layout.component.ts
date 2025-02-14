@@ -1,10 +1,55 @@
-import { Component } from '@angular/core';
+import { AfterContentInit, Component, ContentChildren, EventEmitter, Input, OnInit, Output, QueryList, TemplateRef } from '@angular/core';
+import { ActBtnCancel, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
+import { AppTemplate } from '../../directive/app-template';
 
 @Component({
   selector: 'app-form-layout',
   templateUrl: './form-layout.component.html',
-  styleUrl: './form-layout.component.scss'
+  styleUrls: ['./form-layout.component.scss'],
 })
-export class FormLayoutComponent {
+export class FormLayoutComponent implements OnInit, AfterContentInit {
+  @Input() visible = false;
+  @Input() pageTitle = '';
+  @Input() backLabel = 'Cancel';
+  @Input() saveLabel = 'Save';
+  @Input() layoutWidth = '92%';
+  @Input() actionList: ActionButtonModel[] = [
+    { ...ActBtnSave, command: () => this.onSave() },
+    { ...ActBtnCancel, command: () => this.onClose() },
+  ];
+  @Output() close = new EventEmitter();
+  @Output() save = new EventEmitter();
+  @Output() visibleChange = new EventEmitter<boolean>();
+  @ContentChildren(AppTemplate) templates?: QueryList<any>;
+  contentTemplate: TemplateRef<any> | null;
 
+  get getFormStyle() {
+    return {
+      width: this.layoutWidth,
+    };
+  }
+
+  constructor() {
+    this.contentTemplate = null;
+  }
+
+  ngOnInit(): void {}
+
+  onClose() {
+    this.close.emit();
+  }
+
+  onSave() {
+    this.save.emit();
+  }
+
+  ngAfterContentInit(): void {
+    this.templates?.forEach((item: AppTemplate) => {
+      switch (item.getType()) {
+        case 'content':
+          this.contentTemplate = item.template;
+          break;
+      }
+    });
+  }
 }

@@ -20,13 +20,13 @@
   <ng-template pTemplate="header" let-columns>
     <tr>
       <ng-template ngFor let-col [ngForOf]="columns">
-        <th class="py-3 pl-2 {{col.class}}">
+        <th class="py-3 pl-2 {{ col.class }}">
           <span class="flex align-items-center">
             {{ col.label }}
           </span>
         </th>
       </ng-template>
-      <th *ngIf="action" class="{{actionClass}}">
+      <th *ngIf="action" class="{{ actionClass }}">
         <span>Thao tác</span>
       </th>
     </tr>
@@ -35,31 +35,30 @@
     <tr (click)="onSelectedRow(item)">
       <ng-template ngFor let-col [ngForOf]="columns">
         <ng-container *ngIf="col.type === columDataType.CHECKBOX">
-          <td class="p-2 {{col.class}} flex justify-content-center">
+          <td class="p-2 {{ col.class }} flex justify-content-center">
             <p-checkbox [binary]="true" [(ngModel)]="item[col.field]"></p-checkbox>
           </td>
         </ng-container>
         <ng-container *ngIf="col.type === columDataType.TEXT">
-          <td class="p-2 {{col.class}}">
+          <td class="p-2 {{ col.class }}">
             <span>{{ item[col.field] }}</span>
           </td>
         </ng-container>
         <ng-container *ngIf="col.type === columDataType.NUMBER">
-          <td class="flex justify-content-end p-2 {{col.class}}">
+          <td class="flex justify-content-end p-2 {{ col.class }}">
             <span>{{ item[col.field] | number }}</span>
           </td>
         </ng-container>
         <ng-container *ngIf="col.type === columDataType.DATE">
-          <td class="flex justify-content-end p-2 {{col.class}}">
-            <span>{{ item[col.field] | date: "dd/MM/yyyy" }}</span>
+          <td class="flex justify-content-end p-2 {{ col.class }}">
+            <span>{{ item[col.field] | date: 'dd/MM/yyyy' }}</span>
           </td>
         </ng-container>
         <ng-container *ngIf="col.type === columDataType.RAW">
-          <td class="p-2 {{col.class}}" [innerHTML]="item[col.field]">
-          </td>
+          <td class="p-2 {{ col.class }}" [innerHTML]="item[col.field]"></td>
         </ng-container>
         <ng-container *ngIf="col.type === columDataType.TEMPLATE">
-          <td class="p-2 {{col.class}}">
+          <td class="p-2 {{ col.class }}">
             <ng-container *ngTemplateOutlet="col.template; context: { $implicit: item }"></ng-container>
           </td>
         </ng-container>
@@ -69,14 +68,14 @@
   <ng-template appTemplate="emptymessage">
     <tr class="p-rowgroup-footer">
       <td colspan="10" class="w-full pt-4 pb-4">
-        {{ "common.message.no_data" }}
+        {{ 'common.message.no_data' }}
       </td>
     </tr>
   </ng-template>
   <ng-template appTemplate="loadingbody">
     <tr>
       <td colspan="10" class="w-full pt-4 pb-4">
-        {{ "info.loading" }}
+        {{ 'info.loading' }}
       </td>
     </tr>
   </ng-template>

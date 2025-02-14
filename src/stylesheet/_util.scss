@@ -1,0 +1,25 @@
+.form {
+  .field {
+    &.error {
+      .message {
+        display: block;
+      }
+    }
+
+    .require {
+      &::after {
+        content: ' *';
+        color: red;
+      }
+    }
+
+    .message {
+      color: red;
+      display: none;
+
+      &::before {
+        content: '* ';
+      }
+    }
+  }
+}

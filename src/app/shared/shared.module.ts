@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { MatIcon, MatIconModule } from '@angular/material/icon';
 import { ButtonModule } from 'primeng/button';
 import { Checkbox } from 'primeng/checkbox';
+import { Dialog } from 'primeng/dialog';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { TableModule } from 'primeng/table';
 import { TableComponent } from './component/table/table.component';
@@ -13,18 +14,11 @@ import { HeaderComponent } from './layout/header/header.component';
 import { NavigationComponent } from './layout/navigation/navigation.component';
 import { TableLayoutComponent } from './layout/table-layout/table-layout.component';
 
-const components = [
-  HeaderComponent,
-  NavigationComponent,
-  FormLayoutComponent,
-  TableLayoutComponent,
-  TableComponent,
-  AppTemplate
-];
+const components = [HeaderComponent, NavigationComponent, FormLayoutComponent, TableLayoutComponent, TableComponent, AppTemplate];
 
 @NgModule({
   declarations: [...components],
-  imports: [CommonModule, NgTemplateOutlet, MatIconModule, TableModule, ButtonModule, Checkbox, FormsModule, OverlayPanelModule],
+  imports: [CommonModule, NgTemplateOutlet, MatIconModule, TableModule, ButtonModule, Checkbox, FormsModule, OverlayPanelModule, Dialog],
   providers: [],
   bootstrap: [],
   exports: [...components],
