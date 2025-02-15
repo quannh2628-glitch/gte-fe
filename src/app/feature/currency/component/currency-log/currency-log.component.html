@@ -6,6 +6,13 @@
   [isAction]="false"
 >
   <ng-template appTemplate="content">
-    <app-table [columns]="columns" [data]="data" [action]="false"></app-table>
+    <app-table [columns]="columns" [data]="data" [action]="false" [paging]="false"></app-table>
   </ng-template>
 </app-form-layout>
+<ng-template #logTemplate let-row>
+  <div class="w-full">
+    <p *ngFor="let log of row.logs" class="log-item">
+      {{ log }}
+    </p>
+  </div>
+</ng-template>

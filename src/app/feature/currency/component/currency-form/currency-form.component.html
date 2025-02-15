@@ -1,4 +1,9 @@
-<app-form-layout [visible]="visible" pageTitle="Add new Currency" (close)="onClose()" (save)="onSave()" layoutWidth="25%">
+<app-form-layout
+  [visible]="visible"
+  pageTitle="Add new Currency"
+  (visibleChange)="visibleChange.emit($event)"
+  (close)="onClose()"
+  (save)="onSave()" layoutWidth="25%">
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
       <div class="field m-auto grid grid-cols-8" [class.error]="submitted && name.errors?.['required']">

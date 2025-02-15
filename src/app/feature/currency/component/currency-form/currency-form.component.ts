@@ -3,6 +3,7 @@ import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms'
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { CurrencyModel } from '@model/currency/currency.model';
 import { CurrencyService } from '@service/currency.service';
+import { ToastService } from '@service/toast.service';
 
 @Component({
   selector: 'app-currency-form',
@@ -24,6 +25,7 @@ export class CurrencyFormComponent implements OnChanges {
   constructor(
     private fb: FormBuilder,
     private currencyService: CurrencyService,
+    private toastService: ToastService,
   ) {
     this.mForm = this.fb.group({
       name: ['', [Validators.required]],
@@ -45,14 +47,24 @@ export class CurrencyFormComponent implements OnChanges {
     }
     if (this.item) {
       this.currencyService.update(this.item.id, this.mForm.value).subscribe((res: ApiResponseModel) => {
-        this.visibleChange.emit(false);
-        this.reload.emit();
+        if(res.succeeded) {
+          this.visibleChange.emit(false);
+          this.reload.emit();
+          this.toastService.success('Update currency successfully');
+          return;
+        }
+        this.toastService.error(res.message);
       });
       return;
     }
     this.currencyService.create(this.mForm.value).subscribe((res: ApiResponseModel) => {
-      this.visibleChange.emit(false);
-      this.reload.emit();
+      if(res.succeeded) {
+        this.visibleChange.emit(false);
+        this.reload.emit();
+        this.toastService.success('Create currency successfully');
+        return;
+      }
+      this.toastService.error(res.message);
     });
   }
 

@@ -12,5 +12,5 @@ export const CurrencyLogTableColumns: TableColumModel[] = [
   { field: 'index', label: 'Index', type: ColumnType.Number },
   { field: 'effectiveDate', label: 'Effective Date', type: ColumnType.Text },
   { field: 'exchangeRate', label: 'Exchange Rate', type: ColumnType.Number },
-  { field: 'log', label: 'Log', type: ColumnType.Raw },
+  { field: 'log', label: 'Log', type: ColumnType.Template },
 ];

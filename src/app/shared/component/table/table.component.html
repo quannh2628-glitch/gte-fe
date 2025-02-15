@@ -45,12 +45,12 @@
           </td>
         </ng-container>
         <ng-container *ngIf="col.type === columDataType.Number">
-          <td class="flex justify-content-end p-2 {{ col.class }}">
+          <td class="p-2 {{ col.class }}">
             <span>{{ item[col.field] | number }}</span>
           </td>
         </ng-container>
         <ng-container *ngIf="col.type === columDataType.Date">
-          <td class="flex justify-content-end p-2 {{ col.class }}">
+          <td class="p-2 {{ col.class }}">
             <span>{{ item[col.field] | date: 'dd/MM/yyyy' }}</span>
           </td>
         </ng-container>

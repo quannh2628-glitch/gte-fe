@@ -1,4 +1,14 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { NgForOf } from '@angular/common';
+import {
+  AfterContentInit,
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  Output,
+  SimpleChanges, TemplateRef,
+  ViewChild
+} from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { CurrencyLogModel } from '@model/currency/currency-log.model';
@@ -11,16 +21,19 @@ import { CurrencyLogTableColumns } from '../../config/currency.config';
 @Component({
   selector: 'app-currency-log',
   standalone: true,
-  imports: [ReactiveFormsModule, SharedModule],
+  imports: [ReactiveFormsModule, SharedModule, NgForOf],
   templateUrl: './currency-log.component.html',
   styleUrl: './currency-log.component.scss',
 })
-export class CurrencyLogComponent implements OnChanges {
+export class CurrencyLogComponent implements OnChanges, AfterContentInit {
   @Input() visible = false;
   @Input() item?: CurrencyModel;
   @Output() visibleChange = new EventEmitter<boolean>();
+
   columns = CurrencyLogTableColumns;
   data: CurrencyLogModel[] = [];
+
+  @ViewChild('logTemplate', { static: true }) logTemplate?: TemplateRef<any>;
   constructor(
     private currencyService: CurrencyService,
     private toastService: ToastService,
@@ -31,11 +44,22 @@ export class CurrencyLogComponent implements OnChanges {
     if (item && item.currentValue) {
       this.currencyService.currencyLog(this.item!.id).subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
-          this.data = res.data;
+          this.data = (res.data || []).map((item: CurrencyLogModel) => ({
+            ...item,
+            logs: item.log.split('\n'),
+          }));
           return;
         }
         this.toastService.error(res.message);
       });
     }
+  }
+
+  ngAfterContentInit(): void {
+    this.columns.forEach((column) => {
+      if (column.field === 'log') {
+        column.template = this.logTemplate;
+      }
+    });
   }
 }

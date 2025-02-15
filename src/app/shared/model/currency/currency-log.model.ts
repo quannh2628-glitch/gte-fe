@@ -3,4 +3,5 @@ export interface CurrencyLogModel {
   effectiveDate: string;
   exchangeRate: number;
   log: string;
+  logs: string[];
 }

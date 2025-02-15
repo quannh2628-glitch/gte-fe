@@ -1,5 +1,6 @@
 <app-form-layout
   [visible]="visible"
+  (visibleChange)="visibleChange.emit($event)"
   pageTitle="Add Exchange Rate - {{ item?.name }}"
   [isAction]="isAction"
   (close)="onClose()"
