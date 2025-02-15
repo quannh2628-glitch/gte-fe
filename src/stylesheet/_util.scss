@@ -7,11 +7,22 @@
       .p-inputtext {
         border: 1px solid red;
       }
+      .p-datepicker {
+        .p-datepicker-dropdown {
+          border: 1px solid red;
+          border-left: unset;
+          .p-iconwrapper {
+            color: red;
+          }
+        }
+      }
       .message {
         display: block;
       }
     }
-
+    .label {
+      transform: translateY(4px);
+    }
     .require {
       &::after {
         content: ' *';
@@ -22,7 +33,7 @@
     .message {
       color: red;
       display: none;
-
+      @apply mt-2 text-xs;
       &::before {
         content: '* ';
       }

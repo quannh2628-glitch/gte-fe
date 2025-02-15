@@ -15,15 +15,23 @@ export class CurrencyService {
     return this.http.put(`currency/${id}`, data);
   }
 
-  delete(id: string) {
-    return this.http.delete(`currency/${id}`);
-  }
-
-  byId(id: string) {
-    return this.http.get(`currency/${id}`);
-  }
-
   list() {
     return this.http.get('currency');
+  }
+
+  currencyLog(id: number) {
+    return this.http.get(`currency/log/${id}`);
+  }
+
+  exchangeRateList(id: number) {
+    return this.http.get(`currency/exchange-rate/${id}`);
+  }
+
+  createExchangeRate(data: any) {
+    return this.http.post('currency/exchange-rate', data);
+  }
+
+  updateExchangeRate(id: string, data: any) {
+    return this.http.put(`currency/exchange-rate/${id}`, data);
   }
 }

@@ -6,9 +6,9 @@
       <p-button severity="info" icon="pi pi-pencil" label="Edit"
                 [disabled]="!selectedRow" (click)="showCurrencyForm=true"></p-button>
       <p-button severity="info" icon="pi pi-plus" label="Add rate"
-                [disabled]="!selectedRow"></p-button>
+                [disabled]="!selectedRow" (click)="onAddRate()"></p-button>
       <p-button severity="info" icon="pi pi-pencil" label="Update rate"
-                [disabled]="!selectedRow"></p-button>
+                [disabled]="!selectedRow" (click)="onEditRate()"></p-button>
       <p-button severity="warn" icon="pi pi-pencil" label="Show log"
                 [disabled]="!selectedRow"></p-button>
     </div>
@@ -28,3 +28,9 @@
   [item]="selectedRow"
   (reload)="getCurrencyList()"
 ></app-currency-form>
+<app-currency-rate-form
+  *ngIf="showRateForm"
+  [(visible)]="showRateForm"
+  [item]="selectedRow"
+  [mode]="rateFormMode"
+></app-currency-rate-form>

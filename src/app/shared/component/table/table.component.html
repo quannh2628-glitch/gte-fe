@@ -34,30 +34,30 @@
   <ng-template pTemplate="body" let-item>
     <tr (click)="onSelectedRow(item)" [class.selected]="item.id === selectedRow?.id">
       <ng-template ngFor let-col [ngForOf]="columns">
-        <ng-container *ngIf="col.type === columDataType.CHECKBOX">
+        <ng-container *ngIf="col.type === columDataType.Checkbox">
           <td class="p-2 {{ col.class }} flex justify-content-center">
             <p-checkbox [binary]="true" [(ngModel)]="item[col.field]"></p-checkbox>
           </td>
         </ng-container>
-        <ng-container *ngIf="col.type === columDataType.TEXT">
+        <ng-container *ngIf="col.type === columDataType.Text">
           <td class="p-2 {{ col.class }}">
             <span>{{ item[col.field] }}</span>
           </td>
         </ng-container>
-        <ng-container *ngIf="col.type === columDataType.NUMBER">
+        <ng-container *ngIf="col.type === columDataType.Number">
           <td class="flex justify-content-end p-2 {{ col.class }}">
             <span>{{ item[col.field] | number }}</span>
           </td>
         </ng-container>
-        <ng-container *ngIf="col.type === columDataType.DATE">
+        <ng-container *ngIf="col.type === columDataType.Date">
           <td class="flex justify-content-end p-2 {{ col.class }}">
             <span>{{ item[col.field] | date: 'dd/MM/yyyy' }}</span>
           </td>
         </ng-container>
-        <ng-container *ngIf="col.type === columDataType.RAW">
+        <ng-container *ngIf="col.type === columDataType.Raw">
           <td class="p-2 {{ col.class }}" [innerHTML]="item[col.field]"></td>
         </ng-container>
-        <ng-container *ngIf="col.type === columDataType.TEMPLATE">
+        <ng-container *ngIf="col.type === columDataType.Template">
           <td class="p-2 {{ col.class }}">
             <ng-container *ngTemplateOutlet="col.template; context: { $implicit: item }"></ng-container>
           </td>

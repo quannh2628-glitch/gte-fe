@@ -5,9 +5,10 @@
   <div class="body">
     <ng-container *ngTemplateOutlet="contentTemplate"></ng-container>
   </div>
-  <ng-template pTemplate="footer">
+  <ng-template pTemplate="footer" *ngIf="isAction">
     <ng-container *ngFor="let item of actionList">
-      <button pButton icon="pi {{ item.icon }}" class="w-auto {{ item.class }}" (click)="item.command()" [label]="item.label"></button>
+      <button pButton icon="pi {{ item.icon }}" class="w-auto {{ item.class }}" (click)="item.command()"
+              [label]="item.label"></button>
     </ng-container>
   </ng-template>
 </p-dialog>

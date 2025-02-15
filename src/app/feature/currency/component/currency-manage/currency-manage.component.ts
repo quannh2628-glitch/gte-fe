@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { FormType } from '@enum/layout.type';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { CurrencyModel } from '@model/currency/currency.model';
 import { CurrencyService } from '@service/currency.service';
@@ -14,7 +15,9 @@ export class CurrencyManageComponent implements OnInit {
   data: CurrencyModel[] = [];
   selectedRow?: CurrencyModel;
   showCurrencyForm = false;
-
+  showRateForm = false;
+  rateFormMode = FormType.Create;
+  showLog = false;
   constructor(private currencyService: CurrencyService) {}
 
   onAddCurrency() {
@@ -36,5 +39,15 @@ export class CurrencyManageComponent implements OnInit {
 
   onSelectRow(row: CurrencyModel) {
     this.selectedRow = row;
+  }
+
+  onAddRate() {
+    this.rateFormMode = FormType.Create;
+    this.showRateForm = true;
+  }
+
+  onEditRate() {
+    this.rateFormMode = FormType.Update;
+    this.showRateForm = true;
   }
 }

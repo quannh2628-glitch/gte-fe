@@ -1,9 +1,11 @@
-import { NgIf } from '@angular/common';
+import { NgForOf, NgIf } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { Button } from 'primeng/button';
-import { InputText } from 'primeng/inputtext';
+import { DatePicker, DatePickerModule } from 'primeng/datepicker';
+import { InputNumberModule } from 'primeng/inputnumber';
+import { InputText, InputTextModule } from 'primeng/inputtext';
 import { SharedModule } from '../../shared/shared.module';
 import { CurrencyFormComponent } from './component/currency-form/currency-form.component';
 import { CurrencyManageComponent } from './component/currency-manage/currency-manage.component';
@@ -22,7 +24,11 @@ import { CurrencyRateFormComponent } from './component/currency-rate-form/curren
     Button,
     ReactiveFormsModule,
     NgIf,
-    InputText,
+    InputTextModule,
+    InputNumberModule,
+    NgForOf,
+    DatePicker,
+    DatePickerModule
   ],
   providers: [],
   bootstrap: [],

@@ -4,8 +4,8 @@
     border: unset;
     .p-dialog-header {
       background: $cl-primary;
-      @apply px-4 py-2;
-      @apply text-2xl text-white font-semibold;
+      @apply px-4 py-1;
+      @apply text-xl text-white font-semibold;
       .p-dialog-header-icon {
         @apply text-white;
       }
@@ -16,7 +16,7 @@
     }
 
     .p-dialog-footer {
-      @apply flex justify-end gap-4 p-4;
+      @apply flex justify-end gap-4 px-4 p-4;
     }
   }
 }

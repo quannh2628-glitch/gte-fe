@@ -13,6 +13,7 @@ export class FormLayoutComponent implements OnInit, AfterContentInit {
   @Input() backLabel = 'Cancel';
   @Input() saveLabel = 'Save';
   @Input() layoutWidth = '92%';
+  @Input() isAction = true;
   @Input() actionList: ActionButtonModel[] = [
     { ...ActBtnSave, command: () => this.onSave() },
     { ...ActBtnCancel, command: () => this.onClose() },

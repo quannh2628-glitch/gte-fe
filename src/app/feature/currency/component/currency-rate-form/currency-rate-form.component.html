@@ -1,13 +1,50 @@
-<app-form-layout [visible]="visible" pageTitle="Add new Currency" (close)="onClose()" (save)="onSave()" layoutWidth="25%">
+<app-form-layout
+  [visible]="visible"
+  pageTitle="Add Exchange Rate - {{ item.name }}"
+  [isAction]="isAction"
+  (close)="onClose()"
+  (save)="onSave()"
+  layoutWidth="50%">
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
-      <div class="field m-auto grid grid-cols-8" [class.error]="submitted">
-        <label class="label require col-span-1">Name</label>
-        <div class="col-span-7">
-          <input pInputText class="w-full"/>
-          <p class="message">This field is required</p>
+      <div formArrayName="exchangeList">
+        <div class="py-2" *ngFor="let exchange of exchangeList.controls; index as idx" [formGroupName]="idx">
+          <div class="row grid grid-cols-9 gap-4">
+            <div class="field col-span-4 grid grid-cols-3"
+                 [class.error]="submitted && exchange.get('value')?.errors?.['required']">
+              <label class="label require col-span-1">Exchange Rate</label>
+              <div class="col-span-2">
+                <p-inputnumber class="w-full" formControlName="value"></p-inputnumber>
+                <p class="message">This field is required</p>
+              </div>
+            </div>
+            <div class="field col-span-4 grid grid-cols-3"
+                 [class.error]="submitted && exchange.get('effectiveFrom')?.errors?.['required']">
+              <label class="label require col-span-1">Effective Date</label>
+              <div class="col-span-2">
+                <p-datepicker
+                  [showIcon]="true"
+                  [showOnFocus]="false"
+                  styleClass="w-full"
+                  dateFormat="dd/mm/yy"
+                  appendTo="body"
+                  formControlName="effectiveFrom"></p-datepicker>
+                <p class="message">This field is required</p>
+              </div>
+            </div>
+            <div class="field col-span-1 flex justify-end gap-2">
+              <ng-container *ngIf="mode== formType.Create">
+                <p-button label="+" (click)="onAddExchange()"></p-button>
+                <p-button label="-" severity="danger" (click)="onRemoveExchange(idx)"></p-button>
+              </ng-container>
+              <ng-container *ngIf="mode== formType.Update">
+                <p-button icon="pi pi-save" (click)="onSaveExchange(exchange)"></p-button>
+              </ng-container>
+            </div>
+          </div>
         </div>
       </div>
+
     </div>
   </ng-template>
 </app-form-layout>
