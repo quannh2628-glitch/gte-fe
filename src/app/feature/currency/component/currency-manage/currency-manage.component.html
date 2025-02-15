@@ -1,25 +1,15 @@
 <app-table-layout tableName="Currency Management">
   <ng-template appTemplate="header_right">
     <div class="flex gap-2">
-      <p-button severity="info" icon="pi pi-plus" label="Add currency"
-                (click)="onAddCurrency()"></p-button>
-      <p-button severity="info" icon="pi pi-pencil" label="Edit"
-                [disabled]="!selectedRow" (click)="showCurrencyForm=true"></p-button>
-      <p-button severity="info" icon="pi pi-plus" label="Add rate"
-                [disabled]="!selectedRow" (click)="onAddRate()"></p-button>
-      <p-button severity="info" icon="pi pi-pencil" label="Update rate"
-                [disabled]="!selectedRow" (click)="onEditRate()"></p-button>
-      <p-button severity="warn" icon="pi pi-pencil" label="Show log"
-                [disabled]="!selectedRow"></p-button>
+      <p-button severity="info" icon="pi pi-plus" label="Add currency" (click)="onAddCurrency()"></p-button>
+      <p-button severity="info" icon="pi pi-pencil" label="Edit" [disabled]="!selectedRow" (click)="showCurrencyForm = true"></p-button>
+      <p-button severity="info" icon="pi pi-plus" label="Add rate" [disabled]="!selectedRow" (click)="onAddRate()"></p-button>
+      <p-button severity="info" icon="pi pi-pencil" label="Update rate" [disabled]="!selectedRow" (click)="onEditRate()"></p-button>
+      <p-button severity="warn" icon="pi pi-pencil" label="Show log" [disabled]="!selectedRow" (click)="onShowLog()"></p-button>
     </div>
   </ng-template>
   <ng-template appTemplate="content">
-    <app-table
-      [columns]="columns"
-      [data]="data"
-      [action]="false"
-      [(selectedRow)]="selectedRow"
-    ></app-table>
+    <app-table [columns]="columns" [data]="data" [action]="false" [(selectedRow)]="selectedRow"></app-table>
   </ng-template>
 </app-table-layout>
 <app-currency-form
@@ -28,9 +18,5 @@
   [item]="selectedRow"
   (reload)="getCurrencyList()"
 ></app-currency-form>
-<app-currency-rate-form
-  *ngIf="showRateForm"
-  [(visible)]="showRateForm"
-  [item]="selectedRow"
-  [mode]="rateFormMode"
-></app-currency-rate-form>
+<app-currency-rate-form *ngIf="showRateForm" [(visible)]="showRateForm" [item]="selectedRow" [mode]="rateFormMode"></app-currency-rate-form>
+<app-currency-log *ngIf="showLog" [(visible)]="showLog" [item]="selectedRow"></app-currency-log>

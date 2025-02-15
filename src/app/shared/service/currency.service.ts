@@ -19,7 +19,7 @@ export class CurrencyService {
     return this.http.get('currency');
   }
 
-  currencyLog(id: number) {
+  currencyLog(id: string) {
     return this.http.get(`currency/log/${id}`);
   }
 

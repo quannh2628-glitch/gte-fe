@@ -18,6 +18,7 @@ export class CurrencyManageComponent implements OnInit {
   showRateForm = false;
   rateFormMode = FormType.Create;
   showLog = false;
+
   constructor(private currencyService: CurrencyService) {}
 
   onAddCurrency() {
@@ -49,5 +50,9 @@ export class CurrencyManageComponent implements OnInit {
   onEditRate() {
     this.rateFormMode = FormType.Update;
     this.showRateForm = true;
+  }
+
+  onShowLog() {
+    this.showLog = true;
   }
 }

@@ -1,4 +1,4 @@
-<p-dialog [(visible)]="visible" [modal]="true" [draggable]="false" [style]="getFormStyle" (onHide)="onClose()">
+<p-dialog [visible]="visible" [modal]="true" [draggable]="false" [style]="getFormStyle" (visibleChange)="visibleChange.emit($event)">
   <ng-template pTemplate="header">
     <h5>{{ pageTitle }}</h5>
   </ng-template>
@@ -7,8 +7,7 @@
   </div>
   <ng-template pTemplate="footer" *ngIf="isAction">
     <ng-container *ngFor="let item of actionList">
-      <button pButton icon="pi {{ item.icon }}" class="w-auto {{ item.class }}" (click)="item.command()"
-              [label]="item.label"></button>
+      <button pButton icon="pi {{ item.icon }}" class="w-auto {{ item.class }}" (click)="item.command()" [label]="item.label"></button>
     </ng-container>
   </ng-template>
 </p-dialog>

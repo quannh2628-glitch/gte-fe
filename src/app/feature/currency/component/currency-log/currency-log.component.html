@@ -1,1 +1,11 @@
-<p>currency-log works!</p>
+<app-form-layout
+  [visible]="visible"
+  (visibleChange)="visibleChange.emit($event)"
+  pageTitle="Add Exchange Logs - {{ item?.name }}"
+  layoutWidth="75%"
+  [isAction]="false"
+>
+  <ng-template appTemplate="content">
+    <app-table [columns]="columns" [data]="data" [action]="false"></app-table>
+  </ng-template>
+</app-form-layout>

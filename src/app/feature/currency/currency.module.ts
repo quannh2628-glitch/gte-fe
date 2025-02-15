@@ -8,6 +8,7 @@ import { InputNumberModule } from 'primeng/inputnumber';
 import { InputText, InputTextModule } from 'primeng/inputtext';
 import { SharedModule } from '../../shared/shared.module';
 import { CurrencyFormComponent } from './component/currency-form/currency-form.component';
+import { CurrencyLogComponent } from './component/currency-log/currency-log.component';
 import { CurrencyManageComponent } from './component/currency-manage/currency-manage.component';
 import { CurrencyRateFormComponent } from './component/currency-rate-form/currency-rate-form.component';
 
@@ -28,7 +29,8 @@ import { CurrencyRateFormComponent } from './component/currency-rate-form/curren
     InputNumberModule,
     NgForOf,
     DatePicker,
-    DatePickerModule
+    DatePickerModule,
+    CurrencyLogComponent,
   ],
   providers: [],
   bootstrap: [],
