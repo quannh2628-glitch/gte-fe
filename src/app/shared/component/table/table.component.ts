@@ -1,7 +1,6 @@
-import { AfterContentInit, Component, ContentChildren, EventEmitter, Input, OnInit, Output, QueryList } from '@angular/core';
+import { AfterContentInit, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { ColumnType } from '@enum/column.type';
 import { TableColumModel } from '@model/base/table-colum.model';
-import { AppTemplate } from '../../directive/app-template';
 
 @Component({
   selector: 'app-table',
@@ -18,10 +17,8 @@ export class TableComponent implements OnInit, AfterContentInit {
   @Input() totalRecords = 0;
   @Input() paging = true;
   @Input() action = true;
+  @Input() selectedRow: any;
   columDataType = ColumnType;
-  selectedRow: any;
-  @ContentChildren(AppTemplate) templates?: QueryList<AppTemplate>;
-
   @Output() onLoad = new EventEmitter();
   @Output() selectedRowChange = new EventEmitter();
 
@@ -35,8 +32,8 @@ export class TableComponent implements OnInit, AfterContentInit {
 
   ngAfterContentInit(): void {}
 
-  onSelectedRow(item: any) {
-    this.selectedRow = item;
+  onSelectedRow(row: any) {
+    this.selectedRow = row;
     this.selectedRowChange.emit(this.selectedRow);
   }
 }

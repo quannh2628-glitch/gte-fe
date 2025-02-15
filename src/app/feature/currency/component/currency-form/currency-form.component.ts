@@ -1,6 +1,7 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ApiResponseModel } from '@model/base/api-response.model';
+import { CurrencyModel } from '@model/currency/currency.model';
 import { CurrencyService } from '@service/currency.service';
 
 @Component({
@@ -8,8 +9,10 @@ import { CurrencyService } from '@service/currency.service';
   templateUrl: './currency-form.component.html',
   styleUrl: './currency-form.component.scss',
 })
-export class CurrencyFormComponent {
+export class CurrencyFormComponent implements OnChanges {
   @Input() visible = false;
+  @Input() item?: CurrencyModel;
+  @Output() reload = new EventEmitter();
   @Output() visibleChange = new EventEmitter();
   mForm: FormGroup;
   submitted = false;
@@ -27,8 +30,12 @@ export class CurrencyFormComponent {
     });
   }
 
-  onClose() {
-    this.visibleChange.emit(false);
+  ngOnChanges(changes: SimpleChanges): void {
+    const { item } = changes;
+    if (item && item.currentValue) {
+      console.log(this.item);
+      this.mForm.patchValue(this.item!);
+    }
   }
 
   onSave() {
@@ -36,8 +43,20 @@ export class CurrencyFormComponent {
     if (this.mForm.invalid) {
       return;
     }
+    if (this.item) {
+      this.currencyService.update(this.item.id, this.mForm.value).subscribe((res: ApiResponseModel) => {
+        this.visibleChange.emit(false);
+        this.reload.emit();
+      });
+      return;
+    }
     this.currencyService.create(this.mForm.value).subscribe((res: ApiResponseModel) => {
-      console.log(res);
+      this.visibleChange.emit(false);
+      this.reload.emit();
     });
+  }
+
+  onClose() {
+    this.visibleChange.emit(false);
   }
 }

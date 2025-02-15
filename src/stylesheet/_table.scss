@@ -1,0 +1,53 @@
+.p-datatable {
+  .p-datatable-table-container {
+    .p-datatable-table {
+      .p-datatable-thead {
+        tr {
+          th {
+
+          }
+
+          .p-frozen-column {
+            &.last-frozen {
+            }
+
+            &.first-frozen {
+            }
+          }
+        }
+      }
+
+      .p-datatable-tbody {
+        tr {
+          &.selected {
+            background: $cl-primary !important;
+          }
+
+          &:hover {
+            background-color: $cl-primary-light;
+          }
+
+          .p-frozen-column {
+            &.last-frozen {
+
+            }
+
+            &.first-frozen {
+
+            }
+          }
+
+          td {
+            @apply p-2;
+          }
+
+          &:last-of-type {
+            td {
+
+            }
+          }
+        }
+      }
+    }
+  }
+}

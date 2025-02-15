@@ -1,14 +1,40 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { ApiResponseModel } from '@model/base/api-response.model';
+import { CurrencyModel } from '@model/currency/currency.model';
+import { CurrencyService } from '@service/currency.service';
+import { CurrencyTableColumns } from '../../config/currency.config';
 
 @Component({
   selector: 'app-currency-manage',
   templateUrl: './currency-manage.component.html',
   styleUrl: './currency-manage.component.scss',
 })
-export class CurrencyManageComponent {
+export class CurrencyManageComponent implements OnInit {
+  columns = [...CurrencyTableColumns];
+  data: CurrencyModel[] = [];
+  selectedRow?: CurrencyModel;
   showCurrencyForm = false;
 
+  constructor(private currencyService: CurrencyService) {}
+
   onAddCurrency() {
+    this.selectedRow = undefined;
     this.showCurrencyForm = true;
+  }
+
+  ngOnInit() {
+    this.getCurrencyList();
+  }
+
+  getCurrencyList() {
+    this.currencyService.list().subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.data = res.data;
+      }
+    });
+  }
+
+  onSelectRow(row: CurrencyModel) {
+    this.selectedRow = row;
   }
 }

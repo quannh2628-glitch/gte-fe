@@ -15,7 +15,7 @@
   (onLazyLoad)="onload($event)"
   selectionMode="single"
   scrollDirection="both"
-  currentPageReportTemplate="Hiển thị {first} đến {last} trên {totalRecords} bản ghi"
+  currentPageReportTemplate="Display {first} to {last} on {totalRecords} records"
 >
   <ng-template pTemplate="header" let-columns>
     <tr>
@@ -27,12 +27,12 @@
         </th>
       </ng-template>
       <th *ngIf="action" class="{{ actionClass }}">
-        <span>Thao tác</span>
+        <span></span>
       </th>
     </tr>
   </ng-template>
   <ng-template pTemplate="body" let-item>
-    <tr (click)="onSelectedRow(item)">
+    <tr (click)="onSelectedRow(item)" [class.selected]="item.id === selectedRow?.id">
       <ng-template ngFor let-col [ngForOf]="columns">
         <ng-container *ngIf="col.type === columDataType.CHECKBOX">
           <td class="p-2 {{ col.class }} flex justify-content-center">
