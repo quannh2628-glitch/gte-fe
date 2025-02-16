@@ -11,10 +11,10 @@ export class LocalStorageService {
     localStorage.setItem(USER, JSON.stringify(user));
   }
 
-  getUser(): UserModel | null {
+  getUser(): UserModel | undefined {
     const strUser = localStorage.getItem(USER);
     if (!strUser) {
-      return null;
+      return undefined;
     }
     return JSON.parse(strUser);
   }

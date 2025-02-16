@@ -1,11 +1,11 @@
 <app-form-layout
   [visible]="visible"
-  (visibleChange)="visibleChange.emit($event)"
+  (visibleChange)="onClose()"
   pageTitle="Add Exchange Rate - {{ item?.name }}"
   [isAction]="isAction"
   (close)="onClose()"
   (save)="onSave()"
-  layoutWidth="50%"
+  layoutWidth="900px"
 >
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">

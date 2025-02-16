@@ -20,7 +20,7 @@ export class CurrencyRateFormComponent implements OnChanges {
   submitted = false;
   isAction = true;
   @Output() visibleChange = new EventEmitter();
-
+  @Output() reload = new EventEmitter();
   get exchangeList() {
     return this.mForm.get('exchangeList') as FormArray;
   }
@@ -48,8 +48,9 @@ export class CurrencyRateFormComponent implements OnChanges {
             (res.data || []).forEach((item: any) => {
               this.exchangeList.push(
                 this.fb.group({
+                  id: [item.id],
                   value: [item.value, [Validators.required]],
-                  effectiveFrom: [item.effectiveFrom, [Validators.required]],
+                  effectiveFrom: [DatetimeHelper.dateStrToDate(item.effectiveFrom), [Validators.required]],
                 }),
               );
             });
@@ -83,8 +84,9 @@ export class CurrencyRateFormComponent implements OnChanges {
       })
       .subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
-          this.visibleChange.emit(false);
+          this.reload.emit();
           this.toastService.success('Save successfully');
+          this.visibleChange.emit(false);
           return;
         }
         this.toastService.error(res.message);
@@ -92,6 +94,7 @@ export class CurrencyRateFormComponent implements OnChanges {
   }
 
   onClose() {
+    this.reload.emit();
     this.visibleChange.emit(false);
   }
 

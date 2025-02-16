@@ -11,14 +11,19 @@
   box-sizing: border-box;
 }
 
+body {
+  font-family: 'Rubik', sans-serif;
+  width: 100vw;
+  height: 100vh;
+}
+
 @layer base {
   html {
     font-size: 14px;
   }
 }
 
-body {
-  font-family: 'Rubik', sans-serif;
-  width: 100vw;
-  height: 100vh;
+:root {
+  --p-button-border-radius: 2px !important;
+  --p-inputtext-border-radius: 2px !important;
 }

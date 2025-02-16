@@ -4,7 +4,7 @@ import { TableColumModel } from '@model/base/table-colum.model';
 export const CurrencyTableColumns: TableColumModel[] = [
   { field: 'index', label: 'Index', type: ColumnType.Number },
   { field: 'name', label: 'Name', type: ColumnType.Text },
-  { field: 'exchangeRate', label: 'Exchange Rate', type: ColumnType.Text },
+  { field: 'exchangeRate', label: 'Exchange Rate', type: ColumnType.Number },
   { field: 'effectiveDate', label: 'Effective Date', type: ColumnType.Text },
 ];
 

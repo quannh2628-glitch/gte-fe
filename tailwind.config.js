@@ -11,7 +11,7 @@ module.exports = {
       },
       colors: {
         primary: {
-          default: '#ffc239',
+          DEFAULT: '#ffc239',
         },
       },
     },

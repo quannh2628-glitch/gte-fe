@@ -11,4 +11,11 @@ export class DatetimeHelper {
     const dateWithoutTz = new Date(date.getTime() - userTz);
     return moment(dateWithoutTz).format(this.DATE_FORMAT);
   }
+
+  static dateStrToDate(date: string) {
+    if (!date) {
+      return null;
+    }
+    return moment(date, this.DATE_FORMAT).toDate();
+  }
 }

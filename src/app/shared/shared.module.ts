@@ -2,10 +2,12 @@ import { CommonModule, NgTemplateOutlet } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatIcon, MatIconModule } from '@angular/material/icon';
+import { RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { Checkbox } from 'primeng/checkbox';
 import { Dialog } from 'primeng/dialog';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
+import { Popover } from 'primeng/popover';
 import { TableModule } from 'primeng/table';
 import { TableComponent } from './component/table/table.component';
 import { AppTemplate } from './directive/app-template';
@@ -18,7 +20,19 @@ const components = [HeaderComponent, NavigationComponent, FormLayoutComponent, T
 
 @NgModule({
   declarations: [...components],
-  imports: [CommonModule, NgTemplateOutlet, MatIconModule, TableModule, ButtonModule, Checkbox, FormsModule, OverlayPanelModule, Dialog],
+  imports: [
+    CommonModule,
+    NgTemplateOutlet,
+    MatIconModule,
+    TableModule,
+    ButtonModule,
+    Checkbox,
+    FormsModule,
+    OverlayPanelModule,
+    Dialog,
+    RouterLink,
+    Popover,
+  ],
   providers: [],
   bootstrap: [],
   exports: [...components],
