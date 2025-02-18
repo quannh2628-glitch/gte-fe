@@ -6,13 +6,6 @@
   (save)="onSave()" layoutWidth="600px">
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
-      <div class="field m-auto grid grid-cols-6" [class.error]="submitted && index.errors?.['required']">
-        <label class="label require col-span-1">Index</label>
-        <div class="col-span-5">
-          <input pInputText class="w-full" [formControl]="index" />
-          <p class="message">This field is required</p>
-        </div>
-      </div>
       <div class="field m-auto grid grid-cols-6 pt-4" [class.error]="submitted && name.errors?.['required']">
         <label class="label require col-span-1">Name</label>
         <div class="col-span-5">

@@ -2,7 +2,13 @@
   <ng-template appTemplate="header_left">
     <div class="flex items-center gap-2">
       <span>Category List</span>
-      <p-dropdown [options]="categoryTypeList" optionLabel="label" optionValue="value" placeholder="Select a category"></p-dropdown>
+      <p-dropdown
+        [options]="categoryTypeList"
+        [(ngModel)]="selectedType"
+        (ngModelChange)="getCategoryList()"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Select a category"></p-dropdown>
     </div>
   </ng-template>
   <ng-template appTemplate="header_right">
@@ -21,12 +27,14 @@
       [columns]="columns"
       [data]="data"
       [(selectedRow)]="selectedRow"
+      [action]="false"
     ></app-table>
   </ng-template>
 </app-table-layout>
 <app-category-form
   *ngIf="showForm"
   [(visible)]="showForm"
+  [typeId]="selectedType"
   [item]="selectedRow"
   (reload)="getCategoryList()"
 ></app-category-form>

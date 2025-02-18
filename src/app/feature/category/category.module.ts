@@ -1,6 +1,6 @@
 import { NgIf } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { Button } from 'primeng/button';
 import { DropdownModule } from 'primeng/dropdown';
@@ -26,6 +26,7 @@ import { CategoryManageComponent } from './component/category-manage/category-ma
     InputText,
     Textarea,
     NgIf,
+    FormsModule,
   ],
   providers: [],
   bootstrap: [],

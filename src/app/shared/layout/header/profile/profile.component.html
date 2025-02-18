@@ -1,0 +1,61 @@
+<app-form-layout
+  [visible]="visible"
+  pageTitle="User Profile"
+  (visibleChange)="visibleChange.emit($event)"
+  (close)="onClose()"
+  (save)="onSave()" layoutWidth="1024px">
+  <ng-template appTemplate="content">
+    <div class="form" [formGroup]="mForm">
+      <div class="grid grid-cols-5">
+        <div class="col-span-1">
+          <div>User Avatar</div>
+          <div class="w-[150px] h-[150px] mt-3 border">
+            <img [src]="avatarUrl || 'assets/image/default_avt.png'" alt="avatar" class="w-full h-full"/>
+          </div>
+        </div>
+        <div class="col-span-4">
+          <div class="grid grid-cols-5">
+            <label class="col-span-1">Eng name</label>
+            <input pInputText class="col-span-4" formControlName="engName" />
+          </div>
+          <div class="grid grid-cols-5 mt-3">
+            <label class="col-span-1">Short name</label>
+            <div class="col-span-4 grid grid-cols-7">
+              <input pInputText class="col-span-3" formControlName="shortName"/>
+              <label class="col-span-1 pl-3">ID</label>
+              <input pInputText class="col-span-3" formControlName="code"/>
+            </div>
+          </div>
+          <div class="grid grid-cols-5 mt-3">
+            <label class="col-span-1">Phone</label>
+            <div class="col-span-4 grid grid-cols-7">
+              <input pInputText class="col-span-3" formControlName="phoneNumber"/>
+              <label class="col-span-1 pl-3">Email</label>
+              <input pInputText class="col-span-3" formControlName="email"/>
+            </div>
+          </div>
+          <div class="grid grid-cols-5 mt-3">
+            <label class="col-span-1">Email App Password</label>
+            <input pInputText class="col-span-4" type="password" formControlName="emailPassword" />
+          </div>
+          <div class="grid grid-cols-5 mt-3">
+            <label class="col-span-1">Department</label>
+            <input pInputText class="col-span-4" formControlName="department"/>
+          </div>
+          <div class="grid grid-cols-5 mt-3">
+            <label class="col-span-1">Title</label>
+            <input pInputText class="col-span-4" formControlName="title"/>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-5 mt-3">
+        <div class="col-span-1">
+          <label>Setup Signature</label>
+        </div>
+        <div class="col-span-4">
+          <p-editor class="w-full" [style]="{ height: '320px' }"/>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>

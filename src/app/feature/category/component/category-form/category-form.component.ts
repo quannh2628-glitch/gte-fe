@@ -12,15 +12,12 @@ import { ToastService } from '@service/toast.service';
 })
 export class CategoryFormComponent implements OnChanges {
   @Input() visible = false;
+  @Input() typeId?: number;
   @Input() item?: CategoryModel;
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() reload = new EventEmitter();
   mForm: FormGroup;
   submitted = false;
-
-  get index() {
-    return this.mForm.get('index') as FormControl;
-  }
 
   get name() {
     return this.mForm.get('name') as FormControl;
@@ -36,7 +33,6 @@ export class CategoryFormComponent implements OnChanges {
     private toastService: ToastService,
   ) {
     this.mForm = this.fb.group({
-      index: [null, [Validators.required]],
       name: ['', [Validators.required]],
       description: [''],
     });
@@ -67,7 +63,7 @@ export class CategoryFormComponent implements OnChanges {
       });
       return;
     }
-    this.categoryService.create(this.mForm.value).subscribe((res: ApiResponseModel) => {
+    this.categoryService.create(this.typeId!, this.mForm.value).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
         this.visibleChange.emit(false);
         this.reload.emit();

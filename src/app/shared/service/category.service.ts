@@ -8,8 +8,8 @@ export class CategoryService {
   constructor(private http: HttpService) {
   }
 
-  create(data: any) {
-    return this.http.post('category', data);
+  create(typeId: number, data: any) {
+    return this.http.post(`category?typeId=${typeId}`, data);
   }
 
   update(id: string, data: any) {
@@ -20,7 +20,7 @@ export class CategoryService {
     return this.http.delete(`category/${id}`);
   }
 
-  list() {
-    return this.http.get('category');
+  list(type: number) {
+    return this.http.get(`category/category-by-type/${type}`);
   }
 }

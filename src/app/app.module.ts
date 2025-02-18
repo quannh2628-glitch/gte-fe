@@ -3,6 +3,7 @@ import { APP_INITIALIZER, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import Aura from '@primeng/themes/lara';
+import { CategoryTypeService } from '@service/category-type.service';
 import { LocalStorageService } from '@service/local-storage.service';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { providePrimeNG } from 'primeng/config';
@@ -11,19 +12,21 @@ import { AppComponent } from './app.component';
 import { AppRoutes } from './app.routes';
 import { AuthInterceptor } from './shared/interceptor/auth.interceptor';
 
-export function initializeApp(localStorage: LocalStorageService) {
+export function initializeApp(localStorage: LocalStorageService, categoryTypeService: CategoryTypeService) {
   return (): Promise<any> => {
     return of()
       .toPromise()
       .then((res) => {
         localStorage.setUser({
-          userName: 'admin',
-          roles: ['ADMIN'],
-          avatarUrl: null,
-          jwToken:
-            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsImp0aSI6IjFhZGI0ZTI1LTZhYjctNGJmNS1hNGFlLTQxM2I3ZjgwNWJjYiIsImVtYWlsIjoiYXBAZ3RlbG9jYWxpemUuY29tIiwidXNlcm5hbWUiOiJhZG1pbiIsInVyb2xlcyI6IkFETUlOIiwiZXhwIjoxNzM5NzI1MzkwLCJpc3MiOiJodHRwczovL2xvY2FsaG9zdDo3MTI0IiwiYXVkIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NzEyNCJ9.btX5GjomId-Z7IShliyvQi-K2H_xPPfS64cpgziMeYk',
-          refreshToken: '4F76AD00F047B5890C9AFF6DBE54E69F8490B1F67478868A33EA01948AFC5387D773C065FC76515C',
+          "userName": "admin",
+          "roles": [
+            "ADMIN"
+          ],
+          "avatarUrl": null,
+          "jwToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsImp0aSI6IjcwM2E0N2ZhLWVhN2UtNDQ0ZC1hODZjLTBhNjk0ODhmODA1MCIsImVtYWlsIjoiYXBAZ3RlbG9jYWxpemUuY29tIiwidXNlcm5hbWUiOiJhZG1pbiIsInVyb2xlcyI6IkFETUlOIiwiZXhwIjoxNzM5OTA2MzM1LCJpc3MiOiJodHRwczovL2xvY2FsaG9zdDo3MTI0IiwiYXVkIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NzEyNCJ9.DEWFh5rLiQYNkuhpjFMmcjpd8xQzSrZgZKau6LsRVIQ",
+          "refreshToken": "9930F8425ED5ACC2F4786FA1F44C0AE0615F0F1C6DB08E3F6B7C7B13C6EB2F23B7E90A72F4E93831"
         } as any);
+        categoryTypeService.getCategoryTypeList();
       });
   };
 }
@@ -33,12 +36,13 @@ export function initializeApp(localStorage: LocalStorageService) {
   imports: [BrowserModule, BrowserAnimationsModule, AppRoutes, HttpClientModule],
   providers: [
     LocalStorageService,
+    CategoryTypeService,
     MessageService,
     ConfirmationService,
     {
       provide: APP_INITIALIZER,
       useFactory: initializeApp,
-      deps: [LocalStorageService],
+      deps: [LocalStorageService, CategoryTypeService],
       multi: true,
     },
     {

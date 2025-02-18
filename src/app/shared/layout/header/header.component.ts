@@ -9,12 +9,13 @@ import { LocalStorageService } from '@service/local-storage.service';
 })
 export class HeaderComponent {
   user?: UserModel;
+  showProfile = false;
   constructor(private localStorageService: LocalStorageService) {
     this.user = this.localStorageService.getUser();
   }
 
-  onProfile() {
-
+  onOpenProfile() {
+    this.showProfile = true;
   }
 
   onLogout() {
