@@ -18,7 +18,5 @@ export class HeaderComponent {
     this.showProfile = true;
   }
 
-  onLogout() {
-
-  }
+  onLogout() {}
 }

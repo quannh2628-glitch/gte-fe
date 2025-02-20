@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { APP_INITIALIZER, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
@@ -18,13 +19,12 @@ export function initializeApp(localStorage: LocalStorageService, categoryTypeSer
       .toPromise()
       .then((res) => {
         localStorage.setUser({
-          "userName": "admin",
-          "roles": [
-            "ADMIN"
-          ],
-          "avatarUrl": null,
-          "jwToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsImp0aSI6IjcwM2E0N2ZhLWVhN2UtNDQ0ZC1hODZjLTBhNjk0ODhmODA1MCIsImVtYWlsIjoiYXBAZ3RlbG9jYWxpemUuY29tIiwidXNlcm5hbWUiOiJhZG1pbiIsInVyb2xlcyI6IkFETUlOIiwiZXhwIjoxNzM5OTA2MzM1LCJpc3MiOiJodHRwczovL2xvY2FsaG9zdDo3MTI0IiwiYXVkIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NzEyNCJ9.DEWFh5rLiQYNkuhpjFMmcjpd8xQzSrZgZKau6LsRVIQ",
-          "refreshToken": "9930F8425ED5ACC2F4786FA1F44C0AE0615F0F1C6DB08E3F6B7C7B13C6EB2F23B7E90A72F4E93831"
+          userName: 'admin',
+          roles: ['ADMIN'],
+          avatarUrl: null,
+          jwToken:
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsImp0aSI6IjcwM2E0N2ZhLWVhN2UtNDQ0ZC1hODZjLTBhNjk0ODhmODA1MCIsImVtYWlsIjoiYXBAZ3RlbG9jYWxpemUuY29tIiwidXNlcm5hbWUiOiJhZG1pbiIsInVyb2xlcyI6IkFETUlOIiwiZXhwIjoxNzM5OTA2MzM1LCJpc3MiOiJodHRwczovL2xvY2FsaG9zdDo3MTI0IiwiYXVkIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NzEyNCJ9.DEWFh5rLiQYNkuhpjFMmcjpd8xQzSrZgZKau6LsRVIQ',
+          refreshToken: '9930F8425ED5ACC2F4786FA1F44C0AE0615F0F1C6DB08E3F6B7C7B13C6EB2F23B7E90A72F4E93831',
         } as any);
         categoryTypeService.getCategoryTypeList();
       });
@@ -33,7 +33,7 @@ export function initializeApp(localStorage: LocalStorageService, categoryTypeSer
 
 @NgModule({
   declarations: [AppComponent],
-  imports: [BrowserModule, BrowserAnimationsModule, AppRoutes, HttpClientModule],
+  imports: [BrowserModule, BrowserAnimationsModule, CommonModule, AppRoutes, HttpClientModule],
   providers: [
     LocalStorageService,
     CategoryTypeService,

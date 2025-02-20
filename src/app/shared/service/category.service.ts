@@ -2,11 +2,10 @@ import { Injectable } from '@angular/core';
 import { HttpService } from '@service/http.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class CategoryService {
-  constructor(private http: HttpService) {
-  }
+  constructor(private http: HttpService) {}
 
   create(typeId: number, data: any) {
     return this.http.post(`category?typeId=${typeId}`, data);

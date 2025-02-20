@@ -4,14 +4,17 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon, MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
-import { Checkbox } from 'primeng/checkbox';
-import { Dialog } from 'primeng/dialog';
-import { Editor } from 'primeng/editor';
-import { InputText } from 'primeng/inputtext';
+import { Checkbox, CheckboxModule } from 'primeng/checkbox';
+import { DatePickerModule } from 'primeng/datepicker';
+import { Dialog, DialogModule } from 'primeng/dialog';
+import { DropdownModule } from 'primeng/dropdown';
+import { Editor, EditorModule } from 'primeng/editor';
+import { InputNumberModule } from 'primeng/inputnumber';
+import { InputText, InputTextModule } from 'primeng/inputtext';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
-import { Popover } from 'primeng/popover';
+import { Popover, PopoverModule } from 'primeng/popover';
 import { TableModule } from 'primeng/table';
-import { Textarea } from 'primeng/textarea';
+import { Textarea, TextareaModule } from 'primeng/textarea';
 import { TableComponent } from './component/table/table.component';
 import { AppTemplate } from './directive/app-template';
 import { FormLayoutComponent } from './layout/form-layout/form-layout.component';
@@ -20,29 +23,43 @@ import { ProfileComponent } from './layout/header/profile/profile.component';
 import { NavigationComponent } from './layout/navigation/navigation.component';
 import { TableLayoutComponent } from './layout/table-layout/table-layout.component';
 
-const components = [HeaderComponent,ProfileComponent, NavigationComponent, FormLayoutComponent, TableLayoutComponent, TableComponent, AppTemplate];
+const components = [
+  HeaderComponent,
+  ProfileComponent,
+  NavigationComponent,
+  FormLayoutComponent,
+  TableLayoutComponent,
+  TableComponent,
+  AppTemplate,
+];
 
+const primengModules = [
+  TableModule,
+  ButtonModule,
+  CheckboxModule,
+  DialogModule,
+  PopoverModule,
+  InputTextModule,
+  InputNumberModule,
+  DatePickerModule,
+  TextareaModule,
+  EditorModule,
+  DropdownModule,
+];
 @NgModule({
   declarations: [...components],
   imports: [
     CommonModule,
     NgTemplateOutlet,
     MatIconModule,
-    TableModule,
-    ButtonModule,
-    Checkbox,
     FormsModule,
     OverlayPanelModule,
-    Dialog,
     RouterLink,
-    Popover,
-    InputText,
-    Textarea,
     ReactiveFormsModule,
-    Editor,
+    ...primengModules,
   ],
   providers: [],
   bootstrap: [],
-  exports: [...components],
+  exports: [CommonModule, FormsModule, ReactiveFormsModule, ...components, ...primengModules],
 })
 export class SharedModule {}

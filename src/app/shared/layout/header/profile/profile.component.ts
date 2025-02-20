@@ -46,7 +46,7 @@ export class ProfileComponent implements OnInit {
   }
 
   onClose() {
-    this.visibleChange.emit(false)
+    this.visibleChange.emit(false);
   }
 
   onSave() {}

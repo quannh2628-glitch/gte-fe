@@ -1,4 +1,4 @@
-import { NgIf } from '@angular/common';
+import { CommonModule, NgIf } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
@@ -20,13 +20,6 @@ import { CategoryManageComponent } from './component/category-manage/category-ma
       },
     ]),
     SharedModule,
-    Button,
-    DropdownModule,
-    ReactiveFormsModule,
-    InputText,
-    Textarea,
-    NgIf,
-    FormsModule,
   ],
   providers: [],
   bootstrap: [],

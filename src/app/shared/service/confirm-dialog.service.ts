@@ -5,9 +5,7 @@ import { ConfirmationService } from 'primeng/api';
   providedIn: 'root',
 })
 export class ConfirmDialogService {
-  constructor(
-    private confirmationService: ConfirmationService,
-  ) {}
+  constructor(private confirmationService: ConfirmationService) {}
 
   confirm(message: string, accept: () => void, reject: () => void) {
     this.confirmationService.confirm({

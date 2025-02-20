@@ -13,7 +13,7 @@ import { CurrencyManageComponent } from './component/currency-manage/currency-ma
 import { CurrencyRateFormComponent } from './component/currency-rate-form/currency-rate-form.component';
 
 @NgModule({
-  declarations: [CurrencyManageComponent, CurrencyFormComponent, CurrencyRateFormComponent],
+  declarations: [CurrencyManageComponent, CurrencyFormComponent, CurrencyRateFormComponent, CurrencyLogComponent],
   imports: [
     RouterModule.forChild([
       {
@@ -22,15 +22,6 @@ import { CurrencyRateFormComponent } from './component/currency-rate-form/curren
       },
     ]),
     SharedModule,
-    Button,
-    ReactiveFormsModule,
-    NgIf,
-    InputTextModule,
-    InputNumberModule,
-    NgForOf,
-    DatePicker,
-    DatePickerModule,
-    CurrencyLogComponent,
   ],
   providers: [],
   bootstrap: [],

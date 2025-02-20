@@ -3,7 +3,9 @@
   pageTitle="Add new Currency"
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
-  (save)="onSave()" layoutWidth="500px">
+  (save)="onSave()"
+  layoutWidth="500px"
+>
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
       <div class="field m-auto grid grid-cols-8" [class.error]="submitted && name.errors?.['required']">

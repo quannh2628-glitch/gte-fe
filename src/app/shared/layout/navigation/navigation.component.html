@@ -9,19 +9,14 @@
             {{ menu.label }}
           </div>
           <ng-container *ngIf="menu.items?.length != 0">
-            <mat-icon
-              [class.rotate]="menu.isOpen"
-            >expand_more</mat-icon>
+            <mat-icon [class.rotate]="menu.isOpen">expand_more</mat-icon>
           </ng-container>
         </div>
       </div>
       <ng-container *ngIf="menu.items?.length != 0">
         <div class="sub-list" *ngIf="menu.isOpen">
           <ng-container *ngFor="let sub of menu.items">
-            <div
-              class="sub-item pl-4 py-1 cursor-pointer"
-              [class.highlight]="sub.isSelect"
-              [routerLink]="sub.link">{{ sub.label }}</div>
+            <div class="sub-item pl-4 py-1 cursor-pointer" [class.highlight]="sub.isSelect" [routerLink]="sub.link">{{ sub.label }}</div>
           </ng-container>
         </div>
       </ng-container>

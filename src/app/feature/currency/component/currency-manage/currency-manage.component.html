@@ -21,7 +21,8 @@
 <app-currency-rate-form
   *ngIf="showRateForm"
   [(visible)]="showRateForm"
-  [item]="selectedRow" [mode]="rateFormMode"
+  [item]="selectedRow"
+  [mode]="rateFormMode"
   (reload)="getCurrencyList()"
 ></app-currency-rate-form>
 <app-currency-log *ngIf="showLog" [(visible)]="showLog" [item]="selectedRow"></app-currency-log>

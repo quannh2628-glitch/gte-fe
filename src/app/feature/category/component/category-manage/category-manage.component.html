@@ -8,27 +8,19 @@
         (ngModelChange)="getCategoryList()"
         optionLabel="label"
         optionValue="value"
-        placeholder="Select a category"></p-dropdown>
+        placeholder="Select a category"
+      ></p-dropdown>
     </div>
   </ng-template>
   <ng-template appTemplate="header_right">
     <div class="flex gap-2">
-      <p-button severity="info" icon="pi pi-plus" label="Add new" styleClass="py-1"
-                (onClick)="onAdd()"
-      ></p-button>
-      <p-button severity="info" icon="pi pi-pencil" label="Edit"
-                [disabled]="!selectedRow" (click)="onEdit()"></p-button>
-      <p-button severity="danger" icon="pi pi-trash" label="Delete"
-                [disabled]="!selectedRow" (click)="onDelete()"></p-button>
+      <p-button severity="info" icon="pi pi-plus" label="Add new" styleClass="py-1" (onClick)="onAdd()"></p-button>
+      <p-button severity="info" icon="pi pi-pencil" label="Edit" [disabled]="!selectedRow" (click)="onEdit()"></p-button>
+      <p-button severity="danger" icon="pi pi-trash" label="Delete" [disabled]="!selectedRow" (click)="onDelete()"></p-button>
     </div>
   </ng-template>
   <ng-template appTemplate="content">
-    <app-table
-      [columns]="columns"
-      [data]="data"
-      [(selectedRow)]="selectedRow"
-      [action]="false"
-    ></app-table>
+    <app-table [columns]="columns" [data]="data" [(selectedRow)]="selectedRow" [action]="false"></app-table>
   </ng-template>
 </app-table-layout>
 <app-category-form

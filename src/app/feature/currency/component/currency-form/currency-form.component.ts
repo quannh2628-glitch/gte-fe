@@ -47,7 +47,7 @@ export class CurrencyFormComponent implements OnChanges {
     }
     if (this.item) {
       this.currencyService.update(this.item.id, this.mForm.value).subscribe((res: ApiResponseModel) => {
-        if(res.succeeded) {
+        if (res.succeeded) {
           this.visibleChange.emit(false);
           this.reload.emit();
           this.toastService.success('Update currency successfully');
@@ -58,7 +58,7 @@ export class CurrencyFormComponent implements OnChanges {
       return;
     }
     this.currencyService.create(this.mForm.value).subscribe((res: ApiResponseModel) => {
-      if(res.succeeded) {
+      if (res.succeeded) {
         this.visibleChange.emit(false);
         this.reload.emit();
         this.toastService.success('Create currency successfully');

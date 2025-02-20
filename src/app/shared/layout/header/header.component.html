@@ -5,9 +5,11 @@
   <div *ngIf="user" class="flex items-center gap-4">
     <span class="text-xl">{{ user.userName }}</span>
     <div class="cursor-pointer flex items-center">
-      <img [src]="user.avatarUrl || 'assets/image/default_avt.png'" alt="avatar"
-           class="avatar w-[40px] h-[40px] rounded-3xl border border-neutral-300"
-           (click)="op.toggle($event)"
+      <img
+        [src]="user.avatarUrl || 'assets/image/default_avt.png'"
+        alt="avatar"
+        class="avatar w-[40px] h-[40px] rounded-3xl border border-neutral-300"
+        (click)="op.toggle($event)"
       />
     </div>
   </div>
@@ -18,7 +20,4 @@
     <div class="cursor-pointer" (click)="onLogout()">Logout</div>
   </div>
 </p-popover>
-<app-profile
-  *ngIf="showProfile"
-  [(visible)]="showProfile"
-></app-profile>
+<app-profile *ngIf="showProfile" [(visible)]="showProfile"></app-profile>

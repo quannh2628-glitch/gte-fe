@@ -3,7 +3,9 @@
   pageTitle="Add new Category"
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
-  (save)="onSave()" layoutWidth="600px">
+  (save)="onSave()"
+  layoutWidth="600px"
+>
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
       <div class="field m-auto grid grid-cols-6 pt-4" [class.error]="submitted && name.errors?.['required']">
@@ -16,7 +18,7 @@
       <div class="field m-auto grid grid-cols-6 pt-4">
         <label class="label require col-span-1">Description</label>
         <div class="col-span-5">
-          <textarea pTextarea class="w-full" [formControl]="description" ></textarea>
+          <textarea pTextarea class="w-full" [formControl]="description"></textarea>
         </div>
       </div>
     </div>
