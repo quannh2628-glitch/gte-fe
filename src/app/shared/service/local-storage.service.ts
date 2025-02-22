@@ -19,6 +19,10 @@ export class LocalStorageService {
     return JSON.parse(strUser);
   }
 
+  removeUser() {
+    localStorage.removeItem(USER);
+  }
+
   getJWTToken(): string {
     const user = this.getUser();
     return user ? user.jwToken : '';

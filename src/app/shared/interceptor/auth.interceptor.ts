@@ -1,9 +1,9 @@
-import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
+import { HttpErrorResponse, HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { LoadingService } from '@service/loading.service';
 import { LocalStorageService } from '@service/local-storage.service';
-import { catchError, finalize, Observable, throwError } from 'rxjs';
+import { catchError, finalize, Observable, of, throwError } from 'rxjs';
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
@@ -15,6 +15,17 @@ export class AuthInterceptor implements HttpInterceptor {
     private loader: LoadingService,
     private localStorageService: LocalStorageService,
   ) {}
+
+  private handleAuthError(req: any, err: HttpErrorResponse): Observable<any> {
+    this.loader.hide();
+
+    if (err.status === 401 || err.status === 400) {
+      this.localStorageService.removeUser();
+      void this.router.navigate(['/auth/login']);
+      return of(err.error);
+    }
+    return throwError(err);
+  }
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     if (req.url.startsWith('assets/icon')) {
@@ -33,7 +44,7 @@ export class AuthInterceptor implements HttpInterceptor {
     this.loader.show();
     this.totalRequests++;
     return next.handle(req).pipe(
-      catchError((x) => throwError(x)),
+      catchError((x) => this.handleAuthError(req, x)),
       finalize(() => {
         this.completeRequests++;
         if (this.completeRequests === this.totalRequests) {
