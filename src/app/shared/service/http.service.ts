@@ -7,7 +7,7 @@ import { environment } from '../../../environments/environment';
   providedIn: 'root',
 })
 export class HttpService {
-  server = environment.server;
+  server = environment.api;
 
   constructor(public httpClient: HttpClient) {}
 

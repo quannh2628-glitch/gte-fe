@@ -1,4 +1,5 @@
 export const environment = {
   production: true,
-  server: 'http://54.251.178.143/api/',
+  api: 'https://test-api-gone.gtelocalize.com/api/',
+  server:'https://test-api-gone.gtelocalize.com/'
 };

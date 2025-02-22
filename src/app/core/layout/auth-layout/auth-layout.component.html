@@ -1,2 +1,8 @@
-<p>auth-layout works!</p>
-<router-outlet />
+<div class="w-full h-full flex">
+  <div class="flex-1 flex justify-center items-center">
+    <ng-content></ng-content>
+  </div>
+  <div class="w-[50%] h-full flex justify-center items-center">
+    <img [src]="'assets/image/login_background.png'" class="w-[70%]" alt="login">
+  </div>
+</div>

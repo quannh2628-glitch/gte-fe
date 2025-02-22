@@ -1,8 +1,9 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ProfileModel } from '@model/profile.model';
 import { UserService } from '@service/user.service';
+import { environment } from '../../../../../environments/environment';
 
 @Component({
   selector: 'app-profile',
@@ -12,9 +13,18 @@ import { UserService } from '@service/user.service';
 export class ProfileComponent implements OnInit {
   @Input() visible = false;
   @Output() visibleChange = new EventEmitter<boolean>();
-
   mForm: FormGroup;
   avatarUrl = '';
+  image?: any;
+  imagePreview: any;
+
+  get emailPassword() {
+    return this.mForm.get('emailPassword') as FormControl;
+  }
+
+  get signature() {
+    return this.mForm.get('signature') as FormControl;
+  }
   constructor(
     private fb: FormBuilder,
     private userService: UserService,
@@ -49,5 +59,32 @@ export class ProfileComponent implements OnInit {
     this.visibleChange.emit(false);
   }
 
-  onSave() {}
+  onSave() {
+    const formData = new FormData();
+    formData.append('EmailPassword', this.emailPassword.value);
+    formData.append('Signature', this.signature.value);
+    formData.append('Avatar',this.image);
+    this.userService.updateProfile(formData).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.onClose();
+        return;
+      }
+    });
+  }
+
+  onChangeImage(event: any) {
+    const file = event.target.files[0];
+    if (file) {
+      this.image = file;
+      const fileReader = new FileReader();
+      fileReader.onload = () => {
+        this.imagePreview = fileReader.result;
+      };
+      fileReader.readAsDataURL(file);
+    }
+  }
+
+  get serverUrl() {
+    return environment.server;
+  }
 }

@@ -11,8 +11,18 @@
       <div class="grid grid-cols-5">
         <div class="col-span-1">
           <div>User Avatar</div>
-          <div class="w-[150px] h-[150px] mt-3 border">
-            <img [src]="avatarUrl || 'assets/image/default_avt.png'" alt="avatar" class="w-full h-full" />
+          <div class="avatar w-[150px] h-[150px] mt-3 border">
+            <ng-container *ngIf="!imagePreview">
+              <img [src]="avatarUrl ? serverUrl+avatarUrl : 'assets/image/default_avt.png'" alt="avatar"
+                   class="w-full h-full" />
+            </ng-container>
+            <ng-container *ngIf="imagePreview">
+              <img [src]="imagePreview" alt="avatar" class="w-full h-full" />
+            </ng-container>
+            <div class="upload">
+              <label for="upload-file"><i class="pi pi-pencil"></i> </label>
+              <input class="hidden" id="upload-file" type="file" (change)="onChangeImage($event)" />
+            </div>
           </div>
         </div>
         <div class="col-span-4">
@@ -55,7 +65,7 @@
           <label>Setup Signature</label>
         </div>
         <div class="col-span-4">
-          <p-editor class="w-full" [style]="{ height: '320px' }" />
+          <p-editor class="w-full" [style]="{ height: '320px' }" [formControl]="signature"/>
         </div>
       </div>
     </div>

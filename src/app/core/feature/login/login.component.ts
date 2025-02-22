@@ -1,0 +1,47 @@
+import { Component } from '@angular/core';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { ApiResponseModel } from '@model/base/api-response.model';
+import { AuthService } from '@service/auth.service';
+import { LocalStorageService } from '@service/local-storage.service';
+
+@Component({
+  selector: 'app-login',
+  templateUrl: './login.component.html',
+  styleUrl: './login.component.scss',
+})
+export class LoginComponent {
+  mForm: FormGroup;
+  message = '';
+
+  get username() {
+    return this.mForm.get('username') as FormControl;
+  }
+
+  get password() {
+    return this.mForm.get('password') as FormControl;
+  }
+
+  constructor(
+    private fb: FormBuilder,
+    private authService: AuthService,
+    private localStorage: LocalStorageService,
+    private router: Router,
+  ) {
+    this.mForm = this.fb.group({
+      username: ['', [Validators.required]],
+      password: ['', [Validators.required]],
+    });
+  }
+
+  onLogin() {
+    this.authService.login(this.username.value, this.password.value).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.localStorage.setUser(res.data);
+        this.router.navigate(['/category']);
+        return;
+      }
+      this.message = res.message;
+    });
+  }
+}

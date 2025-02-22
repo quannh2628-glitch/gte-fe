@@ -30,6 +30,7 @@ export class CategoryManageComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.categoryTypeService.getCategoryTypeList();
     this.categoryTypeService.categoryTypeList$.subscribe((typeList: OptionModel[]) => {
       if (typeList?.length !== 0) {
         this.categoryTypeList = typeList;

@@ -10,4 +10,8 @@ export class UserService {
   getProfile() {
     return this.http.get(`profile`);
   }
+
+  updateProfile(formData: FormData) {
+    return this.http.put(`profile`, formData);
+  }
 }

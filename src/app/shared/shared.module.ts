@@ -3,17 +3,21 @@ import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatIcon, MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
-import { ButtonModule } from 'primeng/button';
+import { BaseComponent } from 'primeng/basecomponent';
+import { ButtonIcon, ButtonModule } from 'primeng/button';
 import { Checkbox, CheckboxModule } from 'primeng/checkbox';
 import { DatePickerModule } from 'primeng/datepicker';
 import { Dialog, DialogModule } from 'primeng/dialog';
 import { DropdownModule } from 'primeng/dropdown';
 import { Editor, EditorModule } from 'primeng/editor';
+import { IconField, IconFieldModule } from 'primeng/iconfield';
+import { InputIconModule } from 'primeng/inputicon';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { InputText, InputTextModule } from 'primeng/inputtext';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { Popover, PopoverModule } from 'primeng/popover';
 import { TableModule } from 'primeng/table';
+import { TabsModule } from 'primeng/tabs';
 import { Textarea, TextareaModule } from 'primeng/textarea';
 import { TableComponent } from './component/table/table.component';
 import { AppTemplate } from './directive/app-template';
@@ -45,6 +49,9 @@ const primengModules = [
   TextareaModule,
   EditorModule,
   DropdownModule,
+  InputIconModule,
+  IconFieldModule,
+  TabsModule,
 ];
 @NgModule({
   declarations: [...components],

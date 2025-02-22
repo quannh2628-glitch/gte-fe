@@ -8,7 +8,7 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
     isOpen: true,
     role: [],
     items: [
-      { label: 'Company Data', icon: '', link: 'annual-leave', role: [] },
+      { label: 'Company Data', icon: '', link: 'company-data', role: [] },
       { label: 'Category Management', icon: '', link: NavigationRouter.Category, role: [] },
       { label: 'Currency Management', icon: '', link: NavigationRouter.Currency, role: [] },
       { label: 'Task Management', icon: '', link: 'account-management', role: [] },
