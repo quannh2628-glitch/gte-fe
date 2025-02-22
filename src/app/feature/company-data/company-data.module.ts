@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { SharedModule } from '../../shared/shared.module';
 import { CompanyDataComponent } from './component/company-data/company-data.component';
+import { EntityFormComponent } from './component/entity-form/entity-form.component';
 import { EntityComponent } from './component/entity/entity.component';
 import { GroupPermissionComponent } from './component/group-permission/group-permission.component';
 import { LeadConversionComponent } from './component/lead-conversion/lead-conversion.component';
@@ -14,6 +15,7 @@ import { StaffManagementComponent } from './component/staff-management/staff-man
     StaffManagementComponent,
     GroupPermissionComponent,
     EntityComponent,
+    EntityFormComponent,
     RevenueTargetComponent,
     LeadConversionComponent,
   ],
