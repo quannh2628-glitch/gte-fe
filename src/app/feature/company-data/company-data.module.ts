@@ -8,6 +8,8 @@ import { GroupPermissionComponent } from './component/group-permission/group-per
 import { LeadConversionComponent } from './component/lead-conversion/lead-conversion.component';
 import { RevenueTargetComponent } from './component/revenue-target/revenue-target.component';
 import { StaffManagementComponent } from './component/staff-management/staff-management.component';
+import { RoleComponent } from './component/role/role.component';
+import { DepartmentComponent } from './component/department/department.component';
 
 @NgModule({
   declarations: [
@@ -18,6 +20,8 @@ import { StaffManagementComponent } from './component/staff-management/staff-man
     EntityFormComponent,
     RevenueTargetComponent,
     LeadConversionComponent,
+    RoleComponent,
+    DepartmentComponent
   ],
   imports: [SharedModule, RouterModule.forChild([{ path: '', component: CompanyDataComponent }])],
 })
