@@ -28,8 +28,8 @@ export class EntityService {
     return this.http.delete(`entity/${id}`);
   }
 
-  getBankInfo(): Observable<any> {
-    return this.http.get(`entity/bank-info`);
+  getBankInfo(id: string): Observable<any> {
+    return this.http.get(`entity/bank-info/${id}`);
   }
 
   createBankInfo(data: any) {

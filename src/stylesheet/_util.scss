@@ -9,6 +9,10 @@
         border: 1px solid red;
       }
 
+      .p-dropdown {
+        border: 1px solid red;
+      }
+
       .p-datepicker {
         .p-datepicker-dropdown {
           border: 1px solid red;
@@ -27,6 +31,10 @@
 
     .label {
       transform: translateY(4px);
+
+      &.origin {
+        transform: translateY(0);
+      }
     }
 
     .require {

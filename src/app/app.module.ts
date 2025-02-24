@@ -4,7 +4,7 @@ import { APP_INITIALIZER, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import Aura from '@primeng/themes/lara';
-import { CategoryTypeService } from '@service/category-type.service';
+import { AppService } from '@service/app.service';
 import { LocalStorageService } from '@service/local-storage.service';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { providePrimeNG } from 'primeng/config';
@@ -13,7 +13,7 @@ import { AppComponent } from './app.component';
 import { AppRoutes } from './app.routes';
 import { AuthInterceptor } from './shared/interceptor/auth.interceptor';
 
-export function initializeApp(categoryTypeService: CategoryTypeService) {
+export function initializeApp(categoryTypeService: AppService) {
   return (): Promise<any> => {
     return of()
       .toPromise()
@@ -28,13 +28,13 @@ export function initializeApp(categoryTypeService: CategoryTypeService) {
   imports: [BrowserModule, BrowserAnimationsModule, CommonModule, AppRoutes, HttpClientModule],
   providers: [
     LocalStorageService,
-    CategoryTypeService,
+    AppService,
     MessageService,
     ConfirmationService,
     {
       provide: APP_INITIALIZER,
       useFactory: initializeApp,
-      deps: [CategoryTypeService],
+      deps: [AppService],
       multi: true,
     },
     {

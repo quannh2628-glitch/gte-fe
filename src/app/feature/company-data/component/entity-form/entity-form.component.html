@@ -1,1 +1,41 @@
-<p>entity-form works!</p>
+<app-form-layout
+  [visible]="visible"
+  pageTitle="Add new Entity"
+  (visibleChange)="visibleChange.emit($event)"
+  (close)="onClose()"
+  (save)="onSave()"
+  layoutWidth="900px"
+>
+  <ng-template appTemplate="content">
+    <div class="form" [formGroup]="mForm">
+      <div class="field m-auto grid grid-cols-6 pt-4" [class.error]="submitted && code.errors?.['required']">
+        <label class="label require col-span-1">Code</label>
+        <div class="col-span-5">
+          <input pInputText class="w-full" [formControl]="code" />
+          <p class="message">This field is required</p>
+        </div>
+      </div>
+      <div class="field m-auto grid grid-cols-6 pt-4" [class.error]="submitted && name.errors?.['required']">
+        <label class="label require col-span-1">Name</label>
+        <div class="col-span-5">
+          <input pInputText class="w-full" [formControl]="name" />
+          <p class="message">This field is required</p>
+        </div>
+      </div>
+      <div class="field m-auto grid grid-cols-6 pt-4" [class.error]="submitted && phoneNumber.errors?.['required']">
+        <label class="label require col-span-1">Phone Number</label>
+        <div class="col-span-5">
+          <input pInputText class="w-full" [formControl]="phoneNumber" />
+          <p class="message">This field is required</p>
+        </div>
+      </div>
+      <div class="field m-auto grid grid-cols-6 pt-4" [class.error]="submitted && address.errors?.['required']">
+        <label class="label require col-span-1">Address</label>
+        <div class="col-span-5">
+          <input pInputText class="w-full" [formControl]="address" />
+          <p class="message">This field is required</p>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>

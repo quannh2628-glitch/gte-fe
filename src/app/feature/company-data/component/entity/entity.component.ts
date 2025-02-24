@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { EntityModel } from '@model/company-data/entity.model';
+import { AppService } from '@service/app.service';
 import { EntityService } from '@service/entity.service';
 import { EntityTableColumns } from '../../config/entity.config';
 
@@ -13,16 +14,26 @@ export class EntityComponent implements OnInit {
   data: EntityModel[] = [];
   columns = EntityTableColumns;
   selectedRow?: EntityModel;
-
-  constructor(private entityService: EntityService) {}
+  showEntityForm = false;
+  showBankInfoForm = false;
+  constructor(
+    private appService: AppService,
+    private entityService: EntityService
+  ) {}
 
   ngOnInit(): void {
+    this.appService.getCurrencyList();
     this.loadData();
   }
 
-  onAdd() {}
+  onAdd() {
+    this.selectedRow = undefined;
+    this.showEntityForm = true;
+  }
 
-  onEdit() {}
+  onEdit() {
+    this.showEntityForm = true;
+  }
 
   onDelete() {}
 
@@ -32,5 +43,13 @@ export class EntityComponent implements OnInit {
         this.data = res.data;
       }
     });
+  }
+
+  onSelectRow($event: EntityModel) {
+    this.selectedRow = $event;
+  }
+
+  onShowBankInfo() {
+    this.showBankInfoForm = true;
   }
 }

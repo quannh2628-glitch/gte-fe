@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { UserModel } from '@model/base/user.model';
 import { LocalStorageService } from '@service/local-storage.service';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-header',
@@ -19,4 +20,8 @@ export class HeaderComponent {
   }
 
   onLogout() {}
+
+  get serverUrl() {
+    return environment.server;
+  }
 }

@@ -3,7 +3,7 @@ import { ApiResponseModel } from '@model/base/api-response.model';
 import { OptionModel } from '@model/base/option.model';
 import { TableColumModel } from '@model/base/table-colum.model';
 import { CategoryModel } from '@model/category/category.model';
-import { CategoryTypeService } from '@service/category-type.service';
+import { AppService } from '@service/app.service';
 import { CategoryService } from '@service/category.service';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
@@ -24,7 +24,7 @@ export class CategoryManageComponent implements OnInit {
 
   constructor(
     private categoryService: CategoryService,
-    private categoryTypeService: CategoryTypeService,
+    private categoryTypeService: AppService,
     private toastService: ToastService,
     private confirmService: ConfirmDialogService,
   ) {}

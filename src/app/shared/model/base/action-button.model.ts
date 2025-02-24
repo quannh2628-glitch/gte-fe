@@ -8,13 +8,13 @@ export interface ActionButtonModel {
 export const ActBtnSave: ActionButtonModel = {
   icon: 'pi-check',
   label: 'Save',
-  class: '',
+  class: 'p-button-info',
   command: () => {},
 };
 
 export const ActBtnCancel: ActionButtonModel = {
   icon: 'pi-times',
   label: 'Close',
-  class: 'p-button-outlined',
+  class: 'p-button-info p-button-outlined',
   command: () => {},
 };

@@ -1,0 +1,101 @@
+<app-form-layout
+  [visible]="visible"
+  pageTitle="Bank Info"
+  (visibleChange)="visibleChange.emit($event)"
+  (close)="onClose()"
+  (save)="onSave()"
+  layoutWidth="900px"
+>
+  <ng-template appTemplate="content">
+    <div class="form" [formGroup]="mForm">
+      <div formArrayName="bankInfoList">
+        <div class="bank-info" *ngFor="let info of bankInfoList.controls; index as idx" [formGroupName]="idx">
+          <div class="field m-auto grid grid-cols-6 pt-4"
+               [class.error]="submitted && info.get('beneficiaryName')?.errors?.['required']"
+          >
+            <label class="label require col-span-1">Beneficiary Name {{ idx + 1 }}</label>
+            <div class="col-span-5">
+              <input pInputText class="w-full" formControlName="beneficiaryName" />
+              <p class="message">This field is required</p>
+            </div>
+          </div>
+          <div class="field m-auto grid grid-cols-6 pt-4 gap-4">
+            <div class="field col-span-4 grid grid-cols-4"
+                 [class.error]="submitted && info.get('accountNumber')?.errors?.['required']"
+            >
+              <label class="label require col-span-1">Account Name</label>
+              <div class="col-span-3">
+                <input pInputText class="w-full" formControlName="accountNumber" />
+                <p class="message">This field is required</p>
+              </div>
+            </div>
+            <div class="field col-span-2 grid grid-cols-5"
+                 [class.error]="submitted && info.get('currencyId')?.errors?.['required']"
+            >
+              <label class="label require col-span-2">Currency</label>
+              <div class="col-span-3">
+                <p-dropdown
+                  [options]="currencyList"
+                  optionLabel="label"
+                  optionValue="value"
+                  styleClass="w-full"
+                  appendTo="body"
+                  formControlName="currencyId"
+                ></p-dropdown>
+                <p class="message">This field is required</p>
+              </div>
+            </div>
+          </div>
+          <div class="field m-auto grid grid-cols-6 pt-4"
+               [class.error]="submitted && info.get('bankName')?.errors?.['required']"
+          >
+            <label class="label require col-span-1">Bank Name</label>
+            <div class="col-span-5">
+              <input pInputText class="w-full" formControlName="bankName" />
+              <p class="message">This field is required</p>
+            </div>
+          </div>
+          <div class="field m-auto grid grid-cols-6 pt-4"
+               [class.error]="submitted && info.get('bankAddress')?.errors?.['required']"
+          >
+            <label class="label require col-span-1">Bank Address</label>
+            <div class="col-span-5">
+              <input pInputText class="w-full" formControlName="bankAddress" />
+              <p class="message">This field is required</p>
+            </div>
+          </div>
+          <div class="field m-auto grid grid-cols-6 pt-4 gap-4"
+          >
+            <div class="field col-span-4 grid grid-cols-4"
+                 [class.error]="submitted && info.get('swiftCode')?.errors?.['required']"
+            >
+              <label class="label require col-span-1">Switch Code</label>
+              <div class="col-span-3">
+                <input pInputText class="w-full" formControlName="swiftCode" />
+                <p class="message">This field is required</p>
+              </div>
+            </div>
+            <div class="col-span-2 flex gap-4 items-center">
+              <p-checkbox
+                [binary]="true"
+                formControlName="isDefault"
+              ></p-checkbox>
+              <label class="label origin col-span-2">Set as default</label>
+            </div>
+          </div>
+          <div class="field m-auto grid grid-cols-6 pt-4 gap-4">
+            <label class="label col-span-1">Notes</label>
+            <div class="col-span-3">
+              <input pInputText class="w-full" formControlName="note" />
+            </div>
+            <div class="col-span-2 flex gap-4">
+              <p-button severity="info" icon="pi pi-plus" (onClick)="onAddNewBankInfo()"></p-button>
+              <p-button severity="danger" icon="pi pi-minus" (onClick)="onRemoveBankInfo(idx)"></p-button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>

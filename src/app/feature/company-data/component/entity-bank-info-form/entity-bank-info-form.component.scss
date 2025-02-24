@@ -1,0 +1,5 @@
+.bank-info {
+  &:not(:last-of-type) {
+    @apply pb-4 border-b;
+  }
+}

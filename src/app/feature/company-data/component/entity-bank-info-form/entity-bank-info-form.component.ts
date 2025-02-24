@@ -1,0 +1,126 @@
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { OptionModel } from '@model/base/option.model';
+import { BankAccountModel } from '@model/company-data/bank-account.model';
+import { EntityModel } from '@model/company-data/entity.model';
+import { AppService } from '@service/app.service';
+import { EntityService } from '@service/entity.service';
+import { ToastService } from '@service/toast.service';
+
+@Component({
+  selector: 'app-entity-bank-info-form',
+  templateUrl: './entity-bank-info-form.component.html',
+  styleUrl: './entity-bank-info-form.component.scss',
+})
+export class EntityBankInfoFormComponent implements OnInit, OnChanges {
+  @Input() visible = false;
+  @Input() item?: EntityModel;
+  @Output() visibleChange = new EventEmitter();
+  mForm: FormGroup;
+  detail?: BankAccountModel;
+  submitted = false;
+  currencyList: OptionModel[] = [];
+
+  get bankInfoList() {
+    return this.mForm.get('bankInfoList') as FormArray;
+  }
+
+  constructor(
+    private fb: FormBuilder,
+    private appService: AppService,
+    private entityService: EntityService,
+    private toastService: ToastService,
+  ) {
+    this.mForm = this.fb.group({
+      bankInfoList: this.fb.array([]),
+    });
+  }
+
+  onAddNewBankInfo() {
+    this.bankInfoList.push(
+      this.fb.group({
+        id: [null],
+        beneficiaryName: ['', [Validators.required]],
+        accountNumber: ['', [Validators.required]],
+        currencyId: ['', Validators.required],
+        bankName: ['', [Validators.required]],
+        bankAddress: ['', [Validators.required]],
+        swiftCode: ['', [Validators.required]],
+        isDefault: [false],
+        note: [''],
+      }),
+    );
+  }
+
+  ngOnInit(): void {
+    this.appService.currencyList$.subscribe((res) => {
+      if (res) {
+        this.currencyList = res;
+      }
+    });
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    const { item } = changes;
+    if (item && item.currentValue) {
+      this.entityService.getBankInfo(this.item!.id!).subscribe((res) => {
+        if (res.succeeded) {
+          if (res.data?.length == 0) {
+            this.onAddNewBankInfo();
+            return;
+          } else {
+            (res.data || []).forEach((item: BankAccountModel) => {
+              this.bankInfoList.push(
+                this.fb.group({
+                  id: [item.id],
+                  beneficiaryName: [item.beneficiaryName, [Validators.required]],
+                  accountNumber: [item.accountNumber, [Validators.required]],
+                  currencyId: [item.currencyId, Validators.required],
+                  bankName: [item.bankName, [Validators.required]],
+                  bankAddress: [item.bankAddress, [Validators.required]],
+                  swiftCode: [item.swiftCode, [Validators.required]],
+                  isDefault: [item.isDefault],
+                  note: [item.note],
+                }),
+              );
+            });
+            this.detail = res.data;
+          }
+        }
+      });
+    }
+  }
+
+  onSave() {
+    this.submitted = true;
+    let formArrInvalid = false;
+    this.bankInfoList.controls.forEach((item) => {
+      if (item.invalid) {
+        formArrInvalid = true;
+      }
+    });
+    if (formArrInvalid) {
+      return;
+    }
+    const data = this.mForm.value;
+    this.entityService
+      .createBankInfo({
+        entityId: this.item!.id!,
+        bankInfo: data.bankInfoList,
+      })
+      .subscribe((res) => {
+        if (res.succeeded) {
+          this.toastService.success('Save successfully');
+          this.onClose();
+        }
+      });
+  }
+
+  onClose() {
+    this.visibleChange.emit(false);
+  }
+
+  onRemoveBankInfo(idx: number) {
+    this.bankInfoList.removeAt(idx);
+  }
+}

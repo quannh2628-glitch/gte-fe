@@ -7,9 +7,11 @@ import { BehaviorSubject } from 'rxjs';
 @Injectable({
   providedIn: 'root',
 })
-export class CategoryTypeService {
+export class AppService {
   categoryTypeList$ = new BehaviorSubject<any>([]);
   categoryTypeList: OptionModel[] = [];
+  currencyList$ = new BehaviorSubject<any>([]);
+  currencyList: OptionModel[] = [];
 
   constructor(private http: HttpService) {
     this.categoryTypeList$.subscribe((res) => {
@@ -22,6 +24,16 @@ export class CategoryTypeService {
       this.http.get('category/type').subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
           this.categoryTypeList$.next((res.data || []).map((i: any) => ({ label: i.name, value: i.id })));
+        }
+      });
+    }
+  }
+
+  getCurrencyList() {
+    if (this.currencyList.length == 0) {
+      this.http.get('currency').subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          this.currencyList$.next((res.data || []).map((i: any) => ({ label: i.name, value: i.id })));
         }
       });
     }
