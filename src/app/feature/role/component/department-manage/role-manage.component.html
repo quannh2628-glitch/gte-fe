@@ -1,0 +1,21 @@
+<app-table-layout tableName="Role management">
+  <ng-template appTemplate="header_left">
+    <div class="flex items-center gap-2">
+      <span>Role List</span>
+    </div>
+  </ng-template>
+  <ng-template appTemplate="header_right">
+    <div class="flex gap-2">
+
+    </div>
+  </ng-template>
+  <ng-template appTemplate="content">
+    <app-table [columns]="columns" [data]="data" [(selectedRow)]="selectedRow" [action]="false"></app-table>
+  </ng-template>
+</app-table-layout>
+<app-department-form
+  *ngIf="showForm"
+  [(visible)]="showForm"
+  [item]="selectedRow"
+  (reload)="getDepartmentList()"
+></app-department-form>

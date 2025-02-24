@@ -10,7 +10,7 @@ import { ToastService } from '@service/toast.service';
 import { CategoryTableColumns } from '../../config/category-management.config';
 
 @Component({
-  selector: 'app-category-manage',
+  selector: 'app-department-manage',
   templateUrl: './category-manage.component.html',
   styleUrl: './category-manage.component.scss',
 })

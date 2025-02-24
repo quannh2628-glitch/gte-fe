@@ -14,6 +14,8 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
       { label: 'Task Management', icon: '', link: 'account-management', role: [] },
       { label: 'VP Notifications', icon: '', link: 'working-mode-management', role: [] },
       { label: 'Log Management', icon: '', link: 'holiday-management', role: [] },
+      { label: 'Department Management', icon: '', link: NavigationRouter.Department, role: [] },
+      { label: 'Role Management', icon: '', link: NavigationRouter.Role, role: [] }
     ],
   },
 ];
