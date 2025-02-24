@@ -13,7 +13,7 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
       { label: 'Currency Management', icon: '', link: NavigationRouter.Currency, role: [] },
       { label: 'Task Management', icon: '', link: 'account-management', role: [] },
       { label: 'VP Notifications', icon: '', link: 'working-mode-management', role: [] },
-      { label: 'Log Management', icon: '', link: 'holiday-management', role: [] },
+      { label: 'Log Management', icon: '', link: 'holiday-management', role: [] }
     ],
   },
 ];
