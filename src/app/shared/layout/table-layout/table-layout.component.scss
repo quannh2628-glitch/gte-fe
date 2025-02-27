@@ -13,5 +13,6 @@
 
   .table-content {
     @apply flex-1 px-2;
+    overflow: hidden;
   }
 }

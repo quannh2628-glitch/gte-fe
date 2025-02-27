@@ -1,1 +1,165 @@
-<p>revenue-target works!</p>
+<app-table-layout
+>
+  <ng-template appTemplate="header_left">
+    <p-dropdown
+      [options]="years"
+      [(ngModel)]="selectedYear"
+      optionLabel="label"
+      optionValue="value"
+    />
+  </ng-template>
+  <ng-template appTemplate="header_right">
+    <p-button icon="pi pi-save" label="Save Target" (onClick)="onSave()"></p-button>
+  </ng-template>
+  <ng-template appTemplate="content">
+    <app-table
+      [columns]="columns"
+      [data]="data"
+      [selection]="false"
+      [action]="false"
+      [paging]="false"
+    ></app-table>
+  </ng-template>
+</app-table-layout>
+
+<ng-template #locked let-row>
+  <div *ngIf="true; else target">
+    <p-checkbox [binary]="true" [(ngModel)]="row.locked" (onChange)="onToggleLock(row, $event)" />
+  </div>
+  <ng-template #target>
+    <div></div>
+  </ng-template>
+</ng-template>
+
+<ng-template #jan let-row>
+  <ng-container *ngIf="row.locked; else editable">
+    <div class="w-full flex ">{{ row.jan | number }}</div>
+  </ng-container>
+  <ng-template #editable>
+    <div class="w-[100px] flex">
+      <p-inputNumber [ngModel]="row.jan" styleClass="w-full" (onBlur)="onEditable(row,'jan', $event)"></p-inputNumber>
+    </div>
+  </ng-template>
+</ng-template>
+
+<ng-template #feb let-row>
+  <ng-container *ngIf="row.locked; else editable">
+    <div class="w-full flex ">{{ row.feb | number }}</div>
+  </ng-container>
+  <ng-template #editable>
+    <div class="w-[100px] flex">
+      <p-inputNumber [(ngModel)]="row.feb" styleClass="w-full" (onBlur)="onEditable(row,'feb', $event)"></p-inputNumber>
+    </div>
+  </ng-template>
+</ng-template>
+
+<ng-template #mar let-row>
+  <ng-container *ngIf="row.locked; else editable">
+    <div class="w-full flex ">{{ row.mar | number }}</div>
+  </ng-container>
+  <ng-template #editable>
+    <div class="w-[100px] flex">
+      <p-inputNumber [(ngModel)]="row.mar" styleClass="w-full" (onBlur)="onEditable(row,'mar', $event)"></p-inputNumber>
+    </div>
+  </ng-template>
+</ng-template>
+
+<ng-template #apr let-row>
+  <ng-container *ngIf="row.locked; else editable">
+    <div class="w-full flex ">{{ row.apr | number }}</div>
+  </ng-container>
+  <ng-template #editable>
+    <div class="w-[100px] flex">
+      <p-inputNumber [(ngModel)]="row.apr" styleClass="w-full" (onBlur)="onEditable(row,'apr', $event)"></p-inputNumber>
+    </div>
+  </ng-template>
+</ng-template>
+
+<ng-template #may let-row>
+  <ng-container *ngIf="row.locked; else editable">
+    <div class="w-full flex ">{{ row.may | number }}</div>
+  </ng-container>
+  <ng-template #editable>
+    <div class="w-[100px] flex">
+      <p-inputNumber [(ngModel)]="row.may" styleClass="w-full" (onBlur)="onEditable(row,'may', $event)"></p-inputNumber>
+    </div>
+  </ng-template>
+</ng-template>
+
+<ng-template #jun let-row>
+  <ng-container *ngIf="row.locked; else editable">
+    <div class="w-full flex ">{{ row.jun | number }}</div>
+  </ng-container>
+  <ng-template #editable>
+    <div class="w-[100px] flex">
+      <p-inputNumber [(ngModel)]="row.jun" styleClass="w-full" (onBlur)="onEditable(row,'jun', $event)"></p-inputNumber>
+    </div>
+  </ng-template>
+</ng-template>
+
+<ng-template #jul let-row>
+  <ng-container *ngIf="row.locked; else editable">
+    <div class="w-full flex ">{{ row.jul | number }}</div>
+  </ng-container>
+  <ng-template #editable>
+    <div class="w-[100px] flex">
+      <p-inputNumber [(ngModel)]="row.jul" styleClass="w-full" (onBlur)="onEditable(row,'jul', $event)"></p-inputNumber>
+    </div>
+  </ng-template>
+</ng-template>
+
+<ng-template #aug let-row>
+  <ng-container *ngIf="row.locked; else editable">
+    <div class="w-full flex ">{{ row.aug | number }}</div>
+  </ng-container>
+  <ng-template #editable>
+    <div class="w-[100px] flex">
+      <p-inputNumber [(ngModel)]="row.aug" styleClass="w-full" (onBlur)="onEditable(row,'aug', $event)"></p-inputNumber>
+    </div>
+  </ng-template>
+</ng-template>
+
+<ng-template #sep let-row>
+  <ng-container *ngIf="row.locked; else editable">
+    <div class="w-full flex ">{{ row.sep | number }}</div>
+  </ng-container>
+  <ng-template #editable>
+    <div class="w-[100px] flex">
+      <p-inputNumber [(ngModel)]="row['sep']" styleClass="w-full"
+                     (onBlur)="onEditable(row,'sep', $event)"></p-inputNumber>
+    </div>
+  </ng-template>
+</ng-template>
+
+<ng-template #oct let-row>
+  <ng-container *ngIf="row.locked; else editable">
+    <div class="w-full flex ">{{ row.oct | number }}</div>
+  </ng-container>
+  <ng-template #editable>
+    <div class="w-[100px] flex">
+      <p-inputNumber [(ngModel)]="row.oct" styleClass="w-full" (onBlur)="onEditable(row,'oct', $event)"></p-inputNumber>
+    </div>
+  </ng-template>
+</ng-template>
+
+<ng-template #nov let-row>
+  <ng-container *ngIf="row.locked; else editable">
+    <div class="w-full flex ">{{ row.nov | number }}</div>
+  </ng-container>
+  <ng-template #editable>
+    <div class="w-[100px] flex">
+      <p-inputNumber [(ngModel)]="row.nov" styleClass="w-full" (onBlur)="onEditable(row,'nov', $event)"></p-inputNumber>
+    </div>
+  </ng-template>
+</ng-template>
+
+<ng-template #dec let-row>
+  <ng-container *ngIf="row.locked; else editable">
+    <div class="w-full flex">{{ row.dec | number }}</div>
+  </ng-container>
+  <ng-template #editable>
+    <div class="w-[100px] flex">
+      <p-inputNumber [(ngModel)]="row.dec" styleClass="w-full" (onBlur)="onEditable(row,'dec', $event)"></p-inputNumber>
+    </div>
+  </ng-template>
+</ng-template>

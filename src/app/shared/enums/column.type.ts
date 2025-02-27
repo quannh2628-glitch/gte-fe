@@ -10,4 +10,5 @@ export enum ColumnType {
   Currency = 'currency',
   Raw = 'raw',
   Template = 'template',
+  Input = 'input'
 }

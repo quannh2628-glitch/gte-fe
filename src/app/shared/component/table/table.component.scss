@@ -1,0 +1,51 @@
+:host::ng-deep {
+  .p-datatable-table {
+    .p-datatable-thead {
+      .frozen-column {
+        position: sticky;
+        z-index: 1;
+
+        &.left {
+          &.last-item {
+            @apply border-r border-neutral-200;
+          }
+        }
+
+        &.right {
+          &.first-item {
+            @apply border-l border-neutral-200;
+          }
+        }
+      }
+    }
+
+    .p-datatable-tbody {
+      .frozen-column {
+        position: sticky;
+        z-index: 1;
+        background: white;
+
+        &.left {
+          &.last-item {
+            @apply border-r border-neutral-200;
+          }
+        }
+
+        &.right {
+          &.first-item {
+            @apply border-l border-neutral-200;
+          }
+        }
+
+      }
+
+      &::ng-deep {
+        .p-inputnumber {
+          .p-inputnumber-input {
+            width: 100%;
+          }
+        }
+      }
+    }
+  }
+}

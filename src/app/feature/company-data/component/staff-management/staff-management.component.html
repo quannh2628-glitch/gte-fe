@@ -1,1 +1,9 @@
-<p>staff-management works!</p>
+<app-table-layout
+>
+  <ng-template appTemplate="content">
+    <app-table
+      [columns]="columns"
+      [data]="data"
+    ></app-table>
+  </ng-template>
+</app-table-layout>
