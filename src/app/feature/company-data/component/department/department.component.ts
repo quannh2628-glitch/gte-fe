@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { DepartmentModel } from '@model/company-data/department.model';
-import { RoleService } from '@service/role.service';
+import { DepartmentService } from '@service/department.service';
 import { DepartmentTableColumns } from '../../config/department.config';
 
 @Component({
@@ -14,14 +14,14 @@ export class DepartmentComponent implements OnInit {
   columns = DepartmentTableColumns;
   selectedRow?: DepartmentModel;
 
-  constructor(private roleService: RoleService) {}
+  constructor(private departmentService: DepartmentService) {}
 
   ngOnInit(): void {
     this.loadData();
   }
 
   private loadData() {
-    this.roleService.list().subscribe((res: ApiResponseModel) => {
+    this.departmentService.list().subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
         this.data = res.data;
       }
