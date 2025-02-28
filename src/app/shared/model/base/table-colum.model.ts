@@ -1,4 +1,4 @@
-import { ColumnType } from '@enum/column.type';
+import { ColumnType, FilterTypeEnum } from '@enum/column.type';
 
 export interface TableColumModel {
   field: string;
@@ -12,4 +12,7 @@ export interface TableColumModel {
   left?: string;
   right?: string;
   template?: any;
+  filterable? : boolean;
+  filterType?: FilterTypeEnum
+  filterData?: any;
 }

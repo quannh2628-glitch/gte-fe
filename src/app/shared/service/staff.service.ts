@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpService } from '@service/http.service';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -7,11 +8,7 @@ import { HttpService } from '@service/http.service';
 export class StaffService {
   constructor(private http: HttpService) {}
 
-  getList() {
-    const body = {
-      pageNumber: 1,
-      pageSize: 50,
-    };
+  getList(body: any): Observable<any> {
     return this.http.post('staff', body);
   }
 }

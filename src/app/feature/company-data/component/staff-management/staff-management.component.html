@@ -4,6 +4,7 @@
     <app-table
       [columns]="columns"
       [data]="data"
+      (filter)="onFilter($event)"
     ></app-table>
   </ng-template>
 </app-table-layout>

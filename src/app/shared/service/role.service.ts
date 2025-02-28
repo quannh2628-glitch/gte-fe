@@ -11,4 +11,7 @@ export class RoleService {
   list() {
     return this.http.get(`role`);
   }
+  all() {
+    return this.http.get(`role/all`);
+  }
 }

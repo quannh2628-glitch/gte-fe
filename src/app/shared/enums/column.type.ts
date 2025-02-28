@@ -12,3 +12,8 @@ export enum ColumnType {
   Template = 'template',
   Input = 'input'
 }
+
+export enum FilterTypeEnum {
+  Dropdown = 'dropdown',
+  Contains = 'contains',
+}

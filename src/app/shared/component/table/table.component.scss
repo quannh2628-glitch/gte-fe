@@ -1,6 +1,21 @@
 :host::ng-deep {
   .p-datatable-table {
     .p-datatable-thead {
+      tr {
+        th {
+          .p-datatable-filter {
+            .p-button-icon-only {
+              .p-iconwrapper {
+                svg {
+                  width: 10px;
+                  height: 10px;
+                }
+              }
+            }
+          }
+        }
+      }
+
       .frozen-column {
         position: sticky;
         z-index: 1;

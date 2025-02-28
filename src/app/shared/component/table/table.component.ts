@@ -1,5 +1,5 @@
 import { AfterContentInit, Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
-import { ColumnType } from '@enum/column.type';
+import { ColumnType, FilterTypeEnum } from '@enum/column.type';
 import { TableColumModel } from '@model/base/table-colum.model';
 
 @Component({
@@ -22,7 +22,7 @@ export class TableComponent implements OnChanges, OnInit, AfterContentInit {
 
   @Output() onLoad = new EventEmitter();
   @Output() selectedRowChange = new EventEmitter();
-
+  @Output() filter = new EventEmitter();
   columDataType = ColumnType;
   frozenColumns: TableColumModel[] = [];
 
@@ -49,5 +49,13 @@ export class TableComponent implements OnChanges, OnInit, AfterContentInit {
     if (columns && columns.currentValue) {
       this.frozenColumns = this.columns.filter((column) => column.frozen);
     }
+  }
+
+  get filterTypeEnum() {
+    return FilterTypeEnum;
+  }
+
+  onFilter(field: any, $event: any) {
+    this.filter.emit();
   }
 }

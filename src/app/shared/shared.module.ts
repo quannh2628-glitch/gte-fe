@@ -19,6 +19,9 @@ import { Popover, PopoverModule } from 'primeng/popover';
 import { TableModule } from 'primeng/table';
 import { TabsModule } from 'primeng/tabs';
 import { Textarea, TextareaModule } from 'primeng/textarea';
+import { FilterContainsComponent } from './component/filter-contains/filter-contains.component';
+import { FilterDropdownComponent } from './component/filter-dropdown/filter-dropdown.component';
+import { LoadingSpinnerComponent } from './component/loading-spinner/loading-spinner.component';
 import { TableComponent } from './component/table/table.component';
 import { AppTemplate } from './directive/app-template';
 import { FormLayoutComponent } from './layout/form-layout/form-layout.component';
@@ -34,6 +37,9 @@ const components = [
   FormLayoutComponent,
   TableLayoutComponent,
   TableComponent,
+  LoadingSpinnerComponent,
+  FilterDropdownComponent,
+  FilterContainsComponent,
   AppTemplate,
 ];
 

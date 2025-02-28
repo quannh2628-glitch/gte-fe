@@ -7,6 +7,7 @@
       <app-navigation />
     </div>
     <div class="main">
+      <app-loading-spinner *ngIf="loading$ | async"></app-loading-spinner>
       <router-outlet></router-outlet>
     </div>
   </div>
