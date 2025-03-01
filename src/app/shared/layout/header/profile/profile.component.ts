@@ -63,7 +63,7 @@ export class ProfileComponent implements OnInit {
     const formData = new FormData();
     formData.append('EmailPassword', this.emailPassword.value);
     formData.append('Signature', this.signature.value);
-    formData.append('Avatar',this.image);
+    formData.append('Avatar', this.image);
     this.userService.updateProfile(formData).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
         this.onClose();

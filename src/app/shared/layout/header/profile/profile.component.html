@@ -13,8 +13,7 @@
           <div>User Avatar</div>
           <div class="avatar w-[150px] h-[150px] mt-3 border">
             <ng-container *ngIf="!imagePreview">
-              <img [src]="avatarUrl ? serverUrl+avatarUrl : 'assets/image/default_avt.png'" alt="avatar"
-                   class="w-full h-full" />
+              <img [src]="avatarUrl ? serverUrl + avatarUrl : 'assets/image/default_avt.png'" alt="avatar" class="w-full h-full" />
             </ng-container>
             <ng-container *ngIf="imagePreview">
               <img [src]="imagePreview" alt="avatar" class="w-full h-full" />
@@ -65,7 +64,7 @@
           <label>Setup Signature</label>
         </div>
         <div class="col-span-4">
-          <p-editor class="w-full" [style]="{ height: '320px' }" [formControl]="signature"/>
+          <p-editor class="w-full" [style]="{ height: '320px' }" [formControl]="signature" />
         </div>
       </div>
     </div>
