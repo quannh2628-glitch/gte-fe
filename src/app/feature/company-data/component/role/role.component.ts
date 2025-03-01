@@ -3,6 +3,7 @@ import { ApiResponseModel } from '@model/base/api-response.model';
 import { RoleModel } from '@model/company-data/role.model';
 import { RoleService } from '@service/role.service';
 import { RoleTableColumns } from '../../config/role.config';
+import { PermissionType } from '../../config/enums/model.type';
 
 @Component({
   selector: 'app-role',
@@ -13,6 +14,7 @@ export class RoleComponent implements OnInit {
   data: RoleModel[] = [];
   columns = RoleTableColumns;
   selectedRow?: RoleModel;
+  itemType = PermissionType;
   showPermissionInfo = false;
 
   constructor(private roleService: RoleService) {}
@@ -32,4 +34,6 @@ export class RoleComponent implements OnInit {
   onShowPermissionInfo() {
     this.showPermissionInfo = true;
   }
+
+  protected readonly ItemType = PermissionType;
 }
