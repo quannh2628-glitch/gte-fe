@@ -3,6 +3,7 @@ import { RouterModule } from '@angular/router';
 import { SharedModule } from '../../shared/shared.module';
 import { CompanyDataComponent } from './component/company-data/company-data.component';
 import { EntityBankInfoFormComponent } from './component/entity-bank-info-form/entity-bank-info-form.component';
+import { PermissionInfoFormComponent } from './component/permission-info-form/permission-info-form.component';
 import { EntityFormComponent } from './component/entity-form/entity-form.component';
 import { EntityComponent } from './component/entity/entity.component';
 import { GroupPermissionComponent } from './component/group-permission/group-permission.component';
@@ -23,7 +24,8 @@ import { DepartmentComponent } from './component/department/department.component
     RevenueTargetComponent,
     LeadConversionComponent,
     RoleComponent,
-    DepartmentComponent
+    DepartmentComponent,
+    PermissionInfoFormComponent
   ],
   imports: [SharedModule, RouterModule.forChild([{ path: '', component: CompanyDataComponent }])],
 })

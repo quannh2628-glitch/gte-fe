@@ -13,6 +13,7 @@ export class RoleComponent implements OnInit {
   data: RoleModel[] = [];
   columns = RoleTableColumns;
   selectedRow?: RoleModel;
+  showPermissionInfo = false;
 
   constructor(private roleService: RoleService) {}
 
@@ -26,5 +27,9 @@ export class RoleComponent implements OnInit {
         this.data = res.data;
       }
     });
+  }
+
+  onShowPermissionInfo() {
+    this.showPermissionInfo = true;
   }
 }
