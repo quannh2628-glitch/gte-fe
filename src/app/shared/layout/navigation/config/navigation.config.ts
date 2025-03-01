@@ -8,10 +8,10 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
     isOpen: true,
     role: [],
     items: [
-      { label: 'Company Data', icon: '', link: 'company-data', role: [] },
+      { label: 'Company Data', icon: '', link: NavigationRouter.CompanyData, role: [] },
       { label: 'Category Management', icon: '', link: NavigationRouter.Category, role: [] },
       { label: 'Currency Management', icon: '', link: NavigationRouter.Currency, role: [] },
-      { label: 'Task Management', icon: '', link: 'account-management', role: [] },
+      { label: 'Task Management', icon: '', link: NavigationRouter.Task, role: [] },
       { label: 'VP Notifications', icon: '', link: 'working-mode-management', role: [] },
       { label: 'Log Management', icon: '', link: 'holiday-management', role: [] },
     ],

@@ -45,7 +45,9 @@ export class CategoryFormComponent implements OnChanges {
     }
   }
 
-  onClose() {}
+  onClose() {
+    this.visibleChange.emit(false);
+  }
 
   onSave() {
     this.submitted = true;

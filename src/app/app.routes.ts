@@ -19,6 +19,10 @@ export const routes: Routes = [
         path: 'currency',
         loadChildren: () => import('./feature/currency/currency.module').then((m) => m.CurrencyModule),
       },
+      {
+        path: 'task',
+        loadChildren: () => import('./feature/task/task.module').then((m) => m.TaskModule),
+      },
       { path: '', redirectTo: 'currency', pathMatch: 'full' },
     ],
   },
