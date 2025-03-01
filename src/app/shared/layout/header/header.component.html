@@ -6,7 +6,7 @@
     <span class="text-xl">{{ user.userName }}</span>
     <div class="cursor-pointer flex items-center">
       <img
-        [src]="user.avatarUrl ? (serverUrl+user.avatarUrl) : 'assets/image/default_avt.png'"
+        [src]="user.avatarUrl ? serverUrl + user.avatarUrl : 'assets/image/default_avt.png'"
         alt="avatar"
         class="avatar w-[40px] h-[40px] rounded-3xl border border-neutral-300"
         (click)="op.toggle($event)"

@@ -7,7 +7,6 @@ import { Router } from '@angular/router';
   styleUrls: ['./loading-spinner.component.scss'],
 })
 export class LoadingSpinnerComponent implements OnInit {
-  constructor(private router : Router) {}
-  ngOnInit(): void {
-  }
+  constructor(private router: Router) {}
+  ngOnInit(): void {}
 }

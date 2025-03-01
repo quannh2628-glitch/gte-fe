@@ -1,31 +1,20 @@
-<app-table-layout
-  tableName=""
->
+<app-table-layout tableName="">
   <ng-template appTemplate="header_right">
     <div class="flex justify-end gap-3">
       <p-button severity="info" icon="pi pi-plus" label="Add new" styleClass="py-1" (onClick)="onAdd()"></p-button>
-      <p-button severity="info" icon="pi pi-pencil" label="Edit" [disabled]="!selectedRow"
-                (click)="onEdit()"></p-button>
-      <p-button  severity="info" icon="pi pi-building-columns" label="Bank Info" [disabled]="!selectedRow"
-                (click)="onShowBankInfo()"></p-button>
+      <p-button severity="info" icon="pi pi-pencil" label="Edit" [disabled]="!selectedRow" (click)="onEdit()"></p-button>
+      <p-button
+        severity="info"
+        icon="pi pi-building-columns"
+        label="Bank Info"
+        [disabled]="!selectedRow"
+        (click)="onShowBankInfo()"
+      ></p-button>
     </div>
   </ng-template>
   <ng-template appTemplate="content">
-    <app-table
-      [data]="data"
-      [columns]="columns"
-      [action]="false"
-      [(selectedRow)]="selectedRow"
-    ></app-table>
+    <app-table [data]="data" [columns]="columns" [action]="false" [(selectedRow)]="selectedRow"></app-table>
   </ng-template>
 </app-table-layout>
-<app-entity-form
-  *ngIf="showEntityForm"
-  [(visible)]="showEntityForm"
-  [item]="selectedRow"
-></app-entity-form>
-<app-entity-bank-info-form
-  *ngIf="showBankInfoForm"
-  [(visible)]="showBankInfoForm"
-  [item]="selectedRow"
-></app-entity-bank-info-form>
+<app-entity-form *ngIf="showEntityForm" [(visible)]="showEntityForm" [item]="selectedRow"></app-entity-form>
+<app-entity-bank-info-form *ngIf="showBankInfoForm" [(visible)]="showBankInfoForm" [item]="selectedRow"></app-entity-bank-info-form>

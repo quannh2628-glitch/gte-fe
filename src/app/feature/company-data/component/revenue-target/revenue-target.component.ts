@@ -110,22 +110,24 @@ export class RevenueTargetComponent implements OnInit, AfterContentInit {
   onSave() {
     const body = {
       year: this.selectedYear,
-      targets: [...this.data.map((item: RevenueTargetModel) => ({
-        type: item.type,
-        userId: item.userId,
-        jan: item.jan,
-        feb: item.feb,
-        mar: item.mar,
-        apr: item.apr,
-        may: item.may,
-        jun: item.jun,
-        jul: item.jul,
-        aug: item.aug,
-        sep: item.sep,
-        oct: item.oct,
-        nov: item.nov,
-        dec: item.dec
-      }))],
+      targets: [
+        ...this.data.map((item: RevenueTargetModel) => ({
+          type: item.type,
+          userId: item.userId,
+          jan: item.jan,
+          feb: item.feb,
+          mar: item.mar,
+          apr: item.apr,
+          may: item.may,
+          jun: item.jun,
+          jul: item.jul,
+          aug: item.aug,
+          sep: item.sep,
+          oct: item.oct,
+          nov: item.nov,
+          dec: item.dec,
+        })),
+      ],
     };
     this.revenueTargetService.save(body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {

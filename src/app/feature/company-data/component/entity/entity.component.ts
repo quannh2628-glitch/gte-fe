@@ -18,7 +18,7 @@ export class EntityComponent implements OnInit {
   showBankInfoForm = false;
   constructor(
     private appService: AppService,
-    private entityService: EntityService
+    private entityService: EntityService,
   ) {}
 
   ngOnInit(): void {

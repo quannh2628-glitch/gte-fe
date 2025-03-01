@@ -12,7 +12,7 @@ export interface TableColumModel {
   left?: string;
   right?: string;
   template?: any;
-  filterable? : boolean;
-  filterType?: FilterTypeEnum
+  filterable?: boolean;
+  filterType?: FilterTypeEnum;
   filterData?: any;
 }

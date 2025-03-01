@@ -20,6 +20,5 @@ export class FilterContainsComponent implements OnChanges {
     this.filter.emit(this.textSearch);
   }
 
-  ngOnChanges(changes: SimpleChanges): void {
-  }
+  ngOnChanges(changes: SimpleChanges): void {}
 }

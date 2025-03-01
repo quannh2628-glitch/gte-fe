@@ -1,26 +1,28 @@
 <app-auth-layout>
-<div class="w-[60%]">
-  <div class="login-form form" [formGroup]="mForm">
-    <div>
-    <img src="assets/image/logo.png" alt="logo" class="h-[120px]" />
+  <div class="w-[60%]">
+    <div class="login-form form" [formGroup]="mForm">
+      <div>
+        <img src="assets/image/logo.png" alt="logo" class="h-[120px]" />
+      </div>
+      <p-icon-field class="field">
+        <p-inputicon styleClass="pi pi-user"></p-inputicon>
+        <input pInputText type="text" class="w-full" placeholder="Username" [formControl]="username" />
+      </p-icon-field>
+      <p-icon-field class="field">
+        <p-inputicon styleClass="pi pi-lock"></p-inputicon>
+        <input pInputText type="text" class="w-full" placeholder="Password" [formControl]="password" />
+      </p-icon-field>
+      <div class="flex gap-3">
+        <p-check-box></p-check-box>
+        <label>Remember me</label>
+      </div>
+      <div *ngIf="message" class="text-red-500">{{ message }}</div>
+      <p-button
+        label="Login"
+        styleClass="w-full bg-primary"
+        [disabled]="password.invalid || username.invalid"
+        (onClick)="onLogin()"
+      ></p-button>
     </div>
-    <p-icon-field class="field">
-      <p-inputicon styleClass="pi pi-user"></p-inputicon>
-      <input pInputText type="text" class="w-full"  placeholder="Username" [formControl]="username"/>
-    </p-icon-field>
-    <p-icon-field class="field">
-      <p-inputicon styleClass="pi pi-lock"></p-inputicon>
-      <input pInputText type="text" class="w-full" placeholder="Password" [formControl]="password"/>
-    </p-icon-field>
-    <div class="flex gap-3">
-      <p-check-box></p-check-box>
-      <label>Remember me</label>
-    </div>
-    <div *ngIf="message" class="text-red-500">{{message}}</div>
-    <p-button label="Login" styleClass="w-full bg-primary"
-              [disabled]="password.invalid || username.invalid"
-              (onClick)="onLogin()"
-    ></p-button>
   </div>
-</div>
 </app-auth-layout>

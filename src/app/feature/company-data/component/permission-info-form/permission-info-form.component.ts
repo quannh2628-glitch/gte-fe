@@ -1,12 +1,4 @@
-import {
-  Component,
-  EventEmitter,
-  Input,
-  OnChanges,
-  OnInit,
-  Output,
-  SimpleChanges,
-} from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { PermissionService } from '@service/permission.service';
 import { PermissionLayerModel } from '@model/permission/permission-layer.model';
 import { RoleModel } from '@model/company-data/role.model';
@@ -16,7 +8,7 @@ import { ToastService } from '@service/toast.service';
 @Component({
   selector: 'app-permission-info-form',
   templateUrl: './permission-info-form.component.html',
-  styleUrl: './permission-info-form.component.scss'
+  styleUrl: './permission-info-form.component.scss',
 })
 export class PermissionInfoFormComponent implements OnInit, OnChanges {
   @Input() visible = false;
@@ -27,9 +19,8 @@ export class PermissionInfoFormComponent implements OnInit, OnChanges {
 
   constructor(
     private permissionService: PermissionService,
-    private toastService: ToastService
-  ) {
-  }
+    private toastService: ToastService,
+  ) {}
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['visible'] && this.visible) {
@@ -58,12 +49,12 @@ export class PermissionInfoFormComponent implements OnInit, OnChanges {
     this.permissionService.getPermissionRoles(roleId).subscribe((response: ApiResponseModel) => {
       if (response.succeeded) {
         this.selectedPermissions = new Set(response.data.map((p: RoleModel) => p.code));
-        this.permissionList.forEach(group => {
-          group.permissions.forEach(permission => {
+        this.permissionList.forEach((group) => {
+          group.permissions.forEach((permission) => {
             permission.checked = this.selectedPermissions.has(permission.code);
           });
         });
-      }else{
+      } else {
         this.toastService.error(response.message);
       }
     });
@@ -72,24 +63,22 @@ export class PermissionInfoFormComponent implements OnInit, OnChanges {
   onSave() {
     if (!this.item?.id) return;
     const selectedPermissionIds = this.permissionList
-      .flatMap(group => group.permissions)
-      .filter(permission => permission.checked)
-      .map(permission => permission.id);
+      .flatMap((group) => group.permissions)
+      .filter((permission) => permission.checked)
+      .map((permission) => permission.id);
 
     const payload = {
-      permissionIds: selectedPermissionIds
+      permissionIds: selectedPermissionIds,
     };
     if (selectedPermissionIds.length === 0) return;
-    this.permissionService.updateRole(this.item?.id, payload).subscribe(
-      (response: ApiResponseModel) => {
-        if (response.succeeded) {
-          this.visibleChange.emit(false);
-          this.toastService.success('Updated successfully');
-          return;
-        }
-        this.toastService.error(response.message);
-      },
-    );
+    this.permissionService.updateRole(this.item?.id, payload).subscribe((response: ApiResponseModel) => {
+      if (response.succeeded) {
+        this.visibleChange.emit(false);
+        this.toastService.success('Updated successfully');
+        return;
+      }
+      this.toastService.error(response.message);
+    });
   }
 
   onClose() {

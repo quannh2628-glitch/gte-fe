@@ -23,7 +23,11 @@
           }
 
           &:hover {
-            background-color: $cl-primary-light;
+            background: $cl-primary-light;
+
+            .frozen-column {
+              background: $cl-primary-light;
+            }
           }
 
           .p-frozen-column {
@@ -45,6 +49,11 @@
         }
       }
     }
+  }
+
+  .p-paginator {
+    justify-content: end;
+    padding: 16px 8px;
   }
 }
 

@@ -25,7 +25,7 @@ import { DepartmentComponent } from './component/department/department.component
     LeadConversionComponent,
     RoleComponent,
     DepartmentComponent,
-    PermissionInfoFormComponent
+    PermissionInfoFormComponent,
   ],
   imports: [SharedModule, RouterModule.forChild([{ path: '', component: CompanyDataComponent }])],
 })

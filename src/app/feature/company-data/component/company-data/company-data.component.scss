@@ -6,12 +6,12 @@
       flex-direction: column;
 
       .p-tablist {
-
       }
 
       .p-tabpanels {
         flex: 1;
         overflow: hidden;
+        padding: 0;
       }
     }
   }

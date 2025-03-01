@@ -1,10 +1,5 @@
-<app-table-layout
->
+<app-table-layout>
   <ng-template appTemplate="content">
-    <app-table
-      [columns]="columns"
-      [data]="data"
-      (filter)="onFilter($event)"
-    ></app-table>
+    <app-table [columns]="columns" [data]="data" (filter)="onFilter($event)"></app-table>
   </ng-template>
 </app-table-layout>

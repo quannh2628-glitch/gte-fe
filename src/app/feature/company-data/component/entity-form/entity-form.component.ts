@@ -8,9 +8,9 @@ import { ToastService } from '@service/toast.service';
 @Component({
   selector: 'app-entity-form',
   templateUrl: './entity-form.component.html',
-  styleUrl: './entity-form.component.scss'
+  styleUrl: './entity-form.component.scss',
 })
-export class EntityFormComponent implements OnChanges{
+export class EntityFormComponent implements OnChanges {
   @Input() visible = false;
   @Input() item?: EntityModel;
   @Output() visibleChange = new EventEmitter<boolean>();
@@ -37,26 +37,26 @@ export class EntityFormComponent implements OnChanges{
   constructor(
     private fb: FormBuilder,
     private entityService: EntityService,
-    private toastService: ToastService
+    private toastService: ToastService,
   ) {
     this.mForm = this.fb.group({
       code: ['', [Validators.required]],
       name: ['', [Validators.required]],
       phoneNumber: ['', [Validators.required]],
-      address: ['', [Validators.required]]
+      address: ['', [Validators.required]],
     });
   }
   ngOnChanges(changes: SimpleChanges): void {
-    const {item} = changes;
-    if(item && item.currentValue) {
+    const { item } = changes;
+    if (item && item.currentValue) {
       this.entityService.get(this.item!.id!).subscribe((res: ApiResponseModel) => {
-        if(res.succeeded) {
+        if (res.succeeded) {
           this.detail = res.data as EntityModel;
           this.mForm.patchValue(this.detail);
           return;
         }
         this.toastService.error(res.message);
-      })
+      });
     }
   }
   onClose() {
@@ -86,7 +86,6 @@ export class EntityFormComponent implements OnChanges{
         return;
       }
       this.toastService.error(res.message);
-
     });
   }
 }

@@ -17,11 +17,12 @@
                 <p-checkbox
                   [(ngModel)]="permission.checked"
                   [binary]="true"
-                  inputId="permission-{{permission.name}}"
+                  inputId="permission-{{ permission.name }}"
                   class="permission-item"
-                  size="small">
+                  size="small"
+                >
                 </p-checkbox>
-                <label for="permission-{{permission.name}}" class="ml-2 text-sm">
+                <label for="permission-{{ permission.name }}" class="ml-2 text-sm">
                   {{ permission.name }}
                 </label>
               </div>

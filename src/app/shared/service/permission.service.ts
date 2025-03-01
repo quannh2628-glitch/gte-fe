@@ -2,29 +2,28 @@ import { Injectable } from '@angular/core';
 import { HttpService } from '@service/http.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
-
 export class PermissionService {
   constructor(private http: HttpService) {}
 
-  getPermissionLayers(){
+  getPermissionLayers() {
     return this.http.get(`permission/layer`);
   }
 
-  getPermissionRoles(roleId : number){
+  getPermissionRoles(roleId: number) {
     return this.http.get(`permission/role/${roleId}`);
   }
 
-  getPermissionStaffs(staffId : string){
+  getPermissionStaffs(staffId: string) {
     return this.http.get(`permission/staff/${staffId}`);
   }
 
-  updateRole(roleId : number, data: any){
+  updateRole(roleId: number, data: any) {
     return this.http.put(`permission/role/${roleId}`, data);
   }
 
-  updateStaff(staffId : string, data: any){
-    return this.http.put(`permission/staff/${staffId}`,data);
+  updateStaff(staffId: string, data: any) {
+    return this.http.put(`permission/staff/${staffId}`, data);
   }
 }

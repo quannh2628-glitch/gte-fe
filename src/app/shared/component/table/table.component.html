@@ -24,8 +24,7 @@
           [style.min-width]="col.width"
           [style.left]="col.left"
           [style.right]="col.right"
-
-          class="frozen-column {{ col.left ? 'left' : 'right' }} {{col.class}}"
+          class="frozen-column {{ col.left ? 'left' : 'right' }} {{ col.class }}"
         >
           <div>
             <span class="header-text">{{ col.label }}</span>
@@ -50,9 +49,7 @@
                   class="column-filter-{{ col.field }}"
                 >
                   <ng-template pTemplate="filter">
-                    <app-filter-dropdown
-                      [col]="col"
-                      (filter)="onFilter(col.field, $event)" />
+                    <app-filter-dropdown [col]="col" (filter)="onFilter(col.field, $event)" />
                   </ng-template>
                 </p-columnFilter>
               </ng-container>
@@ -88,7 +85,8 @@
             [style.min-width]="col.width"
             [style.left]="col.left"
             [style.right]="col.right"
-            class="frozen-column {{ col.left ? 'left' : 'right' }} {{col.class}}">
+            class="frozen-column {{ col.left ? 'left' : 'right' }} {{ col.class }}"
+          >
             <ng-container *ngIf="col.type === columDataType.Template">
               <td class="p-2 {{ col.class }}">
                 <ng-container *ngTemplateOutlet="col.template; context: { $implicit: item }"></ng-container>
