@@ -1,11 +1,22 @@
 <app-table-layout
   tableName=""
 >
+  <ng-template appTemplate="header_right">
+    <div class="flex justify-end gap-3">
+      <p-button severity="info" icon="pi pi-key" label="Permission" [disabled]="!selectedRow" (click)="onShowPermissionInfo()"></p-button>
+    </div>
+  </ng-template>
   <ng-template appTemplate="content">
     <app-table
       [data]="data"
       [columns]="columns"
       [action]="false"
+      [(selectedRow)]="selectedRow"
     ></app-table>
   </ng-template>
 </app-table-layout>
+<app-permission-info-form
+  *ngIf="showPermissionInfo"
+  [(visible)]="showPermissionInfo"
+  [item]="selectedRow"
+></app-permission-info-form>

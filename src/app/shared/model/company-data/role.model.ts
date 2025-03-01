@@ -1,5 +1,5 @@
 export interface RoleModel {
-  id: string;
+  id: number;
   name: string;
   code: string;
 }

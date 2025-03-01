@@ -1,0 +1,34 @@
+<app-form-layout
+  [visible]="visible"
+  pageTitle="Edit Permission"
+  (visibleChange)="visibleChange.emit($event)"
+  (close)="onClose()"
+  (save)="onSave()"
+  layoutWidth="900px"
+>
+  <ng-template appTemplate="content">
+    <div class="form">
+      <div class="permission-group mb-6" *ngFor="let group of permissionList">
+        <div class="grid grid-cols-8 gap-4 items-start">
+          <strong class="col-span-1 text-base">{{ group.groupName }}:</strong>
+          <div class="col-span-7 grid grid-cols-5 gap-x-4 mb-3">
+            <ng-container *ngFor="let permission of group.permissions">
+              <div class="flex items-center gap-x-1">
+                <p-checkbox
+                  [(ngModel)]="permission.checked"
+                  [binary]="true"
+                  inputId="permission-{{permission.name}}"
+                  class="permission-item"
+                  size="small">
+                </p-checkbox>
+                <label for="permission-{{permission.name}}" class="ml-2 text-sm">
+                  {{ permission.name }}
+                </label>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>
