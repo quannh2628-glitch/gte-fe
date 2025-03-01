@@ -4,6 +4,9 @@ import { StaffModel } from '@model/company-data/staff.model';
 import { RoleService } from '@service/role.service';
 import { StaffService } from '@service/staff.service';
 import { StaffManagementTableColumns } from '../../config/staff-management.config';
+import { PermissionType } from '../../config/enums/model.type';
+import { RoleModel } from '@model/company-data/role.model';
+import { RoleTableColumns } from '../../config/role.config';
 
 @Component({
   selector: 'app-staff-management',
@@ -13,6 +16,9 @@ import { StaffManagementTableColumns } from '../../config/staff-management.confi
 export class StaffManagementComponent implements OnInit {
   columns = [...StaffManagementTableColumns];
   data: StaffModel[] = [];
+  selectedRow?: StaffModel;
+  itemType = PermissionType;
+  showPermissionInfo = false;
 
   constructor(
     private staffService: StaffService,
@@ -42,6 +48,10 @@ export class StaffManagementComponent implements OnInit {
   onFilter($event: any) {
     console.log(this.columns);
     this.loadData();
+  }
+
+  onShowPermissionInfo() {
+    this.showPermissionInfo = true;
   }
 
   private getRoleList() {

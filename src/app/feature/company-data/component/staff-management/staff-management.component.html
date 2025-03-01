@@ -1,5 +1,14 @@
 <app-table-layout>
+  <ng-template appTemplate="header_right">
+    <div class="flex justify-end gap-3">
+      <p-button severity="info" icon="pi pi-key" label="Permission" [disabled]="!selectedRow"
+                (click)="onShowPermissionInfo()"></p-button>
+    </div>
+  </ng-template>
   <ng-template appTemplate="content">
-    <app-table [columns]="columns" [data]="data" (filter)="onFilter($event)"></app-table>
+    <app-table [columns]="columns" [data]="data" [action]="false" [(selectedRow)]="selectedRow"
+               (filter)="onFilter($event)"></app-table>
   </ng-template>
 </app-table-layout>
+<app-permission-info-form *ngIf="showPermissionInfo" [(visible)]="showPermissionInfo" [item]="selectedRow"
+  [itemType]="itemType.Staff"></app-permission-info-form>
