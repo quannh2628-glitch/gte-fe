@@ -21,4 +21,6 @@
   *ngIf="showTaskTypeForm"
   [(visible)]="showTaskTypeForm"
   [item]="selectedRow"
-></app-task-type-form>
+  (onTaskTypeSaved)="getTaskType()">
+  >
+</app-task-type-form>

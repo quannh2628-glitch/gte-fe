@@ -1,83 +1,88 @@
 <app-form-layout
   [visible]="visible"
-  pageTitle="Add new Workflow"
+  pageTitle="Add new Task Type"
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
   (save)="onSave()"
   layoutWidth="900px"
 >
   <ng-template appTemplate="content">
-    <div class="form" [formGroup]="mForm">
-      <div class="field m-auto grid grid-cols-8 pt-4">
-        <label class="label require col-span-1">Index:</label>
-        <div class="col-span-5">
-          <input pInputText class="w-full" />
-          <p class="message">This field is required</p>
+    <div class="form grid grid-cols-2 gap-4" [formGroup]="mForm">
+      <div class="field grid grid-cols-3 items-center">
+        <label class="col-span-1">Index:</label>
+        <div class="col-span-2">
+          <input pInputText class="w-full" [formControl]="index" />
+          <p class="message" *ngIf="submitted && index.errors?.['required']">This field is required</p>
         </div>
       </div>
-      <div class="field m-auto grid grid-cols-8 pt-4">
-        <label class="label require col-span-1">Name:</label>
-        <div class="col-span-5">
-          <input pInputText class="w-full" />
-          <p class="message">This field is required</p>
+      <div class="field grid grid-cols-4 items-center">
+        <label class="col-span-2">Code:</label>
+        <div class="col-span-2">
+          <input pInputText class="w-full" [formControl]="code" />
+          <p class="message" *ngIf="submitted && code.errors?.['required']">This field is required</p>
         </div>
       </div>
-      <div class="field m-auto grid grid-cols-8 pt-4">
-        <label class="label require col-span-1">Code:</label>
-        <div class="col-span-5">
-          <input pInputText class="w-full" />
-          <p class="message">This field is required</p>
+      <div class="field grid grid-cols-3 items-center">
+        <label class="col-span-1">Name:</label>
+        <div class="col-span-2">
+          <input pInputText class="w-full" [formControl]="name" />
+          <p class="message" *ngIf="submitted && name.errors?.['required']">This field is required</p>
         </div>
       </div>
-      <div class="field m-auto grid grid-cols-8 pt-4">
-        <label class="label require col-span-1">Description:</label>
-        <div class="col-span-5">
-          <textarea pTextarea class="w-full"></textarea>
-        </div>
-      </div>
-      <div class="field m-auto grid grid-cols-8 pt-4" [class.error]="submitted">
-        <label class="label require col-span-1">Currency</label>
+      <div class="field grid grid-cols-4 items-center">
+        <label class="col-span-2">Unit:</label>
         <div class="col-span-2">
           <p-dropdown
-            [options]="currencyList"
+            [options]="priceUnitList"
             optionLabel="label"
             optionValue="value"
             styleClass="w-full"
             appendTo="body"
-            formControlName="currencyId"
+            formControlName="unitId"
           ></p-dropdown>
-          <p class="message">This field is required</p>
+          <p class="message" *ngIf="submitted && unitId.errors?.['required']">This field is required</p>
         </div>
       </div>
-      <div class="field m-auto grid grid-cols-8 pt-4">
-        <label class="label require col-span-1">Unit Per Hour:</label>
-        <div class="col-span-5">
-          <input pInputText class="w-full" />
-          <p class="message">This field is required</p>
+      <div class="field grid grid-cols-3 items-center">
+        <label class="col-span-1">Unit Per Hour:</label>
+        <div class="col-span-2">
+          <input pInputText class="w-full" [formControl]="unitPerHour" />
+          <p class="message" *ngIf="submitted && unitPerHour.errors?.['required']">This field is required</p>
         </div>
       </div>
-      <div class="field m-auto grid grid-cols-8 pt-4">
-        <label class="label require col-span-1">Unit Per Transaction Word:</label>
-        <div class="col-span-5">
-          <input pInputText class="w-full" />
-          <p class="message">This field is required</p>
+      <div class="field grid grid-cols-4 items-center">
+        <label class="col-span-2">Unit Per Translation Word:</label>
+        <div class="col-span-2">
+          <input pInputText class="w-full" [formControl]="unitPerTranslationWord" />
+          <p class="message" *ngIf="submitted && unitPerTranslationWord.errors?.['required']">This field is required</p>
         </div>
       </div>
-      <div class="field m-auto grid grid-cols-8 pt-4">
-        <label class="label col-span-1">Criteria:</label>
+      <div class="field grid grid-cols-6 items-center col-span-2">
+        <label class="col-span-1">Description:</label>
         <div class="col-span-5">
-          <input pInputText class="w-full" />
-          <p class="message">This field is required</p>
+          <input pInputText class="w-full" [formControl]="description" />
         </div>
       </div>
-      <div class="field m-auto grid grid-cols-8 pt-4">
-        <label class="label col-span-1">Service Criteria:</label>
+      <div class="field grid grid-cols-6 items-center col-span-2">
+        <label class="col-span-1">Quality Criteria:</label>
         <div class="col-span-5">
-          <input pInputText class="w-full" />
-          <p class="message">This field is required</p>
+          <tag-input
+            class="w-full"
+            formControlName="qualityCriteria"
+            placeholder="Nhập và nhấn Enter..."
+          ></tag-input>
+        </div>
+      </div>
+      <div class="field grid grid-cols-6 items-center col-span-2">
+        <label class="col-span-1">Service Criteria:</label>
+        <div class="col-span-5">
+          <tag-input
+            class="w-full"
+            formControlName="serviceCriteria"
+            placeholder="Nhập và nhấn Enter..."
+          ></tag-input>
         </div>
       </div>
     </div>
-
   </ng-template>
 </app-form-layout>

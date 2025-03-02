@@ -12,6 +12,7 @@ import { of } from 'rxjs';
 import { AppComponent } from './app.component';
 import { AppRoutes } from './app.routes';
 import { AuthInterceptor } from './shared/interceptor/auth.interceptor';
+import { TagInputModule } from 'ngx-chips';
 
 export function initializeApp(categoryTypeService: AppService) {
   return (): Promise<any> => {
@@ -25,7 +26,7 @@ export function initializeApp(categoryTypeService: AppService) {
 
 @NgModule({
   declarations: [AppComponent],
-  imports: [BrowserModule, BrowserAnimationsModule, CommonModule, AppRoutes, HttpClientModule],
+  imports: [BrowserModule, BrowserAnimationsModule,TagInputModule, CommonModule, AppRoutes, HttpClientModule],
   providers: [
     LocalStorageService,
     AppService,

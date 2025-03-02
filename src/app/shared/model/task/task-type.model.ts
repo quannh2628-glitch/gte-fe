@@ -7,6 +7,6 @@ export interface TaskTypeModel {
   unit : string;
   unitPerHour: number;
   unitPerTranslationWord: number;
-  qualityCriteria: string;
-  serviceCriteria: string;
+  qualityCriteria: string[];
+  serviceCriteria: string[];
 }

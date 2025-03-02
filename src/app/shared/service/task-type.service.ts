@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpService } from '@service/http.service';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
+import { OptionModel } from '@model/base/option.model';
+import { ApiResponseModel } from '@model/base/api-response.model';
 
 @Injectable({
   providedIn: 'root',
@@ -8,6 +10,18 @@ import { Observable } from 'rxjs';
 
 export class TaskTypeService {
   constructor(private http: HttpService) {}
+  priceUnitList$ = new BehaviorSubject<any>([]);
+  priceUnitList: OptionModel[] = [];
+
+  getPriceUnitList() {
+    if (this.priceUnitList.length == 0) {
+      this.getPriceUnits().subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          this.priceUnitList$.next((res.data || []).map((i: any) => ({ label: i.name, value: i.id })));
+        }
+      });
+    }
+  }
 
   list() {
     return this.http.get(`task-type`);
