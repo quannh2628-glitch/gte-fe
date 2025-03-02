@@ -5,7 +5,6 @@ import { ToastService } from '@service/toast.service';
 import { TaskTypeService } from '@service/task-type.service';
 import { TaskTypeModel } from '@model/task/task-type.model';
 import { OptionModel } from '@model/base/option.model';
-import { TagInputModel } from '@model/base/tag-input.model';
 
 @Component({
   selector: 'app-task-type-form',
@@ -20,7 +19,6 @@ export class TaskTypeFormComponent implements OnInit, OnChanges {
   @Output() onTaskTypeSaved = new EventEmitter<void>();
   mForm: FormGroup;
   submitted = false;
-  detail?: TaskTypeModel;
   priceUnitList: OptionModel[] = [];
 
 
@@ -89,8 +87,8 @@ export class TaskTypeFormComponent implements OnInit, OnChanges {
           const matchedUnit = this.priceUnitList.find(unit => unit.label === res.data.unit);
           this.mForm.patchValue({
             ...res.data,
-            qualityCriteria: this.mForm.value.qualityCriteria?.map((item: TagInputModel) => item.value) || [],
-            serviceCriteria: this.mForm.value.serviceCriteria?.map((item: TagInputModel) => item.value) || [],
+            qualityCriteria:  res.data.qualityCriteria || [],
+            serviceCriteria: res.data.serviceCriteria || [],
             unitId: matchedUnit ? matchedUnit.value : null
           });
           return;
@@ -120,8 +118,8 @@ export class TaskTypeFormComponent implements OnInit, OnChanges {
       unitId: Number(this.mForm.value.unitId),
       unitPerHour: Number(this.mForm.value.unitPerHour),
       unitPerTransactionWord: Number(this.mForm.value.unitPerTransactionWord),
-      qualityCriteria: this.mForm.value.qualityCriteria?.map((item: TagInputModel) => item.value) || [],
-      serviceCriteria: this.mForm.value.serviceCriteria?.map((item: TagInputModel) => item.value) || []
+      qualityCriteria: this.mForm.value.qualityCriteria || [],
+      serviceCriteria: this.mForm.value.serviceCriteria || []
     };
 
     const request = this.item
