@@ -1,0 +1,49 @@
+import { Injectable } from '@angular/core';
+import { HttpService } from '@service/http.service';
+import { BehaviorSubject, Observable } from 'rxjs';
+import { OptionModel } from '@model/base/option.model';
+import { ApiResponseModel } from '@model/base/api-response.model';
+
+@Injectable({
+  providedIn: 'root',
+})
+
+export class TaskTypeService {
+  constructor(private http: HttpService) {}
+  priceUnitList$ = new BehaviorSubject<any>([]);
+  priceUnitList: OptionModel[] = [];
+
+  getPriceUnitList() {
+    if (this.priceUnitList.length == 0) {
+      this.getPriceUnits().subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          this.priceUnitList$.next((res.data || []).map((i: any) => ({ label: i.name, value: i.id })));
+        }
+      });
+    }
+  }
+
+  list() {
+    return this.http.get(`task-type`);
+  }
+
+  get(id:string): Observable<any> {
+    return this.http.get(`task-type/${id}`);
+  }
+
+  create(data: any) {
+    return this.http.post(`task-type`, data);
+  }
+
+  update(id: string, data: any) {
+    return this.http.put(`task-type/${id}`, data);
+  }
+
+  delete(id:string) {
+    return this.http.delete(`task-type/${id}`);
+  }
+
+  getPriceUnits(){
+    return this.http.get(`task-type/price-unit`);
+  }
+}

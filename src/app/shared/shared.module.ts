@@ -23,6 +23,7 @@ import { FilterContainsComponent } from './component/filter-contains/filter-cont
 import { FilterDropdownComponent } from './component/filter-dropdown/filter-dropdown.component';
 import { LoadingSpinnerComponent } from './component/loading-spinner/loading-spinner.component';
 import { TableComponent } from './component/table/table.component';
+import { TagInputComponent } from './component/tag-input/tag-input.component';
 import { AppTemplate } from './directive/app-template';
 import { FormLayoutComponent } from './layout/form-layout/form-layout.component';
 import { HeaderComponent } from './layout/header/header.component';
@@ -41,6 +42,7 @@ const components = [
   FilterDropdownComponent,
   FilterContainsComponent,
   AppTemplate,
+  TagInputComponent
 ];
 
 const primengModules = [

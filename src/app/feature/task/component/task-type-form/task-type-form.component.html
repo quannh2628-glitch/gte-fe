@@ -1,0 +1,87 @@
+<app-form-layout
+  [visible]="visible"
+  pageTitle="Add new Task Type"
+  (visibleChange)="visibleChange.emit($event)"
+  (close)="onClose()"
+  (save)="onSave()"
+  layoutWidth="900px"
+>
+  <ng-template appTemplate="content">
+    <div class="form grid grid-cols-2 gap-4" [formGroup]="mForm">
+      <div class="field grid grid-cols-3 items-center" [class.error]="submitted && index.errors?.['required']">
+        <label class="label require col-span-1">Index:</label>
+        <div class="col-span-2">
+          <input pInputText class="w-full" [formControl]="index" />
+          <p class="message">This field is required</p>
+        </div>
+      </div>
+      <div class="field grid grid-cols-4 items-center" [class.error]="submitted && code.errors?.['required']">
+        <label class="label require col-span-2">Code:</label>
+        <div class="col-span-2">
+          <input pInputText class="w-full" [formControl]="code" />
+          <p class="message">This field is required</p>
+        </div>
+      </div>
+      <div class="field grid grid-cols-3 items-center" [class.error]="submitted && name.errors?.['required']">
+        <label class="label require col-span-1">Name:</label>
+        <div class="col-span-2">
+          <input pInputText class="w-full" [formControl]="name" />
+          <p class="message">This field is required</p>
+        </div>
+      </div>
+      <div class="field grid grid-cols-4 items-center" [class.error]="submitted && unitId.errors?.['required']">
+        <label class="label require col-span-2">Unit:</label>
+        <div class="col-span-2">
+          <p-dropdown
+            [options]="priceUnitList"
+            optionLabel="label"
+            optionValue="value"
+            styleClass="w-full"
+            appendTo="body"
+            formControlName="unitId"
+          ></p-dropdown>
+          <p class="message">This field is required</p>
+        </div>
+      </div>
+      <div class="field grid grid-cols-3 items-center" [class.error]="submitted && unitPerHour.errors?.['required']">
+        <label class="label require col-span-1">Unit Per Hour:</label>
+        <div class="col-span-2">
+          <input pInputText class="w-full" [formControl]="unitPerHour" />
+          <p class="message">This field is required</p>
+        </div>
+      </div>
+      <div class="field grid grid-cols-4 items-center"
+           [class.error]="submitted && unitPerTranslationWord.errors?.['required']">
+        <label class="label require col-span-2">Unit Per Translation Word:</label>
+        <div class="col-span-2">
+          <input pInputText class="w-full" [formControl]="unitPerTranslationWord" />
+          <p class="message">This field is required</p>
+        </div>
+      </div>
+      <div class="field grid grid-cols-6 items-center col-span-2">
+        <label class="col-span-1">Description:</label>
+        <div class="col-span-5">
+          <input pInputText class="w-full" [formControl]="description" />
+        </div>
+      </div>
+      <div class="field grid grid-cols-6 items-center col-span-2">
+        <label class="col-span-1">Quality Criteria:</label>
+        <div class="col-span-5">
+          <app-tag-input
+            class="w-full"
+            formControlName="qualityCriteria"
+          ></app-tag-input>
+        </div>
+      </div>
+      <div class="field grid grid-cols-6 items-center col-span-2">
+        <label class="col-span-1">Service Criteria:</label>
+        <div class="col-span-5">
+          <app-tag-input
+            class="w-full"
+            formControlName="serviceCriteria"
+          ></app-tag-input>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>
