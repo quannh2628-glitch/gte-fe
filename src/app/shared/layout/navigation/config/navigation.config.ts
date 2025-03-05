@@ -12,7 +12,7 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
       { label: 'Category Management', icon: '', link: NavigationRouter.Category, role: [] },
       { label: 'Currency Management', icon: '', link: NavigationRouter.Currency, role: [] },
       { label: 'Task Management', icon: '', link: NavigationRouter.Task, role: [] },
-      { label: 'VP Notifications', icon: '', link: 'working-mode-management', role: [] },
+      { label: 'VP Notifications', icon: '', link: NavigationRouter.VPAnnouncement, role: [] },
       { label: 'Log Management', icon: '', link: 'holiday-management', role: [] },
     ],
   },

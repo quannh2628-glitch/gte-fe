@@ -39,14 +39,12 @@ export class TagInputComponent implements ControlValueAccessor {
     this.disabled = isDisabled;
   }
 
-  addTag(event: KeyboardEvent) {
-    if (this.newTag.trim() && event.key === 'Enter') {
-      if (!this.tags.includes(this.newTag.trim())) {
-        this.tags.push(this.newTag.trim());
-        this.onChange(this.tags);
-      }
-      this.newTag = '';
+  addTag() {
+    if (!this.tags.includes(this.newTag.trim())) {
+      this.tags.push(this.newTag.trim());
+      this.onChange(this.tags);
     }
+    this.newTag = '';
   }
 
   removeTag(index: number) {
