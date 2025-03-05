@@ -12,14 +12,14 @@
         <div class="col-span-3 grid grid-cols-3">
           <label class="label require col-span-1">Index</label>
           <div class="col-span-2">
-            <input pInputText class="w-full" />
+            <p-inputNumber class="w-full" [formControl]="index"></p-inputNumber>
             <p class="message">This field is required</p>
           </div>
         </div>
         <div class="col-span-3 grid grid-cols-3">
           <label class="label require col-span-1">Workflow name</label>
           <div class="col-span-2">
-            <input pInputText class="w-full" />
+            <input pInputText class="w-full" [formControl]="name" />
             <p class="message">This field is required</p>
           </div>
         </div>
@@ -27,7 +27,7 @@
       <div class="field m-auto grid grid-cols-6 pt-4">
         <label class="label require col-span-1">Description</label>
         <div class="col-span-5">
-          <textarea pTextarea class="w-full"></textarea>
+          <textarea pTextarea class="w-full" [formControl]="description"></textarea>
         </div>
       </div>
 
@@ -42,10 +42,10 @@
                   appendTo="body"
                   class="w-full"
                   (onChange)="onFlowTypeChange($event, idx)"
-                  formControlName="taskType"
+                  formControlName="taskTypeId"
                 ></p-dropdown>
               </div>
-              <div class="col-span-1"><input pInputText class="w-full" formControlName="preview" /></div>
+              <div class="col-span-1"><input pInputText class="w-full" formControlName="code" /></div>
               <div class="col-span-1 flex justify-end gap-4">
                 <p-button label="+" severity="success" (onClick)="onAddFlow()"></p-button>
                 <p-button label="-" severity="danger" (onClick)="onRemoveFlow(idx)"></p-button>

@@ -21,4 +21,5 @@
   *ngIf="showWorkflowForm"
   [(visible)]="showWorkflowForm"
   [item]="selectedRow"
+  (reload)="getData()"
 ></app-workflow-template-form>

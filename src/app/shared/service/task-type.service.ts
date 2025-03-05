@@ -46,4 +46,8 @@ export class TaskTypeService {
   getPriceUnits(){
     return this.http.get(`task-type/price-unit`);
   }
+
+  all() {
+    return this.http.get(`task-type`);
+  }
 }

@@ -1,1 +1,6 @@
-export interface WorkflowTemplateModel {}
+export interface WorkflowTemplateModel {
+  id: string;
+  index: number;
+  name: string;
+  description: string;
+}
