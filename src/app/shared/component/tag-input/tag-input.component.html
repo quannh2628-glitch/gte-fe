@@ -17,7 +17,7 @@
   <input
     type="text"
     [(ngModel)]="newTag"
-    (keydown)="addTag($event)"
+    (keydown.enter)="addTag()"
     placeholder="Nhập và nhấn Enter..."
     class="flex-1 bg-transparent outline-none py-1 min-w-[100px]"
   />

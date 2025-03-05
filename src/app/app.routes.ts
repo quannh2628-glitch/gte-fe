@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { MainLayoutComponent } from './core/layout/main-layout/main-layout.component';
+import { VpAnnouncementModule } from './feature/vp-announcement/vp-announcement.module';
 
 export const routes: Routes = [
   {
@@ -22,6 +23,10 @@ export const routes: Routes = [
       {
         path: 'task',
         loadChildren: () => import('./feature/task/task.module').then((m) => m.TaskModule),
+      },
+      {
+        path: 'vp-announcement',
+        loadChildren: () => import('./feature/vp-announcement/vp-announcement.module').then((m) => m.VpAnnouncementModule),
       },
       { path: '', redirectTo: 'currency', pathMatch: 'full' },
     ],
