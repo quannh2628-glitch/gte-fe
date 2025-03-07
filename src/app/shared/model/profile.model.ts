@@ -1,3 +1,5 @@
+import { PermissionModel } from '@model/permission/permission.model';
+
 export interface ProfileModel {
   id: string;
   engName: string;
@@ -10,4 +12,5 @@ export interface ProfileModel {
   department: string;
   title: string;
   signature: string;
+  permissions: PermissionModel[];
 }

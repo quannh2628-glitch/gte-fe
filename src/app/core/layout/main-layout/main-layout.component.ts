@@ -1,24 +1,53 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, RouterOutlet } from '@angular/router';
+import { ApiResponseModel } from '@model/base/api-response.model';
+import { PermissionModel } from '@model/permission/permission.model';
+import { ProfileModel } from '@model/profile.model';
 import { LoadingService } from '@service/loading.service';
-import { Button } from 'primeng/button';
+import { LocalStorageService } from '@service/local-storage.service';
+import { UserService } from '@service/user.service';
 import { ConfirmDialog } from 'primeng/confirmdialog';
 import { Toast } from 'primeng/toast';
 import { Observable } from 'rxjs';
-import { HeaderComponent } from '../../../shared/layout/header/header.component';
-import { NavigationComponent } from '../../../shared/layout/navigation/navigation.component';
 import { SharedModule } from '../../../shared/shared.module';
 
 @Component({
   selector: 'app-main-layout',
   standalone: true,
-  imports: [SharedModule, RouterOutlet, Button, Toast, ConfirmDialog],
+  imports: [SharedModule, RouterOutlet, Toast, ConfirmDialog],
   templateUrl: './main-layout.component.html',
   styleUrl: './main-layout.component.scss',
 })
-export class MainLayoutComponent {
+export class MainLayoutComponent implements OnInit {
   loading$: Observable<boolean>;
-  constructor(private loadingService: LoadingService) {
+
+  constructor(
+    private userService: UserService,
+    private loadingService: LoadingService,
+    private activatedRoute: ActivatedRoute,
+    private localStorageService: LocalStorageService,
+  ) {
     this.loading$ = this.loadingService.loading$;
+  }
+
+  ngOnInit(): void {
+    this.activatedRoute.queryParamMap.subscribe((params) => {
+      const token = params.get('token');
+      if (token) {
+        this.localStorageService.setUser({ jwToken: token } as any);
+        this.userService.getProfile().subscribe((res: ApiResponseModel) => {
+          if (res.succeeded) {
+            const profile = res.data as ProfileModel;
+            this.localStorageService.setUser({
+              userName: profile.email,
+              jwToken: token,
+              avatarUrl: profile.avatarUrl,
+              roles: profile.permissions.map((item: PermissionModel) => item.code),
+              refreshToken: '',
+            });
+          }
+        });
+      }
+    });
   }
 }

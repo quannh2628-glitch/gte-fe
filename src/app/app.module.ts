@@ -18,7 +18,6 @@ export function initializeApp(categoryTypeService: AppService) {
     return of()
       .toPromise()
       .then((res) => {
-        categoryTypeService.getCategoryTypeList();
       });
   };
 }
