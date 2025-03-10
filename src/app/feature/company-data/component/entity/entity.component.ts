@@ -37,7 +37,7 @@ export class EntityComponent implements OnInit {
 
   onDelete() {}
 
-  private loadData() {
+  loadData() {
     this.entityService.list().subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
         this.data = res.data;

@@ -14,6 +14,7 @@ export class EntityFormComponent implements OnChanges {
   @Input() visible = false;
   @Input() item?: EntityModel;
   @Output() visibleChange = new EventEmitter<boolean>();
+  @Output() reload = new EventEmitter();
   mForm: FormGroup;
   submitted = false;
   detail?: EntityModel;
@@ -73,6 +74,7 @@ export class EntityFormComponent implements OnChanges {
         if (res.succeeded) {
           this.visibleChange.emit(false);
           this.toastService.success('Updated successfully');
+          this.reload.emit();
           return;
         }
         this.toastService.error(res.message);
@@ -83,6 +85,7 @@ export class EntityFormComponent implements OnChanges {
       if (res.succeeded) {
         this.visibleChange.emit(false);
         this.toastService.success('Created successfully');
+        this.reload.emit();
         return;
       }
       this.toastService.error(res.message);

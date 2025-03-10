@@ -16,5 +16,14 @@
     <app-table [data]="data" [columns]="columns" [action]="false" [(selectedRow)]="selectedRow"></app-table>
   </ng-template>
 </app-table-layout>
-<app-entity-form *ngIf="showEntityForm" [(visible)]="showEntityForm" [item]="selectedRow"></app-entity-form>
-<app-entity-bank-info-form *ngIf="showBankInfoForm" [(visible)]="showBankInfoForm" [item]="selectedRow"></app-entity-bank-info-form>
+<app-entity-form
+  *ngIf="showEntityForm"
+  [(visible)]="showEntityForm"
+  [item]="selectedRow"
+  (reload)="loadData()"
+></app-entity-form>
+<app-entity-bank-info-form
+  *ngIf="showBankInfoForm"
+  [(visible)]="showBankInfoForm"
+  [item]="selectedRow"
+></app-entity-bank-info-form>
