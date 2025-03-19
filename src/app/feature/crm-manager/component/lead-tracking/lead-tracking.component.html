@@ -1,0 +1,38 @@
+<app-table-layout>
+  <ng-template appTemplate="header_left">
+    <div class="flex items-center gap-2">
+            <span class="p-input-icon-left flex-1">
+        <i class="pi pi-search"></i>
+        <input
+          type="text"
+          pInputText
+          [(ngModel)]="searchValue"
+          (keyup.enter)="onSearch()"
+          placeholder="Enter ID, Lead name, Contact person, Email address, or Phone number"
+          class="w-[500px]"
+        />
+      </span>
+    </div>
+  </ng-template>
+
+  <ng-template appTemplate="header_right">
+    <div class="flex justify-end gap-3">
+      <p-button severity="primary" icon="pi pi-plus" label="Add new Lead" (onClick)="onAdd()"></p-button>
+      <p-button severity="secondary" icon="pi pi-download" label="Export" (onClick)="onExport()"></p-button>
+    </div>
+  </ng-template>
+
+  <ng-template appTemplate="content">
+    <app-table [columns]="columns" [data]="data" [action]="false" [(selectedRow)]="selectedRow"
+               (filter)="onFilter($event)"></app-table>
+    <p-menu #menu [popup]="true" [model]="[
+          { label: 'Edit Lead', icon: 'pi pi-pencil' },
+          { label: 'Create Lead Quote', icon: 'pi pi-file' },
+          { label: 'Create Test Project', icon: 'pi pi-cog' },
+          { label: 'Create Client', icon: 'pi pi-user-plus' },
+          { label: 'View Contact List', icon: 'pi pi-users' }
+        ]"></p-menu>
+    <button pButton type="button" icon="pi pi-ellipsis-v" class="p-button-rounded p-button-text"
+            (click)="menu.toggle($event)"></button>
+  </ng-template>
+</app-table-layout>

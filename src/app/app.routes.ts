@@ -28,6 +28,10 @@ export const routes: Routes = [
         path: 'vp-announcement',
         loadChildren: () => import('./feature/vp-announcement/vp-announcement.module').then((m) => m.VpAnnouncementModule),
       },
+      {
+        path: 'crm-manager',
+        loadChildren: () => import('./feature/crm-manager/crm-manager.module').then((m) => m.CrmManagerModule),
+      },
       { path: '', redirectTo: 'currency', pathMatch: 'full' },
     ],
   },
