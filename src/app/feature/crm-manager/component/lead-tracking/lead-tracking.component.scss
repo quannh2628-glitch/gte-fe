@@ -1,0 +1,72 @@
+:host ::ng-deep {
+
+    .p-datatable {
+        margin-top: 1rem;
+        .p-datatable-wrapper {
+            overflow-x: auto;
+        }
+        .p-datatable-header {
+            background: transparent;
+            border: none;
+            padding: 0;
+        }
+        .p-datatable-thead>tr>th {
+            background: #f8f9fa;
+            border-width: 0 0 1px 0;
+            padding: 1rem;
+            font-weight: 600;
+            color: #495057;
+            white-space: nowrap;
+            &.frozen-column {
+                position: sticky;
+                z-index: 1;
+            }
+            &.frozen-left {
+                left: 0;
+            }
+            &.frozen-right {
+                right: 0;
+            }
+            .p-column-title {
+                font-weight: 600;
+            }
+            .p-column-filter {
+                margin-top: 0.5rem;
+            }
+            &.p-highlight {
+                background: #f8f9fa;
+                color: #2196F3;
+                .p-sortable-column-icon {
+                    color: #2196F3;
+                }
+            }
+        }
+        .p-datatable-tbody>tr {
+            &:nth-child(even) {
+                background: #fafafa;
+            }
+            >td {
+                padding: 0.75rem 1rem;
+                border-width: 0 0 1px 0;
+                white-space: nowrap;
+                &.frozen-column {
+                    position: sticky;
+                    background: inherit;
+                    z-index: 1;
+                }
+                &.frozen-left {
+                    left: 0;
+                }
+                &.frozen-right {
+                    right: 0;
+                }
+            }
+            &.p-highlight {
+                background: #E3F2FD;
+            }
+            &:hover {
+                background: #f5f5f5;
+            }
+        }
+    }
+}

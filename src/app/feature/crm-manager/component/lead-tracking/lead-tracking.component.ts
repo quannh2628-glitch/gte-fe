@@ -55,7 +55,24 @@ export class LeadTrackingComponent implements OnInit {
   }
 
   onSearch() {
-    // TODO: Implement search functionality
+    if (!this.searchValue.trim()) {
+      this.loadData();
+      return;
+    }
+    // TODO: Implement search functionality with API
+    const searchTerm = this.searchValue.toLowerCase();
+    this.data = this.data.filter(item => 
+      item.leadId.toLowerCase().includes(searchTerm) ||
+      item.leadName.toLowerCase().includes(searchTerm) ||
+      (item.contactPerson && item.contactPerson.toLowerCase().includes(searchTerm)) ||
+      (item.email && item.email.toLowerCase().includes(searchTerm)) ||
+      (item.phoneNumber && item.phoneNumber.toLowerCase().includes(searchTerm))
+    );
+  }
+
+  clearSearch() {
+    this.searchValue = '';
+    this.loadData();
   }
 
   onAdd() {
