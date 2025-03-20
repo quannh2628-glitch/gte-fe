@@ -21,16 +21,6 @@
 
     <ng-template appTemplate="content">
         <app-table [columns]="columns" [data]="data" [action]="false" [(selectedRow)]="selectedRow" (filter)="onFilter($event)">
-            <ng-template #action let-row>
-                <p-menu #menu [popup]="true" [model]="[
-          { label: 'Edit Lead', icon: 'pi pi-pencil' },
-          { label: 'Create Lead Quote', icon: 'pi pi-file' },
-          { label: 'Create Test Project', icon: 'pi pi-cog' },
-          { label: 'Create Client', icon: 'pi pi-user-plus' },
-          { label: 'View Contact List', icon: 'pi pi-users' }
-        ]"></p-menu>
-                <button pButton type="button" icon="pi pi-ellipsis-v" class="p-button-rounded p-button-text" (click)="menu.toggle($event)"></button>
-            </ng-template>
         </app-table>
     </ng-template>
 </app-table-layout>
