@@ -92,4 +92,20 @@ export class LeadTrackingComponent implements OnInit {
 
   onExport() {
   }
+
+  onEdit() {
+
+  }
+
+  onCreateQuote() {
+
+  }
+
+  onCreateTestProject() {
+
+  }
+
+  onCreateClient() {
+
+  }
 }

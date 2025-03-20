@@ -145,13 +145,4 @@ export const LeadTrackingTableColumns: TableColumModel[] = [
     filterable: false,
     width: '120px'
   },
-  {
-    field: 'action',
-    label: 'Action',
-    type: ColumnType.Template,
-    width: '80px',
-    frozen: true,
-    frozenAlign: 'right',
-    right: '0'
-  }
 ];
