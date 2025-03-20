@@ -1,5 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { LeadTrackingTableColumns } from '../../config/lead-tracking.config';
+import { LeadTrackingService } from '@service/lead-tracking.service';
+import { finalize } from 'rxjs/operators';
+import { TableColumModel } from '@model/base/table-colum.model';
 
 @Component({
   selector: 'app-lead-tracking',
@@ -7,51 +10,59 @@ import { LeadTrackingTableColumns } from '../../config/lead-tracking.config';
   styleUrl: './lead-tracking.component.scss'
 })
 export class LeadTrackingComponent implements OnInit {
-  columns = LeadTrackingTableColumns;
+  columns: TableColumModel[] = LeadTrackingTableColumns;
   data: any[] = [];
   selectedRow?: any;
   loading = false;
   searchValue = '';
 
-  constructor() {}
+  constructor(private leadTrackingService: LeadTrackingService) {}
 
   ngOnInit(): void {
+    this.loadDropdownData();
     this.loadData();
   }
 
+  loadDropdownData() {
+    this.leadTrackingService.getDropdownItems()
+      .subscribe(response => {
+        if (response.succeeded) {
+          const dropdownData = response.data;
+
+          this.updateFilterData('companySize', dropdownData.companySizes);
+          this.updateFilterData('entity', dropdownData.entities);
+          this.updateFilterData('leadCategory', dropdownData.leadCategories);
+          this.updateFilterData('leadSource', dropdownData.leadSources);
+          this.updateFilterData('leadStage', dropdownData.leadStages);
+          this.updateFilterData('leadScore', dropdownData.leadScores);
+        }
+      });
+  }
+
+  updateFilterData(field: string, data: any[]) {
+    const column = this.columns.find(col => col.field === field);
+    if (column) {
+      column.filterData = data.map(item => ({
+        checked: false,
+        label: item.text,
+        value: item.value
+      }));
+    }
+  }
+
   onFilter($event: any) {
-    console.log(this.columns);
     this.loadData();
   }
 
   loadData() {
-    // TODO: Implement API call
-    this.data = [
-      {
-        no: 1,
-        leadId: '30100',
-        leadName: 'De Oost',
-        compSize: '1-10',
-        entity: 'VN',
-        leadCategory: 'QL',
-        leadSource: 'MKT',
-        leadStage: 'New',
-        leadScore: 3,
-        handledBy: 'Pauline Ng'
-      },
-      {
-        no: 2,
-        leadId: '30099',
-        leadName: 'GTE Gaming',
-        compSize: '11-50',
-        entity: 'SG',
-        leadCategory: 'QL',
-        leadSource: 'MKT',
-        leadStage: 'Discussing',
-        leadScore: 5,
-        handledBy: 'Zak C.'
-      }
-    ];
+    this.loading = true;
+    this.leadTrackingService.getList({})
+      .pipe(finalize(() => this.loading = false))
+      .subscribe(response => {
+        if (response.succeeded) {
+          this.data = response.data || [];
+        }
+      });
   }
 
   onSearch() {
@@ -59,15 +70,16 @@ export class LeadTrackingComponent implements OnInit {
       this.loadData();
       return;
     }
-    // TODO: Implement search functionality with API
-    const searchTerm = this.searchValue.toLowerCase();
-    this.data = this.data.filter(item => 
-      item.leadId.toLowerCase().includes(searchTerm) ||
-      item.leadName.toLowerCase().includes(searchTerm) ||
-      (item.contactPerson && item.contactPerson.toLowerCase().includes(searchTerm)) ||
-      (item.email && item.email.toLowerCase().includes(searchTerm)) ||
-      (item.phoneNumber && item.phoneNumber.toLowerCase().includes(searchTerm))
-    );
+    this.loading = true;
+    this.leadTrackingService.getList({
+      search: this.searchValue.trim()
+    })
+    .pipe(finalize(() => this.loading = false))
+    .subscribe(response => {
+      if (response.succeeded) {
+        this.data = response.data || [];
+      }
+    });
   }
 
   clearSearch() {
@@ -76,10 +88,8 @@ export class LeadTrackingComponent implements OnInit {
   }
 
   onAdd() {
-    // TODO: Implement add functionality
   }
 
   onExport() {
-    // TODO: Implement export functionality
   }
 }

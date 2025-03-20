@@ -3,132 +3,41 @@ import { TableColumModel } from '@model/base/table-colum.model';
 
 export const LeadTrackingTableColumns: TableColumModel[] = [
   {
-    field: 'no',
+    field: 'index',
     label: 'No.',
-    type: ColumnType.Text,
+    type: ColumnType.Number,
     width: '60px',
     frozen: true,
     frozenAlign: 'left',
     left: '0'
   },
   {
-    field: 'leadId',
+    field: 'code',
     label: 'Lead ID',
     type: ColumnType.Text,
     filterable: true,
     filterType: FilterTypeEnum.Contains,
     width: '100px',
-    frozen: true,
     frozenAlign: 'left',
     left: '60px'
   },
   {
-    field: 'leadName',
+    field: 'companyName',
     label: 'Lead Name',
     type: ColumnType.Text,
     filterable: true,
     filterType: FilterTypeEnum.Contains,
     width: '180px',
-    frozen: true,
     frozenAlign: 'left',
     left: '160px'
   },
   {
-    field: 'compSize',
-    label: 'Comp Size',
+    field: 'companySize',
+    label: 'Company Size',
     type: ColumnType.Text,
     filterable: true,
     filterType: FilterTypeEnum.Dropdown,
-    filterData: [
-      { checked: false, label: '1-10', value: '1-10' },
-      { checked: false, label: '11-50', value: '11-50' },
-      { checked: false, label: '51-200', value: '51-200' },
-      { checked: false, label: 'None', value: 'None' }
-    ],
-    width: '120px'
-  },
-  {
-    field: 'compSize',
-    label: 'Comp Size',
-    type: ColumnType.Text,
-    filterable: true,
-    filterType: FilterTypeEnum.Dropdown,
-    filterData: [
-      { checked: false, label: '1-10', value: '1-10' },
-      { checked: false, label: '11-50', value: '11-50' },
-      { checked: false, label: '51-200', value: '51-200' },
-      { checked: false, label: 'None', value: 'None' }
-    ],
-    width: '120px'
-  },
-  {
-    field: 'compSize',
-    label: 'Comp Size',
-    type: ColumnType.Text,
-    filterable: true,
-    filterType: FilterTypeEnum.Dropdown,
-    filterData: [
-      { checked: false, label: '1-10', value: '1-10' },
-      { checked: false, label: '11-50', value: '11-50' },
-      { checked: false, label: '51-200', value: '51-200' },
-      { checked: false, label: 'None', value: 'None' }
-    ],
-    width: '120px'
-  },
-  {
-    field: 'compSize',
-    label: 'Comp Size',
-    type: ColumnType.Text,
-    filterable: true,
-    filterType: FilterTypeEnum.Dropdown,
-    filterData: [
-      { checked: false, label: '1-10', value: '1-10' },
-      { checked: false, label: '11-50', value: '11-50' },
-      { checked: false, label: '51-200', value: '51-200' },
-      { checked: false, label: 'None', value: 'None' }
-    ],
-    width: '120px'
-  },
-  {
-    field: 'compSize',
-    label: 'Comp Size',
-    type: ColumnType.Text,
-    filterable: true,
-    filterType: FilterTypeEnum.Dropdown,
-    filterData: [
-      { checked: false, label: '1-10', value: '1-10' },
-      { checked: false, label: '11-50', value: '11-50' },
-      { checked: false, label: '51-200', value: '51-200' },
-      { checked: false, label: 'None', value: 'None' }
-    ],
-    width: '120px'
-  },
-  {
-    field: 'compSize',
-    label: 'Comp Size',
-    type: ColumnType.Text,
-    filterable: true,
-    filterType: FilterTypeEnum.Dropdown,
-    filterData: [
-      { checked: false, label: '1-10', value: '1-10' },
-      { checked: false, label: '11-50', value: '11-50' },
-      { checked: false, label: '51-200', value: '51-200' },
-      { checked: false, label: 'None', value: 'None' }
-    ],
-    width: '120px'
-  },
-  {
-    field: 'compSize',
-    label: 'Comp Size',
-    type: ColumnType.Text,
-    filterable: true,
-    filterType: FilterTypeEnum.Dropdown,
-    filterData: [
-      { checked: false, label: '1-10', value: '1-10' },
-      { checked: false, label: '11-50', value: '11-50' },
-      { checked: false, label: '51-200', value: '51-200' },
-      { checked: false, label: 'None', value: 'None' }
-    ],
+    filterData: [],
     width: '120px'
   },
   {
@@ -137,12 +46,7 @@ export const LeadTrackingTableColumns: TableColumModel[] = [
     type: ColumnType.Text,
     filterable: true,
     filterType: FilterTypeEnum.Dropdown,
-    filterData: [
-      { checked: false, label: 'VN', value: 'VN' },
-      { checked: false, label: 'SG', value: 'SG' },
-      { checked: false, label: 'UK', value: 'UK' },
-      { checked: false, label: 'US', value: 'US' }
-    ],
+    filterData: [],
     width: '100px'
   },
   {
@@ -151,10 +55,7 @@ export const LeadTrackingTableColumns: TableColumModel[] = [
     type: ColumnType.Text,
     filterable: true,
     filterType: FilterTypeEnum.Dropdown,
-    filterData: [
-      { checked: false, label: 'QL', value: 'QL' },
-      { checked: false, label: 'UL', value: 'UL' }
-    ],
+    filterData: [],
     width: '120px'
   },
   {
@@ -163,11 +64,7 @@ export const LeadTrackingTableColumns: TableColumModel[] = [
     type: ColumnType.Text,
     filterable: true,
     filterType: FilterTypeEnum.Dropdown,
-    filterData: [
-      { checked: false, label: 'MKT', value: 'MKT' },
-      { checked: false, label: 'Comp', value: 'Comp' },
-      { checked: false, label: 'Sales', value: 'Sales' }
-    ],
+    filterData: [],
     width: '120px'
   },
   {
@@ -176,11 +73,7 @@ export const LeadTrackingTableColumns: TableColumModel[] = [
     type: ColumnType.Text,
     filterable: true,
     filterType: FilterTypeEnum.Dropdown,
-    filterData: [
-      { checked: false, label: 'New', value: 'New' },
-      { checked: false, label: 'Discussing', value: 'Discussing' },
-      { checked: false, label: 'None', value: 'None' }
-    ],
+    filterData: [],
     width: '120px'
   },
   {
@@ -189,13 +82,7 @@ export const LeadTrackingTableColumns: TableColumModel[] = [
     type: ColumnType.Number,
     filterable: true,
     filterType: FilterTypeEnum.Dropdown,
-    filterData: [
-      { checked: false, label: '1', value: 1 },
-      { checked: false, label: '2', value: 2 },
-      { checked: false, label: '3', value: 3 },
-      { checked: false, label: '4', value: 4 },
-      { checked: false, label: '5', value: 5 }
-    ],
+    filterData: [],
     width: '100px'
   },
   {
@@ -204,6 +91,58 @@ export const LeadTrackingTableColumns: TableColumModel[] = [
     type: ColumnType.Text,
     filterable: true,
     filterType: FilterTypeEnum.Contains,
+    width: '120px'
+  },
+  {
+    field: 'industry',
+    label: 'Industry',
+    type: ColumnType.Text,
+    filterable: true,
+    filterType: FilterTypeEnum.Contains,
+    width: '150px'
+  },
+  {
+    field: 'contactPersons',
+    label: 'Contact Persons',
+    type: ColumnType.Text,
+    filterable: false,
+    width: '180px'
+  },
+  {
+    field: 'emails',
+    label: 'Emails',
+    type: ColumnType.Text,
+    filterable: false,
+    width: '200px'
+  },
+  {
+    field: 'country',
+    label: 'Country',
+    type: ColumnType.Text,
+    filterable: true,
+    filterType: FilterTypeEnum.Contains,
+    width: '120px'
+  },
+  {
+    field: 'createdBy',
+    label: 'Created By',
+    type: ColumnType.Text,
+    filterable: true,
+    filterType: FilterTypeEnum.Contains,
+    width: '120px'
+  },
+  {
+    field: 'onboardingDate',
+    label: 'Onboarding Date',
+    type: ColumnType.Text,
+    filterable: false,
+    width: '140px'
+  },
+  {
+    field: 'clientId',
+    label: 'Client ID',
+    type: ColumnType.Text,
+    filterable: false,
     width: '120px'
   },
   {
