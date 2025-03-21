@@ -25,6 +25,7 @@ import { LoadingSpinnerComponent } from './component/loading-spinner/loading-spi
 import { TableComponent } from './component/table/table.component';
 import { TagInputComponent } from './component/tag-input/tag-input.component';
 import { AppTemplate } from './directive/app-template';
+import { HasPermissionDirective } from './directive/has-permission';
 import { FormLayoutComponent } from './layout/form-layout/form-layout.component';
 import { HeaderComponent } from './layout/header/header.component';
 import { ProfileComponent } from './layout/header/profile/profile.component';
@@ -42,6 +43,7 @@ const components = [
   FilterDropdownComponent,
   FilterContainsComponent,
   AppTemplate,
+  HasPermissionDirective,
   TagInputComponent
 ];
 

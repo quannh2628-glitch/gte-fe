@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { Router } from '@angular/router';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { OptionModel } from '@model/base/option.model';
 import { HttpService } from '@service/http.service';
@@ -13,7 +14,10 @@ export class AppService {
   currencyList$ = new BehaviorSubject<any>([]);
   currencyList: OptionModel[] = [];
 
-  constructor(private http: HttpService) {
+  constructor(
+    private http: HttpService,
+    private router: Router,
+  ) {
     this.categoryTypeList$.subscribe((res) => {
       this.categoryTypeList = res;
     });
@@ -37,5 +41,13 @@ export class AppService {
         }
       });
     }
+  }
+
+  userProfile() {
+    this.http.get('profile').subscribe((res: ApiResponseModel) => {
+      if (!res.succeeded) {
+        this.router.navigate(['auth/login']);
+      }
+    });
   }
 }

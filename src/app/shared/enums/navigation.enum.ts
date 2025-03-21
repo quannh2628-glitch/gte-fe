@@ -1,4 +1,5 @@
 export enum NavigationRouter {
+  Client = 'client',
   CompanyData = 'company-data',
   Category = 'category',
   Currency = 'currency',
