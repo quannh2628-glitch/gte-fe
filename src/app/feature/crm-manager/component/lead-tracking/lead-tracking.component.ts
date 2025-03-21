@@ -3,6 +3,8 @@ import { LeadTrackingTableColumns } from '../../config/lead-tracking.config';
 import { LeadTrackingService } from '@service/lead-tracking.service';
 import { finalize } from 'rxjs/operators';
 import { TableColumModel } from '@model/base/table-colum.model';
+import { Router } from '@angular/router';
+import { LeadTrackingFilterModel, LeadTrackingRequestModel } from '@model/lead-tracking/lead-tracking-filter.model';
 
 @Component({
   selector: 'app-lead-tracking',
@@ -16,7 +18,16 @@ export class LeadTrackingComponent implements OnInit {
   loading = false;
   searchValue = '';
 
-  constructor(private leadTrackingService: LeadTrackingService) {}
+  pageSize = 10;
+  pageNumber = 1;
+  totalRecords = 0;
+
+  filter: LeadTrackingFilterModel = {};
+
+  constructor(
+    private leadTrackingService: LeadTrackingService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.loadDropdownData();
@@ -50,62 +61,94 @@ export class LeadTrackingComponent implements OnInit {
     }
   }
 
-  onFilter($event: any) {
+  onFilter(event: any) {
+    const filterValue = event.filters;
+    this.filter = {
+      code: filterValue.code?.value || '',
+      companyName: filterValue.companyName?.value || '',
+      handledBy: filterValue.handledBy?.value || [],
+      leadCategories: filterValue.leadCategory?.value || [],
+      companySizes: filterValue.companySize?.value || [],
+      entities: filterValue.entity?.value || [],
+      leadStages: filterValue.leadStage?.value || [],
+      leadScores: filterValue.leadScore?.value || [],
+      leadSourceTypes: filterValue.leadSource?.value || [],
+      industries: filterValue.industry?.value || [],
+      countries: filterValue.country?.value || [],
+      createdBy: filterValue.createdBy?.value || '',
+      contactPerson: filterValue.contactPersons?.value || '',
+      email: filterValue.emails?.value || '',
+      clientId: filterValue.clientId?.value || ''
+    };
+
     this.loadData();
   }
 
   loadData() {
     this.loading = true;
-    this.leadTrackingService.getList({})
+
+    const request: LeadTrackingRequestModel = {
+      pageNumber: this.pageNumber,
+      pageSize: this.pageSize,
+      searchText: this.searchValue,
+      filter: this.filter
+    };
+
+    this.leadTrackingService.getList(request)
       .pipe(finalize(() => this.loading = false))
       .subscribe(response => {
         if (response.succeeded) {
-          this.data = response.data || [];
+          this.data = response.data.items || [];
+          this.totalRecords = response.data.totalItems;
         }
       });
   }
 
+  onPageChange(event: any) {
+    this.pageNumber = event.page + 1;
+    this.pageSize = event.rows;
+    this.loadData();
+  }
+
   onSearch() {
-    if (!this.searchValue.trim()) {
-      this.loadData();
-      return;
-    }
-    this.loading = true;
-    this.leadTrackingService.getList({
-      search: this.searchValue.trim()
-    })
-    .pipe(finalize(() => this.loading = false))
-    .subscribe(response => {
-      if (response.succeeded) {
-        this.data = response.data || [];
-      }
-    });
+    this.pageNumber = 1;
+    this.loadData();
   }
 
   clearSearch() {
     this.searchValue = '';
+    this.pageNumber = 1;
     this.loadData();
   }
 
   onAdd() {
-  }
-
-  onExport() {
+    this.router.navigate(['/crm/lead-tracking/add']);
   }
 
   onEdit() {
-
+    if (this.selectedRow) {
+      this.router.navigate(['/crm/lead-tracking/edit', this.selectedRow.id]);
+    }
   }
 
   onCreateQuote() {
-
+    if (this.selectedRow) {
+      this.router.navigate(['/crm/lead-tracking/quote', this.selectedRow.id]);
+    }
   }
 
   onCreateTestProject() {
-
+    if (this.selectedRow) {
+      this.router.navigate(['/crm/lead-tracking/test-project', this.selectedRow.id]);
+    }
   }
 
   onCreateClient() {
+    if (this.selectedRow) {
+      this.router.navigate(['/crm/lead-tracking/create-client', this.selectedRow.id]);
+    }
+  }
 
+  onExport() {
   }
 }
