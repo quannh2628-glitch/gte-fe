@@ -1,0 +1,183 @@
+<app-form-layout [visible]="visible" pageTitle="ADD A NEW LEAD" (visibleChange)="visibleChange.emit($event)" (close)="onCancel()" (save)="onSubmit()" layoutWidth="1200px">
+    <ng-template appTemplate="content">
+        <div class="form" [formGroup]="form">
+            <!-- Lead General Info -->
+            <div class="section mb-4">
+                <h5 class="text-base font-medium mb-4 text-gray-700">Lead General Info</h5>
+                <div class="grid">
+                    <!-- Row 1 -->
+                    <div class="col-3 field">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Lead ID</label>
+                        <input pInputText class="w-full border-gray-300" [readonly]="true" />
+                    </div>
+                    <div class="col-3 field">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Created By</label>
+                        <input pInputText class="w-full border-gray-300" [value]="'Tony Pham'" [readonly]="true" />
+                    </div>
+                    <div class="col-3 field">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Created Date</label>
+                        <input pInputText class="w-full border-gray-300" [value]="currentDate" [readonly]="true" />
+                    </div>
+                    <div class="col-3 field">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Short Name</label>
+                        <input pInputText class="w-full border-gray-300" formControlName="shortName" />
+                    </div>
+
+                    <!-- Row 2 -->
+                    <div class="col-6 field">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Lead Name <span class="text-red-500">*</span></label>
+                        <input pInputText class="w-full border-gray-300" formControlName="companyName" />
+                    </div>
+                    <div class="col-3 field">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Lead Category <span class="text-red-500">*</span></label>
+                        <p-dropdown [options]="dropdownData.leadCategories" formControlName="leadCategory" optionLabel="text" optionValue="value" placeholder="QL - Qualified Lead" styleClass="w-full border-gray-300" [style]="{'width': '100%'}" appendTo="body"></p-dropdown>
+                    </div>
+                    <div class="col-3 field">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Lead OB Date <span class="text-red-500">*</span></label>
+                        <p-calendar formControlName="onboardingDate" [showIcon]="true" dateFormat="dd/mm/yy" styleClass="w-full border-gray-300" [style]="{'width': '100%'}"></p-calendar>
+                    </div>
+
+                    <!-- Row 3 -->
+                    <div class="col-3 field">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Handled By <span class="text-red-500">*</span></label>
+                        <p-dropdown [options]="dropdownData.handlers" formControlName="handledById" optionLabel="text" optionValue="value" placeholder="Select PIC" styleClass="w-full border-gray-300" [style]="{'width': '100%'}" appendTo="body"></p-dropdown>
+                    </div>
+                    <div class="col-3 field">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Lead Country <span class="text-red-500">*</span></label>
+                        <p-dropdown [options]="dropdownData.countries" formControlName="country" optionLabel="text" optionValue="value" placeholder="Select Country" styleClass="w-full border-gray-300" [style]="{'width': '100%'}" appendTo="body"></p-dropdown>
+                    </div>
+                    <div class="col-6 field">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">State/City</label>
+                        <input pInputText class="w-full border-gray-300" formControlName="city" />
+                    </div>
+
+                    <!-- Row 4 -->
+                    <div class="col-6 field">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Website <span class="text-red-500">*</span></label>
+                        <input pInputText class="w-full border-gray-300" formControlName="website" />
+                    </div>
+                    <div class="col-6 field">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email Domain <span class="text-red-500">*</span></label>
+                        <input pInputText class="w-full border-gray-300" formControlName="emailDomain" placeholder="domain1.com, domain2.com..." />
+                    </div>
+
+                    <!-- Row 5 -->
+                    <div class="col-3 field">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Industry <span class="text-red-500">*</span></label>
+                        <p-dropdown [options]="dropdownData.industries" formControlName="industryId" optionLabel="text" optionValue="value" placeholder="Select Industry" styleClass="w-full border-gray-300" [style]="{'width': '100%'}" appendTo="body"></p-dropdown>
+                    </div>
+                    <div class="col-3 field">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Company Size <span class="text-red-500">*</span></label>
+                        <p-dropdown [options]="dropdownData.companySizes" formControlName="companySizeId" optionLabel="text" optionValue="value" placeholder="1-10" styleClass="w-full border-gray-300" [style]="{'width': '100%'}" appendTo="body"></p-dropdown>
+                    </div>
+                    <div class="col-3 field">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Entity</label>
+                        <p-dropdown [options]="dropdownData.entities" formControlName="entityId" optionLabel="text" optionValue="value" placeholder="US" styleClass="w-full border-gray-300" [style]="{'width': '100%'}" appendTo="body"></p-dropdown>
+                    </div>
+                    <div class="col-3 field">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Currency</label>
+                        <p-dropdown [options]="dropdownData.currencies" formControlName="currencyId" optionLabel="text" optionValue="value" placeholder="Select Currency" styleClass="w-full border-gray-300" [style]="{'width': '100%'}" appendTo="body"></p-dropdown>
+                    </div>
+
+                    <!-- Row 6 -->
+                    <div class="col-3 field">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Lead Stage</label>
+                        <p-dropdown [options]="dropdownData.leadStages" formControlName="leadStageId" optionLabel="text" optionValue="value" placeholder="New" styleClass="w-full border-gray-300" [style]="{'width': '100%'}" appendTo="body"></p-dropdown>
+                    </div>
+                    <div class="col-3 field">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Lead Score</label>
+                        <p-dropdown [options]="dropdownData.leadScores" formControlName="leadScore" optionLabel="text" optionValue="value" placeholder="None" styleClass="w-full border-gray-300" [style]="{'width': '100%'}" appendTo="body"></p-dropdown>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lead Source -->
+            <div class="section mb-4">
+                <h5 class="text-base font-medium mb-4 text-gray-700">Lead Source</h5>
+                <div class="grid">
+                    <div class="col-12 mb-2">
+                        <div class="flex gap-4 items-center">
+                            <div class="flex items-center">
+                                <p-checkbox formControlName="leadSourceType" [value]="1" inputId="mkt"></p-checkbox>
+                                <label class="ml-2 text-sm font-medium text-gray-700">MKT</label>
+                            </div>
+                            <p-dropdown class="flex-1" [options]="dropdownData.leadSources" formControlName="leadSourceId" optionLabel="text" optionValue="value" placeholder="Select Channel" styleClass="border-gray-300" [style]="{'width': '100%'}" appendTo="body"></p-dropdown>
+                            <input pInputText class="flex-1 border-gray-300" formControlName="leadSourceNote" placeholder="Channel notes..." />
+                        </div>
+                    </div>
+                    <div class="col-12 mb-2">
+                        <div class="flex items-center">
+                            <p-checkbox formControlName="leadSourceType" [value]="2" inputId="sales"></p-checkbox>
+                            <label class="ml-2 text-sm font-medium text-gray-700">Sales</label>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="flex items-center">
+                            <p-checkbox formControlName="leadSourceType" [value]="3" inputId="comp"></p-checkbox>
+                            <label class="ml-2 text-sm font-medium text-gray-700">Comp</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact List -->
+            <div class="section mb-4">
+                <div class="flex justify-between items-center mb-3">
+                    <h5 class="text-base font-medium text-gray-700">Contact List</h5>
+                    <button pButton icon="pi pi-plus" (click)="addContact()" label="Add Contact" class="p-button-sm p-button-outlined"></button>
+                </div>
+                <p-table [value]="contacts" [scrollable]="true" [rows]="10" styleClass="border-gray-300">
+                    <ng-template pTemplate="header">
+                        <tr class="bg-gray-50">
+                            <th class="text-sm font-medium text-gray-700">Name</th>
+                            <th class="text-sm font-medium text-gray-700">Title</th>
+                            <th class="text-sm font-medium text-gray-700">Email</th>
+                            <th class="text-sm font-medium text-gray-700">Phone</th>
+                            <th class="text-sm font-medium text-gray-700">Mailbox Date</th>
+                            <th class="text-sm font-medium text-gray-700">Sync Date</th>
+                            <th class="text-sm font-medium text-gray-700">Actions</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-contact let-i="index">
+                        <tr>
+                            <td><input pInputText class="w-full border-gray-300" [(ngModel)]="contact.name" [ngModelOptions]="{standalone: true}" /></td>
+                            <td><input pInputText class="w-full border-gray-300" [(ngModel)]="contact.title" [ngModelOptions]="{standalone: true}" /></td>
+                            <td><input pInputText class="w-full border-gray-300" [(ngModel)]="contact.email" [ngModelOptions]="{standalone: true}" /></td>
+                            <td><input pInputText class="w-full border-gray-300" [(ngModel)]="contact.phone" [ngModelOptions]="{standalone: true}" /></td>
+                            <td>
+                                <p-calendar [(ngModel)]="contact.mailboxDate" [ngModelOptions]="{standalone: true}" [showIcon]="true" styleClass="w-full border-gray-300" [style]="{'width': '100%'}" dateFormat="dd/mm/yy"></p-calendar>
+                            </td>
+                            <td>
+                                <p-calendar [(ngModel)]="contact.syncDate" [ngModelOptions]="{standalone: true}" [showIcon]="true" styleClass="w-full border-gray-300" [style]="{'width': '100%'}" dateFormat="dd/mm/yy"></p-calendar>
+                            </td>
+                            <td>
+                                <button pButton icon="pi pi-trash" class="p-button-danger p-button-sm p-button-outlined" (click)="removeContact(i)"></button>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <tr>
+                            <td colspan="7" class="text-center py-4 text-gray-500">No contacts found</td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+
+            <!-- Notes -->
+            <div class="section mb-4">
+                <h5 class="text-base font-medium mb-4 text-gray-700">Notes</h5>
+                <textarea pInputTextarea class="w-full border-gray-300" rows="3" formControlName="note" placeholder="Notes..."></textarea>
+            </div>
+
+            <!-- Lead Proof -->
+            <div class="section mb-4">
+                <div class="flex justify-between items-center mb-3">
+                    <h5 class="text-base font-medium text-gray-700">Lead Proof</h5>
+                    <p-fileUpload mode="basic" chooseLabel="Upload" [maxFileSize]="1000000" accept="image/*,application/pdf" (onSelect)="onProofSelect($event)" styleClass="p-button-sm p-button-outlined"></p-fileUpload>
+                </div>
+            </div>
+        </div>
+    </ng-template>
+</app-form-layout>
+
+<p-toast></p-toast>

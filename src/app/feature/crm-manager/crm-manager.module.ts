@@ -4,6 +4,7 @@ import { SharedModule } from '../../shared/shared.module';
 import { CrmManagerComponent } from './component/crm-manager/crm-manager.component';
 import { LeadTrackingComponent } from './component/lead-tracking/lead-tracking.component';
 import { Menu } from 'primeng/menu';
+import { LeadTrackingFormComponent } from './component/lead-tracking-form/lead-tracking-form.component';
 
 @NgModule({
   declarations: [
@@ -18,7 +19,8 @@ import { Menu } from 'primeng/menu';
         component: CrmManagerComponent
       }
     ]),
-    Menu
+    Menu,
+    LeadTrackingFormComponent
   ]
 })
 export class CrmManagerModule { }

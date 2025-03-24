@@ -17,7 +17,7 @@ export class LeadTrackingComponent implements OnInit {
   selectedRow?: any;
   loading = false;
   searchValue = '';
-
+  showForm = false;
   pageSize = 10;
   pageNumber = 1;
   totalRecords = 0;
@@ -122,30 +122,28 @@ export class LeadTrackingComponent implements OnInit {
   }
 
   onAdd() {
-    this.router.navigate(['/crm/lead-tracking/add']);
+    this.selectedRow = undefined;
+    this.showForm = true;
   }
 
   onEdit() {
     if (this.selectedRow) {
-      this.router.navigate(['/crm/lead-tracking/edit', this.selectedRow.id]);
+      this.showForm = true;
     }
   }
 
   onCreateQuote() {
     if (this.selectedRow) {
-      this.router.navigate(['/crm/lead-tracking/quote', this.selectedRow.id]);
     }
   }
 
   onCreateTestProject() {
     if (this.selectedRow) {
-      this.router.navigate(['/crm/lead-tracking/test-project', this.selectedRow.id]);
     }
   }
 
   onCreateClient() {
     if (this.selectedRow) {
-      this.router.navigate(['/crm/lead-tracking/create-client', this.selectedRow.id]);
     }
   }
 
