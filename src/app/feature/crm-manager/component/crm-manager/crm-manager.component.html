@@ -7,20 +7,12 @@
         <p-tab [value]="4">Pipeline</p-tab>
     </p-tablist>
     <p-tabpanels>
-        <p-tabpanel [value]="0" *ngIf="selectedTab === 0">
-            <!-- Performance content -->
-        </p-tabpanel>
-        <p-tabpanel [value]="1" *ngIf="selectedTab === 1">
-            <!-- Clients content -->
-        </p-tabpanel>
+        <p-tabpanel [value]="0" *ngIf="selectedTab === 0"></p-tabpanel>
+        <p-tabpanel [value]="1" *ngIf="selectedTab === 1"></p-tabpanel>
         <p-tabpanel [value]="2" *ngIf="selectedTab === 2">
             <app-lead-tracking></app-lead-tracking>
         </p-tabpanel>
-        <p-tabpanel [value]="3" *ngIf="selectedTab === 3">
-            <!-- Portfolio content -->
-        </p-tabpanel>
-        <p-tabpanel [value]="4" *ngIf="selectedTab === 4">
-            <!-- Pipeline content -->
-        </p-tabpanel>
+        <p-tabpanel [value]="3" *ngIf="selectedTab === 3"></p-tabpanel>
+        <p-tabpanel [value]="4" *ngIf="selectedTab === 4"></p-tabpanel>
     </p-tabpanels>
 </p-tabs>
