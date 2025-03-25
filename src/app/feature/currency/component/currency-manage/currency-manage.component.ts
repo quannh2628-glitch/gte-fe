@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormType } from '@enum/layout.type';
+import { PermissionEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { CurrencyModel } from '@model/currency/currency.model';
 import { CurrencyService } from '@service/currency.service';
@@ -54,5 +55,9 @@ export class CurrencyManageComponent implements OnInit {
 
   onShowLog() {
     this.showLog = true;
+  }
+
+  get permissionEnum() {
+    return PermissionEnum;
   }
 }

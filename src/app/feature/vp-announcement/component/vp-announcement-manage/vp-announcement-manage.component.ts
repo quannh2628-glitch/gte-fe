@@ -46,7 +46,7 @@ export class VpAnnouncementManageComponent implements OnInit {
     this.selectedRow = row;
   }
 
-  get permission() {
+  get permissionEnum() {
      return PermissionEnum;
   }
 }

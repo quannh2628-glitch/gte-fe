@@ -1,0 +1,89 @@
+<app-form-layout
+  [visible]="visible"
+  pageTitle="Product Line & Price"
+  (visibleChange)="visibleChange.emit($event)"
+  (close)="onClose()"
+  (save)="onSave()"
+  layoutWidth="900px"
+>
+  <ng-template appTemplate="content">
+    <div class="form" [formGroup]="mForm">
+      <div class="grid grid-cols-12 gap-4">
+        <div class="col-span-6 grid grid-cols-6">
+          <label class="label col-span-2">Product Line</label>
+          <div class="col-span-4">
+            <input pInputText class="w-full" />
+          </div>
+        </div>
+        <div class="col-span-6 grid grid-cols-6">
+          <label class="label col-span-2">Service type</label>
+          <div class="col-span-4">
+            <p-dropdown pInputText class="w-full"></p-dropdown>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 gap-4 mt-4">
+        <div class="col-span-6 grid grid-cols-6">
+          <label class="label col-span-2">Service</label>
+          <div class="col-span-4">
+            <p-dropdown class="w-full"></p-dropdown>
+          </div>
+        </div>
+        <div class="col-span-6 grid grid-cols-6">
+          <label class="label col-span-2">Expertise</label>
+          <div class="col-span-4">
+            <p-dropdown pInputText class="w-full"></p-dropdown>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 gap-4 mt-4">
+        <div class="col-span-6 grid grid-cols-6">
+          <label class="label require col-span-2">Source Language</label>
+          <div class="col-span-4">
+            <p-dropdown class="w-full"></p-dropdown>
+          </div>
+        </div>
+        <div class="col-span-6 grid grid-cols-6">
+          <label class="label require col-span-2">Target Language</label>
+          <div class="col-span-4">
+            <p-dropdown pInputText class="w-full"></p-dropdown>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 gap-4 mt-4">
+        <div class="col-span-6 grid grid-cols-6">
+          <label class="label require col-span-2">Unit</label>
+          <div class="col-span-4">
+            <p-dropdown class="w-full"></p-dropdown>
+          </div>
+        </div>
+        <div class="col-span-6 grid grid-cols-6">
+          <label class="label require col-span-2">Unit Price</label>
+          <div class="col-span-4">
+            <input pInputText class="w-full" />
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 gap-4 mt-4">
+        <div class="col-span-6 grid grid-cols-6">
+          <label class="label require col-span-2">Price Status</label>
+          <div class="col-span-4">
+            <p-dropdown class="w-full"></p-dropdown>
+          </div>
+        </div>
+        <div class="col-span-6 grid grid-cols-6">
+          <label class="label require col-span-2">Effective date</label>
+          <div class="col-span-4">
+            <p-datepicker styleClass="w-full" showIcon appendTo="body"></p-datepicker>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-12 gap-4 mt-4">
+        <label class="label col-span-2">Note</label>
+        <div class="col-span-10">
+          <textarea pTextarea rows="5" class="w-full"></textarea>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>

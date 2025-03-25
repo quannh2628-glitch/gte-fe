@@ -1,1 +1,168 @@
-<p>client-general-form works!</p>
+<div class="form" [formGroup]="mForm">
+  <div class="field grid grid-cols-12 gap-4">
+    <div class="col-span-6 grid grid-cols-6">
+      <label class="label require col-span-2">Company Name</label>
+      <label class="col-span-4">
+        <input pInputText class="w-full" [formControl]="companyName" />
+      </label>
+    </div>
+    <div class="col-span-6 grid grid-cols-6 gap-4">
+      <div class="col-span-2">
+        <input pInputText class="w-full" [formControl]="shortName" />
+      </div>
+      <div class="col-span-2">
+        <input pInputText class="w-full" [formControl]="id" />
+      </div>
+    </div>
+  </div>
+  <div class="field grid grid-cols-12 gap-4 mt-4">
+    <div class="col-span-6 grid grid-cols-6">
+      <label class="label require col-span-2">Website</label>
+      <label class="col-span-4">
+        <input pInputText class="w-full" [formControl]="website" />
+      </label>
+    </div>
+    <div class="col-span-6 grid grid-cols-6">
+      <label class="label require col-span-2">Currency</label>
+      <label class="col-span-4">
+        <p-dropdown class="w-full" [formControl]="currency" />
+      </label>
+    </div>
+  </div>
+  <div class="field grid grid-cols-12 gap-4 mt-4">
+    <div class="col-span-6 grid grid-cols-6">
+      <label class="label col-span-2">Main Location</label>
+      <label class="col-span-4">
+        <p-dropdown class="w-full" [formControl]="mainLocation" />
+      </label>
+    </div>
+    <div class="col-span-6 grid grid-cols-6">
+      <label class="label col-span-2">Main Timezone</label>
+      <label class="col-span-4">
+        <input pInputText class="w-full" [formControl]="mainTimezone" />
+      </label>
+    </div>
+  </div>
+  <div class="field grid grid-cols-12 gap-4 mt-4">
+    <div class="col-span-6 grid grid-cols-6">
+      <label class="label require col-span-2">Entity</label>
+      <label class="col-span-4">
+        <p-dropdown class="w-full" [formControl]="entity" />
+      </label>
+    </div>
+    <div class="col-span-6 grid grid-cols-6">
+      <label class="label col-span-2">Onboarding Date</label>
+      <label class="col-span-4">
+        <p-calendar appendTo="body" class="w-full" [formControl]="onboardingDate" />
+      </label>
+    </div>
+  </div>
+  <div class="field grid grid-cols-12 gap-4 mt-4">
+    <div class="col-span-6 grid grid-cols-6">
+      <label class="label require col-span-2">Industry</label>
+      <label class="col-span-4">
+        <p-dropdown class="w-full" [formControl]="industry" />
+      </label>
+    </div>
+    <div class="col-span-6 grid grid-cols-6">
+      <label class="label col-span-2">Status</label>
+      <label class="col-span-4">
+        <p-dropdown class="w-full" [formControl]="status" />
+      </label>
+    </div>
+  </div>
+  <div class="field grid grid-cols-12 gap-4 mt-4">
+    <div class="col-span-6 grid grid-cols-6">
+      <label class="label col-span-2">Lead Source</label>
+      <label class="col-span-4">
+        <p-dropdown class="w-full" [formControl]="leadSource" />
+      </label>
+    </div>
+    <div class="col-span-6 grid grid-cols-6">
+      <label class="label col-span-2">Account Stage</label>
+      <label class="col-span-4">
+        <p-dropdown class="w-full" [formControl]="accountStage" />
+      </label>
+    </div>
+  </div>
+  <div class="field grid grid-cols-12 gap-4 mt-4">
+    <div class="col-span-6 grid grid-cols-6"></div>
+    <div class="col-span-6 grid grid-cols-6">
+      <label class="label require col-span-2">Account size</label>
+      <label class="col-span-4">
+        <p-dropdown class="w-full" [formControl]="accountSize" />
+      </label>
+    </div>
+  </div>
+  <div class="grid grid-cols-12 gap-4 mt-8">
+    <div class="col-span-6 font-bold">Client facing staff</div>
+    <div class="col-span-6 font-bold">Account Setup</div>
+  </div>
+  <div class="field grid grid-cols-12 gap-4 mt-4">
+    <div class="col-span-6 grid grid-cols-6">
+      <label class="label require col-span-2">Client Facing 1</label>
+      <label class="col-span-4">
+        <p-dropdown class="w-full" [formControl]="clientFacing1" />
+      </label>
+    </div>
+    <div class="col-span-6 grid grid-cols-6">
+      <label class="label col-span-2">Sales</label>
+      <label class="col-span-4">
+        <input pInputText class="w-full" [formControl]="sales" />
+      </label>
+    </div>
+  </div>
+
+  <div class="field grid grid-cols-12 gap-4 mt-4">
+    <div class="col-span-6 grid grid-cols-6">
+      <label class="label col-span-2">Client Facing 2</label>
+      <label class="col-span-4">
+        <p-dropdown class="w-full" [formControl]="clientFacing2" />
+      </label>
+    </div>
+    <div class="col-span-6 grid grid-cols-6">
+      <label class="label col-span-2">AM</label>
+      <label class="col-span-4">
+        <p-dropdown class="w-full" [formControl]="am" />
+      </label>
+    </div>
+  </div>
+
+  <div class="field grid grid-cols-12 gap-4 mt-4">
+    <div class="col-span-6 grid grid-cols-6">
+      <label class="label col-span-2">Client Facing 3</label>
+      <label class="col-span-4">
+        <p-dropdown class="w-full" [formControl]="clientFacing3" />
+      </label>
+    </div>
+    <div class="col-span-6 grid grid-cols-6">
+      <label class="label col-span-2">PMS</label>
+      <label class="col-span-4">
+        <input pInputText class="w-full" [formControl]="pms" />
+      </label>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-12 gap-4 mt-4">
+    <div class="col-span-6">Our Contract</div>
+    <div class="col-span-6"></div>
+  </div>
+  <div class="field grid grid-cols-12 gap-4 mt-4">
+    <div class="col-span-6 grid grid-cols-6">
+      <label class="label require col-span-2">Email</label>
+      <label class="col-span-4">
+        <input pInputText class="w-full" [formControl]="email" />
+      </label>
+    </div>
+    <div class="col-span-6 grid grid-cols-6"></div>
+  </div>
+  <div class="field grid grid-cols-12 gap-4 mt-4">
+    <div class="col-span-6 grid grid-cols-6">
+      <label class="label col-span-2">CF History</label>
+      <label class="col-span-4">
+        <textarea pTextarea rows="5" class="w-full" [formControl]="cfHistory"></textarea>
+      </label>
+    </div>
+    <div class="col-span-6 grid grid-cols-6"></div>
+  </div>
+</div>

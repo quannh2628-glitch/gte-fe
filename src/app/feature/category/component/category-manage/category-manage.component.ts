@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { PermissionEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { OptionModel } from '@model/base/option.model';
 import { TableColumModel } from '@model/base/table-colum.model';
@@ -74,5 +75,8 @@ export class CategoryManageComponent implements OnInit {
 
   onEdit() {
     this.showForm = true;
+  }
+  get permissionEnum() {
+    return PermissionEnum;
   }
 }

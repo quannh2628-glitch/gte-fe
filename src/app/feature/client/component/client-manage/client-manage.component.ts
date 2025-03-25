@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { PermissionEnum } from '@enum/permission.enum';
 import { ClientModel } from '@model/client/client.model';
+import { ClientTableColumns } from '../../config/client.config';
 
 @Component({
   selector: 'app-client-manage',
@@ -8,7 +9,7 @@ import { ClientModel } from '@model/client/client.model';
   styleUrl: './client-manage.component.scss',
 })
 export class ClientManageComponent {
-  columns: any[] = [];
+  columns: any[] = [...ClientTableColumns];
   data: ClientModel[] = [];
   selectedRow?: ClientModel;
   showClientForm: boolean = false;

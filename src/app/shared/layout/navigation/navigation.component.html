@@ -4,12 +4,10 @@
       <div class="item">
         <div class="flex justify-between items-center py-1 cursor-pointer" (click)="menu.isOpen = !menu.isOpen">
           <div class="flex items-center">
-            <mat-icon>{{ menu.icon }}</mat-icon>
             &nbsp;
             {{ menu.label }}
           </div>
           <ng-container *ngIf="menu.items?.length != 0">
-            <mat-icon [class.rotate]="menu.isOpen">expand_more</mat-icon>
           </ng-container>
         </div>
       </div>

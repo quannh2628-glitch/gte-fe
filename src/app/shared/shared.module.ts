@@ -1,26 +1,28 @@
 import { CommonModule, NgTemplateOutlet } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { MatIcon, MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
-import { BaseComponent } from 'primeng/basecomponent';
-import { ButtonIcon, ButtonModule } from 'primeng/button';
-import { Checkbox, CheckboxModule } from 'primeng/checkbox';
+import { AutoCompleteModule } from 'primeng/autocomplete';
+import { ButtonModule } from 'primeng/button';
+import { CalendarModule } from 'primeng/calendar';
+import { CheckboxModule } from 'primeng/checkbox';
 import { DatePickerModule } from 'primeng/datepicker';
-import { Dialog, DialogModule } from 'primeng/dialog';
+import { DialogModule } from 'primeng/dialog';
 import { DropdownModule } from 'primeng/dropdown';
-import { Editor, EditorModule } from 'primeng/editor';
-import { IconField, IconFieldModule } from 'primeng/iconfield';
+import { EditorModule } from 'primeng/editor';
+import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
 import { InputNumberModule } from 'primeng/inputnumber';
-import { InputText, InputTextModule } from 'primeng/inputtext';
+import { InputTextModule } from 'primeng/inputtext';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
-import { Popover, PopoverModule } from 'primeng/popover';
+import { PopoverModule } from 'primeng/popover';
+import { RatingModule } from 'primeng/rating';
 import { TableModule } from 'primeng/table';
 import { TabsModule } from 'primeng/tabs';
-import { Textarea, TextareaModule } from 'primeng/textarea';
+import { TextareaModule } from 'primeng/textarea';
 import { FilterContainsComponent } from './component/filter-contains/filter-contains.component';
 import { FilterDropdownComponent } from './component/filter-dropdown/filter-dropdown.component';
+import { IconComponent } from './component/icon/icon.component';
 import { LoadingSpinnerComponent } from './component/loading-spinner/loading-spinner.component';
 import { TableComponent } from './component/table/table.component';
 import { TagInputComponent } from './component/tag-input/tag-input.component';
@@ -44,7 +46,8 @@ const components = [
   FilterContainsComponent,
   AppTemplate,
   HasPermissionDirective,
-  TagInputComponent
+  TagInputComponent,
+  IconComponent,
 ];
 
 const primengModules = [
@@ -62,19 +65,14 @@ const primengModules = [
   InputIconModule,
   IconFieldModule,
   TabsModule,
+  CalendarModule,
+  RatingModule,
+  AutoCompleteModule
 ];
+
 @NgModule({
   declarations: [...components],
-  imports: [
-    CommonModule,
-    NgTemplateOutlet,
-    MatIconModule,
-    FormsModule,
-    OverlayPanelModule,
-    RouterLink,
-    ReactiveFormsModule,
-    ...primengModules,
-  ],
+  imports: [CommonModule, NgTemplateOutlet, FormsModule, OverlayPanelModule, RouterLink, ReactiveFormsModule, ...primengModules],
   providers: [],
   bootstrap: [],
   exports: [CommonModule, FormsModule, ReactiveFormsModule, ...components, ...primengModules],

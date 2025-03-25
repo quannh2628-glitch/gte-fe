@@ -1,0 +1,11 @@
+<div>
+  <div>
+    <span class="font-bold">List of End-clients & Price in USD</span>
+    &nbsp;
+    <p-button icon="pi pi-plus" (click)="onAdd()"></p-button>
+  </div>
+  <div class="mt-4">
+    <app-table [columns]="columns" [data]="data"> </app-table>
+  </div>
+</div>
+<app-product-line-price-form *ngIf="showForm" [(visible)]="showForm" [item]="selectedRow"></app-product-line-price-form>

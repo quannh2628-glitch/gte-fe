@@ -1,0 +1,17 @@
+<app-form-layout
+  [visible]="visible"
+  [actionList]="actionList"
+  pageTitle="Business KPI"
+  (visibleChange)="visibleChange.emit($event)"
+  (close)="onClose()"
+  layoutWidth="80%"
+>
+  <ng-template appTemplate="content">
+    <div class="w-full h-full">
+      <div></div>
+      <div>
+        <app-table [columns]="columns" [data]="data"></app-table>
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>

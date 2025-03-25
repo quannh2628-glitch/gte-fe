@@ -14,9 +14,19 @@
   </ng-template>
   <ng-template appTemplate="header_right">
     <div class="flex gap-2">
-      <p-button severity="info" icon="pi pi-plus" label="Add new" styleClass="py-1" (onClick)="onAdd()"></p-button>
-      <p-button severity="info" icon="pi pi-pencil" label="Edit" [disabled]="!selectedRow" (click)="onEdit()"></p-button>
-      <p-button severity="danger" icon="pi pi-trash" label="Delete" [disabled]="!selectedRow" (click)="onDelete()"></p-button>
+      <p-button
+        *hasPermission="permissionEnum.SYS_CTGY_CRE"
+        severity="info"
+        icon="pi pi-plus"
+        label="Add new"
+        styleClass="py-1"
+        (onClick)="onAdd()"></p-button>
+      <p-button
+        *hasPermission="permissionEnum.SYS_CTGY_EDT"
+        severity="info" icon="pi pi-pencil" label="Edit" [disabled]="!selectedRow" (click)="onEdit()"></p-button>
+      <p-button
+        *hasPermission="permissionEnum.SYS_CTGY_DEL"
+        severity="danger" icon="pi pi-trash" label="Delete" [disabled]="!selectedRow" (click)="onDelete()"></p-button>
     </div>
   </ng-template>
   <ng-template appTemplate="content">

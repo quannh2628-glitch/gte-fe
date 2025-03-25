@@ -1,9 +1,9 @@
 <app-table-layout tableName="Vendor Announcement">
   <ng-template appTemplate="header_right">
     <div class="flex gap-2">
-      <p-button *hasPermission="permission.SYS_VPA_CRE" severity="info" icon="pi pi-plus" label="Add new"
+      <p-button *hasPermission="permissionEnum.SYS_VPA_CRE" severity="info" icon="pi pi-plus" label="Add new"
                 (click)="onAddVendorNotify()"></p-button>
-      <p-button *hasPermission="permission.SYS_VPA_EDT" severity="info" icon="pi pi-pencil" label="Edit"
+      <p-button *hasPermission="permissionEnum.SYS_VPA_EDT" severity="info" icon="pi pi-pencil" label="Edit"
                 [disabled]="!selectedRow" (click)=onEdit()></p-button>
     </div>
   </ng-template>

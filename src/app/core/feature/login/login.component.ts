@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { AuthService } from '@service/auth.service';
 import { LocalStorageService } from '@service/local-storage.service';
+import { UserService } from '@service/user.service';
 
 @Component({
   selector: 'app-login',
@@ -25,6 +26,7 @@ export class LoginComponent {
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
+    private userService: UserService,
     private localStorage: LocalStorageService,
     private router: Router,
   ) {
@@ -38,7 +40,9 @@ export class LoginComponent {
     this.authService.login(this.username.value, this.password.value).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
         this.localStorage.setUser(res.data);
-        this.router.navigate(['/category']);
+        this.userService.getProfile().subscribe((res: ApiResponseModel) => {
+          this.router.navigate(['/category']);
+        })
         return;
       }
       this.message = res.message;

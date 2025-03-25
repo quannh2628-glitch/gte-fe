@@ -12,6 +12,8 @@ export class ClientFormComponent {
   @Output() reload = new EventEmitter();
   @Output() visibleChange = new EventEmitter();
 
+  selectedTab = 0;
+
   onClose() {}
 
   onSave() {}

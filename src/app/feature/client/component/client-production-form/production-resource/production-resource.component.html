@@ -1,0 +1,15 @@
+<div>
+  <div>
+    <span class="font-bold require">Resource</span>
+    &nbsp;
+    <p-button icon="pi pi-plus" (click)="onAdd()"></p-button>
+  </div>
+  <div class="mt-4">
+    <app-table [columns]="columns" [data]="data"> </app-table>
+  </div>
+</div>
+<app-production-resource-form
+  *ngIf="showForm"
+  [(visible)]="showForm"
+  [item]="selectedRow"
+></app-production-resource-form>

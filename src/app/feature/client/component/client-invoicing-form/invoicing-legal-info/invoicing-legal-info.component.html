@@ -1,0 +1,14 @@
+<div>
+  <div>
+    <span class="font-bold">Legal Info</span>
+    &nbsp;
+    <p-button icon="pi pi-plus" (click)="onAdd()"></p-button>
+  </div>
+  <div class="mt-4">
+    <app-table [columns]="columns" [data]="data"> </app-table>
+  </div>
+</div>
+<app-legal-info-form
+  *ngIf="showForm"
+  [(visible)]="showForm"
+></app-legal-info-form>

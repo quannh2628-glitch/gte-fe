@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { PermissionEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { StaffModel } from '@model/company-data/staff.model';
 import { RoleService } from '@service/role.service';
@@ -64,5 +65,9 @@ export class StaffManagementComponent implements OnInit {
         }));
       }
     });
+  }
+
+  get permissionEnum() {
+    return PermissionEnum;
   }
 }
