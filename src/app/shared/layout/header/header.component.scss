@@ -1,0 +1,7 @@
+@import 'variables';
+
+.app-header {
+  height: $header-h;
+  background: $gray-light;
+  border: 1px solid $gray;
+}

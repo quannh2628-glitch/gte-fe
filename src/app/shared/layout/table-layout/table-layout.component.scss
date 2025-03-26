@@ -1,18 +1,23 @@
+@import 'variables';
+
 .table-layout {
-  @apply w-full h-full;
-  @apply flex flex-col;
-  .table-name {
-    @apply border-b;
-    @apply p-2;
-    @apply text-lg font-medium;
-  }
+  width: 100%;
+  height: 100%;
+  background: $gray-100;
+  display: flex;
+  flex-direction: column;
+
   .table-header {
-    @apply flex items-center justify-between;
-    @apply p-2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $space-lg;
   }
 
   .table-content {
-    @apply flex-1 px-2;
+    flex: 1;
+    padding-left: $space-lg;
+    padding-right: $space-lg;
     overflow: hidden;
   }
 }

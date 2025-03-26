@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormType } from '@enum/layout.type';
+import { PermissionEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { CurrencyModel } from '@model/currency/currency.model';
 import { VPAnnouncementService } from '@service/vp-announcement.service';
@@ -43,5 +44,9 @@ export class VpAnnouncementManageComponent implements OnInit {
 
   onSelectRow(row: VpAnnouncementModel) {
     this.selectedRow = row;
+  }
+
+  get permissionEnum() {
+     return PermissionEnum;
   }
 }

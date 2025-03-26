@@ -10,6 +10,7 @@ import { AppTemplate } from '../../directive/app-template';
 export class FormLayoutComponent implements OnInit, AfterContentInit {
   @Input() visible = false;
   @Input() pageTitle = '';
+  @Input() full = false;
   @Input() backLabel = 'Cancel';
   @Input() saveLabel = 'Save';
   @Input() layoutWidth = '92%';

@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { PermissionEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { RoleModel } from '@model/company-data/role.model';
 import { RoleService } from '@service/role.service';
@@ -36,4 +37,8 @@ export class RoleComponent implements OnInit {
   }
 
   protected readonly ItemType = PermissionType;
+
+  get permissionEnum() {
+    return PermissionEnum;
+  }
 }

@@ -1,0 +1,14 @@
+<div>
+  <div>
+    <span class="font-bold">Portals & Systems</span>
+    &nbsp;
+    <p-button icon="pi pi-plus" (click)="onAdd()"></p-button>
+  </div>
+  <div class="mt-4">
+    <app-table [columns]="columns" [data]="data"> </app-table>
+  </div>
+</div>
+<app-portal-system-form
+  *ngIf="showForm"
+  [(visible)]="showForm"
+></app-portal-system-form>

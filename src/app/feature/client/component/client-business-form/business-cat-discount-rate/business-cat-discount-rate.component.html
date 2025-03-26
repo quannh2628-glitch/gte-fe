@@ -1,0 +1,11 @@
+<div>
+  <div>
+    <span class="font-bold">CAT Discount Rate</span>
+    &nbsp;
+    <p-button icon="pi pi-plus" (click)="onAdd()"></p-button>
+  </div>
+  <div class="mt-4">
+    <app-table [columns]="columns" [data]="data"> </app-table>
+  </div>
+</div>
+<app-cat-discount-rate *ngIf="showForm" [(visible)]="showForm" [item]="selectedRow"></app-cat-discount-rate>

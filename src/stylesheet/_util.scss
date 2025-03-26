@@ -54,3 +54,10 @@
     }
   }
 }
+
+.require {
+  &::after {
+    content: ' *';
+    color: red;
+  }
+}

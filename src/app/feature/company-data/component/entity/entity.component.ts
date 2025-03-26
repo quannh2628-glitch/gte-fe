@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { PermissionEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { EntityModel } from '@model/company-data/entity.model';
 import { AppService } from '@service/app.service';
@@ -51,5 +52,9 @@ export class EntityComponent implements OnInit {
 
   onShowBankInfo() {
     this.showBankInfoForm = true;
+  }
+
+  get permissionEnum() {
+    return PermissionEnum;
   }
 }

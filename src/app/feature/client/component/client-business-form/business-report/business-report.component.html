@@ -1,0 +1,12 @@
+<app-form-layout
+  [visible]="visible"
+  [actionList]="actionList"
+  pageTitle="Business Report"
+  (visibleChange)="visibleChange.emit($event)"
+  (close)="onClose()"
+  layoutWidth="80%"
+>
+  <ng-template appTemplate="content">
+    <h1>TBD</h1>
+  </ng-template>
+</app-form-layout>

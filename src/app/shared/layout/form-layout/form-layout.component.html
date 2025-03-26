@@ -1,4 +1,11 @@
-<p-dialog [visible]="visible" [modal]="true" [draggable]="false" [style]="getFormStyle" (visibleChange)="visibleChange.emit($event)">
+<p-dialog
+  [visible]="visible"
+  [modal]="true"
+  [draggable]="false"
+  [style]="getFormStyle"
+  [class.full-mode]="full"
+  (visibleChange)="visibleChange.emit($event)"
+>
   <ng-template pTemplate="header">
     <h5>{{ pageTitle }}</h5>
   </ng-template>

@@ -1,65 +1,86 @@
+@import "variables";
+
 :host::ng-deep {
-  .p-datatable-table {
-    .p-datatable-thead {
-      tr {
-        th {
-          .p-datatable-filter {
-            .p-button-icon-only {
-              .p-iconwrapper {
-                svg {
-                  width: 10px;
-                  height: 10px;
+  .p-component {
+    &.p-datatable-scrollable {
+      .p-datatable-table-container {
+        .p-datatable-table {
+          .p-datatable-thead {
+            background: transparent;
+
+            tr {
+              th {
+                background: $gray-100;
+                font-size: $text-md;
+                font-weight: $medium;
+                line-height: $line-height-d-md;
+
+                .p-datatable-filter {
+                  .p-button-icon-only {
+                    padding-left: 0;
+
+                    .p-iconwrapper {
+                      svg {
+                        width: 10px;
+                        height: 10px;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            .frozen-column {
+              position: sticky;
+              z-index: 1;
+
+              &.left {
+                &.last-item {
+                  @apply border-r border-neutral-200;
+                }
+              }
+
+              &.right {
+                &.first-item {
+                  @apply border-l border-neutral-200;
+                }
+              }
+            }
+          }
+
+          .p-datatable-tbody {
+            .frozen-column {
+              position: sticky;
+              z-index: 1;
+              background: white;
+
+              &.left {
+                &.last-item {
+                  @apply border-r border-neutral-200;
+                }
+              }
+
+              &.right {
+                &.first-item {
+                  @apply border-l border-neutral-200;
+                }
+              }
+            }
+
+            &::ng-deep {
+              .p-inputnumber {
+                .p-inputnumber-input {
+                  width: 100%;
                 }
               }
             }
           }
         }
       }
-
-      .frozen-column {
-        position: sticky;
-        z-index: 1;
-
-        &.left {
-          &.last-item {
-            @apply border-r border-neutral-200;
-          }
-        }
-
-        &.right {
-          &.first-item {
-            @apply border-l border-neutral-200;
-          }
-        }
-      }
     }
+  }
 
-    .p-datatable-tbody {
-      .frozen-column {
-        position: sticky;
-        z-index: 1;
-        background: white;
-
-        &.left {
-          &.last-item {
-            @apply border-r border-neutral-200;
-          }
-        }
-
-        &.right {
-          &.first-item {
-            @apply border-l border-neutral-200;
-          }
-        }
-      }
-
-      &::ng-deep {
-        .p-inputnumber {
-          .p-inputnumber-input {
-            width: 100%;
-          }
-        }
-      }
-    }
+  .p-paginator {
+    background: $gray-100;
   }
 }

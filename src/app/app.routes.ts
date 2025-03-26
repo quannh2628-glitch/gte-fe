@@ -32,6 +32,10 @@ export const routes: Routes = [
         path: 'crm-manager',
         loadChildren: () => import('./feature/crm-manager/crm-manager.module').then((m) => m.CrmManagerModule),
       },
+      {
+        path: 'client',
+        loadChildren: () => import('./feature/client/client.module').then((m) => m.ClientModule),
+      },
       { path: '', redirectTo: 'currency', pathMatch: 'full' },
     ],
   },

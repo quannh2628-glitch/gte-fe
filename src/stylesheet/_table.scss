@@ -19,14 +19,14 @@
       .p-datatable-tbody {
         tr {
           &.selected {
-            background: $cl-primary !important;
+            background: $primary !important;
           }
 
           &:hover {
-            background: $cl-primary-light;
+            background: $primary-light;
 
             .frozen-column {
-              background: $cl-primary-light;
+              background: $primary-light;
             }
           }
 

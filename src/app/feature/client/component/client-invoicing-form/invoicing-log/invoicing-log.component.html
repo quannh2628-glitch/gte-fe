@@ -1,0 +1,12 @@
+<app-form-layout
+  [visible]="visible"
+  [actionList]="actionList"
+  pageTitle="Invoicing Log"
+  (visibleChange)="visibleChange.emit($event)"
+  (close)="onClose()"
+  layoutWidth="80%"
+>
+  <ng-template appTemplate="content">
+    <app-table [columns]="columns" [data]="data"></app-table>
+  </ng-template>
+</app-form-layout>

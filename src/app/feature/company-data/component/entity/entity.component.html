@@ -1,8 +1,12 @@
 <app-table-layout tableName="">
   <ng-template appTemplate="header_right">
     <div class="flex justify-end gap-3">
-      <p-button severity="info" icon="pi pi-plus" label="Add new" styleClass="py-1" (onClick)="onAdd()"></p-button>
-      <p-button severity="info" icon="pi pi-pencil" label="Edit" [disabled]="!selectedRow" (click)="onEdit()"></p-button>
+      <p-button
+        *hasPermission="permissionEnum.SYS_ENT_CRE"
+        severity="info" icon="pi pi-plus" label="Add new" styleClass="py-1" (onClick)="onAdd()"></p-button>
+      <p-button
+        *hasPermission="permissionEnum.SYS_ENT_EDT"
+        severity="info" icon="pi pi-pencil" label="Edit" [disabled]="!selectedRow" (click)="onEdit()"></p-button>
       <p-button
         severity="info"
         icon="pi pi-building-columns"

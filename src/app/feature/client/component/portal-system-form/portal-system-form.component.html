@@ -1,0 +1,43 @@
+<app-form-layout
+  [visible]="visible"
+  pageTitle="Add new Portal & System"
+  (visibleChange)="visibleChange.emit($event)"
+  (close)="onClose()"
+  (save)="onSave()"
+  layoutWidth="600px"
+>
+  <ng-template appTemplate="content">
+    <div class="form" [formGroup]="mForm">
+      <div class="grid grid-cols-7">
+        <label class="label require col-span-2">Name</label>
+        <div class="col-span-5">
+          <input pInputText class="w-full" />
+        </div>
+      </div>
+      <div class="grid grid-cols-7 mt-4">
+        <label class="label require col-span-2">URL</label>
+        <div class="col-span-5">
+          <input pInputText class="w-full" />
+        </div>
+      </div>
+      <div class="grid grid-cols-7 mt-4">
+        <label class="label require col-span-2">Username</label>
+        <div class="col-span-5">
+          <input pInputText class="w-full" />
+        </div>
+      </div>
+      <div class="grid grid-cols-7 mt-4">
+        <label class="label require col-span-2">Password</label>
+        <div class="col-span-5">
+          <input pInputText class="w-full" />
+        </div>
+      </div>
+      <div class="grid grid-cols-7 mt-4">
+        <label class="label require col-span-2">Note</label>
+        <div class="col-span-5">
+          <input pInputText class="w-full" />
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>

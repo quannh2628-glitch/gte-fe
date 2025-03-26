@@ -1,8 +1,10 @@
 /** @type {import('tailwindcss').Config} */
+import PrimeUI from 'tailwindcss-primeui';
+
 module.exports = {
   content: [
     './src/**/*.{html,ts}',
-    './node_modules/primeng/**/*.{js,ts,css,scss}', // Hỗ trợ PrimeNG
+    './node_modules/primeng/**/*.{js,ts,css,scss}',
   ],
   theme: {
     extend: {
@@ -16,5 +18,5 @@ module.exports = {
       },
     },
   },
-  plugins: [require('tailwindcss-primeui')],
+  plugins: [PrimeUI],
 };

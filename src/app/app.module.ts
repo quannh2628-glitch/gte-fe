@@ -13,11 +13,12 @@ import { AppComponent } from './app.component';
 import { AppRoutes } from './app.routes';
 import { AuthInterceptor } from './shared/interceptor/auth.interceptor';
 
-export function initializeApp(categoryTypeService: AppService) {
+export function initializeApp(appService: AppService) {
   return (): Promise<any> => {
     return of()
       .toPromise()
       .then((res) => {
+        appService.userProfile();
       });
   };
 }

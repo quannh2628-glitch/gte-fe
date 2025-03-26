@@ -1,0 +1,23 @@
+<app-form-layout
+  [visible]="visible"
+  pageTitle="Credit Rating"
+  (visibleChange)="visibleChange.emit($event)"
+  (close)="onClose()"
+  (save)="onSave()"
+  layoutWidth="600px"
+>
+  <ng-template appTemplate="content">
+    <div class="grid grid-cols-6">
+      <label class="col-span-2 require">Rating</label>
+      <div class="col-span-4">
+        <p-rating></p-rating>
+      </div>
+    </div>
+    <div class="grid grid-cols-6 mt-4">
+      <label class="col-span-2 require">Feedback</label>
+      <div class="col-span-4">
+        <textarea pTextarea rows="5" class="w-full"></textarea>
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>
