@@ -1,16 +1,32 @@
 <app-table-layout>
   <ng-template appTemplate="header_right">
     <div class="flex justify-end gap-3">
-      <p-button
+      <app-button
         *hasPermission="permissionEnum.SYS_STAFF_PERMISSION"
-        severity="info" icon="pi pi-key" label="Permission" [disabled]="!selectedRow"
-                (click)="onShowPermissionInfo()"></p-button>
+        [type]="buttonType.Primary"
+        icon="shield-03"
+        label="Permission"
+        (click)="onShowPermissionInfo()"
+      ></app-button>
     </div>
   </ng-template>
   <ng-template appTemplate="content">
-    <app-table [columns]="columns" [data]="data" [action]="false" [(selectedRow)]="selectedRow"
-               (filter)="onFilter($event)"></app-table>
+    <app-table
+      [columns]="columns"
+      [data]="data"
+      [action]="false"
+      [(selectedRow)]="selectedRow"
+      [first]="first"
+      [pageSize]="pageSize"
+      [totalRecords]="totalRecords"
+      (filter)="onFilter($event)"
+      (onLoad)="this.loadData($event)"
+    ></app-table>
   </ng-template>
 </app-table-layout>
-<app-permission-info-form *ngIf="showPermissionInfo" [(visible)]="showPermissionInfo" [item]="selectedRow"
-  [itemType]="itemType.Staff"></app-permission-info-form>
+<app-permission-info-form
+  *ngIf="showPermissionInfo"
+  [(visible)]="showPermissionInfo"
+  [item]="selectedRow"
+  [itemType]="itemType.Staff"
+></app-permission-info-form>

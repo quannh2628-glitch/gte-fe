@@ -1,13 +1,12 @@
 import { Component, OnInit } from '@angular/core';
+import { ButtonType } from '@enum/button.type';
 import { PermissionEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { StaffModel } from '@model/company-data/staff.model';
 import { RoleService } from '@service/role.service';
 import { StaffService } from '@service/staff.service';
-import { StaffManagementTableColumns } from '../../config/staff-management.config';
 import { PermissionType } from '../../config/enums/model.type';
-import { RoleModel } from '@model/company-data/role.model';
-import { RoleTableColumns } from '../../config/role.config';
+import { StaffManagementTableColumns } from '../../config/staff-management.config';
 
 @Component({
   selector: 'app-staff-management',
@@ -17,10 +16,13 @@ import { RoleTableColumns } from '../../config/role.config';
 export class StaffManagementComponent implements OnInit {
   columns = [...StaffManagementTableColumns];
   data: StaffModel[] = [];
+  first = 0;
+  pageSize = 10;
+  totalRecords = 0;
   selectedRow?: StaffModel;
   itemType = PermissionType;
   showPermissionInfo = false;
-
+  buttonType = ButtonType;
   constructor(
     private staffService: StaffService,
     private roleService: RoleService,
@@ -31,8 +33,16 @@ export class StaffManagementComponent implements OnInit {
     this.getRoleList();
   }
 
-  loadData() {
+  loadData(event?: any) {
+    let pageNumber = 1;
+    if (event) {
+      this.pageSize = event.rows;
+      pageNumber = Math.round(event.first / event.rows + 1);
+    }
+
     const body = {
+      pageNumber,
+      pageSize: this.pageSize,
       filter: {
         code: this.columns[1].filterData,
         engName: this.columns[2].filterData,
@@ -42,12 +52,12 @@ export class StaffManagementComponent implements OnInit {
       },
     };
     this.staffService.getList(body).subscribe((res: ApiResponseModel) => {
-      this.data = res.data;
+      this.data = res.data as StaffModel[];
+      this.totalRecords = res.total!;
     });
   }
 
   onFilter($event: any) {
-    console.log(this.columns);
     this.loadData();
   }
 

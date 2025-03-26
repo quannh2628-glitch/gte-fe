@@ -42,7 +42,7 @@ export class MainLayoutComponent implements OnInit {
               userName: profile.email,
               jwToken: token,
               avatarUrl: profile.avatarUrl,
-              roles: profile.permissions.map((item: PermissionModel) => item.code),
+              permissions: profile.permissions.map((item: PermissionModel) => item.code),
               refreshToken: '',
             });
           }

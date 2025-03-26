@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ApiResponseModel } from '@model/base/api-response.model';
+import { ProfileModel } from '@model/profile.model';
 import { AuthService } from '@service/auth.service';
 import { LocalStorageService } from '@service/local-storage.service';
 import { UserService } from '@service/user.service';
@@ -41,8 +42,12 @@ export class LoginComponent {
       if (res.succeeded) {
         this.localStorage.setUser(res.data);
         this.userService.getProfile().subscribe((res: ApiResponseModel) => {
+          if (res.succeeded) {
+            const userProfile = res.data as ProfileModel;
+            this.localStorage.setPermissions((userProfile.permissions || []).map((item) => item.code));
+          }
           this.router.navigate(['/category']);
-        })
+        });
         return;
       }
       this.message = res.message;
