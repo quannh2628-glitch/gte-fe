@@ -49,7 +49,7 @@ const components = [
   HasPermissionDirective,
   TagInputComponent,
   IconComponent,
-  ButtonComponent
+  ButtonComponent,
 ];
 
 const primengModules = [
@@ -69,7 +69,7 @@ const primengModules = [
   TabsModule,
   CalendarModule,
   RatingModule,
-  AutoCompleteModule
+  AutoCompleteModule,
 ];
 
 @NgModule({

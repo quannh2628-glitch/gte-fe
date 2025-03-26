@@ -7,7 +7,6 @@ import { ApiResponseModel } from '@model/base/api-response.model';
 @Injectable({
   providedIn: 'root',
 })
-
 export class TaskTypeService {
   constructor(private http: HttpService) {}
   priceUnitList$ = new BehaviorSubject<any>([]);
@@ -27,7 +26,7 @@ export class TaskTypeService {
     return this.http.get(`task-type`);
   }
 
-  get(id:string): Observable<any> {
+  get(id: string): Observable<any> {
     return this.http.get(`task-type/${id}`);
   }
 
@@ -39,11 +38,11 @@ export class TaskTypeService {
     return this.http.put(`task-type/${id}`, data);
   }
 
-  delete(id:string) {
+  delete(id: string) {
     return this.http.delete(`task-type/${id}`);
   }
 
-  getPriceUnits(){
+  getPriceUnits() {
     return this.http.get(`task-type/price-unit`);
   }
 

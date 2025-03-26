@@ -1,11 +1,10 @@
 import { Injectable } from '@angular/core';
 import { HttpService } from '@service/http.service';
-import {Observable } from 'rxjs';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
-
 export class VPAnnouncementService {
   constructor(private http: HttpService) {}
 
@@ -13,7 +12,7 @@ export class VPAnnouncementService {
     return this.http.get(`vendor-notify`);
   }
 
-  get(id:string): Observable<any> {
+  get(id: string): Observable<any> {
     return this.http.get(`vendor-notify/${id}`);
   }
 

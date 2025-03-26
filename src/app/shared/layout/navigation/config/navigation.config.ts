@@ -57,7 +57,6 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
       { label: 'Project List', icon: '', link: NavigationRouter.CompanyData, role: [] },
       { label: 'New Project', icon: '', link: NavigationRouter.Category, role: [] },
       { label: 'Job List', icon: '', link: NavigationRouter.Category, role: [] },
-
     ],
   },
   {
@@ -89,7 +88,6 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
       { label: 'Invoice List', icon: '', link: NavigationRouter.CompanyData, role: [] },
       { label: 'Create Invoice', icon: '', link: NavigationRouter.Category, role: [] },
       { label: 'Deposit List', icon: '', link: NavigationRouter.Category, role: [] },
-
     ],
   },
   {
@@ -102,7 +100,6 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
       { label: 'Client', icon: '', link: NavigationRouter.Category, role: [] },
       { label: 'Project', icon: '', link: NavigationRouter.Category, role: [] },
       { label: 'Vendor Management', icon: '', link: NavigationRouter.Category, role: [] },
-
     ],
   },
   {

@@ -5,5 +5,5 @@ export enum NavigationRouter {
   Currency = 'currency',
   Task = 'task',
   VPAnnouncement = 'vp-announcement',
-  CrmManager = 'crm-manager'
+  CrmManager = 'crm-manager',
 }

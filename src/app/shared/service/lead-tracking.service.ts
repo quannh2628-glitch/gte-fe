@@ -27,4 +27,4 @@ export class LeadTrackingService {
   update(id: string, data: any): Observable<any> {
     return this.http.put(`lead-tracking/${id}`, data);
   }
-} 
+}

@@ -9,19 +9,17 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
     {
       provide: NG_VALUE_ACCESSOR,
       useExisting: forwardRef(() => TagInputComponent),
-      multi: true
-    }
-  ]
+      multi: true,
+    },
+  ],
 })
 export class TagInputComponent implements ControlValueAccessor {
   tags: string[] = [];
   newTag = '';
   disabled = false;
 
-  private onChange: (value: string[]) => void = () => {
-  };
-  private onTouched: () => void = () => {
-  };
+  private onChange: (value: string[]) => void = () => {};
+  private onTouched: () => void = () => {};
 
   writeValue(value: string[]): void {
     this.tags = value || [];
