@@ -12,14 +12,22 @@
 
     .navigation {
       width: 250px;
+      transition: 0.3s width ease-in-out;
+      &.short {
+        width: 80px;
+      }
     }
 
     .main {
       width: calc(100vw - 250px);
-      height: calc(100vh - 88px);
+      height: calc(100vh - $header-h);
       position: relative;
       flex: 1;
       background: $gray-light;
+      transition: 0.3s width ease-in-out;
+      &.long {
+        width: calc(100vw - 80px);
+      }
     }
   }
 }

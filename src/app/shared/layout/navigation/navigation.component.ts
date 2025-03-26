@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { MenuItemModel } from '@model/navigation/menu-item.model';
 import { NAVIGATION_MENU } from './config/navigation.config';
@@ -10,7 +10,7 @@ import { NAVIGATION_MENU } from './config/navigation.config';
 })
 export class NavigationComponent implements OnInit {
   navigationList: MenuItemModel[] = [...NAVIGATION_MENU];
-
+  @Output() toggleMenu: EventEmitter<any> = new EventEmitter();
   constructor(private router: Router) {}
 
   ngOnInit(): void {
@@ -29,5 +29,9 @@ export class NavigationComponent implements OnInit {
         subItem.isSelect = `/${subItem.link}` === url;
       });
     });
+  }
+
+  onToggle() {
+    this.toggleMenu.emit();
   }
 }

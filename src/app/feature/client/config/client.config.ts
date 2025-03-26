@@ -4,7 +4,7 @@ import { TableColumModel } from '@model/base/table-colum.model';
 export const ClientTableColumns: TableColumModel[] = [
   { field: 'no', label: 'No', type: ColumnType.Text, frozen: true, frozenAlign: 'left', left: '0' },
   { field: 'id', label: 'ID', type: ColumnType.Text, frozen: true, frozenAlign: 'left', left: '50px' },
-  { field: 'clientName', label: 'Client Name', type: ColumnType.Text, frozen: true, frozenAlign: 'left', left: '200px' },
+  { field: 'clientName', label: 'Client Name', type: ColumnType.Text, frozen: true, frozenAlign: 'left', left: '100px' },
   { field: 'shortName', label: 'Short name', type: ColumnType.Text },
   { field: 'entity', label: 'Entity', type: ColumnType.Text },
   { field: 'stage', label: 'Stage', type: ColumnType.Text },

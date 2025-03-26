@@ -20,7 +20,7 @@ import { SharedModule } from '../../../shared/shared.module';
 })
 export class MainLayoutComponent implements OnInit {
   loading$: Observable<boolean>;
-
+  toggleMenu = false;
   constructor(
     private userService: UserService,
     private loadingService: LoadingService,
@@ -49,5 +49,9 @@ export class MainLayoutComponent implements OnInit {
         });
       }
     });
+  }
+
+  onToggle() {
+    this.toggleMenu = !this.toggleMenu;
   }
 }
