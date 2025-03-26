@@ -14,6 +14,7 @@
 
   &.md {
     width: 100px;
+    height: 36px;
     gap: 4px;
     padding: 6px 14px;
     font-size: $text-md;
@@ -27,14 +28,40 @@
 
   &.primary {
     background: $primary;
-    color: $black;
+    color: $btn-secondary-fg;
+
+    &::ng-deep {
+      svg {
+        path {
+          stroke: $btn-secondary-fg;
+        }
+      }
+    }
   }
+
   &.secondary {
-    border:1px solid $gray;
-    color: $black;
+    border: 1px solid $gray;
+    color: $btn-secondary-fg;
+
+    &::ng-deep {
+      svg {
+        path {
+          stroke: $btn-secondary-fg;
+        }
+      }
+    }
   }
+
   &.danger {
-    border:1px solid $pink;
-    color: $black;
+    border: 1px solid $pink;
+    color: $btn-secondary-fg;
+
+    &::ng-deep {
+      svg {
+        path {
+          stroke: $btn-secondary-fg;
+        }
+      }
+    }
   }
 }
