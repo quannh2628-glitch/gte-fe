@@ -1,0 +1,40 @@
+@import "variables";
+
+.app-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: $border-md;
+  font-weight: $semibold;
+
+  &.sm {
+
+  }
+
+  &.md {
+    width: 100px;
+    gap: 4px;
+    padding: 6px 14px;
+    font-size: $text-md;
+    line-height: $line-height-md;
+
+  }
+
+  &.lg {
+
+  }
+
+  &.primary {
+    background: $primary;
+    color: $black;
+  }
+  &.secondary {
+    border:1px solid $gray;
+    color: $black;
+  }
+  &.danger {
+    border:1px solid $pink;
+    color: $black;
+  }
+}

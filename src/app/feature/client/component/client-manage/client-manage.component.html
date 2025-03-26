@@ -9,8 +9,9 @@
   </ng-template>
   <ng-template appTemplate="header_right">
     <div class="flex gap-2">
-      <p-button severity="info" label="View" (click)="onViewClient()"></p-button>
-      <p-button severity="info" icon="pi pi-pencil" label="Edit" [disabled]="!selectedRow" (click)="onDeleteClient()"></p-button>
+      <app-button label="View" icon="eye" (click)="onViewClient()"/>
+      <app-button label="Delete" icon="trash-02" [type]="buttonType.Danger"/>
+      <app-button label="Export" icon="download-01" [type]="buttonType.Secondary"/>
     </div>
   </ng-template>
   <ng-template appTemplate="content">

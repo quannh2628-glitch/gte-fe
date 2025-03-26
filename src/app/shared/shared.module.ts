@@ -20,6 +20,7 @@ import { RatingModule } from 'primeng/rating';
 import { TableModule } from 'primeng/table';
 import { TabsModule } from 'primeng/tabs';
 import { TextareaModule } from 'primeng/textarea';
+import { ButtonComponent } from './component/button/button.component';
 import { FilterContainsComponent } from './component/filter-contains/filter-contains.component';
 import { FilterDropdownComponent } from './component/filter-dropdown/filter-dropdown.component';
 import { IconComponent } from './component/icon/icon.component';
@@ -48,6 +49,7 @@ const components = [
   HasPermissionDirective,
   TagInputComponent,
   IconComponent,
+  ButtonComponent
 ];
 
 const primengModules = [

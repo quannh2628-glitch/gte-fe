@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, Input } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { SizeEnum } from '@enum/size.enum';
 
 @Component({
   selector: 'app-icon',
@@ -9,7 +10,7 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 })
 export class IconComponent {
   @Input() svgIcon: string = '';
-  @Input() size: number = 24;
+  @Input() size: SizeEnum = SizeEnum.MD;
   @Input() className = '';
   svgContent: SafeHtml | null = null;
 
@@ -20,7 +21,7 @@ export class IconComponent {
 
   ngOnInit(): void {
     if (this.svgIcon) {
-      const path = `assets/icons/${this.svgIcon}.svg`;
+      const path = `assets/icon/${this.svgIcon}.svg`;
 
       this.http.get(path, { responseType: 'text' }).subscribe({
         next: (svgText) => {
