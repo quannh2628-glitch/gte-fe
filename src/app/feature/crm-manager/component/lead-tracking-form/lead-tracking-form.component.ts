@@ -1,6 +1,8 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { LeadTrackingService } from '@service/lead-tracking.service';
+import { LocalStorageService } from '@service/local-storage.service';
+import { UserModel } from '@model/base/user.model';
 import { MessageService } from 'primeng/api';
 import { CommonModule } from '@angular/common';
 import { ButtonModule } from 'primeng/button';
@@ -41,6 +43,7 @@ export class LeadTrackingFormComponent implements OnInit {
   loading = false;
   submitted = false;
   currentDate = new Date().toLocaleDateString();
+  currentUser?: UserModel;
   contacts: any[] = [];
   proofFile: File | null = null;
 
@@ -60,6 +63,7 @@ export class LeadTrackingFormComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private leadTrackingService: LeadTrackingService,
+    private localStorageService: LocalStorageService,
     private messageService: MessageService
   ) {
     this.form = this.fb.group({
@@ -88,6 +92,7 @@ export class LeadTrackingFormComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadDropdownData();
+    this.currentUser = this.localStorageService.getUser();
   }
 
   ngOnChanges(): void {
