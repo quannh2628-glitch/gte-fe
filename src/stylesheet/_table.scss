@@ -1,64 +1,11 @@
 .p-datatable {
   .p-datatable-table-container {
     .p-datatable-table {
-      .p-datatable-thead {
-        tr {
-          th {
-          }
-
-          .p-frozen-column {
-            &.last-frozen {
-            }
-
-            &.first-frozen {
-            }
-          }
-        }
-      }
-
-      .p-datatable-tbody {
-        tr {
-          &.selected {
-            background: $primary !important;
-          }
-
-          &:hover {
-            background: $primary-light;
-
-            .frozen-column {
-              background: $primary-light;
-            }
-          }
-
-          .p-frozen-column {
-            &.last-frozen {
-            }
-
-            &.first-frozen {
-            }
-          }
-
-          td {
-            @apply p-2;
-          }
-
-          &:last-of-type {
-            td {
-            }
-          }
-        }
-      }
     }
   }
 
   .p-paginator {
     justify-content: end;
     padding: 16px 8px;
-  }
-}
-
-.p-datatable-filter-rule-list {
-  .p-datatable-filter-rule {
-
   }
 }

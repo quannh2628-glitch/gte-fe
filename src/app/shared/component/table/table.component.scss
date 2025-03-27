@@ -1,4 +1,4 @@
-@import "variables";
+@import 'variables';
 
 :host::ng-deep {
   .p-component {
@@ -14,7 +14,7 @@
                 font-size: $text-md;
                 font-weight: $medium;
                 line-height: $line-height-d-md;
-
+                padding-left: $space-md;
                 .p-datatable-filter {
                   .p-button-icon-only {
                     padding-left: 0;
@@ -49,10 +49,27 @@
           }
 
           .p-datatable-tbody {
+            tr {
+              background: $gray-100;
+              &.selected {
+                background: $gray-200 !important;
+              }
+
+              &:hover {
+                background: white;
+
+                .frozen-column {
+                  background: white;
+                }
+              }
+              td {
+                color: $black;
+              }
+            }
             .frozen-column {
               position: sticky;
               z-index: 1;
-              background: white;
+              background: $gray-100;
 
               &.left {
                 &.last-item {
