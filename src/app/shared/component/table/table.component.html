@@ -148,7 +148,7 @@
         class="action w-[20px]">
         <app-icon [size]="sizeEnum.SM" svgIcon="dots-vertical" (click)="op.toggle($event)"></app-icon>
       </td>
-      <p-popover #op appendTo="body">
+      <p-popover #op appendTo="body" class="table-action-wrapper" styleClass="table-action-wrapper">
         <ng-container *ngIf="actionTemplate">
           <ng-container *ngTemplateOutlet="actionTemplate; context: { $implicit: item }"></ng-container>
         </ng-container>

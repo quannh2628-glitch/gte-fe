@@ -3,3 +3,12 @@
     padding-bottom: 0;
   }
 }
+
+.table-action-wrapper {
+  &.p-popover {
+    background: #58595B;
+    .p-popover-content {
+      padding: $space-md;
+    }
+  }
+}

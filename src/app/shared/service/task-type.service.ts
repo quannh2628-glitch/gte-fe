@@ -22,8 +22,8 @@ export class TaskTypeService {
     }
   }
 
-  list() {
-    return this.http.get(`task-type`);
+  list(pageNumber: number, pageSize: number) {
+    return this.http.get(`task-type?pageNumber=${pageNumber}&pageSize=${pageSize}`);
   }
 
   get(id: string): Observable<any> {

@@ -11,6 +11,7 @@ import { NAVIGATION_MENU } from './config/navigation.config';
 export class NavigationComponent implements OnInit {
   navigationList: MenuItemModel[] = [...NAVIGATION_MENU];
   @Output() toggleMenu: EventEmitter<any> = new EventEmitter();
+  showFull = true;
   constructor(private router: Router) {}
 
   ngOnInit(): void {
@@ -32,6 +33,7 @@ export class NavigationComponent implements OnInit {
   }
 
   onToggle() {
+    this.showFull = !this.showFull;
     this.toggleMenu.emit();
   }
 }

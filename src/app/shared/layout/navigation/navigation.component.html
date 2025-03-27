@@ -1,22 +1,22 @@
 <div class="navigation">
-  <div class="logo-wrapper">
-    <img src="assets/image/logo.svg" alt="logo" class="w-auto" (click)="onToggle()" />
+  <div class="logo-wrapper" [class.full]="showFull">
+    <img *ngIf="showFull" src="assets/image/logo.svg" alt="logo" class="w-auto" (click)="onToggle()" />
+    <img *ngIf="!showFull" src="assets/image/logo-mark.svg" alt="logo" class="w-auto" (click)="onToggle()" />
   </div>
   <ng-container *ngFor="let menu of navigationList">
     <div class="menu">
       <div class="item-list">
         <div class="item" (click)="menu.isOpen = !menu.isOpen">
-          <div class="flex items-center">
+          <div class="flex items-center gap-3">
             <app-icon [svgIcon]="menu.icon"></app-icon>
-            &nbsp;
-            <span class="label">{{ menu.label }}</span>
+            <span *ngIf="showFull" class="label">{{ menu.label }}</span>
           </div>
-          <ng-container *ngIf="menu.items?.length != 0">
+          <ng-container *ngIf="menu.items?.length != 0 && showFull">
             <app-icon class="arrow" [class.rotate]="menu.isOpen" svgIcon="nav-arrow-down"></app-icon>
           </ng-container>
         </div>
       </div>
-      <ng-container *ngIf="menu.items?.length != 0">
+      <ng-container *ngIf="menu.items?.length != 0 && showFull">
         <div class="sub-list" *ngIf="menu.isOpen">
           <ng-container *ngFor="let sub of menu.items">
             <div class="sub-item" [class.highlight]="sub.isSelect" [routerLink]="sub.link">{{ sub.label }}</div>

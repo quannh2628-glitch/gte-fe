@@ -1,11 +1,7 @@
 <app-table-layout>
   <ng-template appTemplate="header_right">
     <div class="flex gap-2">
-      <p-button severity="info" icon="pi pi-plus" label="Add new" styleClass="py-1" (onClick)="onAdd()"></p-button>
-      <p-button severity="info" icon="pi pi-pencil" label="Edit" [disabled]="!selectedRow"
-                (click)="onEdit()"></p-button>
-      <p-button severity="danger" icon="pi pi-trash" label="Delete" [disabled]="!selectedRow"
-                (click)="onDelete()"></p-button>
+      <app-button icon="plus" label="Add new" [type]="buttonType.Primary" (click)="onAdd()" />
     </div>
   </ng-template>
   <ng-template appTemplate="content">
@@ -13,14 +9,28 @@
       [columns]="columns"
       [data]="data"
       [(selectedRow)]="selectedRow"
-      [action]="false"
-    ></app-table>
+      [action]="true"
+      [first]="first"
+      [pageSize]="pageSize"
+      [totalRecords]="totalRecords"
+      (onLoad)="getTaskType($event)"
+    >
+      <ng-template appTemplate="action" let-row>
+        <div class="w-[100px] table-action">
+          <div class="line flex items-center gap-3" (click)="onEdit()">
+            <app-icon svgIcon="edit-03" [size]="sizeEnum.SM" />
+            <span class="label">Edit</span>
+          </div>
+          <div class="line flex items-center gap-3" (click)="onDelete()">
+            <app-icon svgIcon="trash-02" [size]="sizeEnum.SM" />
+            <span class="label">Delete</span>
+          </div>
+        </div>
+      </ng-template>
+    </app-table>
   </ng-template>
 </app-table-layout>
-<app-task-type-form
-  *ngIf="showTaskTypeForm"
-  [(visible)]="showTaskTypeForm"
-  [item]="selectedRow"
-  (onTaskTypeSaved)="getTaskType()">
+<app-task-type-form *ngIf="showTaskTypeForm" [(visible)]="showTaskTypeForm" [item]="selectedRow"
+                    (onTaskTypeSaved)="getTaskType()">
   >
 </app-task-type-form>

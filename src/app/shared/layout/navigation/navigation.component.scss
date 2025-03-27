@@ -10,6 +10,11 @@
 
   .logo-wrapper {
     height: $header-h;
+    margin-left: $space-md;
+
+    &.full {
+      margin-left: unset;
+    }
   }
 
   .menu {
@@ -17,6 +22,8 @@
       .item {
         display: flex;
         justify-content: space-between;
+        align-items: center;
+        gap: $space-sm;
         padding: $space-md $space-md-p;
         font-size: $text-lg;
         font-weight: $medium;
@@ -38,7 +45,7 @@
 
     .sub-list {
       .sub-item {
-        padding-left: 36px;
+        padding-left: 42px;
         font-size: $text-lg;
         font-weight: $medium;
         line-height: $line-height-lg;
@@ -46,6 +53,7 @@
         cursor: pointer;
         padding-top: $space-md;
         padding-bottom: $space-md;
+
         &.highlight {
           background: white;
           color: $brand-500;

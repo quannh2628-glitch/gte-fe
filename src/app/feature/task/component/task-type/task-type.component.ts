@@ -1,4 +1,7 @@
 import { Component } from '@angular/core';
+import { ButtonType } from '@enum/button.type';
+import { SizeEnum } from '@enum/size.enum';
+import { PTableLoadModel } from '@model/base/p-table-load.model';
 import { TaskTypeService } from '@service/task-type.service';
 import { ToastService } from '@service/toast.service';
 import { TaskTypeTableColumns } from '../../config/task-type-table.columns';
@@ -14,9 +17,14 @@ import { ConfirmDialogService } from '@service/confirm-dialog.service';
 export class TaskTypeComponent {
   columns = [...TaskTypeTableColumns];
   data: TaskTypeModel[] = [];
+  first: number = 0;
+  pageSize: number = 10;
+  totalRecords: number = 0;
+
   selectedRow?: TaskTypeModel;
   showTaskTypeForm: boolean = false;
-
+  buttonType = ButtonType;
+  sizeEnum = SizeEnum;
   constructor(
     private taskTypeService: TaskTypeService,
     private confirmService: ConfirmDialogService,
@@ -28,10 +36,16 @@ export class TaskTypeComponent {
     this.getTaskType();
   }
 
-  getTaskType() {
-    this.taskTypeService.list().subscribe((res: ApiResponseModel) => {
+  getTaskType(event?: PTableLoadModel) {
+    let pageNumber = 1;
+    if (event) {
+      this.pageSize = event.rows;
+      pageNumber = Math.round(event.first / event.rows + 1);
+    }
+    this.taskTypeService.list(pageNumber, this.pageSize).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
-        this.data = res.data;
+        this.data = res.data as TaskTypeModel[];
+        this.totalRecords = res.total!;
       }
     });
   }
