@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { ButtonType } from '@enum/button.type';
 import { FormType } from '@enum/layout.type';
 import { PermissionEnum } from '@enum/permission.enum';
+import { SizeEnum } from '@enum/size.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { PTableLoadModel } from '@model/base/p-table-load.model';
 import { CurrencyModel } from '@model/currency/currency.model';
@@ -56,4 +57,6 @@ export class VpAnnouncementManageComponent implements OnInit {
   get permissionEnum() {
     return PermissionEnum;
   }
+
+  protected readonly sizeEnum = SizeEnum;
 }

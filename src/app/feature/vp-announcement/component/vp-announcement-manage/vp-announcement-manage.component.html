@@ -8,14 +8,6 @@
         [type]="buttonType.Primary"
         (click)="onAddVendorNotify()"
       />
-      <app-button
-        *hasPermission="permissionEnum.SYS_VPA_DEL"
-        icon="edit-03"
-        label="Edit"
-        [type]="buttonType.Secondary"
-        [disabled]="!selectedRow"
-        (click)="onEdit()"
-      />
     </div>
   </ng-template>
   <ng-template appTemplate="content">
@@ -29,8 +21,13 @@
       [totalRecords]="totalRecords"
       (onLoad)="getVendorNotifyList($event)"
     >
-      <ng-template appTemplate="action">
-        TEST
+      <ng-template appTemplate="action" let-row>
+        <div class="w-[100px] table-action">
+          <div class="line flex items-center gap-3" (click)="onEdit()">
+            <app-icon svgIcon="edit-03" [size]="sizeEnum.SM" />
+            <span class="label">Edit</span>
+          </div>
+        </div>
       </ng-template>
     </app-table>
   </ng-template>
