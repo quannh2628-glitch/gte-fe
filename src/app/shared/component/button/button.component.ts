@@ -12,4 +12,5 @@ export class ButtonComponent {
   @Input() type: ButtonType = ButtonType.Primary;
   @Input() icon = '';
   @Input() label = '';
+  @Input() disabled = false;
 }

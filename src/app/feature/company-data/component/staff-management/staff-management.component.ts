@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ButtonType } from '@enum/button.type';
 import { PermissionEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
+import { PTableLoadModel } from '@model/base/p-table-load.model';
 import { StaffModel } from '@model/company-data/staff.model';
 import { RoleService } from '@service/role.service';
 import { StaffService } from '@service/staff.service';
@@ -33,7 +34,7 @@ export class StaffManagementComponent implements OnInit {
     this.getRoleList();
   }
 
-  loadData(event?: any) {
+  loadData(event?: PTableLoadModel) {
     let pageNumber = 1;
     if (event) {
       this.pageSize = event.rows;

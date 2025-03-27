@@ -4,8 +4,9 @@
       <app-button
         *hasPermission="permissionEnum.SYS_STAFF_PERMISSION"
         [type]="buttonType.Primary"
-        icon="shield-03"
+        icon="shield-01"
         label="Permission"
+        [disabled]="!selectedRow"
         (click)="onShowPermissionInfo()"
       ></app-button>
     </div>

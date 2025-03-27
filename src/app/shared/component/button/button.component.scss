@@ -6,7 +6,18 @@
   align-items: center;
   border-radius: $border-md;
   font-weight: $semibold;
-
+  &:disabled {
+    border: 1px solid $gray-200 !important;
+    background: $gray-100 !important;
+    color: $gray-400 !important;
+    &::ng-deep {
+      svg {
+        path {
+          stroke: $gray-400 !important;
+        }
+      }
+    }
+  }
   &.sm {
   }
 
