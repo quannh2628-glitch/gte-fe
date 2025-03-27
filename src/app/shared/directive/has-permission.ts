@@ -21,7 +21,6 @@ export class HasPermissionDirective {
 
   appHasPermission() {
     const user = this.localStorageService.getUser() as UserModel;
-    console.log(user);
     if (!user) {
       this.viewContainerRef.clear();
     }

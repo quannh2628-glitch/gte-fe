@@ -91,19 +91,17 @@
             class="frozen-column {{ col.left ? 'left' : 'right' }} {{ col.class }}"
           >
             <ng-container *ngIf="col.type === columDataType.Template">
-              <td class="p-2 {{ col.class }}">
-                <ng-container *ngTemplateOutlet="col.template; context: { $implicit: item }"></ng-container>
-              </td>
+              <ng-container *ngTemplateOutlet="col.template; context: { $implicit: item }"></ng-container>
             </ng-container>
             <ng-container *ngIf="col.type === columDataType.Text">
-              <td class="p-2 {{ col.class }}">
+              <div class="{{ col.class }}">
                 <span>{{ item?.[col.field] }}</span>
-              </td>
+              </div>
             </ng-container>
             <ng-container *ngIf="col.type === columDataType.Number">
-              <td class="p-2 {{ col.class }}">
+              <div class="{{ col.class }}">
                 <span>{{ item[col.field] | number }}</span>
-              </td>
+              </div>
             </ng-container>
           </td>
         </ng-container>
@@ -132,7 +130,7 @@
             <td class="{{ col.class }}" [innerHTML]="item[col.field]" [style.width]="col.width"></td>
           </ng-container>
           <ng-container *ngIf="col.type === columDataType.Template">
-            <td class="{{ col.class }}" [style.width]="col.width">
+            <td class="template {{ col.class }}" [style.width]="col.width">
               <ng-container *ngTemplateOutlet="col.template; context: { $implicit: item }"></ng-container>
             </td>
           </ng-container>

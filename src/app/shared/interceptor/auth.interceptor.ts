@@ -48,7 +48,7 @@ export class AuthInterceptor implements HttpInterceptor {
       finalize(() => {
         this.completeRequests++;
         if (this.completeRequests === this.totalRequests) {
-          setTimeout(() => this.loader.hide(), 2000);
+          setTimeout(() => this.loader.hide(), 1000);
           this.totalRequests = 0;
           this.completeRequests = 0;
         }

@@ -52,7 +52,7 @@
           .p-datatable-tbody {
             tr {
               background: $gray-100;
-
+              transition: unset;
               &.selected {
                 background: $gray-200 !important;
                 .frozen-column {
@@ -119,5 +119,12 @@
 
   .p-paginator {
     background: $gray-100;
+    justify-content: end;
+    padding: 16px 0;
+    .p-paginator-page {
+      &.p-paginator-page-selected {
+        background: $brand-400;
+      }
+    }
   }
 }
