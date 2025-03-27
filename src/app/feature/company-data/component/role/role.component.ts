@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ButtonType } from '@enum/button.type';
 import { PermissionEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { RoleModel } from '@model/company-data/role.model';
@@ -17,7 +18,7 @@ export class RoleComponent implements OnInit {
   selectedRow?: RoleModel;
   itemType = PermissionType;
   showPermissionInfo = false;
-
+  buttonType = ButtonType;
   constructor(private roleService: RoleService) {}
 
   ngOnInit(): void {

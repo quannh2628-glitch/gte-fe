@@ -1,20 +1,25 @@
 <div class="navigation">
-  <h1 (click)="onToggle()">TOGGLE</h1>
+  <div class="logo-wrapper">
+    <img src="assets/image/logo.svg" alt="logo" class="w-auto" (click)="onToggle()" />
+  </div>
   <ng-container *ngFor="let menu of navigationList">
     <div class="menu">
-      <div class="item">
-        <div class="flex justify-between items-center py-1 cursor-pointer" (click)="menu.isOpen = !menu.isOpen">
+      <div class="item-list">
+        <div class="item" (click)="menu.isOpen = !menu.isOpen">
           <div class="flex items-center">
+            <app-icon [svgIcon]="menu.icon"></app-icon>
             &nbsp;
-            {{ menu.label }}
+            <span class="label">{{ menu.label }}</span>
           </div>
-          <ng-container *ngIf="menu.items?.length != 0"> </ng-container>
+          <ng-container *ngIf="menu.items?.length != 0">
+            <app-icon class="arrow" [class.rotate]="menu.isOpen" svgIcon="nav-arrow-down"></app-icon>
+          </ng-container>
         </div>
       </div>
       <ng-container *ngIf="menu.items?.length != 0">
         <div class="sub-list" *ngIf="menu.isOpen">
           <ng-container *ngFor="let sub of menu.items">
-            <div class="sub-item pl-4 py-1 cursor-pointer" [class.highlight]="sub.isSelect" [routerLink]="sub.link">{{ sub.label }}</div>
+            <div class="sub-item" [class.highlight]="sub.isSelect" [routerLink]="sub.link">{{ sub.label }}</div>
           </ng-container>
         </div>
       </ng-container>

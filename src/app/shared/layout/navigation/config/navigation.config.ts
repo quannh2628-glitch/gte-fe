@@ -4,7 +4,7 @@ import { MenuItemModel } from '@model/navigation/menu-item.model';
 export const NAVIGATION_MENU: MenuItemModel[] = [
   {
     label: 'CRM',
-    icon: 'list',
+    icon: 'nav-crm',
     isOpen: false,
     role: [],
     items: [
@@ -17,7 +17,7 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
   },
   {
     label: 'Vendor management',
-    icon: 'list',
+    icon: 'nav-vm',
     isOpen: false,
     role: [],
     items: [
@@ -29,7 +29,7 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
   },
   {
     label: 'Inhouse TMS',
-    icon: 'list',
+    icon: 'nav-ih',
     isOpen: false,
     role: [],
     items: [
@@ -40,7 +40,7 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
   },
   {
     label: 'Internal Tasks',
-    icon: 'list',
+    icon: 'nav-prj',
     isOpen: false,
     role: [],
     items: [
@@ -50,7 +50,7 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
   },
   {
     label: 'Project',
-    icon: 'list',
+    icon: 'nav-prj',
     isOpen: false,
     role: [],
     items: [
@@ -104,7 +104,7 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
   },
   {
     label: 'Accounting',
-    icon: 'list',
+    icon: 'nav-accounting',
     isOpen: false,
     role: [],
     items: [
@@ -126,7 +126,7 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
   },
   {
     label: 'System Data',
-    icon: 'list',
+    icon: 'nav-sys',
     isOpen: true,
     role: [],
     items: [
