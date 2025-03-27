@@ -2,7 +2,9 @@ import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { OptionModel } from '@model/base/option.model';
+import { ProfileModel } from '@model/profile.model';
 import { HttpService } from '@service/http.service';
+import { LocalStorageService } from '@service/local-storage.service';
 import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
@@ -17,6 +19,7 @@ export class AppService {
   constructor(
     private http: HttpService,
     private router: Router,
+    private localstorageService: LocalStorageService,
   ) {
     this.categoryTypeList$.subscribe((res) => {
       this.categoryTypeList = res;
@@ -47,7 +50,10 @@ export class AppService {
     this.http.get('profile').subscribe((res: ApiResponseModel) => {
       if (!res.succeeded) {
         this.router.navigate(['auth/login']);
+        return;
       }
+      const userProfile = res.data as ProfileModel;
+      this.localstorageService.setPermissions((userProfile.permissions || []).map((item) => item.code));
     });
   }
 }

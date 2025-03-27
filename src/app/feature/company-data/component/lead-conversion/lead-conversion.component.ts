@@ -1,4 +1,5 @@
 import { AfterContentInit, ChangeDetectorRef, Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { ButtonType } from '@enum/button.type';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { OptionModel } from '@model/base/option.model';
 import { LeadConversionModel } from '@model/company-data/lead-conversion.model';
@@ -31,7 +32,7 @@ export class LeadConversionComponent implements OnInit, AfterContentInit {
   @ViewChild('oct', { static: true }) octTemplate?: TemplateRef<any>;
   @ViewChild('nov', { static: true }) novTemplate?: TemplateRef<any>;
   @ViewChild('dec', { static: true }) decTemplate?: TemplateRef<any>;
-
+  buttonType = ButtonType;
   constructor(
     private leadConversionService: LeadConversionService,
     private toastService: ToastService,

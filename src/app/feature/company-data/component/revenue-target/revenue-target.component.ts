@@ -1,4 +1,5 @@
 import { AfterContentInit, ChangeDetectorRef, Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { ButtonType } from '@enum/button.type';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { OptionModel } from '@model/base/option.model';
 import { RevenueTargetModel } from '@model/company-data/revenue-target.model';
@@ -33,7 +34,7 @@ export class RevenueTargetComponent implements OnInit, AfterContentInit {
   @ViewChild('oct', { static: true }) octTemplate?: TemplateRef<any>;
   @ViewChild('nov', { static: true }) novTemplate?: TemplateRef<any>;
   @ViewChild('dec', { static: true }) decTemplate?: TemplateRef<any>;
-
+  buttonType = ButtonType;
   constructor(
     private revenueTargetService: RevenueTargetService,
     private toastService: ToastService,

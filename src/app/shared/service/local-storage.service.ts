@@ -11,6 +11,14 @@ export class LocalStorageService {
     localStorage.setItem(USER, JSON.stringify(user));
   }
 
+  setPermissions(permissions: string[]) {
+    const user = this.getUser();
+    if (user) {
+      user.permissions = permissions;
+      this.setUser(user);
+    }
+  }
+
   getUser(): UserModel | undefined {
     const strUser = localStorage.getItem(USER);
     if (!strUser) {
@@ -26,5 +34,10 @@ export class LocalStorageService {
   getJWTToken(): string {
     const user = this.getUser();
     return user ? user.jwToken : '';
+  }
+
+  getPermissions(): string[] {
+    const user = this.getUser();
+    return user ? user.permissions : [];
   }
 }

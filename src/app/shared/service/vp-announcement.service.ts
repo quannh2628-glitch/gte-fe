@@ -8,8 +8,8 @@ import { Observable } from 'rxjs';
 export class VPAnnouncementService {
   constructor(private http: HttpService) {}
 
-  list() {
-    return this.http.get(`vendor-notify`);
+  list(pageNumber: number, pageSize: number): Observable<any> {
+    return this.http.get(`vendor-notify?PageNumber=${pageNumber}&PageSize=${pageSize}`);
   }
 
   get(id: string): Observable<any> {

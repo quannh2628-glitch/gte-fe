@@ -3,7 +3,7 @@
     <p-dropdown [options]="years" [(ngModel)]="selectedYear" optionLabel="label" optionValue="value" />
   </ng-template>
   <ng-template appTemplate="header_right">
-    <p-button icon="pi pi-save" label="Save Target" (onClick)="onSave()"></p-button>
+    <app-button label="Save target" icon="save-01" [type]="buttonType.Primary" (click)="onSave()" />
   </ng-template>
   <ng-template appTemplate="content">
     <app-table [columns]="columns" [data]="data" [selection]="false" [action]="false" [paging]="false"></app-table>

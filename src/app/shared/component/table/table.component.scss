@@ -1,4 +1,4 @@
-@import "variables";
+@import 'variables';
 
 :host::ng-deep {
   .p-component {
@@ -13,7 +13,8 @@
                 background: $gray-100;
                 font-size: $text-md;
                 font-weight: $medium;
-                line-height: $line-height-d-md;
+                line-height: $line-height-md;
+                padding: $space-lg $space-md;
 
                 .p-datatable-filter {
                   .p-button-icon-only {
@@ -21,8 +22,8 @@
 
                     .p-iconwrapper {
                       svg {
-                        width: 10px;
-                        height: 10px;
+                        width: 12px;
+                        height: 12px;
                       }
                     }
                   }
@@ -49,10 +50,46 @@
           }
 
           .p-datatable-tbody {
+            tr {
+              background: $gray-100;
+              transition: unset;
+              &.selected {
+                background: $gray-200 !important;
+                .frozen-column {
+                  background: $gray-200 !important;
+                }
+                .action {
+                  background: $gray-200 !important;
+                }
+              }
+
+              &:hover {
+                background: white;
+                .frozen-column {
+                  background: white;
+                }
+                .action {
+                  background: white;
+                }
+              }
+
+              td {
+                padding: $space-lg $space-md;
+                font-size: $text-md;
+                color: $black;
+                font-weight: $medium;
+                line-height: $line-height-md;
+                &.action {
+                  transition: unset;
+                  background: transparent;
+                }
+              }
+            }
+
             .frozen-column {
               position: sticky;
               z-index: 1;
-              background: white;
+              background: $gray-100;
 
               &.left {
                 &.last-item {
@@ -82,5 +119,12 @@
 
   .p-paginator {
     background: $gray-100;
+    justify-content: end;
+    padding: 16px 0;
+    .p-paginator-page {
+      &.p-paginator-page-selected {
+        background: $brand-400;
+      }
+    }
   }
 }

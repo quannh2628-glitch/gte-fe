@@ -21,11 +21,10 @@ export class HasPermissionDirective {
 
   appHasPermission() {
     const user = this.localStorageService.getUser() as UserModel;
-    console.log(user);
     if (!user) {
       this.viewContainerRef.clear();
     }
-    if (user.roles.some((role) => role === this.permission)) {
+    if (user.permissions.some((permission) => permission === this.permission)) {
       this.viewContainerRef.createEmbeddedView(this.templateRef);
     } else {
       this.viewContainerRef.clear();

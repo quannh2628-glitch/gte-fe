@@ -8,8 +8,8 @@ import { Observable } from 'rxjs';
 export class EntityService {
   constructor(private http: HttpService) {}
 
-  list(): Observable<any> {
-    return this.http.get(`entity`);
+  list(pageNumber: number, pageSize: number): Observable<any> {
+    return this.http.get(`entity?pageNumber=${pageNumber}&pageSize=${pageSize}`);
   }
 
   get(id: string): Observable<any> {

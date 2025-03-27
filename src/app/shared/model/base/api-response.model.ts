@@ -3,4 +3,7 @@ export interface ApiResponseModel {
   message: string;
   errors: string;
   data: any;
+  pageNumber?: number;
+  pageSize?: number;
+  total?: number;
 }

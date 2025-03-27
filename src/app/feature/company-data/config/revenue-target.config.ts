@@ -10,6 +10,7 @@ export const RevenueTargetTableColumns: TableColumModel[] = [
     frozen: true,
     frozenAlign: 'left',
     left: '0px',
+    class: 'p-0',
   },
   {
     field: 'index',
@@ -33,7 +34,7 @@ export const RevenueTargetTableColumns: TableColumModel[] = [
     field: 'role',
     label: 'Role',
     type: ColumnType.Text,
-    width: '150px',
+    width: '200px',
     frozen: true,
     frozenAlign: 'left',
     left: '300px',
