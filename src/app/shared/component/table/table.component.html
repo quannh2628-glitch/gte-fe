@@ -32,7 +32,7 @@
         </th>
         <ng-template #notFrozenHeader>
           <th class="{{ col.class }}">
-            <div>
+            <div [style.width]="col.width">
               <span>
                 {{ col.label }}
               </span>
@@ -74,6 +74,9 @@
           </th>
         </ng-template>
       </ng-template>
+      <th *ngIf="action" class="w-[30px]">
+        <span>&nbsp;</span>
+      </th>
     </tr>
   </ng-template>
   <ng-template pTemplate="body" let-item>
@@ -106,40 +109,52 @@
         </ng-container>
         <ng-template #noFrozenData>
           <ng-container *ngIf="col.type === columDataType.Checkbox">
-            <td class="p-2 {{ col.class }} flex justify-content-center">
+            <td class="{{ col.class }} flex justify-content-center" [style.width]="col.width">
               <p-checkbox [binary]="true" [(ngModel)]="item[col.field]"></p-checkbox>
             </td>
           </ng-container>
           <ng-container *ngIf="col.type === columDataType.Text">
-            <td class="p-2 {{ col.class }}">
+            <td class="{{ col.class }}" [style.width]="col.width">
               <span>{{ item[col.field] }}</span>
             </td>
           </ng-container>
           <ng-container *ngIf="col.type === columDataType.Number">
-            <td class="p-2 {{ col.class }}">
+            <td class="{{ col.class }}" [style.width]="col.width">
               <span>{{ item[col.field] | number }}</span>
             </td>
           </ng-container>
           <ng-container *ngIf="col.type === columDataType.Date">
-            <td class="p-2 {{ col.class }}">
+            <td class="{{ col.class }}" [style.width]="col.width">
               <span>{{ item[col.field] | date: 'dd/MM/yyyy' }}</span>
             </td>
           </ng-container>
           <ng-container *ngIf="col.type === columDataType.Raw">
-            <td class="p-2 {{ col.class }}" [innerHTML]="item[col.field]"></td>
+            <td class="{{ col.class }}" [innerHTML]="item[col.field]" [style.width]="col.width"></td>
           </ng-container>
           <ng-container *ngIf="col.type === columDataType.Template">
-            <td class="p-2 {{ col.class }}">
+            <td class="{{ col.class }}" [style.width]="col.width">
               <ng-container *ngTemplateOutlet="col.template; context: { $implicit: item }"></ng-container>
             </td>
           </ng-container>
-          <ng-container *ngIf="col.type === columDataType.Input">
-            <td class="p-2 {{ col.class }}">
+          <ng-container *ngIf="col.type === columDataType.Input" [style.width]="col.width">
+            <td class="{{ col.class }}">
               <p-inputNumber [(ngModel)]="item[col.field]"></p-inputNumber>
             </td>
           </ng-container>
         </ng-template>
       </ng-template>
+      <td
+        *ngIf="action"
+        alignFrozen="right"
+        pFrozenColumn
+        class="action w-[20px]">
+        <app-icon [size]="sizeEnum.SM" svgIcon="dots-vertical" (click)="op.toggle($event)"></app-icon>
+      </td>
+      <p-popover #op appendTo="body">
+        <ng-container *ngIf="actionTemplate">
+          <ng-container *ngTemplateOutlet="actionTemplate; context: { $implicit: item }"></ng-container>
+        </ng-container>
+      </p-popover>
     </tr>
   </ng-template>
   <ng-template pTemplate="emptymessage">

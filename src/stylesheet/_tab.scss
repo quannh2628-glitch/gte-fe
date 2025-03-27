@@ -1,10 +1,27 @@
+@import "variables";
+
 .p-component {
   &.p-tabs {
     .p-tablist {
-
+      .p-tablist-content {
+        .p-tablist-tab-list {
+          background: $gray-100;
+          border-bottom: 2px solid $gray-200;
+          .p-tab {
+            background: $gray-100;
+            font-weight: $semibold;
+            &.p-tab-active {
+              border-color: $brand-500;
+              color: $brand-500;
+            }
+          }
+        }
+      }
     }
+
     .p-tabpanels {
       background: $gray-100;
+
       .p-tabpanel {
 
       }

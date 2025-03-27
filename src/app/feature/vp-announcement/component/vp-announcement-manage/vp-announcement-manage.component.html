@@ -22,13 +22,17 @@
     <app-table
       [columns]="columns"
       [data]="data"
-      [action]="false"
+      [action]="true"
       [(selectedRow)]="selectedRow"
       [first]="first"
       [pageSize]="pageSize"
       [totalRecords]="totalRecords"
       (onLoad)="getVendorNotifyList($event)"
-    ></app-table>
+    >
+      <ng-template appTemplate="action">
+        TEST
+      </ng-template>
+    </app-table>
   </ng-template>
 </app-table-layout>
 <app-vendor-notify-form

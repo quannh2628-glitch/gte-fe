@@ -1,33 +1,34 @@
 <app-table-layout tableName="">
   <ng-template appTemplate="header_right">
     <div class="flex justify-end gap-3">
-      <p-button
+      <app-button
         *hasPermission="permissionEnum.SYS_ENT_CRE"
-        severity="info" icon="pi pi-plus" label="Add new" styleClass="py-1" (onClick)="onAdd()"></p-button>
-      <p-button
+        icon="plus"
+        label="Add new"
+        [type]="buttonType.Primary"
+        (click)="onAdd()"
+      ></app-button>
+      <app-button
         *hasPermission="permissionEnum.SYS_ENT_EDT"
-        severity="info" icon="pi pi-pencil" label="Edit" [disabled]="!selectedRow" (click)="onEdit()"></p-button>
-      <p-button
-        severity="info"
-        icon="pi pi-building-columns"
+        icon="edit-03"
+        label="Edit"
+        [disabled]="!selectedRow"
+        [type]="buttonType.Secondary"
+        (click)="onEdit()"
+      ></app-button>
+      <app-button
+        icon="bank"
         label="Bank Info"
+        [type]="buttonType.Secondary"
         [disabled]="!selectedRow"
         (click)="onShowBankInfo()"
-      ></p-button>
+      ></app-button>
     </div>
   </ng-template>
   <ng-template appTemplate="content">
-    <app-table [data]="data" [columns]="columns" [action]="false" [(selectedRow)]="selectedRow"></app-table>
+    <app-table [data]="data" [columns]="columns" [action]="false" [(selectedRow)]="selectedRow"
+    [first]="first" [pageSize]="pageSize" [totalRecords]="totalRecords" (onLoad)="loadData($event)"></app-table>
   </ng-template>
 </app-table-layout>
-<app-entity-form
-  *ngIf="showEntityForm"
-  [(visible)]="showEntityForm"
-  [item]="selectedRow"
-  (reload)="loadData()"
-></app-entity-form>
-<app-entity-bank-info-form
-  *ngIf="showBankInfoForm"
-  [(visible)]="showBankInfoForm"
-  [item]="selectedRow"
-></app-entity-bank-info-form>
+<app-entity-form *ngIf="showEntityForm" [(visible)]="showEntityForm" [item]="selectedRow" (reload)="loadData()"></app-entity-form>
+<app-entity-bank-info-form *ngIf="showBankInfoForm" [(visible)]="showBankInfoForm" [item]="selectedRow"></app-entity-bank-info-form>

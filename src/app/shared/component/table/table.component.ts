@@ -1,6 +1,18 @@
-import { AfterContentInit, Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import {
+  AfterContentInit,
+  Component, ContentChildren,
+  EventEmitter,
+  Input,
+  OnChanges,
+  OnInit,
+  Output, QueryList,
+  SimpleChanges,
+  TemplateRef
+} from '@angular/core';
 import { ColumnType, FilterTypeEnum } from '@enum/column.type';
+import { SizeEnum } from '@enum/size.enum';
 import { TableColumModel } from '@model/base/table-colum.model';
+import { AppTemplate } from '../../directive/app-template';
 
 @Component({
   selector: 'app-table',
@@ -10,7 +22,7 @@ import { TableColumModel } from '@model/base/table-colum.model';
 export class TableComponent implements OnChanges, OnInit, AfterContentInit {
   @Input() data: any[] = [];
   @Input() columns: TableColumModel[] = [];
-  @Input() actionClass = 'w--5';
+  @Input() actionClass = '';
   @Input() loading = false;
   @Input() pageSize = 10;
   @Input() first = this.pageSize;
@@ -26,7 +38,12 @@ export class TableComponent implements OnChanges, OnInit, AfterContentInit {
   columDataType = ColumnType;
   frozenColumns: TableColumModel[] = [];
 
-  constructor() {}
+  @ContentChildren(AppTemplate) templates?: QueryList<AppTemplate>;
+  actionTemplate?: TemplateRef<any>;
+
+  sizeEnum = SizeEnum;
+  constructor() {
+  }
 
   ngOnInit(): void {}
 
@@ -34,7 +51,15 @@ export class TableComponent implements OnChanges, OnInit, AfterContentInit {
     this.onLoad.emit(event);
   }
 
-  ngAfterContentInit(): void {}
+  ngAfterContentInit(): void {
+    this.templates?.forEach((item: AppTemplate) => {
+      switch (item.getType()) {
+        case 'action':
+          this.actionTemplate = item.template;
+          break;
+      }
+    });
+  }
 
   onSelectedRow(row: any) {
     if (!this.selection) {
