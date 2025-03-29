@@ -36,6 +36,10 @@ export const routes: Routes = [
         path: 'client',
         loadChildren: () => import('./feature/client/client.module').then((m) => m.ClientModule),
       },
+      {
+        path: 'lead-tracking',
+        loadChildren: () => import('./feature/lead-tracking/lead-tracking.module').then((m) => m.LeadTrackingModule),
+      },
       { path: '', redirectTo: 'currency', pathMatch: 'full' },
     ],
   },

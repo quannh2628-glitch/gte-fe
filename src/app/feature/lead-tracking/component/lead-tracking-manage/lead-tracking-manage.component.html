@@ -1,0 +1,21 @@
+<app-table-layout tableName="Client Management">
+  <ng-template appTemplate="header_left">
+    <div class="flex items-center gap-3">
+      <p-autoComplete styleClass="any-search"></p-autoComplete>
+      <i class="pi pi-search"></i>
+      <i class="pi pi-trash"></i>
+    </div>
+
+  </ng-template>
+  <ng-template appTemplate="header_right">
+    <div class="flex gap-4">
+      <app-button label="View" icon="eye" (click)="onViewClient()"/>
+      <app-button label="Delete" icon="trash-02" [type]="buttonType.Danger"/>
+      <app-button label="Export" icon="download-01" [type]="buttonType.Secondary"/>
+    </div>
+  </ng-template>
+  <ng-template appTemplate="content">
+    <app-table [columns]="columns" [data]="data" [action]="false" [(selectedRow)]="selectedRow"></app-table>
+  </ng-template>
+</app-table-layout>
+<app-client-form *ngIf="showClientForm" [(visible)]="showClientForm" [item]="selectedRow" (reload)="getClientList()"></app-client-form>
