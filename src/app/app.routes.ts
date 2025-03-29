@@ -29,10 +29,6 @@ export const routes: Routes = [
         loadChildren: () => import('./feature/vp-announcement/vp-announcement.module').then((m) => m.VpAnnouncementModule),
       },
       {
-        path: 'crm-manager',
-        loadChildren: () => import('./feature/crm-manager/crm-manager.module').then((m) => m.CrmManagerModule),
-      },
-      {
         path: 'client',
         loadChildren: () => import('./feature/client/client.module').then((m) => m.ClientModule),
       },

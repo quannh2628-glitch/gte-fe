@@ -1,4 +1,4 @@
-<app-table-layout tableName="Client Management">
+<app-table-layout tableName="Lead Tracking Management">
   <ng-template appTemplate="header_left">
     <div class="flex items-center gap-3">
       <p-autoComplete styleClass="any-search"></p-autoComplete>
@@ -9,8 +9,7 @@
   </ng-template>
   <ng-template appTemplate="header_right">
     <div class="flex gap-4">
-      <app-button label="View" icon="eye" (click)="onViewClient()"/>
-      <app-button label="Delete" icon="trash-02" [type]="buttonType.Danger"/>
+      <app-button label="Add new Lead" icon="eye" (click)="onAdd()"/>
       <app-button label="Export" icon="download-01" [type]="buttonType.Secondary"/>
     </div>
   </ng-template>
@@ -18,4 +17,4 @@
     <app-table [columns]="columns" [data]="data" [action]="false" [(selectedRow)]="selectedRow"></app-table>
   </ng-template>
 </app-table-layout>
-<app-client-form *ngIf="showClientForm" [(visible)]="showClientForm" [item]="selectedRow" (reload)="getClientList()"></app-client-form>
+<app-lead-tracking-form *ngIf="showLeadTrackingForm" [(visible)]="showLeadTrackingForm" [item]="selectedRow" (reload)="loadDropdownData()"></app-lead-tracking-form>

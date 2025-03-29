@@ -2,14 +2,14 @@ import { Component } from '@angular/core';
 import { LeadTrackingService } from '@service/lead-tracking.service';
 import { TableColumModel } from '@model/base/table-colum.model';
 import { Router } from '@angular/router';
-import { LeadTrackingTableColumns } from '../config/lead-tracking.config';
 import { LeadTrackingFilterModel, LeadTrackingRequestModel } from '@model/lead-tracking/lead-tracking-filter.model';
 import { ButtonType } from '@enum/button.type';
+import { LeadTrackingTableColumns } from '../../config/lead-tracking.config';
 
 @Component({
   selector: 'app-lead-tracking',
-  templateUrl: './lead-tracking.component.html',
-  styleUrl: './lead-tracking.component.scss'
+  templateUrl: './lead-tracking-manage.component.html',
+  styleUrl: './lead-tracking-manage.component.scss'
 })
 export class LeadTrackingComponent{
   columns: TableColumModel[] = LeadTrackingTableColumns;
@@ -17,11 +17,11 @@ export class LeadTrackingComponent{
   selectedRow?: any;
   loading = false;
   searchValue = '';
-  showForm = false;
+  showLeadTrackingForm = false;
   pageSize = 10;
   pageNumber = 1;
   totalRecords = 0;
-
+  buttonType = ButtonType;
   filter: LeadTrackingFilterModel = {};
 
   constructor(
@@ -122,12 +122,12 @@ export class LeadTrackingComponent{
 
   onAdd() {
     this.selectedRow = undefined;
-    this.showForm = true;
+    this.showLeadTrackingForm = true;
   }
 
   onEdit() {
     if (this.selectedRow) {
-      this.showForm = true;
+      this.showLeadTrackingForm = true;
     }
   }
 
