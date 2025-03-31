@@ -18,6 +18,7 @@ export class LeadTrackingComponent{
   loading = false;
   searchValue = '';
   showLeadTrackingForm = false;
+  showForm = false;
   pageSize = 10;
   pageNumber = 1;
   totalRecords = 0;
@@ -147,5 +148,7 @@ export class LeadTrackingComponent{
   }
 
   onExport() {
+    this.selectedRow = undefined;
+    this.showForm = true;
   }
 }

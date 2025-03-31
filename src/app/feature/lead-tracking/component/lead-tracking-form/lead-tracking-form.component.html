@@ -45,7 +45,7 @@
                 <div class="grid grid-cols-3 gap-4 mb-4">
                     <div class="field flex items-center gap-2">
                         <label class="text-sm text-gray-600 w-24 after:content-['*'] after:text-red-500">Handled By:</label>
-                        <p-dropdown class="flex-1" [options]="dropdownData.handlers" formControlName="handledById" optionLabel="text" optionValue="value" placeholder="Select PIC" styleClass="w-full border border-gray-300 rounded text-sm" appendTo="body"></p-dropdown>
+                        <p-dropdown class="flex-1" [options]="handlers" formControlName="handledById" optionLabel="label" optionValue="value" placeholder="Select PIC" styleClass="w-full border border-gray-300 rounded text-sm" appendTo="body"></p-dropdown>
                     </div>
                     <div class="field flex items-center gap-2">
                         <label class="text-sm text-gray-600 w-28 after:content-['*'] after:text-red-500">Lead Country:</label>

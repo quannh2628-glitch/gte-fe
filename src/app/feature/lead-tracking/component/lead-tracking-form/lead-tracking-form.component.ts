@@ -2,7 +2,9 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { LeadTrackingService } from '@service/lead-tracking.service';
 import { LocalStorageService } from '@service/local-storage.service';
+import { StaffService } from '@service/staff.service';
 import { UserModel } from '@model/base/user.model';
+import { DropdownDataModel } from '../../../../model/lead-tracking/dropdown-data.model';
 import { MessageService } from 'primeng/api';
 import { CommonModule } from '@angular/common';
 import { ButtonModule } from 'primeng/button';
@@ -14,6 +16,7 @@ import { CheckboxModule } from 'primeng/checkbox';
 import { TableModule } from 'primeng/table';
 import { FileUploadModule } from 'primeng/fileupload';
 import { SharedModule } from '../../../../shared/shared.module';
+import { HandlerModel } from '../../model/lead-tracking/handler.model';
 
 @Component({
   selector: 'app-lead-tracking-form',
@@ -46,8 +49,9 @@ export class LeadTrackingFormComponent implements OnInit {
   currentUser?: UserModel;
   contacts: any[] = [];
   proofFile: File | null = null;
+  handlers: HandlerModel[] = [];
 
-  dropdownData: any = {
+  dropdownData: DropdownDataModel = {
     companySizes: [],
     entities: [],
     leadCategories: [],
@@ -56,14 +60,14 @@ export class LeadTrackingFormComponent implements OnInit {
     leadScores: [],
     countries: [],
     industries: [],
-    currencies: [],
-    handlers: []
+    currencies: []
   };
 
   constructor(
     private fb: FormBuilder,
     private leadTrackingService: LeadTrackingService,
     private localStorageService: LocalStorageService,
+    private staffService: StaffService,
     private messageService: MessageService
   ) {
     this.form = this.fb.group({
@@ -91,6 +95,7 @@ export class LeadTrackingFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.loadHandlersData();
     this.loadDropdownData();
     this.currentUser = this.localStorageService.getUser();
   }
@@ -102,6 +107,39 @@ export class LeadTrackingFormComponent implements OnInit {
         this.contacts = JSON.parse(this.item.contacts);
       }
     }
+  }
+
+  loadHandlersData() {
+    this.staffService.getListActiveSalesAm().subscribe({
+      next: (res: any) => {
+        if (res.succeeded) {
+          this.handlers = (res.data || []).map((item: any) => ({
+            label: item.name,
+            value: item.id
+          }));
+          console.log("Dữ liệu handlers từ API:", JSON.stringify(res.data, null, 2));
+          console.log("Handlers sau khi map:", JSON.stringify(this.handlers, null, 2));
+
+          // Nếu đang edit và có handledById, set giá trị cho dropdown
+          if (this.item?.handledById) {
+            const selectedHandler = this.handlers.find((h: HandlerModel) => h.value === this.item.handledById);
+            if (selectedHandler) {
+              this.form.patchValue({
+                handledById: selectedHandler.value
+              });
+            }
+          }
+        }
+      },
+      error: (error) => {
+        console.error("Lỗi khi load handlers:", error);
+        this.messageService.add({
+          severity: 'error',
+          summary: 'Lỗi',
+          detail: 'Không thể tải danh sách handlers'
+        });
+      }
+    });
   }
 
   loadDropdownData() {
