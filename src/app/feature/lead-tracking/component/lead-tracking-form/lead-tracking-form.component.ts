@@ -100,15 +100,6 @@ export class LeadTrackingFormComponent implements OnInit {
     this.currentUser = this.localStorageService.getUser();
   }
 
-  ngOnChanges(): void {
-    if (this.item) {
-      this.form.patchValue(this.item);
-      if (this.item.contacts) {
-        this.contacts = JSON.parse(this.item.contacts);
-      }
-    }
-  }
-
   loadHandlersData() {
     this.staffService.getListActiveSalesAm().subscribe({
       next: (res: any) => {
@@ -117,10 +108,7 @@ export class LeadTrackingFormComponent implements OnInit {
             label: item.name,
             value: item.id
           }));
-          console.log("Dữ liệu handlers từ API:", JSON.stringify(res.data, null, 2));
-          console.log("Handlers sau khi map:", JSON.stringify(this.handlers, null, 2));
 
-          // Nếu đang edit và có handledById, set giá trị cho dropdown
           if (this.item?.handledById) {
             const selectedHandler = this.handlers.find((h: HandlerModel) => h.value === this.item.handledById);
             if (selectedHandler) {
@@ -132,7 +120,6 @@ export class LeadTrackingFormComponent implements OnInit {
         }
       },
       error: (error) => {
-        console.error("Lỗi khi load handlers:", error);
         this.messageService.add({
           severity: 'error',
           summary: 'Lỗi',

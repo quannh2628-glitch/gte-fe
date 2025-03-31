@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpService } from '@service/http.service';
 import { Observable } from 'rxjs';
-import { LeadTrackingRequestModel } from '@model/lead-tracking/lead-tracking-filter.model';
 
 @Injectable({
   providedIn: 'root',
@@ -13,7 +12,7 @@ export class LeadTrackingService {
     return this.http.get('lead-tracking/dropdown-items');
   }
 
-  getList(request: LeadTrackingRequestModel): Observable<any> {
+  getList(request: any): Observable<any> {
     return this.http.post('lead-tracking/get-list', request);
   }
 

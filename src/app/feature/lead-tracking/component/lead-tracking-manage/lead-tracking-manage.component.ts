@@ -2,10 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { LeadTrackingService } from '@service/lead-tracking.service';
 import { TableColumModel } from '@model/base/table-colum.model';
 import { Router } from '@angular/router';
-import { LeadTrackingFilterModel, LeadTrackingRequestModel } from '@model/lead-tracking/lead-tracking-filter.model';
 import { ButtonType } from '@enum/button.type';
 import { LeadTrackingTableColumns } from '../../config/lead-tracking.config';
 import { LeadTrackingItemModel } from '../../model/lead-tracking/lead-tracking-response.model';
+import { PTableLoadModel } from '@model/base/p-table-load.model';
+import { ApiResponseModel } from '@model/base/api-response.model';
+import { StaffService } from '@service/staff.service';
 
 @Component({
   selector: 'app-lead-tracking',
@@ -15,8 +17,8 @@ import { LeadTrackingItemModel } from '../../model/lead-tracking/lead-tracking-r
 export class LeadTrackingComponent implements OnInit {
   columns: TableColumModel[] = LeadTrackingTableColumns;
   data: LeadTrackingItemModel[] = [];
-  selectedRow?: any;
-  loading = false;
+  selectedRow?: LeadTrackingItemModel;
+  first = 0;
   searchValue = '';
   showLeadTrackingForm = false;
   showForm = false;
@@ -24,11 +26,10 @@ export class LeadTrackingComponent implements OnInit {
   pageNumber = 1;
   totalRecords = 0;
   buttonType = ButtonType;
-  filter: LeadTrackingFilterModel = {};
 
   constructor(
     private leadTrackingService: LeadTrackingService,
-    private router: Router
+    private staffService: StaffService,
   ) {}
 
   ngOnInit(): void {
@@ -43,59 +44,97 @@ export class LeadTrackingComponent implements OnInit {
         if (response.succeeded) {
           const dropdownData = response.data;
 
-          this.updateFilterData('companySize', dropdownData.companySizes);
-          this.updateFilterData('entity', dropdownData.entities);
-          this.updateFilterData('leadCategory', dropdownData.leadCategories);
-          this.updateFilterData('leadSource', dropdownData.leadSources);
-          this.updateFilterData('leadStage', dropdownData.leadStages);
-          this.updateFilterData('leadScore', dropdownData.leadScores);
+          this.columns[3].filterData = dropdownData.companySizes.map((item: any) => ({
+            checked: false,
+            label: item.text,
+            value: item.value,
+          }));
+          this.columns[4].filterData = dropdownData.entities.map((item: any) => ({
+            checked: false,
+            label: item.text,
+            value: item.value,
+          }));
+          this.columns[5].filterData = dropdownData.leadCategories.map((item: any) => ({
+            checked: false,
+            label: item.text,
+            value: item.value,
+          }));
+          this.columns[6].filterData = dropdownData.leadSourceTypes.map((item: any) => ({
+            checked: false,
+            label: item.text,
+            value: item.value,
+          }));
+          this.columns[7].filterData = dropdownData.leadStages.map((item: any) => ({
+            checked: false,
+            label: item.text,
+            value: item.value,
+          }));
+          this.columns[8].filterData = dropdownData.leadScores.map((item: any) => ({
+            checked: false,
+            label: item.text,
+            value: item.value,
+          }));
+          this.columns[10].filterData = dropdownData.industries.map((item: any) => ({
+            checked: false,
+            label: item.text,
+            value: item.value,
+          }));
+          this.columns[13].filterData = dropdownData.countries.map((item: any) => ({
+            checked: false,
+            label: item.text,
+            value: item.value,
+          }));
         }
       });
+
+    this.staffService.getListActiveSalesAm().subscribe({
+      next: (res: any) => {
+        if (res.succeeded) {
+          this.columns[9].filterData = (res.data || []).map((item: any) => ({
+            checked: false,
+            label: item.name,
+            value: item.name
+          }));
+        }
+      }
+    });
   }
 
-  updateFilterData(field: string, data: any[]) {
-    const column = this.columns.find(col => col.field === field);
-    if (column) {
-      column.filterData = data.map(item => ({
-        checked: false,
-        label: item.text,
-        value: item.value
-      }));
+  onFilter($event: any) {
+    this.loadData();
+  }
+
+  loadData(event?: PTableLoadModel) {
+    let pageNumber = 1;
+    if (event) {
+      this.pageSize = event.rows;
+      pageNumber = Math.round(event.first / event.rows + 1);
     }
-  }
 
-  onFilter(event: any) {
-    this.loadData();
-  }
-
-  loadData() {
-    this.loading = true;
-
-    const request: LeadTrackingRequestModel = {
-      pageNumber: this.pageNumber,
+    const body = {
+      pageNumber,
       pageSize: this.pageSize,
-      searchText: this.searchValue,
-      filter: this.filter
+      filter: {
+        code: this.columns[1].filterData,
+        companyName: this.columns[2].filterData,
+        companySize: (this.columns[3].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
+        entity: (this.columns[4].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
+        leadCategory: (this.columns[5].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
+        leadSourceTypes: (this.columns[6].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
+        leadStage: (this.columns[7].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
+        leadScore: (this.columns[8].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
+        handledBy: (this.columns[9].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
+        industry: (this.columns[10].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
+        contactPersons: this.columns[11].filterData,
+        emails: this.columns[12].filterData,
+        country: (this.columns[13].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
+        clientId: this.columns[16].filterData,
+      },
     };
-
-    this.leadTrackingService.getList(request)
-      .subscribe(response => {
-        if (response.succeeded) {
-          this.data = response.data || [];
-          this.totalRecords = response.data.totalItems;
-        }
-      });
-  }
-
-  onPageChange(event: any) {
-    this.pageNumber = event.page + 1;
-    this.pageSize = event.rows;
-    this.loadData();
-  }
-
-  onSearch() {
-    this.pageNumber = 1;
-    this.loadData();
+    this.leadTrackingService.getList(body).subscribe((res: ApiResponseModel) => {
+      this.data = res.data as LeadTrackingItemModel[];
+      this.totalRecords = res.total!;
+    });
   }
 
   clearSearch() {
@@ -131,7 +170,5 @@ export class LeadTrackingComponent implements OnInit {
   }
 
   onExport() {
-    this.selectedRow = undefined;
-    this.showForm = true;
   }
 }
