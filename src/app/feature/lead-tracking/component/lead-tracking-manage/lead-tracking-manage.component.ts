@@ -1,19 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { LeadTrackingService } from '@service/lead-tracking.service';
 import { TableColumModel } from '@model/base/table-colum.model';
 import { Router } from '@angular/router';
 import { LeadTrackingFilterModel, LeadTrackingRequestModel } from '@model/lead-tracking/lead-tracking-filter.model';
 import { ButtonType } from '@enum/button.type';
 import { LeadTrackingTableColumns } from '../../config/lead-tracking.config';
+import { LeadTrackingItemModel } from '../../model/lead-tracking/lead-tracking-response.model';
 
 @Component({
   selector: 'app-lead-tracking',
   templateUrl: './lead-tracking-manage.component.html',
   styleUrl: './lead-tracking-manage.component.scss'
 })
-export class LeadTrackingComponent{
+export class LeadTrackingComponent implements OnInit {
   columns: TableColumModel[] = LeadTrackingTableColumns;
-  data: any[] = [];
+  data: LeadTrackingItemModel[] = [];
   selectedRow?: any;
   loading = false;
   searchValue = '';
@@ -33,6 +34,7 @@ export class LeadTrackingComponent{
   ngOnInit(): void {
     this.loadDropdownData();
     this.loadData();
+    console.log("data: " + this.data);
   }
 
   loadDropdownData() {
@@ -63,25 +65,6 @@ export class LeadTrackingComponent{
   }
 
   onFilter(event: any) {
-    const filterValue = event.filters;
-    this.filter = {
-      code: filterValue.code?.value || '',
-      companyName: filterValue.companyName?.value || '',
-      handledBy: filterValue.handledBy?.value || [],
-      leadCategories: filterValue.leadCategory?.value || [],
-      companySizes: filterValue.companySize?.value || [],
-      entities: filterValue.entity?.value || [],
-      leadStages: filterValue.leadStage?.value || [],
-      leadScores: filterValue.leadScore?.value || [],
-      leadSourceTypes: filterValue.leadSource?.value || [],
-      industries: filterValue.industry?.value || [],
-      countries: filterValue.country?.value || [],
-      createdBy: filterValue.createdBy?.value || '',
-      contactPerson: filterValue.contactPersons?.value || '',
-      email: filterValue.emails?.value || '',
-      clientId: filterValue.clientId?.value || ''
-    };
-
     this.loadData();
   }
 
@@ -98,7 +81,7 @@ export class LeadTrackingComponent{
     this.leadTrackingService.getList(request)
       .subscribe(response => {
         if (response.succeeded) {
-          this.data = response.data.items || [];
+          this.data = response.data || [];
           this.totalRecords = response.data.totalItems;
         }
       });

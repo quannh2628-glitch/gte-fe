@@ -14,7 +14,7 @@
     </div>
   </ng-template>
   <ng-template appTemplate="content">
-    <app-table [columns]="columns" [data]="data" [action]="false" [(selectedRow)]="selectedRow"></app-table>
+    <app-table [columns]="columns" [data]="data" (filter)="onFilter($event)" [action]="false" [(selectedRow)]="selectedRow"></app-table>
   </ng-template>
 </app-table-layout>
 <app-lead-tracking-form *ngIf="showLeadTrackingForm" [(visible)]="showLeadTrackingForm" [item]="selectedRow" (reload)="loadDropdownData()"></app-lead-tracking-form>
