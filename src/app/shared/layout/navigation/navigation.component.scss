@@ -30,9 +30,9 @@
         align-items: center;
         gap: $space-sm;
         padding: $space-md $space-md-p;
-        font-size: $text-lg;
+        font-size: $text-md;
         font-weight: $medium;
-        line-height: $line-height-lg;
+        line-height: $line-height-md;
         color: $gray-700;
         cursor: pointer;
       }
@@ -51,9 +51,9 @@
     .sub-list {
       .sub-item {
         padding-left: 42px;
-        font-size: $text-lg;
+        font-size: $text-md;
         font-weight: $medium;
-        line-height: $line-height-lg;
+        line-height: $line-height-md;
         color: $gray-700;
         cursor: pointer;
         padding-top: $space-md;

@@ -1,7 +1,10 @@
 import { Component, OnInit } from '@angular/core';
+import { ButtonType } from '@enum/button.type';
 import { PermissionEnum } from '@enum/permission.enum';
+import { SizeEnum } from '@enum/size.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { OptionModel } from '@model/base/option.model';
+import { PTableLoadModel } from '@model/base/p-table-load.model';
 import { TableColumModel } from '@model/base/table-colum.model';
 import { CategoryModel } from '@model/category/category.model';
 import { AppService } from '@service/app.service';
@@ -20,9 +23,13 @@ export class CategoryManageComponent implements OnInit {
   selectedType?: number;
   data: CategoryModel[] = [];
   columns: TableColumModel[] = [...CategoryTableColumns];
+  first = 0;
+  pageSize = 10;
+  totalRecords = 0;
   selectedRow?: CategoryModel;
   showForm = false;
-
+  buttonType = ButtonType;
+  sizeEnum = SizeEnum;
   constructor(
     private categoryService: CategoryService,
     private categoryTypeService: AppService,
@@ -41,10 +48,16 @@ export class CategoryManageComponent implements OnInit {
     });
   }
 
-  public getCategoryList() {
-    this.categoryService.list(this.selectedType!).subscribe((res) => {
+  public getCategoryList(event?: PTableLoadModel) {
+    let pageNumber = 1;
+    if (event) {
+      this.pageSize = event.rows;
+      pageNumber = Math.round(event.first / event.rows + 1);
+    }
+    this.categoryService.list(this.selectedType!, pageNumber, this.pageSize).subscribe((res) => {
       if (res.succeeded) {
         this.data = res.data;
+        this.totalRecords = res.totalRecords;
         return;
       }
       this.toastService.error(res.message);

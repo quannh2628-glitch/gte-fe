@@ -14,23 +14,32 @@
   </ng-template>
   <ng-template appTemplate="header_right">
     <div class="flex gap-2">
-      <p-button
-        *hasPermission="permissionEnum.SYS_CTGY_CRE"
-        severity="info"
-        icon="pi pi-plus"
-        label="Add new"
-        styleClass="py-1"
-        (onClick)="onAdd()"></p-button>
-      <p-button
-        *hasPermission="permissionEnum.SYS_CTGY_EDT"
-        severity="info" icon="pi pi-pencil" label="Edit" [disabled]="!selectedRow" (click)="onEdit()"></p-button>
-      <p-button
-        *hasPermission="permissionEnum.SYS_CTGY_DEL"
-        severity="danger" icon="pi pi-trash" label="Delete" [disabled]="!selectedRow" (click)="onDelete()"></p-button>
+      <app-button *hasPermission="permissionEnum.SYS_CTGY_CRE" icon="plus" label="Add new" [type]="buttonType.Primary" (click)="onAdd()" />
     </div>
   </ng-template>
   <ng-template appTemplate="content">
-    <app-table [columns]="columns" [data]="data" [(selectedRow)]="selectedRow" [action]="false"></app-table>
+    <app-table
+      [columns]="columns"
+      [data]="data"
+      [(selectedRow)]="selectedRow"
+      [first]="first"
+      [pageSize]="pageSize"
+      [totalRecords]="totalRecords"
+      (onLoad)="getCategoryList($event)"
+    >
+      <ng-template appTemplate="action" let-row>
+        <div class="w-[100px] table-action">
+          <div *hasPermission="permissionEnum.SYS_CTGY_EDT" class="line flex items-center gap-3" (click)="onEdit()">
+            <app-icon svgIcon="edit-03" [size]="sizeEnum.SM" />
+            <span class="label">Edit</span>
+          </div>
+          <div *hasPermission="permissionEnum.SYS_CTGY_DEL" class="line flex items-center gap-3" (click)="onDelete()">
+            <app-icon svgIcon="trash-02" [size]="sizeEnum.SM" />
+            <span class="label">Delete</span>
+          </div>
+        </div>
+      </ng-template>
+    </app-table>
   </ng-template>
 </app-table-layout>
 <app-category-form

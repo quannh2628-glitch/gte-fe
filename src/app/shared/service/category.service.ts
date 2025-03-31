@@ -19,7 +19,7 @@ export class CategoryService {
     return this.http.delete(`category/${id}`);
   }
 
-  list(type: number) {
-    return this.http.get(`category/category-by-type/${type}`);
+  list(type: number, pageNumber: number, pageSize: number) {
+    return this.http.get(`category/category-by-type/${type}?pageNumber=${pageNumber}&pageSize=${pageSize}`);
   }
 }
