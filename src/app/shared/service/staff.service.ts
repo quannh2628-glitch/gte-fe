@@ -27,4 +27,8 @@ export class StaffService {
   getListActivePm(){
     return this.http.get('staff/active-pm');
   }
+
+  getListActiveSales(){
+    return this.http.get('staff/active-sales');
+  }
 }

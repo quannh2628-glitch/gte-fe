@@ -17,6 +17,8 @@ import { TableModule } from 'primeng/table';
 import { FileUploadModule } from 'primeng/fileupload';
 import { SharedModule } from '../../../../shared/shared.module';
 import { HandlerModel, SalesModel } from '../../model/lead-tracking/handler.model';
+import { ToastService } from '@service/toast.service';
+import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 
 @Component({
   selector: 'app-lead-tracking-form',
@@ -76,7 +78,8 @@ export class LeadTrackingFormComponent implements OnInit {
     private leadTrackingService: LeadTrackingService,
     private localStorageService: LocalStorageService,
     private staffService: StaffService,
-    private messageService: MessageService
+    private messageService: MessageService,
+    private toastService: ToastService,
   ) {
     this.form = this.fb.group({
       companyName: ['', Validators.required],
@@ -115,6 +118,7 @@ export class LeadTrackingFormComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadHandlersData();
+    this.loadSalesData();
     this.loadDropdownData();
     this.currentUser = this.localStorageService.getUser();
 
@@ -169,43 +173,33 @@ export class LeadTrackingFormComponent implements OnInit {
               });
             }
           }
+        }else{
+          this.toastService.error(res.message);
         }
-      },
-      error: (error) => {
-        this.messageService.add({
-          severity: 'error',
-          summary: 'Lỗi',
-          detail: 'Không thể tải danh sách handlers'
-        });
       }
     });
   }
 
   loadSalesData() {
-    this.staffService.getListActiveSalesAm().subscribe({
+    this.staffService.getListActiveSales().subscribe({
       next: (res: any) => {
         if (res.succeeded) {
-          this.handlers = (res.data || []).map((item: any) => ({
+          this.sales = (res.data || []).map((item: any) => ({
             label: item.name,
             value: item.id
           }));
 
-          if (this.item?.handledById) {
-            const selectedHandler = this.handlers.find((h: HandlerModel) => h.value === this.item.handledById);
-            if (selectedHandler) {
+          if (this.item?.saleId) {
+            const selectedSale = this.sales.find((h: SalesModel) => h.value === this.item.saleId);
+            if (selectedSale) {
               this.form.patchValue({
-                handledById: selectedHandler.value
+                saleId: selectedSale.value
               });
             }
           }
+        }else{
+          this.toastService.error(res.message);
         }
-      },
-      error: (error) => {
-        this.messageService.add({
-          severity: 'error',
-          summary: 'Lỗi',
-          detail: 'Không thể tải danh sách handlers'
-        });
       }
     });
   }
@@ -217,15 +211,9 @@ export class LeadTrackingFormComponent implements OnInit {
         next: (response) => {
           if (response.succeeded) {
             this.dropdownData = response.data;
+          }else{
+            this.toastService.error(response.message);
           }
-          this.loading = false;
-        },
-        error: (error) => {
-          this.messageService.add({
-            severity: 'error',
-            summary: 'Lỗi',
-            detail: error.message || 'Có lỗi xảy ra khi tải dữ liệu'
-          });
           this.loading = false;
         }
       });
@@ -284,30 +272,17 @@ export class LeadTrackingFormComponent implements OnInit {
       service.subscribe({
         next: (response) => {
           if (response.succeeded) {
-            this.messageService.add({
-              severity: 'success',
-              summary: 'Thành công',
-              detail: this.item ? 'Cập nhật lead thành công' : 'Thêm lead mới thành công'
-            });
+            if (this.item === null) {
+              this.toastService.success('Created successfully');
+            }else{
+              this.toastService.success('Update successfully');
+            }
             this.onCancel();
             this.reload.emit();
+            return;
           } else {
-            this.messageService.add({
-              severity: 'error',
-              summary: 'Lỗi',
-              detail: response.message || 'Có lỗi xảy ra'
-            });
+            this.toastService.error(response.message);
           }
-        },
-        error: (error) => {
-          this.messageService.add({
-            severity: 'error',
-            summary: 'Lỗi',
-            detail: error.message || 'Có lỗi xảy ra'
-          });
-        },
-        complete: () => {
-          this.loading = false;
         }
       });
     }
@@ -320,5 +295,9 @@ export class LeadTrackingFormComponent implements OnInit {
     this.contacts = [];
     this.proofFile = null;
     this.submitted = false;
+  }
+
+  private formatDate(date: any): string {
+    return DatetimeHelper.dateToDateStr(date) || '';
   }
 }
