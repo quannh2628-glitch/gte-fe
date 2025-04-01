@@ -6,10 +6,6 @@ export const LeadTrackingTableColumns: TableColumModel[] = [
     field: 'index',
     label: 'No.',
     type: ColumnType.Number,
-    width: '60px',
-    frozen: true,
-    frozenAlign: 'left',
-    left: '0'
   },
   {
     field: 'code',
@@ -17,9 +13,6 @@ export const LeadTrackingTableColumns: TableColumModel[] = [
     type: ColumnType.Text,
     filterable: true,
     filterType: FilterTypeEnum.Contains,
-    width: '100px',
-    frozenAlign: 'left',
-    left: '60px'
   },
   {
     field: 'companyName',
@@ -27,9 +20,6 @@ export const LeadTrackingTableColumns: TableColumModel[] = [
     type: ColumnType.Text,
     filterable: true,
     filterType: FilterTypeEnum.Contains,
-    width: '180px',
-    frozenAlign: 'left',
-    left: '160px'
   },
   {
     field: 'companySize',
@@ -38,7 +28,6 @@ export const LeadTrackingTableColumns: TableColumModel[] = [
     filterable: true,
     filterType: FilterTypeEnum.Dropdown,
     filterData: [],
-    width: '120px'
   },
   {
     field: 'entity',
@@ -47,7 +36,6 @@ export const LeadTrackingTableColumns: TableColumModel[] = [
     filterable: true,
     filterType: FilterTypeEnum.Dropdown,
     filterData: [],
-    width: '100px'
   },
   {
     field: 'leadCategory',
@@ -56,16 +44,14 @@ export const LeadTrackingTableColumns: TableColumModel[] = [
     filterable: true,
     filterType: FilterTypeEnum.Dropdown,
     filterData: [],
-    width: '120px'
   },
   {
-    field: 'leadSource',
+    field: 'leadSourceTypes',
     label: 'Lead Source',
     type: ColumnType.Text,
     filterable: true,
     filterType: FilterTypeEnum.Dropdown,
     filterData: [],
-    width: '120px'
   },
   {
     field: 'leadStage',
@@ -74,7 +60,6 @@ export const LeadTrackingTableColumns: TableColumModel[] = [
     filterable: true,
     filterType: FilterTypeEnum.Dropdown,
     filterData: [],
-    width: '120px'
   },
   {
     field: 'leadScore',
@@ -83,66 +68,62 @@ export const LeadTrackingTableColumns: TableColumModel[] = [
     filterable: true,
     filterType: FilterTypeEnum.Dropdown,
     filterData: [],
-    width: '100px'
   },
   {
     field: 'handledBy',
     label: 'Handled By',
     type: ColumnType.Text,
     filterable: true,
-    filterType: FilterTypeEnum.Contains,
-    width: '120px'
+    filterType: FilterTypeEnum.Dropdown,
+    filterData: [],
   },
   {
     field: 'industry',
     label: 'Industry',
     type: ColumnType.Text,
     filterable: true,
-    filterType: FilterTypeEnum.Contains,
-    width: '150px'
+    filterType: FilterTypeEnum.Dropdown,
+    filterData: [],
   },
   {
     field: 'contactPersons',
     label: 'Contact Persons',
     type: ColumnType.Text,
-    filterable: false,
-    width: '180px'
+    filterable: true,
+    filterType: FilterTypeEnum.Contains,
   },
   {
     field: 'emails',
     label: 'Emails',
     type: ColumnType.Text,
-    filterable: false,
-    width: '200px'
+    filterable: true,
+    filterType: FilterTypeEnum.Contains,
   },
   {
     field: 'country',
-    label: 'Country',
+    label: 'Branch/Country',
     type: ColumnType.Text,
     filterable: true,
-    filterType: FilterTypeEnum.Contains,
-    width: '120px'
+    filterType: FilterTypeEnum.Dropdown,
+    filterData: [],
   },
   {
     field: 'createdBy',
     label: 'Created By',
     type: ColumnType.Text,
-    filterable: true,
-    filterType: FilterTypeEnum.Contains,
-    width: '120px'
+    filterable: false,
   },
   {
     field: 'onboardingDate',
-    label: 'Onboarding Date',
+    label: 'Lead OB Date',
     type: ColumnType.Text,
     filterable: false,
-    width: '140px'
   },
   {
     field: 'clientId',
     label: 'Client ID',
     type: ColumnType.Text,
-    filterable: false,
-    width: '120px'
+    filterable: true,
+    filterType: FilterTypeEnum.Contains,
   },
 ];

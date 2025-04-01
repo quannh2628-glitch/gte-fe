@@ -29,16 +29,12 @@ export const routes: Routes = [
         loadChildren: () => import('./feature/vp-announcement/vp-announcement.module').then((m) => m.VpAnnouncementModule),
       },
       {
-        path: 'crm-manager',
-        loadChildren: () => import('./feature/crm-manager/crm-manager.module').then((m) => m.CrmManagerModule),
-      },
-      {
-        path: 'client/{clientId}',
-        loadChildren: () => import('./feature/client/client.module').then((m) => m.ClientModule),
-      },
-      {
         path: 'client',
         loadChildren: () => import('./feature/client/client.module').then((m) => m.ClientModule),
+      },
+      {
+        path: 'lead-tracking',
+        loadChildren: () => import('./feature/lead-tracking/lead-tracking.module').then((m) => m.LeadTrackingModule),
       },
       { path: '', redirectTo: 'currency', pathMatch: 'full' },
     ],

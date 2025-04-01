@@ -12,8 +12,8 @@ export class LeadTrackingService {
     return this.http.get('lead-tracking/dropdown-items');
   }
 
-  getList(body: any): Observable<any> {
-    return this.http.get('lead-tracking');
+  getList(request: any): Observable<any> {
+    return this.http.post('lead-tracking/get-list', request);
   }
 
   create(data: any): Observable<any> {

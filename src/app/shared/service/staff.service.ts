@@ -12,6 +12,10 @@ export class StaffService {
     return this.http.post('staff', body);
   }
 
+  getSales(){
+    return this.http.get('staff/active-sales');
+  }
+
   getSaleAMPM(): Observable<any> {
     return this.http.get('staff/active-sales-am-pm');
   }

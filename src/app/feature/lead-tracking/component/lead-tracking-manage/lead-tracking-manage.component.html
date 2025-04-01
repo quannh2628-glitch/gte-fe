@@ -1,0 +1,34 @@
+<app-table-layout tableName="Lead Tracking Management">
+  <ng-template appTemplate="header_left">
+    <div class="flex items-center gap-3">
+      <p-autoComplete styleClass="any-search"></p-autoComplete>
+      <i class="pi pi-search"></i>
+      <i class="pi pi-trash"></i>
+    </div>
+
+  </ng-template>
+  <ng-template appTemplate="header_right">
+    <div class="flex gap-4">
+      <app-button label="Add new Lead" (click)="onAdd()" />
+      <app-button label="Export" icon="download-01" (click)="onExport()" [type]="buttonType.Secondary" />
+    </div>
+  </ng-template>
+  <ng-template appTemplate="content">
+    <app-table
+      [columns]="columns"
+      [data]="data"
+      [action]="false"
+      [(selectedRow)]="selectedRow"
+      [first]="first"
+      [pageSize]="pageSize"
+      [totalRecords]="totalRecords"
+      (filter)="onFilter($event)"
+      (onLoad)="this.loadData()"
+    ></app-table>
+  </ng-template>
+</app-table-layout>
+<app-lead-tracking-form
+  *ngIf="showLeadTrackingForm"
+  [(visible)]="showLeadTrackingForm"
+  [item]="selectedRow"
+></app-lead-tracking-form>
