@@ -16,7 +16,7 @@ import { CheckboxModule } from 'primeng/checkbox';
 import { TableModule } from 'primeng/table';
 import { FileUploadModule } from 'primeng/fileupload';
 import { SharedModule } from '../../../../shared/shared.module';
-import { HandlerModel } from '../../model/lead-tracking/handler.model';
+import { HandlerModel, SalesModel } from '../../model/lead-tracking/handler.model';
 
 @Component({
   selector: 'app-lead-tracking-form',
@@ -50,18 +50,26 @@ export class LeadTrackingFormComponent implements OnInit {
   contacts: any[] = [];
   proofFile: File | null = null;
   handlers: HandlerModel[] = [];
+  sales: SalesModel[] = [];
 
   dropdownData: DropdownDataModel = {
     companySizes: [],
     entities: [],
     leadCategories: [],
     leadSources: [],
+    leadSourcesMKT: [],
+    leadSourcesSale: [],
     leadStages: [],
     leadScores: [],
     countries: [],
     industries: [],
     currencies: []
   };
+
+  // Thêm biến để theo dõi trạng thái checkbox
+  mktChecked = false;
+  salesChecked = false;
+  compChecked = false;
 
   constructor(
     private fb: FormBuilder,
@@ -85,12 +93,23 @@ export class LeadTrackingFormComponent implements OnInit {
       currencyId: [null],
       leadStageId: [null],
       leadScore: [null],
-      leadSourceType: [1],
+      leadSourceType: [null],
       leadSourceId: [null],
       leadSourceNote: [''],
       leadSourceOeId: [''],
       note: [''],
       shortName: ['']
+    });
+
+    this.form.get('leadSourceType')?.valueChanges.subscribe(value => {
+      this.form.patchValue({
+        leadSourceId: null,
+        leadSourceOeId: null
+      });
+
+      this.mktChecked = value === 1;
+      this.salesChecked = value === 2;
+      this.compChecked = value === 3;
     });
   }
 
@@ -98,9 +117,71 @@ export class LeadTrackingFormComponent implements OnInit {
     this.loadHandlersData();
     this.loadDropdownData();
     this.currentUser = this.localStorageService.getUser();
+
+    const initialSourceType = this.form.get('leadSourceType')?.value;
+    this.mktChecked = initialSourceType === 1;
+    this.salesChecked = initialSourceType === 2;
+    this.compChecked = initialSourceType === 3;
+  }
+
+  isMKT(): boolean {
+    return this.form.get('leadSourceType')?.value === 1;
+  }
+
+  isSales(): boolean {
+    return this.form.get('leadSourceType')?.value === 2;
+  }
+
+  isComp(): boolean {
+    return this.form.get('leadSourceType')?.value === 3;
+  }
+
+  onLeadSourceTypeChange(value: number, event: any) {
+    const checked = event.checked;
+
+    if (checked) {
+      this.form.patchValue({ leadSourceType: value });
+      this.mktChecked = value === 1;
+      this.salesChecked = value === 2;
+      this.compChecked = value === 3;
+    } else {
+      this.form.patchValue({ leadSourceType: null });
+      if (value === 1) this.mktChecked = false;
+      if (value === 2) this.salesChecked = false;
+      if (value === 3) this.compChecked = false;
+    }
   }
 
   loadHandlersData() {
+    this.staffService.getListActiveSalesAm().subscribe({
+      next: (res: any) => {
+        if (res.succeeded) {
+          this.handlers = (res.data || []).map((item: any) => ({
+            label: item.name,
+            value: item.id
+          }));
+
+          if (this.item?.handledById) {
+            const selectedHandler = this.handlers.find((h: HandlerModel) => h.value === this.item.handledById);
+            if (selectedHandler) {
+              this.form.patchValue({
+                handledById: selectedHandler.value
+              });
+            }
+          }
+        }
+      },
+      error: (error) => {
+        this.messageService.add({
+          severity: 'error',
+          summary: 'Lỗi',
+          detail: 'Không thể tải danh sách handlers'
+        });
+      }
+    });
+  }
+
+  loadSalesData() {
     this.staffService.getListActiveSalesAm().subscribe({
       next: (res: any) => {
         if (res.succeeded) {
@@ -190,10 +271,8 @@ export class LeadTrackingFormComponent implements OnInit {
         }
       });
 
-      // Append contacts
       formData.append('leadContactsJson', JSON.stringify(this.contacts));
 
-      // Append proof file if exists
       if (this.proofFile) {
         formData.append('proof', this.proofFile);
       }

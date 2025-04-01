@@ -119,57 +119,61 @@
                     <div class="field"></div>
                 </div>
 
+                <div class="flex items-start gap-4 mb-4">
+                    <label class="text-sm font-medium">Lead Source *</label>
 
+                    <div class="flex flex-col gap-2">
+                        <div class="grid grid-cols-3 gap-4 items-center mb-4">
+                            <div class="flex items-center gap-2">
+                                <p-checkbox [(ngModel)]="mktChecked" (onChange)="onLeadSourceTypeChange(1, $event)" [binary]="true" [ngModelOptions]="{standalone: true}"></p-checkbox>
+                                <label class="text-sm text-gray-600">MKT</label>
+                                <ng-container *ngIf="isMKT()">
+                                    <p-dropdown class="flex-1" [options]="dropdownData.leadSourcesMKT" formControlName="leadSourceId"
+                                              optionLabel="text" optionValue="value" placeholder="Select channel"
+                                              styleClass="border border-gray-300 rounded text-sm"></p-dropdown>
+                                </ng-container>
+                            </div>
 
-              <div class="flex items-start gap-4 mb-4">
-                <label class="text-sm font-medium">Lead Source *</label>
+                            <div *ngIf="isMKT()">
+                                <p-dropdown class="w-full border border-gray-300 rounded text-sm"
+                                          [options]="dropdownData.leadSources" formControlName="leadSourceOeId"
+                                          optionLabel="text" optionValue="value" placeholder="Select OE"></p-dropdown>
+                            </div>
 
-                <div class="flex flex-col gap-2">
-                  <div class="grid grid-cols-3 gap-4 items-center mb-4">
-                    <div class="flex items-center gap-2">
-                      <p-checkbox formControlName="leadSourceType" [value]="1"></p-checkbox>
-                      <label class="text-sm text-gray-600">MKT</label>
+                            <div class="flex items-center gap-2">
+                                <label class="text-sm text-gray-600">Lead Proof *</label>
+                                <p-fileUpload mode="basic" chooseLabel="Upload" [maxFileSize]="1000000" accept="image/*,application/pdf"
+                                          (onSelect)="onProofSelect($event)" styleClass="flex-1"></p-fileUpload>
+                                <i class="pi pi-download cursor-pointer text-gray-600"></i>
+                            </div>
+                        </div>
 
-                      <p-dropdown class="flex-1" [options]="dropdownData.leadSources" formControlName="leadSourceId"
-                                  optionLabel="text" optionValue="value" placeholder="Select channel"
-                                  styleClass="border border-gray-300 rounded text-sm"></p-dropdown>
+                        <div class="flex items-center gap-2">
+                            <p-checkbox [(ngModel)]="salesChecked" (onChange)="onLeadSourceTypeChange(2, $event)" [binary]="true" [ngModelOptions]="{standalone: true}"></p-checkbox>
+                            <label class="text-sm text-gray-600">Sales</label>
+
+                            <ng-container *ngIf="isSales()">
+                                <p-dropdown class="flex-1" [options]="dropdownData.leadSourcesSale" formControlName="leadSourceId"
+                                          optionLabel="text" optionValue="value" placeholder="Select channel"
+                                          styleClass="border border-gray-300 rounded text-sm"></p-dropdown>
+
+                                <p-dropdown class="flex-1" [options]="dropdownData.leadSources" formControlName="leadSourceOeId"
+                                          optionLabel="text" optionValue="value" placeholder="Select OE"
+                                          styleClass="border border-gray-300 rounded text-sm"></p-dropdown>
+                            </ng-container>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <p-checkbox [(ngModel)]="compChecked" (onChange)="onLeadSourceTypeChange(3, $event)" [binary]="true" [ngModelOptions]="{standalone: true}"></p-checkbox>
+                            <label class="text-sm text-gray-600">Comp</label>
+                            <ng-container *ngIf="isComp()">
+                                <input pInputText class="flex-1" formControlName="leadSourceNote" placeholder="Company Referral Notes" styleClass="border border-gray-300 rounded p-2 text-sm" />
+                            </ng-container>
+                        </div>
                     </div>
-
-                    <div>
-                      <p-dropdown class="w-full border border-gray-300 rounded text-sm"
-                                  [options]="dropdownData.leadSources" formControlName="leadSourceOE"
-                                  optionLabel="text" optionValue="value" placeholder="Select OE"></p-dropdown>
-                    </div>
-
-                    <div class="flex items-center gap-2">
-                      <label class="text-sm text-gray-600">Lead Proof *</label>
-                      <p-fileUpload mode="basic" chooseLabel="Upload" [maxFileSize]="1000000" accept="image/*,application/pdf"
-                                    (onSelect)="onProofSelect($event)" styleClass="flex-1"></p-fileUpload>
-                      <i class="pi pi-download cursor-pointer text-gray-600"></i>
-                    </div>
-                  </div>
-
-
-                  <div class="flex items-center gap-2">
-                    <p-checkbox formControlName="leadSourceType" [value]="2"></p-checkbox>
-                    <label class="text-sm text-gray-600">Sales</label>
-                    <p-dropdown class="flex-1" [options]="dropdownData.leadSources" formControlName="leadSourceId"
-                                optionLabel="text" optionValue="value" placeholder="Select channel"
-                                styleClass="border border-gray-300 rounded text-sm"></p-dropdown>
-
-                    <p-dropdown class="flex-1" [options]="dropdownData.leadSources" formControlName="leadSourceOE"
-                                optionLabel="text" optionValue="value" placeholder="Select OE"
-                                styleClass="border border-gray-300 rounded text-sm"></p-dropdown>
-                  </div>
-
-                  <div class="flex items-center gap-2">
-                    <p-checkbox formControlName="leadSourceType" [value]="3"></p-checkbox>
-                    <label class="text-sm text-gray-600">Comp</label>
-                  </div>
                 </div>
-              </div>
 
-              <div class="section mt-6">
+                <div class="section mt-6">
                     <div class="flex justify-between items-center mb-3">
                         <h5 class="text-lg font-medium text-gray-700">Contact List</h5>
                         <button pButton icon="pi pi-plus" class="bg-green-500 text-white rounded-full w-10 h-10 flex items-center justify-center" (click)="addContact()"></button>

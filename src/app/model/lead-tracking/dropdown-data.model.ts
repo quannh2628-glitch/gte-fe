@@ -5,6 +5,8 @@ export interface DropdownDataModel {
   entities: OptionModel[];
   leadCategories: OptionModel[];
   leadSources: OptionModel[];
+  leadSourcesMKT: OptionModel[];
+  leadSourcesSale: OptionModel[];
   leadStages: OptionModel[];
   leadScores: OptionModel[];
   countries: OptionModel[];
