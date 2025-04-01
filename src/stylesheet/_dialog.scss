@@ -1,22 +1,30 @@
 .p-component {
   &.p-dialog {
-    border-radius: unset;
+    border-radius: $border-md-p;
     border: unset;
     .p-dialog-header {
-      background: $primary;
-      @apply px-4 py-1;
-      @apply text-xl text-white font-semibold;
+      padding: $space-md $space-d-sm;
+      background: $brand-500;
+      border-top-left-radius: $border-md-p;
+      border-top-right-radius: $border-md-p;
+      font-size: $text-d-xs;
+      font-weight: $semibold;
+      line-height: $line-height-d-xs;
+      color: $gray-900;
+
       .p-dialog-header-icon {
-        @apply text-white;
+        color: $gray-900;
       }
     }
 
     .p-dialog-content {
-      @apply p-4 border border-neutral-200;
     }
 
     .p-dialog-footer {
-      @apply flex justify-end gap-4 px-4 p-4;
+      display: flex;
+      justify-content: end;
+      gap: $space-lg;
+      padding:  0 $space-d-sm $space-lg $space-d-sm;
     }
   }
 }

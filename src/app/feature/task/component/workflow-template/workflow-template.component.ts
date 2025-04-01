@@ -67,9 +67,10 @@ export class WorkflowTemplateComponent implements OnInit {
       this.pageSize = event.rows;
       pageNumber = Math.round(event.first / event.rows + 1);
     }
-    this.workflowTemplateService.list(pageNumber, this.pageSize).subscribe((res: any) => {
+    this.workflowTemplateService.list(pageNumber, this.pageSize).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
         this.data = res.data;
+        this.totalRecords = res.total!;
       }
     });
   }
