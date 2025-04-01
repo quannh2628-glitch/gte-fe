@@ -248,19 +248,23 @@ export class LeadTrackingFormComponent implements OnInit {
       const formData = new FormData();
       const formValue = this.form.value;
 
-      // Append form fields
       Object.keys(formValue).forEach(key => {
         if (formValue[key] !== null && formValue[key] !== undefined) {
           if (key === 'onboardingDate') {
-            formData.append(key, formValue[key].toISOString());
+            formData.append(key, this.formatDate(formValue[key]));
           } else {
             formData.append(key, formValue[key]);
           }
         }
       });
 
-      formData.append('leadContactsJson', JSON.stringify(this.contacts));
+      const formattedContacts = this.contacts.map(contact => ({
+        ...contact,
+        mailboxDate: this.formatDate(contact.mailboxDate),
+        syncDate: this.formatDate(contact.syncDate)
+      }));
 
+      formData.append('leadContactsJson', JSON.stringify(formattedContacts));
       if (this.proofFile) {
         formData.append('proof', this.proofFile);
       }
@@ -272,17 +276,30 @@ export class LeadTrackingFormComponent implements OnInit {
       service.subscribe({
         next: (response) => {
           if (response.succeeded) {
-            if (this.item === null) {
-              this.toastService.success('Created successfully');
-            }else{
-              this.toastService.success('Update successfully');
-            }
+            this.messageService.add({
+              severity: 'success',
+              summary: 'Thành công',
+              detail: this.item ? 'Cập nhật lead thành công' : 'Thêm lead mới thành công'
+            });
             this.onCancel();
             this.reload.emit();
-            return;
           } else {
-            this.toastService.error(response.message);
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Lỗi',
+              detail: response.message || 'Có lỗi xảy ra'
+            });
           }
+        },
+        error: (error) => {
+          this.messageService.add({
+            severity: 'error',
+            summary: 'Lỗi',
+            detail: error.message || 'Có lỗi xảy ra'
+          });
+        },
+        complete: () => {
+          this.loading = false;
         }
       });
     }
