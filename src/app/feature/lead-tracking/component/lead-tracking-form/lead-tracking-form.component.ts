@@ -276,30 +276,12 @@ export class LeadTrackingFormComponent implements OnInit {
       service.subscribe({
         next: (response) => {
           if (response.succeeded) {
-            this.messageService.add({
-              severity: 'success',
-              summary: 'Thành công',
-              detail: this.item ? 'Cập nhật lead thành công' : 'Thêm lead mới thành công'
-            });
+            this.toastService.success(this.item ? 'Updated successfully' : 'Created successfully');
             this.onCancel();
             this.reload.emit();
           } else {
-            this.messageService.add({
-              severity: 'error',
-              summary: 'Lỗi',
-              detail: response.message || 'Có lỗi xảy ra'
-            });
+            this.toastService.error(response.message);
           }
-        },
-        error: (error) => {
-          this.messageService.add({
-            severity: 'error',
-            summary: 'Lỗi',
-            detail: error.message || 'Có lỗi xảy ra'
-          });
-        },
-        complete: () => {
-          this.loading = false;
         }
       });
     }
