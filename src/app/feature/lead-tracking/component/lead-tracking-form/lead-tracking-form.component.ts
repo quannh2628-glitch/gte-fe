@@ -5,17 +5,6 @@ import { LocalStorageService } from '@service/local-storage.service';
 import { StaffService } from '@service/staff.service';
 import { UserModel } from '@model/base/user.model';
 import { DropdownDataModel } from '@model/lead-tracking/dropdown-data.model';
-import { MessageService } from 'primeng/api';
-import { CommonModule } from '@angular/common';
-import { ButtonModule } from 'primeng/button';
-import { InputTextModule } from 'primeng/inputtext';
-import { DropdownModule } from 'primeng/dropdown';
-import { ToastModule } from 'primeng/toast';
-import { CalendarModule } from 'primeng/calendar';
-import { CheckboxModule } from 'primeng/checkbox';
-import { TableModule } from 'primeng/table';
-import { FileUploadModule } from 'primeng/fileupload';
-import { SharedModule } from '../../../../shared/shared.module';
 import { ToastService } from '@service/toast.service';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { HandlerModel, SalesModel } from '@model/lead-tracking/handler.model';
@@ -23,20 +12,6 @@ import { HandlerModel, SalesModel } from '@model/lead-tracking/handler.model';
 @Component({
   selector: 'app-lead-tracking-form',
   templateUrl: './lead-tracking-form.component.html',
-  standalone: true,
-  imports: [
-    CommonModule,
-    ButtonModule,
-    InputTextModule,
-    DropdownModule,
-    ToastModule,
-    SharedModule,
-    CalendarModule,
-    CheckboxModule,
-    TableModule,
-    FileUploadModule
-  ],
-  providers: [MessageService]
 })
 export class LeadTrackingFormComponent implements OnInit {
   @Input() visible = false;
@@ -78,7 +53,6 @@ export class LeadTrackingFormComponent implements OnInit {
     private leadTrackingService: LeadTrackingService,
     private localStorageService: LocalStorageService,
     private staffService: StaffService,
-    private messageService: MessageService,
     private toastService: ToastService,
   ) {
     this.form = this.fb.group({
