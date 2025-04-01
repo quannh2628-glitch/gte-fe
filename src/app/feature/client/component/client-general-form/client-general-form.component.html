@@ -9,10 +9,10 @@
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
       <div class="grid grid-cols-12 gap-8">
-        <div class="field col-span-6 grid grid-cols-6" [class.error]="submitted && companyName.errors?.['required']">
+        <div class="field col-span-6 grid grid-cols-6" [class.error]="submitted && clientName.errors?.['required']">
           <label class="label require col-span-2">Company Name</label>
           <label class="col-span-4">
-            <input pInputText class="w-full" [formControl]="companyName" />
+            <input pInputText class="w-full" [formControl]="clientName" />
           </label>
         </div>
         <div class="col-span-6 grid grid-cols-6 gap-4">
@@ -31,12 +31,12 @@
             <input pInputText class="w-full" [formControl]="website" />
           </label>
         </div>
-        <div class="field col-span-6 grid grid-cols-6" [class.error]="submitted && currency.errors?.['required']">
+        <div class="field col-span-6 grid grid-cols-6" [class.error]="submitted && currencyId.errors?.['required']">
           <label class="label require col-span-2">Currency</label>
           <label class="col-span-4">
             <p-dropdown
               class="w-full"
-              [formControl]="currency"
+              [formControl]="currencyId"
               [options]="clientDataService.currencies"
               optionLabel="label"
               optionValue="value"
@@ -50,7 +50,7 @@
           <label class="col-span-4">
             <p-dropdown
               class="w-full"
-              [formControl]="mainLocation"
+              [formControl]="country"
               [options]="clientDataService.countries"
               optionLabel="label"
               optionValue="value"
@@ -60,17 +60,17 @@
         <div class="col-span-6 grid grid-cols-6">
           <label class="label col-span-2">Main Timezone</label>
           <label class="col-span-4">
-            <input pInputText class="w-full" [formControl]="mainTimezone" />
+            <input pInputText class="w-full" [formControl]="timeZone" />
           </label>
         </div>
       </div>
       <div class="grid grid-cols-12 gap-8 mt-4">
-        <div class="field col-span-6 grid grid-cols-6" [class.error]="submitted && entity.errors?.['required']">
+        <div class="field col-span-6 grid grid-cols-6" [class.error]="submitted && entityId.errors?.['required']">
           <label class="label require col-span-2">Entity</label>
           <label class="col-span-4">
             <p-dropdown
               class="w-full"
-              [formControl]="entity"
+              [formControl]="entityId"
               [options]="clientDataService.entities"
               optionLabel="label"
               optionValue="value"
@@ -85,12 +85,12 @@
         </div>
       </div>
       <div class="grid grid-cols-12 gap-8 mt-4">
-        <div class="field col-span-6 grid grid-cols-6" [class.error]="submitted && industry.errors?.['required']">
+        <div class="field col-span-6 grid grid-cols-6" [class.error]="submitted && industryId.errors?.['required']">
           <label class="label require col-span-2">Industry</label>
           <label class="col-span-4">
             <p-dropdown
               class="w-full"
-              [formControl]="industry"
+              [formControl]="industryId"
               [options]="clientDataService.industries"
               optionLabel="label"
               optionValue="value"
@@ -128,7 +128,7 @@
           <label class="col-span-4">
             <p-dropdown
               class="w-full"
-              [formControl]="accountStage"
+              [formControl]="stage"
               [options]="clientDataService.accountStages"
               optionLabel="label"
               optionValue="value"
@@ -138,12 +138,12 @@
       </div>
       <div class="grid grid-cols-12 gap-8 mt-4">
         <div class="col-span-6 grid grid-cols-6"></div>
-        <div class="field col-span-6 grid grid-cols-6" [class.error]="submitted && accountSize.errors?.['required']">
+        <div class="field col-span-6 grid grid-cols-6" [class.error]="submitted && size.errors?.['required']">
           <label class="label require col-span-2">Account size</label>
           <label class="col-span-4">
             <p-dropdown
               class="w-full"
-              [formControl]="accountSize"
+              [formControl]="size"
               [options]="clientDataService.accountSizes"
               optionLabel="label"
               optionValue="value"
@@ -161,7 +161,7 @@
           <label class="col-span-4">
             <p-dropdown
               class="w-full"
-              [formControl]="clientFacing1"
+              [formControl]="facingStaff1"
               [options]="clientDataService.clientFacings"
               optionLabel="label"
               optionValue="value"
@@ -188,7 +188,7 @@
           <label class="col-span-4">
             <p-dropdown
               class="w-full"
-              [formControl]="clientFacing2"
+              [formControl]="facingStaff2"
               [options]="clientDataService.clientFacings"
               optionLabel="label"
               optionValue="value"
@@ -210,7 +210,7 @@
           <label class="col-span-4">
             <p-dropdown
               class="w-full"
-              [formControl]="clientFacing3"
+              [formControl]="facingStaff3"
               [options]="clientDataService.clientFacings"
               optionLabel="label"
               optionValue="value"
@@ -231,7 +231,7 @@
         <div class="col-span-6"></div>
       </div>
       <div class="grid grid-cols-12 gap-8 mt-4">
-        <div class="field col-span-6 grid grid-cols-6" [class.error]="submitted && accountSize.errors?.['required']">
+        <div class="field col-span-6 grid grid-cols-6" [class.error]="submitted && email.errors?.['required']">
           <label class="label require col-span-2">Email</label>
           <label class="col-span-4">
             <input pInputText class="w-full" [formControl]="email" />
