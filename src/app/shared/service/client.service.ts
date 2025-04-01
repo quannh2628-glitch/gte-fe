@@ -12,4 +12,11 @@ export class ClientService {
   getDropdownItems() {
     return this.http.get('client/dropdown-items');
   }
+
+  create(body: any) {
+    return this.http.post('client', body);
+  }
+  update(id: string, body: any) {
+    return this.http.put(`client/${id}`, body);
+  }
 }
