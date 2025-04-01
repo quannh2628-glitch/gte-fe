@@ -4,10 +4,10 @@ import { TableColumModel } from '@model/base/table-colum.model';
 import { Router } from '@angular/router';
 import { ButtonType } from '@enum/button.type';
 import { LeadTrackingTableColumns } from '../../config/lead-tracking.config';
-import { LeadTrackingItemModel } from '../../model/lead-tracking/lead-tracking-response.model';
 import { PTableLoadModel } from '@model/base/p-table-load.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { StaffService } from '@service/staff.service';
+import { LeadTrackingItemModel } from '@model/lead-tracking/lead-tracking-response.model';
 
 @Component({
   selector: 'app-lead-tracking',

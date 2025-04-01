@@ -4,7 +4,7 @@ import { LeadTrackingService } from '@service/lead-tracking.service';
 import { LocalStorageService } from '@service/local-storage.service';
 import { StaffService } from '@service/staff.service';
 import { UserModel } from '@model/base/user.model';
-import { DropdownDataModel } from '../../../../model/lead-tracking/dropdown-data.model';
+import { DropdownDataModel } from '@model/lead-tracking/dropdown-data.model';
 import { MessageService } from 'primeng/api';
 import { CommonModule } from '@angular/common';
 import { ButtonModule } from 'primeng/button';
@@ -16,9 +16,9 @@ import { CheckboxModule } from 'primeng/checkbox';
 import { TableModule } from 'primeng/table';
 import { FileUploadModule } from 'primeng/fileupload';
 import { SharedModule } from '../../../../shared/shared.module';
-import { HandlerModel, SalesModel } from '../../model/lead-tracking/handler.model';
 import { ToastService } from '@service/toast.service';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
+import { HandlerModel, SalesModel } from '@model/lead-tracking/handler.model';
 
 @Component({
   selector: 'app-lead-tracking-form',
