@@ -9,7 +9,7 @@ export interface ActionButtonModel {
 }
 
 export const ActBtnSave: ActionButtonModel = {
-  icon: 'pi-check',
+  icon: '',
   label: 'Save',
   class: 'p-button-info',
   type: ButtonType.Primary,
@@ -17,7 +17,7 @@ export const ActBtnSave: ActionButtonModel = {
 };
 
 export const ActBtnCancel: ActionButtonModel = {
-  icon: 'pi-times',
+  icon: '',
   label: 'Close',
   class: 'p-button-info p-button-outlined',
   type: ButtonType.Secondary,
