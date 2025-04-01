@@ -35,7 +35,6 @@ export class LeadTrackingComponent implements OnInit {
   ngOnInit(): void {
     this.loadDropdownData();
     this.loadData();
-    console.log("data: " + this.data);
   }
 
   loadDropdownData() {
@@ -117,17 +116,17 @@ export class LeadTrackingComponent implements OnInit {
       filter: {
         code: this.columns[1].filterData,
         companyName: this.columns[2].filterData,
-        companySize: (this.columns[3].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
-        entity: (this.columns[4].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
-        leadCategory: (this.columns[5].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
+        companySizes: (this.columns[3].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
+        entities: (this.columns[4].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
+        leadCategories: (this.columns[5].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
         leadSourceTypes: (this.columns[6].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
-        leadStage: (this.columns[7].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
-        leadScore: (this.columns[8].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
+        leadStages: (this.columns[7].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
+        leadScores: (this.columns[8].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
         handledBy: (this.columns[9].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
-        industry: (this.columns[10].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
-        contactPersons: this.columns[11].filterData,
-        emails: this.columns[12].filterData,
-        country: (this.columns[13].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
+        industries: (this.columns[10].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
+        contactPerson: this.columns[11].filterData,
+        email: this.columns[12].filterData,
+        countries: (this.columns[13].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
         clientId: this.columns[16].filterData,
       },
     };
