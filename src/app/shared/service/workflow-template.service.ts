@@ -7,8 +7,8 @@ import { Observable } from 'rxjs';
 })
 export class WorkflowTemplateService {
   constructor(private http: HttpService) {}
-  list(): Observable<any> {
-    return this.http.get(`workflow-template`);
+  list(pageNumber: number, pageSize: number): Observable<any> {
+    return this.http.get(`workflow-template?pageNumber=${pageNumber}&pageSize=${pageSize}`);
   }
 
   get(id: string): Observable<any> {

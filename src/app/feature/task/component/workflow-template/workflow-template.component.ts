@@ -1,5 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { ButtonType } from '@enum/button.type';
+import { SizeEnum } from '@enum/size.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
+import { PTableLoadModel } from '@model/base/p-table-load.model';
 import { WorkflowTemplateModel } from '@model/task/workflow-template.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
@@ -14,8 +17,13 @@ import { WorkflowTemplateTableColumns } from '../../config/workflow-template.con
 export class WorkflowTemplateComponent implements OnInit {
   columns = [...WorkflowTemplateTableColumns];
   data: WorkflowTemplateModel[] = [];
+  first: number = 0;
+  pageSize: number = 10;
+  totalRecords: number = 0;
   selectedRow?: WorkflowTemplateModel;
   showWorkflowForm: boolean = false;
+  buttonType = ButtonType;
+  sizeEnum = SizeEnum;
 
   constructor(
     private workflowTemplateService: WorkflowTemplateService,
@@ -53,8 +61,13 @@ export class WorkflowTemplateComponent implements OnInit {
     );
   }
 
-  getData() {
-    this.workflowTemplateService.list().subscribe((res: any) => {
+  getData(event?: PTableLoadModel) {
+    let pageNumber = 1;
+    if (event) {
+      this.pageSize = event.rows;
+      pageNumber = Math.round(event.first / event.rows + 1);
+    }
+    this.workflowTemplateService.list(pageNumber, this.pageSize).subscribe((res: any) => {
       if (res.succeeded) {
         this.data = res.data;
       }

@@ -157,7 +157,7 @@ export class LeadTrackingFormComponent implements OnInit {
   }
 
   loadHandlersData() {
-    this.staffService.getListActiveSalesAm().subscribe({
+    this.staffService.getSaleAM().subscribe({
       next: (res: any) => {
         if (res.succeeded) {
           this.handlers = (res.data || []).map((item: any) => ({
@@ -181,7 +181,7 @@ export class LeadTrackingFormComponent implements OnInit {
   }
 
   loadSalesData() {
-    this.staffService.getListActiveSales().subscribe({
+    this.staffService.getSales().subscribe({
       next: (res: any) => {
         if (res.succeeded) {
           this.sales = (res.data || []).map((item: any) => ({

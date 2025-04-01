@@ -19,6 +19,7 @@ export const LeadConversionTableColumns: TableColumModel[] = [
     frozen: true,
     frozenAlign: 'left',
     left: '50px',
+    class: 'last-item',
   },
   { field: 'jan', label: 'Jan', type: ColumnType.Template },
   { field: 'feb', label: 'Feb', type: ColumnType.Template },

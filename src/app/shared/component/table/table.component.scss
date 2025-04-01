@@ -83,6 +83,10 @@
                   transition: unset;
                   background: transparent;
                 }
+                &.template {
+                  padding: unset;
+                  padding-left: $space-md;
+                }
               }
             }
 

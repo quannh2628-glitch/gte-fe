@@ -1,5 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormType } from '@enum/layout.type';
+import { ClientModel } from '@model/client/client.model';
+import { ClientDataService } from '../../service/client-data.service';
 
 @Component({
   selector: 'app-client-general-form',
@@ -8,8 +11,18 @@ import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms'
 })
 export class ClientGeneralFormComponent {
   mForm: FormGroup;
+  submitted = false;
+  @Input() visible = false;
+  @Input() item?: ClientModel;
+  @Input() clientId?: string;
+  @Input() formType  = FormType.Create;
+  @Output() reload = new EventEmitter();
+  @Output() visibleChange = new EventEmitter();
 
-  constructor(private fb: FormBuilder) {
+  constructor(
+    private fb: FormBuilder,
+    public clientDataService: ClientDataService,
+  ) {
     this.mForm = this.fb.group({
       companyName: ['', [Validators.required]],
       shortName: [{ value: '', disabled: true }],
@@ -34,6 +47,17 @@ export class ClientGeneralFormComponent {
       email: ['', [Validators.required]],
       cfHistory: [{ value: '', disabled: true }],
     });
+  }
+
+  onClose() {
+    this.visibleChange.emit(false);
+  }
+
+  onSave() {
+    this.submitted = true;
+    if (this.mForm.invalid) {
+      return;
+    }
   }
 
   get companyName() {

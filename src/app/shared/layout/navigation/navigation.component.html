@@ -1,23 +1,31 @@
 <div class="navigation">
-  <h1 (click)="onToggle()">TOGGLE</h1>
-  <ng-container *ngFor="let menu of navigationList">
-    <div class="menu">
-      <div class="item">
-        <div class="flex justify-between items-center py-1 cursor-pointer" (click)="menu.isOpen = !menu.isOpen">
-          <div class="flex items-center">
-            &nbsp;
-            {{ menu.label }}
+  <div class="logo-wrapper" [class.full]="showFull">
+    <img *ngIf="showFull" src="assets/image/logo.svg" alt="logo" class="w-auto cursor-pointer" (click)="onToggle()" />
+    <img *ngIf="!showFull" src="assets/image/logo-mark.svg" alt="logo" class="w-auto cursor-pointer"
+         (click)="onToggle()" />
+  </div>
+  <div class="menu-wrapper">
+    <ng-container *ngFor="let menu of navigationList">
+      <div class="menu">
+        <div class="item-list">
+          <div class="item" (click)="menu.isOpen = !menu.isOpen">
+            <div class="flex items-center gap-3">
+              <app-icon [svgIcon]="menu.icon"></app-icon>
+              <span *ngIf="showFull" class="label">{{ menu.label }}</span>
+            </div>
+            <ng-container *ngIf="menu.items?.length != 0 && showFull">
+              <app-icon class="arrow" [class.rotate]="menu.isOpen" svgIcon="nav-arrow-down"></app-icon>
+            </ng-container>
           </div>
-          <ng-container *ngIf="menu.items?.length != 0"> </ng-container>
         </div>
+        <ng-container *ngIf="menu.items?.length != 0 && showFull">
+          <div class="sub-list" *ngIf="menu.isOpen">
+            <ng-container *ngFor="let sub of menu.items">
+              <div class="sub-item" [class.highlight]="sub.isSelect" [routerLink]="sub.link">{{ sub.label }}</div>
+            </ng-container>
+          </div>
+        </ng-container>
       </div>
-      <ng-container *ngIf="menu.items?.length != 0">
-        <div class="sub-list" *ngIf="menu.isOpen">
-          <ng-container *ngFor="let sub of menu.items">
-            <div class="sub-item pl-4 py-1 cursor-pointer" [class.highlight]="sub.isSelect" [routerLink]="sub.link">{{ sub.label }}</div>
-          </ng-container>
-        </div>
-      </ng-container>
-    </div>
-  </ng-container>
+    </ng-container>
+  </div>
 </div>

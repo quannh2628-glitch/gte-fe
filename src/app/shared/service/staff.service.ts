@@ -12,23 +12,23 @@ export class StaffService {
     return this.http.post('staff', body);
   }
 
-  getListActiveSalesAmPm(){
+  getSales(){
+    return this.http.get('staff/active-sales');
+  }
+
+  getSaleAMPM(): Observable<any> {
     return this.http.get('staff/active-sales-am-pm');
   }
 
-  getListActiveSalesAm(){
+  getSaleAM(): Observable<any> {
     return this.http.get(`staff/active-sales-am`);
   }
 
-  getListActiveSalesAmNa(){
-    return this.http.get('staff/active-sales-am-na');
+  getSaleAMNA(): Observable<any> {
+    return this.http.get(`staff/active-sales-am-na`);
   }
 
-  getListActivePm(){
-    return this.http.get('staff/active-pm');
-  }
-
-  getListActiveSales(){
-    return this.http.get('staff/active-sales');
+  getPM(): Observable<any> {
+    return this.http.get(`staff/active-pm`);
   }
 }

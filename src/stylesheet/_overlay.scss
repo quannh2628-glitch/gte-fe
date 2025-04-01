@@ -1,5 +1,24 @@
 .p-component {
+  &.p-popover {
+    &::before {
+      content: unset;
+    }
+    &::after {
+      content: unset;
+    }
+  }
+}
+.p-component {
   &.p-datatable-filter-overlay {
     padding-bottom: 0;
+  }
+}
+
+.table-action-wrapper {
+  &.p-popover {
+    background: #58595B;
+    .p-popover-content {
+      padding: $space-md;
+    }
   }
 }

@@ -86,7 +86,7 @@ export class LeadTrackingComponent implements OnInit {
         }
       });
 
-    this.staffService.getListActiveSalesAm().subscribe({
+    this.staffService.getSaleAM().subscribe({
       next: (res: any) => {
         if (res.succeeded) {
           this.columns[9].filterData = (res.data || []).map((item: any) => ({

@@ -14,6 +14,7 @@
   currentPageReportTemplate="Display {first} to {last} on {totalRecords} records"
   [scrollable]="true"
   scrollHeight="flex"
+  [paginatorDropdownAppendTo]="'body'"
 >
   <ng-template pTemplate="header" let-columns>
     <tr>
@@ -88,7 +89,7 @@
             [style.min-width]="col.width"
             [style.left]="col.left"
             [style.right]="col.right"
-            class="frozen-column {{ col.left ? 'left' : 'right' }} {{ col.class }}"
+            class="frozen-column {{ col.left ? 'left' : 'right' }} {{ col.class }} {{ col.type }}"
           >
             <ng-container *ngIf="col.type === columDataType.Template">
               <ng-container *ngTemplateOutlet="col.template; context: { $implicit: item }"></ng-container>
@@ -130,7 +131,7 @@
             <td class="{{ col.class }}" [innerHTML]="item[col.field]" [style.width]="col.width"></td>
           </ng-container>
           <ng-container *ngIf="col.type === columDataType.Template">
-            <td class="template {{ col.class }}" [style.width]="col.width">
+            <td class="template {{ col.class }} {{ col.type }}" [style.width]="col.width">
               <ng-container *ngTemplateOutlet="col.template; context: { $implicit: item }"></ng-container>
             </td>
           </ng-container>
@@ -141,14 +142,10 @@
           </ng-container>
         </ng-template>
       </ng-template>
-      <td
-        *ngIf="action"
-        alignFrozen="right"
-        pFrozenColumn
-        class="action w-[20px]">
+      <td *ngIf="action" alignFrozen="right" pFrozenColumn class="action w-[20px]">
         <app-icon [size]="sizeEnum.SM" svgIcon="dots-vertical" (click)="op.toggle($event)"></app-icon>
       </td>
-      <p-popover #op appendTo="body">
+      <p-popover #op appendTo="body" class="table-action-wrapper" styleClass="table-action-wrapper">
         <ng-container *ngIf="actionTemplate">
           <ng-container *ngTemplateOutlet="actionTemplate; context: { $implicit: item }"></ng-container>
         </ng-container>

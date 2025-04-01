@@ -1,5 +1,39 @@
 .p-component {
   &.p-inputtext {
-    @apply py-1 px-3;
+    height: $input-h;
+    border: 1px solid $gray-300;
+    border-radius: $border-md;
+    padding-top: $space-sm-p;
+    padding-bottom: $space-sm-p;
+
+    &:hover {
+      border: 1px solid $brand-500;
+    }
+    &:enabled {
+      &:hover {
+        border-color: $brand-500;
+      }
+      &:focus {
+        border: 1px solid $brand-500;
+        box-shadow: unset;
+      }
+    }
+  }
+  &.p-autocomplete {
+    .p-inputtext {
+      border: 1px solid transparent;
+      border-radius: $border-md;
+      padding-top: $space-md;
+      padding-bottom: $space-md;
+      &:hover {
+        border: 1px solid $brand-500;
+      }
+      &:enabled {
+        &:focus {
+          border: 1px solid $brand-500;
+          box-shadow: unset;
+        }
+      }
+    }
   }
 }

@@ -15,8 +15,8 @@ export class CurrencyService {
     return this.http.put(`currency/${id}`, data);
   }
 
-  list() {
-    return this.http.get('currency');
+  list(pageNumber: number, pageSize: number) {
+    return this.http.get(`currency?pageNumber=${pageNumber}&pageSize=${pageSize}`);
   }
 
   currencyLog(id: string) {

@@ -1,25 +1,40 @@
 <app-table-layout tableName="Currency Management">
   <ng-template appTemplate="header_right">
     <div class="flex gap-2">
-      <p-button
-        *hasPermission="permissionEnum.SYS_CURR_CRE"
-        severity="info" icon="pi pi-plus" label="Add currency" (click)="onAddCurrency()"></p-button>
-      <p-button
-        *hasPermission="permissionEnum.SYS_CURR_EDT"
-        severity="info" icon="pi pi-pencil" label="Edit" [disabled]="!selectedRow" (click)="showCurrencyForm = true"></p-button>
-      <p-button
-        *hasPermission="permissionEnum.SYS_CURR_RATE"
-        severity="info" icon="pi pi-plus" label="Add rate" [disabled]="!selectedRow" (click)="onAddRate()"></p-button>
-      <p-button
-        *hasPermission="permissionEnum.SYS_CURR_RATE"
-        severity="info" icon="pi pi-pencil" label="Update rate" [disabled]="!selectedRow" (click)="onEditRate()"></p-button>
-      <p-button
-        *hasPermission="permissionEnum.SYS_CURR_RATE"
-        severity="warn" icon="pi pi-pencil" label="Show log" [disabled]="!selectedRow" (click)="onShowLog()"></p-button>
+      <app-button icon="plus" label="Add new" [type]="buttonType.Primary" (click)="onAddCurrency()" />
     </div>
   </ng-template>
   <ng-template appTemplate="content">
-    <app-table [columns]="columns" [data]="data" [action]="false" [(selectedRow)]="selectedRow"></app-table>
+    <app-table
+      [columns]="columns"
+      [data]="data"
+      [(selectedRow)]="selectedRow"
+      [first]="first"
+      [pageSize]="pageSize"
+      [totalRecords]="totalRecords"
+      (onLoad)="getCurrencyList($event)"
+    >
+      <ng-template appTemplate="action" let-row>
+        <div class="w-[150px] table-action">
+          <div *hasPermission="permissionEnum.SYS_CURR_EDT" class="line flex items-center gap-3" (click)="onEdit()">
+            <app-icon svgIcon="edit-03" [size]="sizeEnum.SM" />
+            <span class="label">Edit currency</span>
+          </div>
+          <div *hasPermission="permissionEnum.SYS_CURR_RATE" class="line flex items-center gap-3" (click)="onAddRate()">
+            <app-icon svgIcon="plus" [size]="sizeEnum.SM" />
+            <span class="label">Add currency rate</span>
+          </div>
+          <div *hasPermission="permissionEnum.SYS_CURR_RATE" class="line flex items-center gap-3" (click)="onEditRate()">
+            <app-icon svgIcon="edit-03" [size]="sizeEnum.SM" />
+            <span class="label">Edit currency rate</span>
+          </div>
+          <div *hasPermission="permissionEnum.SYS_CURR_RATE" class="line flex items-center gap-3" (click)="onShowLog()">
+            <app-icon svgIcon="info-circle" [size]="sizeEnum.SM" />
+            <span class="label">History log</span>
+          </div>
+        </div>
+      </ng-template>
+    </app-table>
   </ng-template>
 </app-table-layout>
 <app-currency-form

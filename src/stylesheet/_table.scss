@@ -1,11 +1,25 @@
-.p-datatable {
-  .p-datatable-table-container {
-    .p-datatable-table {
+.table-action {
+  .line {
+    display: flex;
+    align-items: center;
+    gap: $space-md;
+    padding: $space-sm 0;
+    cursor: pointer;
+    &:hover {
+      border-bottom: 1px solid $gray-400;
     }
-  }
+    .app-icon {
+      svg {
+        path {
+          stroke: white;
+        }
+      }
+    }
 
-  .p-paginator {
-    justify-content: end;
-    padding: 16px 8px;
+    .label {
+      font-size: $text-sm;
+      color: white;
+
+    }
   }
 }

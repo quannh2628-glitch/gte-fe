@@ -1,11 +1,44 @@
+@import 'variables';
+
 .navigation {
-  @apply h-full overflow-auto bg-neutral-500;
-  @apply px-2;
-  @apply text-white;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: $gray-100;
+  border-right: 1px solid $gray-300;
+  padding-left: $space-lg;
+  padding-top: $space-lg;
+
+  .logo-wrapper {
+    height: $header-h;
+    margin-left: $space-md;
+
+    &.full {
+      margin-left: unset;
+    }
+  }
+  .menu-wrapper {
+    flex: 1;
+    overflow-y: auto;
+  }
+
   .menu {
-    .item {
+    .item-list {
+      .item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: $space-sm;
+        padding: $space-md $space-md-p;
+        font-size: $text-md;
+        font-weight: $medium;
+        line-height: $line-height-md;
+        color: $gray-700;
+        cursor: pointer;
+      }
+
       &::ng-deep {
-        .mat-icon {
+        .arrow {
           transition: all 0.3s;
 
           &.rotate {
@@ -17,8 +50,18 @@
 
     .sub-list {
       .sub-item {
+        padding-left: 42px;
+        font-size: $text-md;
+        font-weight: $medium;
+        line-height: $line-height-md;
+        color: $gray-700;
+        cursor: pointer;
+        padding-top: $space-md;
+        padding-bottom: $space-md;
+
         &.highlight {
-          @apply bg-primary;
+          background: white;
+          color: $brand-500;
         }
       }
     }

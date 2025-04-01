@@ -4,7 +4,7 @@ import { MenuItemModel } from '@model/navigation/menu-item.model';
 export const NAVIGATION_MENU: MenuItemModel[] = [
   {
     label: 'CRM',
-    icon: 'list',
+    icon: 'nav-crm',
     isOpen: false,
     role: [],
     items: [
@@ -16,8 +16,8 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
     ],
   },
   {
-    label: 'Vendor management',
-    icon: 'list',
+    label: 'VM',
+    icon: 'nav-vm',
     isOpen: false,
     role: [],
     items: [
@@ -28,8 +28,8 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
     ],
   },
   {
-    label: 'Inhouse TMS',
-    icon: 'list',
+    label: 'IH TMS',
+    icon: 'nav-ih',
     isOpen: false,
     role: [],
     items: [
@@ -39,18 +39,8 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
     ],
   },
   {
-    label: 'Internal Tasks',
-    icon: 'list',
-    isOpen: false,
-    role: [],
-    items: [
-      { label: 'Internal Dashboard', icon: '', link: NavigationRouter.CompanyData, role: [] },
-      { label: 'PM Availability', icon: '', link: NavigationRouter.Category, role: [] },
-    ],
-  },
-  {
     label: 'Project',
-    icon: 'list',
+    icon: 'nav-prj',
     isOpen: false,
     role: [],
     items: [
@@ -60,8 +50,8 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
     ],
   },
   {
-    label: 'Quote',
-    icon: 'list',
+    label: 'Finance',
+    icon: 'nav-finance',
     isOpen: false,
     role: [],
     items: [
@@ -70,41 +60,8 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
     ],
   },
   {
-    label: 'Purchase Order',
-    icon: 'list',
-    isOpen: false,
-    role: [],
-    items: [
-      { label: 'PO List', icon: '', link: NavigationRouter.CompanyData, role: [] },
-      { label: 'New PO', icon: '', link: NavigationRouter.Category, role: [] },
-    ],
-  },
-  {
-    label: 'Invoice',
-    icon: 'list',
-    isOpen: false,
-    role: [],
-    items: [
-      { label: 'Invoice List', icon: '', link: NavigationRouter.CompanyData, role: [] },
-      { label: 'Create Invoice', icon: '', link: NavigationRouter.Category, role: [] },
-      { label: 'Deposit List', icon: '', link: NavigationRouter.Category, role: [] },
-    ],
-  },
-  {
-    label: 'Report',
-    icon: 'list',
-    isOpen: false,
-    role: [],
-    items: [
-      { label: 'MKT', icon: '', link: NavigationRouter.CompanyData, role: [] },
-      { label: 'Client', icon: '', link: NavigationRouter.Category, role: [] },
-      { label: 'Project', icon: '', link: NavigationRouter.Category, role: [] },
-      { label: 'Vendor Management', icon: '', link: NavigationRouter.Category, role: [] },
-    ],
-  },
-  {
     label: 'Accounting',
-    icon: 'list',
+    icon: 'nav-accounting',
     isOpen: false,
     role: [],
     items: [
@@ -114,19 +71,21 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
     ],
   },
   {
-    label: 'HR',
-    icon: 'list',
+    label: 'Report',
+    icon: 'nav-report',
     isOpen: false,
     role: [],
     items: [
-      { label: 'Comm Tracking', icon: '', link: NavigationRouter.CompanyData, role: [] },
-      { label: 'KPI Report', icon: '', link: NavigationRouter.Category, role: [] },
-      { label: 'External Feedback', icon: '', link: NavigationRouter.Category, role: [] },
+      { label: 'MKT', icon: '', link: NavigationRouter.CompanyData, role: [] },
+      { label: 'Client', icon: '', link: NavigationRouter.Category, role: [] },
+      { label: 'Project', icon: '', link: NavigationRouter.Category, role: [] },
+      { label: 'Vendor Management', icon: '', link: NavigationRouter.Category, role: [] },
     ],
   },
+
   {
     label: 'System Data',
-    icon: 'list',
+    icon: 'nav-sys',
     isOpen: true,
     role: [],
     items: [
