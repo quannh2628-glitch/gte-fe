@@ -1,4 +1,14 @@
 .p-component {
+  &.p-popover {
+    &::before {
+      content: unset;
+    }
+    &::after {
+      content: unset;
+    }
+  }
+}
+.p-component {
   &.p-datatable-filter-overlay {
     padding-bottom: 0;
   }

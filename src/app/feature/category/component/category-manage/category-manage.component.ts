@@ -11,6 +11,7 @@ import { AppService } from '@service/app.service';
 import { CategoryService } from '@service/category.service';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
+import { get } from 'lodash';
 import { CategoryTableColumns } from '../../config/category-management.config';
 
 @Component({
@@ -30,6 +31,7 @@ export class CategoryManageComponent implements OnInit {
   showForm = false;
   buttonType = ButtonType;
   sizeEnum = SizeEnum;
+
   constructor(
     private categoryService: CategoryService,
     private categoryTypeService: AppService,
@@ -43,12 +45,15 @@ export class CategoryManageComponent implements OnInit {
       if (typeList?.length !== 0) {
         this.categoryTypeList = typeList;
         this.selectedType = typeList[0].value as number;
-        this.getCategoryList();
+        this.getData();
       }
     });
   }
 
-  public getCategoryList(event?: PTableLoadModel) {
+  public getData(event?: PTableLoadModel) {
+    if (!this.selectedType) {
+      return;
+    }
     let pageNumber = 1;
     if (event) {
       this.pageSize = event.rows;
@@ -76,7 +81,7 @@ export class CategoryManageComponent implements OnInit {
         this.categoryService.delete(this.selectedRow?.id!).subscribe((res: ApiResponseModel) => {
           if (res.succeeded) {
             this.toastService.success('Delete successfully');
-            this.getCategoryList();
+            this.getData();
             return;
           }
           this.toastService.error(res.message);
@@ -89,7 +94,10 @@ export class CategoryManageComponent implements OnInit {
   onEdit() {
     this.showForm = true;
   }
+
   get permissionEnum() {
     return PermissionEnum;
   }
+
+  protected readonly get = get;
 }

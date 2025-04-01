@@ -14,6 +14,7 @@ import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { InputTextModule } from 'primeng/inputtext';
+import { MultiSelectModule } from 'primeng/multiselect';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { PopoverModule } from 'primeng/popover';
 import { RatingModule } from 'primeng/rating';
@@ -70,6 +71,7 @@ const primengModules = [
   CalendarModule,
   RatingModule,
   AutoCompleteModule,
+  MultiSelectModule
 ];
 
 @NgModule({

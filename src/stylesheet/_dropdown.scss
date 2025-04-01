@@ -1,7 +1,9 @@
 .p-component {
   &.p-dropdown {
     .p-select-label {
-      @apply py-1 px-3;
+      padding-top: $space-md;
+      padding-bottom: $space-md;
+      height: $input-h;
     }
   }
 }

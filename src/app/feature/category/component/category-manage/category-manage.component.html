@@ -5,7 +5,7 @@
       <p-dropdown
         [options]="categoryTypeList"
         [(ngModel)]="selectedType"
-        (ngModelChange)="getCategoryList()"
+        (ngModelChange)="getData()"
         optionLabel="label"
         optionValue="value"
         placeholder="Select a category"
@@ -25,7 +25,7 @@
       [first]="first"
       [pageSize]="pageSize"
       [totalRecords]="totalRecords"
-      (onLoad)="getCategoryList($event)"
+      (onLoad)="getData($event)"
     >
       <ng-template appTemplate="action" let-row>
         <div class="w-[100px] table-action">
@@ -47,5 +47,5 @@
   [(visible)]="showForm"
   [typeId]="selectedType"
   [item]="selectedRow"
-  (reload)="getCategoryList()"
+  (reload)="getData()"
 ></app-category-form>

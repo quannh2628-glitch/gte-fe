@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { Calendar } from 'primeng/calendar';
+import { DropdownItemResolver } from '@service/client/dropdown-item.resolver';
 import { SharedModule } from '../../shared/shared.module';
 import { BusinessCatDiscountRateComponent } from './component/client-business-form/business-cat-discount-rate/business-cat-discount-rate.component';
 import { BusinessContactListComponent } from './component/client-business-form/business-contact-list/business-contact-list.component';
@@ -15,9 +15,7 @@ import { ProductLinePriceFormComponent } from './component/client-business-form/
 import { ClientFormComponent } from './component/client-form/client-form.component';
 import { ClientGeneralFormComponent } from './component/client-general-form/client-general-form.component';
 import { ClientInvoicingFormComponent } from './component/client-invoicing-form/client-invoicing-form.component';
-import {
-  InvoicingHistoryComponent
-} from './component/client-invoicing-form/invoicing-history/invoicing-history.component';
+import { InvoicingHistoryComponent } from './component/client-invoicing-form/invoicing-history/invoicing-history.component';
 import { InvoicingLegalInfoComponent } from './component/client-invoicing-form/invoicing-legal-info/invoicing-legal-info.component';
 import { InvoicingLogComponent } from './component/client-invoicing-form/invoicing-log/invoicing-log.component';
 import { InvoicingPortalSystemComponent } from './component/client-invoicing-form/invoicing-portal-system/invoicing-portal-system.component';
@@ -26,9 +24,7 @@ import { LegalInfoFormComponent } from './component/client-invoicing-form/legal-
 import { ClientManageComponent } from './component/client-manage/client-manage.component';
 import { ClientProductionFormComponent } from './component/client-production-form/client-production-form.component';
 import { ProductionPortalSystemComponent } from './component/client-production-form/production-portal-system/production-portal-system.component';
-import {
-  ProductionResourceFormComponent
-} from './component/client-production-form/production-resource-form/production-resource-form.component';
+import { ProductionResourceFormComponent } from './component/client-production-form/production-resource-form/production-resource-form.component';
 import { ProductionResourceComponent } from './component/client-production-form/production-resource/production-resource.component';
 import { PortalSystemFormComponent } from './component/portal-system-form/portal-system-form.component';
 
@@ -65,6 +61,9 @@ import { PortalSystemFormComponent } from './component/portal-system-form/portal
       {
         path: '',
         component: ClientManageComponent,
+        resolve: {
+          dropdownItems: DropdownItemResolver,
+        },
       },
     ]),
     SharedModule,

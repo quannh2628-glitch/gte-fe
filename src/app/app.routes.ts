@@ -33,6 +33,10 @@ export const routes: Routes = [
         loadChildren: () => import('./feature/crm-manager/crm-manager.module').then((m) => m.CrmManagerModule),
       },
       {
+        path: 'client/{clientId}',
+        loadChildren: () => import('./feature/client/client.module').then((m) => m.ClientModule),
+      },
+      {
         path: 'client',
         loadChildren: () => import('./feature/client/client.module').then((m) => m.ClientModule),
       },
