@@ -43,46 +43,17 @@ export class LeadTrackingComponent implements OnInit {
         if (response.succeeded) {
           const dropdownData = response.data;
 
-          this.columns[3].filterData = dropdownData.companySizes.map((item: any) => ({
-            checked: false,
-            label: item.text,
-            value: item.value,
-          }));
-          this.columns[4].filterData = dropdownData.entities.map((item: any) => ({
-            checked: false,
-            label: item.text,
-            value: item.value,
-          }));
-          this.columns[5].filterData = dropdownData.leadCategories.map((item: any) => ({
-            checked: false,
-            label: item.text,
-            value: item.value,
-          }));
-          this.columns[6].filterData = dropdownData.leadSourceTypes.map((item: any) => ({
-            checked: false,
-            label: item.text,
-            value: item.value,
-          }));
-          this.columns[7].filterData = dropdownData.leadStages.map((item: any) => ({
-            checked: false,
-            label: item.text,
-            value: item.value,
-          }));
-          this.columns[8].filterData = dropdownData.leadScores.map((item: any) => ({
-            checked: false,
-            label: item.text,
-            value: item.value,
-          }));
-          this.columns[10].filterData = dropdownData.industries.map((item: any) => ({
-            checked: false,
-            label: item.text,
-            value: item.value,
-          }));
-          this.columns[13].filterData = dropdownData.countries.map((item: any) => ({
-            checked: false,
-            label: item.text,
-            value: item.value,
-          }));
+          const mapping = [
+            { index: 3, data: dropdownData.companySizes },
+            { index: 4, data: dropdownData.entities },
+            { index: 5, data: dropdownData.leadCategories },
+            { index: 6, data: dropdownData.leadSourceTypes },
+            { index: 7, data: dropdownData.leadStages },
+            { index: 8, data: dropdownData.leadScores },
+            { index: 10, data: dropdownData.industries },
+            { index: 13, data: dropdownData.countries }
+          ];
+          mapping.forEach(({ index, data }) => this.setFilterData(index, data));
         }
       });
 
@@ -97,6 +68,14 @@ export class LeadTrackingComponent implements OnInit {
         }
       }
     });
+  }
+
+  private setFilterData(columnIndex: number, data: any[]) {
+    this.columns[columnIndex].filterData = data.map((item: any) => ({
+      checked: false,
+      label: item.text,
+      value: item.value,
+    }));
   }
 
   onFilter($event: any) {
