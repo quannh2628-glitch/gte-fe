@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { FormType } from '@enum/layout.type';
 import { ApiResponseModel } from '@model/base/api-response.model';
-import { ClientModel } from '@model/client/client.model';
+import { ClientModel, ClientTableModel } from '@model/client/client.model';
 import { LeadTrackingModel } from '@model/lead-tracking/lead-tracking.model';
 import { ClientService } from '@service/client.service';
 import { ToastService } from '@service/toast.service';
@@ -15,14 +15,16 @@ import { ClientDataService } from '../../service/client-data.service';
   styleUrl: './client-general-form.component.scss',
 })
 export class ClientGeneralFormComponent implements OnChanges {
-  mForm: FormGroup;
-  submitted = false;
   @Input() visible = false;
-  @Input() item?: ClientModel;
+  @Input() item?: ClientTableModel;
   @Input() leadId?: string;
   @Input() formType = FormType.Create;
   @Output() reload = new EventEmitter();
   @Output() visibleChange = new EventEmitter();
+
+  mForm: FormGroup;
+  submitted = false;
+  detail?: ClientModel;
 
   constructor(
     public clientDataService: ClientDataService,
@@ -41,7 +43,7 @@ export class ClientGeneralFormComponent implements OnChanges {
       entityId: ['', [Validators.required]],
       onboardingDate: [''],
       industryId: ['', [Validators.required]],
-      status: [''],
+      status: ['', [Validators.required]],
       leadSource: [''],
       stage: [''],
       size: ['', [Validators.required]],
@@ -57,12 +59,22 @@ export class ClientGeneralFormComponent implements OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    const { leadId } = changes;
+    const { leadId, item } = changes;
     if (leadId && leadId.currentValue) {
       this.clientService.getLeadById(this.leadId!).subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
           const lead = res.data as LeadTrackingModel;
-          this.processData(lead);
+          this.processLeadData(lead);
+          return;
+        }
+        this.toastService.error(res.message);
+      });
+    }
+    if (item && item.currentValue) {
+      this.clientService.getClientById(this.item!.id).subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          this.detail = res.data as ClientModel;
+          this.processClientData();
           return;
         }
         this.toastService.error(res.message);
@@ -70,7 +82,32 @@ export class ClientGeneralFormComponent implements OnChanges {
     }
   }
 
-  private processData(lead: LeadTrackingModel) {
+  private processClientData() {
+    this.clientName.setValue(this.detail!.clientName);
+    this.mForm.controls['shortName'].setValue(this.detail!.shortName);
+    this.mForm.controls['id'].setValue(this.detail!.code);
+    this.website.setValue(this.detail!.website);
+    this.currencyId.setValue(this.detail!.currencyId);
+    this.country.setValue(this.detail!.country);
+    this.timeZone.setValue(this.detail!.timezone);
+    this.entityId.setValue(this.detail!.entityId);
+    this.onboardingDate.setValue(DatetimeHelper.dateStrToDate(this.detail!.onboardingDate));
+    this.industryId.setValue(this.detail!.industryId);
+    this.status.setValue(this.detail!.status);
+    this.leadSource.setValue(this.detail!.leadSource);
+    this.stage.setValue(this.detail!.stage);
+    this.size.setValue(this.detail!.size);
+    this.facingStaff1.setValue(this.detail!.facingStaff1);
+    this.facingStaff2.setValue(this.detail!.facingStaff2);
+    this.facingStaff3.setValue(this.detail!.facingStaff3);
+    this.sales.setValue(this.detail!.sales);
+    this.am.setValue(this.detail!.am);
+    this.pms.setValue(this.detail!.pMs);
+    this.email.setValue(this.detail!.email);
+    this.cfHistory.setValue(this.detail!.facingHistory);
+  }
+
+  private processLeadData(lead: LeadTrackingModel) {
     this.clientName.setValue(lead.companyName);
     this.mForm.controls['shortName'].setValue(lead.shortName);
     this.mForm.controls['id'].setValue(lead.code);
@@ -94,20 +131,39 @@ export class ClientGeneralFormComponent implements OnChanges {
       return;
     }
     if (this.formType === FormType.Create) {
-      this.clientService.create({
-        leadId: this.leadId,
+      this.clientService
+        .create({
+          leadId: this.leadId,
+          ...this.mForm.value,
+          onboardingDate: DatetimeHelper.dateToDateStr(this.onboardingDate.value),
+          pMs: this.pms.value ? this.pms.value : [],
+        })
+        .subscribe((res: ApiResponseModel) => {
+          if (res.succeeded) {
+            this.toastService.success('Client created successfully');
+            this.reload.emit();
+            this.onClose();
+            return;
+          }
+          this.toastService.error(res.message);
+        });
+      return;
+    }
+    this.clientService
+      .update(this.detail!.id, {
         ...this.mForm.value,
         onboardingDate: DatetimeHelper.dateToDateStr(this.onboardingDate.value),
         pMs: this.pms.value ? this.pms.value : [],
-      }).subscribe((res: ApiResponseModel) => {
-        if( res.succeeded) {
+      })
+      .subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          this.toastService.success('Client updated successfully');
           this.reload.emit();
           this.onClose();
           return;
         }
         this.toastService.error(res.message);
       });
-    }
   }
 
   get clientName() {

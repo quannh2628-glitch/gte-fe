@@ -43,7 +43,6 @@
     </app-table>
   </ng-template>
 </app-table-layout>
-<app-client-form *ngIf="showClientForm" [(visible)]="showClientForm" [item]="selectedRow" (reload)="getData()"></app-client-form>
 <app-client-general-form
   *ngIf="showClientGeneralForm"
   [(visible)]="showClientGeneralForm"
@@ -52,10 +51,4 @@
   [formType]="generalFormType"
   (reload)="getData()"
 ></app-client-general-form>
-<app-client-business-form
-  *ngIf="showBusinessForm"
-  [(visible)]="showBusinessForm"
-  [item]="selectedRow"
->
-
-</app-client-business-form>
+<app-client-business-form *ngIf="showBusinessForm" [(visible)]="showBusinessForm" [item]="selectedRow"> </app-client-business-form>

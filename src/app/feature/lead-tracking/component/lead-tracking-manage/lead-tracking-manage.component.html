@@ -11,6 +11,7 @@
     <div class="flex gap-4">
       <app-button label="Add new Lead" (click)="onAdd()" />
       <app-button label="Export" icon="download-01" (click)="onExport()" [type]="buttonType.Secondary" />
+      <app-button label="Convert to client" icon="plus" (click)="onCreateClient()"></app-button>
     </div>
   </ng-template>
   <ng-template appTemplate="content">

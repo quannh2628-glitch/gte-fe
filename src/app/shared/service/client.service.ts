@@ -14,6 +14,10 @@ export class ClientService {
   getLeadById(id: string) {
     return this.http.get(`lead-tracking/${id}`);
   }
+
+  getClientById(id: string) {
+    return this.http.get(`client/${id}`);
+  }
   getDropdownItems() {
     return this.http.get('client/dropdown-items');
   }

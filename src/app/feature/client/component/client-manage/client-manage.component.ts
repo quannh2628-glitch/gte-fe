@@ -6,8 +6,7 @@ import { PermissionEnum } from '@enum/permission.enum';
 import { SizeEnum } from '@enum/size.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { PTableLoadModel } from '@model/base/p-table-load.model';
-import { ClientModel } from '@model/client/client.model';
-import { VpAnnouncementModel } from '@model/vp-announcement/vp-announcement.model';
+import { ClientTableModel } from '@model/client/client.model';
 import { ClientService } from '@service/client.service';
 import { ClientTableColumns } from '../../config/client.config';
 import { ClientDataService } from '../../service/client-data.service';
@@ -20,11 +19,11 @@ import { ClientDataService } from '../../service/client-data.service';
 })
 export class ClientManageComponent implements OnInit {
   columns: any[] = [...ClientTableColumns];
-  data: ClientModel[] = [];
+  data: ClientTableModel[] = [];
   first = 0;
   pageSize = 10;
   totalRecords = 0;
-  selectedRow?: ClientModel;
+  selectedRow?: ClientTableModel;
   showClientForm: boolean = false;
   showClientGeneralForm: boolean = false;
   showBusinessForm: boolean = false;
@@ -56,15 +55,14 @@ export class ClientManageComponent implements OnInit {
     this.clientDataService.setSaleAMs(dropdownData);
     this.clientDataService.setSaleAMNAs(dropdownData);
     this.clientDataService.setPMs(dropdownData);
-
   }
 
   ngOnInit(): void {
     this.leadId = this.activatedRoute.snapshot.paramMap.get('leadId') || '';
-    this.activatedRoute.paramMap.subscribe(params => {
+    this.activatedRoute.paramMap.subscribe((params) => {
       this.leadId = params.get('leadId') || '';
     });
-    if(this.leadId) {
+    if (this.leadId) {
       this.showClientGeneralForm = true;
       this.generalFormType = FormType.Create;
     }
@@ -84,11 +82,11 @@ export class ClientManageComponent implements OnInit {
     }
     const body = {
       pageNumber,
-      pageSize: this.pageSize
-    }
+      pageSize: this.pageSize,
+    };
     this.clientService.list(body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
-        this.data = res.data as ClientModel[];
+        this.data = res.data as ClientTableModel[];
         this.totalRecords = res.total!;
       }
     });
@@ -96,18 +94,22 @@ export class ClientManageComponent implements OnInit {
 
   onViewGeneralInfo() {
     this.leadId = undefined;
+    this.generalFormType = FormType.Update;
     this.showClientGeneralForm = true;
   }
 
   onViewBusinessInfo() {
+    this.generalFormType = FormType.Update;
     this.showBusinessForm = true;
   }
 
   onViewProductionInfo() {
+    this.generalFormType = FormType.Update;
     this.showProductionForm = true;
   }
 
   onViewInvoicingInfo() {
+    this.generalFormType = FormType.Update;
     this.showInvoicingForm = true;
   }
 }

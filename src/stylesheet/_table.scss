@@ -1,13 +1,26 @@
 .table-action {
   .line {
+    &:first-of-type {
+      padding-top: 0;
+    }
+
+    &:last-of-type {
+      padding-bottom: 0;
+    }
+
     display: flex;
     align-items: center;
     gap: $space-md;
     padding: $space-sm 0;
     cursor: pointer;
+    font-weight: $semibold;
+
     &:hover {
-      border-bottom: 1px solid $gray-400;
+      .label {
+        color: $brand-500;
+      }
     }
+
     .app-icon {
       svg {
         path {
@@ -19,7 +32,6 @@
     .label {
       font-size: $text-sm;
       color: white;
-
     }
   }
 }
