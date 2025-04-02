@@ -8,7 +8,4 @@
     <app-table [columns]="columns" [data]="data"> </app-table>
   </div>
 </div>
-<app-legal-info-form
-  *ngIf="showForm"
-  [(visible)]="showForm"
-></app-legal-info-form>
+<app-legal-info-form *ngIf="showForm" [(visible)]="showForm"></app-legal-info-form>

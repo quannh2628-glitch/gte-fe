@@ -8,8 +8,4 @@
     <app-table [columns]="columns" [data]="data"> </app-table>
   </div>
 </div>
-<app-portal-system-form
-  *ngIf="showPortalSystemForm"
-  [(visible)]="showPortalSystemForm"
-  [item]="selectedRows"
-></app-portal-system-form>
+<app-portal-system-form *ngIf="showPortalSystemForm" [(visible)]="showPortalSystemForm" [item]="selectedRows"></app-portal-system-form>

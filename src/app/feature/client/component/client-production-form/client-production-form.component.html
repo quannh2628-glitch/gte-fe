@@ -1,47 +1,58 @@
-<div class="form" [formGroup]="mForm">
-  <div class="grid grid-cols-6">
-    <div class="col-span-3">
-      <label>Company Name:</label>
-      &nbsp;
-      <span>GTE Localize</span>
+<app-form-layout
+  [visible]="visible"
+  pageTitle="Client General Info"
+  [full]="true"
+  (visibleChange)="visibleChange.emit($event)"
+  (close)="onClose()"
+  (save)="onSave()"
+>
+  <ng-template appTemplate="content">
+    <div class="form" [formGroup]="mForm">
+      <div class="grid grid-cols-6">
+        <div class="col-span-3">
+          <label>Company Name:</label>
+          &nbsp;
+          <span>GTE Localize</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 mt-4">
+        <label class="require col-span-1 font-bold">Overview</label>
+        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+      </div>
+      <div class="grid grid-cols-1 mt-4">
+        <label class="require col-span-1 font-bold">Scope of Work</label>
+        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+      </div>
+      <div class="mt-4">
+        <app-production-portal-system></app-production-portal-system>
+      </div>
+      <div class="grid grid-cols-1 mt-4">
+        <label class="require col-span-1 font-bold">Client's Hand-off Process</label>
+        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+      </div>
+      <div class="grid grid-cols-1 mt-4">
+        <label class="require col-span-1 font-bold">Client's Hand-back Process</label>
+        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+      </div>
+      <div class="grid grid-cols-1 mt-4">
+        <label class="require col-span-1 font-bold">Reference/Linguistic Materials</label>
+        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+      </div>
+      <div class="grid grid-cols-1 mt-4">
+        <label class="require col-span-1 font-bold">Linguistic Query Management</label>
+        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+      </div>
+      <div class="grid grid-cols-1 mt-4">
+        <label class="require col-span-1 font-bold">Technical Support</label>
+        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+      </div>
+      <div class="mt-4">
+        <app-production-resource></app-production-resource>
+      </div>
+      <div class="grid grid-cols-1 mt-4">
+        <label class="col-span-1 font-bold">Other Notes</label>
+        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+      </div>
     </div>
-  </div>
-  <div class="grid grid-cols-1 mt-4">
-    <label class="require col-span-1 font-bold">Overview</label>
-    <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
-  </div>
-  <div class="grid grid-cols-1 mt-4">
-    <label class="require col-span-1 font-bold">Scope of Work</label>
-    <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
-  </div>
-  <div class="mt-4">
-    <app-production-portal-system></app-production-portal-system>
-  </div>
-  <div class="grid grid-cols-1 mt-4">
-    <label class="require col-span-1 font-bold">Client's Hand-off Process</label>
-    <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
-  </div>
-  <div class="grid grid-cols-1 mt-4">
-    <label class="require col-span-1 font-bold">Client's Hand-back Process</label>
-    <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
-  </div>
-  <div class="grid grid-cols-1 mt-4">
-    <label class="require col-span-1 font-bold">Reference/Linguistic Materials</label>
-    <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
-  </div>
-  <div class="grid grid-cols-1 mt-4">
-    <label class="require col-span-1 font-bold">Linguistic Query Management</label>
-    <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
-  </div>
-  <div class="grid grid-cols-1 mt-4">
-    <label class="require col-span-1 font-bold">Technical Support</label>
-    <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
-  </div>
-  <div class="mt-4">
-    <app-production-resource></app-production-resource>
-  </div>
-  <div class="grid grid-cols-1 mt-4">
-    <label class="col-span-1 font-bold">Other Notes</label>
-    <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
-  </div>
-</div>
+  </ng-template>
+</app-form-layout>

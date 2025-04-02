@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { ActBtnCancel, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
-import { ClientModel } from '@model/client/client.model';
+import { ClientModel, ClientTableModel } from '@model/client/client.model';
 
 @Component({
   selector: 'app-business-report',
@@ -10,7 +10,7 @@ import { ClientModel } from '@model/client/client.model';
 export class BusinessReportComponent {
   @Input() visible = false;
   @Output() visibleChange: EventEmitter<boolean> = new EventEmitter();
-  @Input() item?: ClientModel;
+  @Input() item?: ClientTableModel;
   actionList: ActionButtonModel[] = [{ ...ActBtnCancel, command: () => this.onClose() }];
   onClose() {
     this.visibleChange.emit(false);

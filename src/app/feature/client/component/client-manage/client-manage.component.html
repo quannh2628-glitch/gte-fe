@@ -22,10 +22,10 @@
           </div>
         </ng-template>
       </p-autoComplete>
-      <app-icon svgIcon="repeat-04" (click)="onRefreshQuickSearch()"/>
+      <app-icon svgIcon="repeat-04" (click)="onRefreshQuickSearch()" />
     </div>
   </ng-template>
-  <ng-template appTemplate="header_right" >
+  <ng-template appTemplate="header_right">
     <div class="flex gap-4">
       <app-button label="Export" icon="download-01" [type]="buttonType.Secondary" (click)="onExport()" />
     </div>
@@ -70,5 +70,7 @@
   [item]="selectedRow"
   [formType]="generalFormType"
   (reload)="getData()"
-></app-client-general-form>
-<app-client-business-form *ngIf="showBusinessForm" [(visible)]="showBusinessForm" [item]="selectedRow"></app-client-business-form>
+/>
+<app-client-business-form *ngIf="showBusinessForm" [(visible)]="showBusinessForm" [item]="selectedRow" />
+<app-client-production-form *ngIf="showProductionForm" [(visible)]="showProductionForm" [item]="selectedRow" />
+<app-client-invoicing-form *ngIf="showInvoicingForm" [(visible)]="showInvoicingForm" [item]="selectedRow" />

@@ -77,6 +77,4 @@ export class ClientDataService {
   setPMs(data: any): void {
     this.pms = this.staffToOptionModel(data.pms);
   }
-
-
 }

@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { FormType } from '@enum/layout.type';
+import { ClientTableModel } from '@model/client/client.model';
 
 @Component({
   selector: 'app-client-invoicing-form',
@@ -6,6 +8,12 @@ import { Component } from '@angular/core';
   styleUrl: './client-invoicing-form.component.scss',
 })
 export class ClientInvoicingFormComponent {
+  @Input() visible = false;
+  @Input() item?: ClientTableModel;
+  @Input() leadId?: string;
+  @Input() formType = FormType.Create;
+  @Output() reload = new EventEmitter();
+  @Output() visibleChange = new EventEmitter();
   showRatingForm = false;
   showLog = false;
   showHistory = false;
@@ -20,4 +28,10 @@ export class ClientInvoicingFormComponent {
   onShowHistory() {
     this.showHistory = true;
   }
+
+  onClose() {
+    this.visibleChange.emit(false);
+  }
+
+  onSave() {}
 }

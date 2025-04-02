@@ -11,7 +11,7 @@ import { ProductionResourceTableColumns } from '../../../config/production-resou
   styleUrl: './production-resource.component.scss',
 })
 export class ProductionResourceComponent {
-  columns: TableColumModel[]= [...ProductionResourceTableColumns];
+  columns: TableColumModel[] = [...ProductionResourceTableColumns];
   data: ProductionResourceModel[] = [];
   showForm: boolean = false;
   selectedRow?: ProductionResourceModel;

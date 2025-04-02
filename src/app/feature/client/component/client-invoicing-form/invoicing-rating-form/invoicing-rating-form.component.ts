@@ -21,7 +21,5 @@ export class InvoicingRatingFormComponent {
     this.visibleChange.emit(false);
   }
 
-  onSave() {
-
-  }
+  onSave() {}
 }

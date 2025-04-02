@@ -1,76 +1,78 @@
-<div class="form">
-  <div class="grid grid-cols-6">
-    <div class="col-span-3">
-      <label class="font-bold">Company Name:</label>
-      &nbsp;
-      <span class="font-bold">GTE Localize</span>
-    </div>
-    <div class="col-span-3 flex justify-end gap-4">
-      <p-button label="Create Rating" (onClick)="onAddRating()"></p-button>
-      <p-button label="Show log" (onClick)="onShowLog()"></p-button>
-    </div>
-  </div>
-  <div class="mt-4">
-    <div class="flex justify-start items-center gap-4">
-      <span class="font-bold">Credit Rating:</span>
-      <p-rating></p-rating>
-      <p-button label="Rating history" (onClick)="onShowHistory()"></p-button>
-    </div>
-  </div>
-  <div class="mt-4">
-    <app-invoicing-legal-info></app-invoicing-legal-info>
-  </div>
-  <div class="grid grid-cols-1 mt-4">
-    <label class="require col-span-1 font-bold">Payment Procedure</label>
-    <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
-  </div>
-  <div class="grid grid-cols-1 mt-4">
-    <label class="require col-span-1 font-bold">Cut-off Date</label>
-    <div class="flex items-center gap-3 mt-2">
-      <p-checkbox></p-checkbox>
-      <label>No cut-off date Invoice can be submitted anytime</label>
-    </div>
-    <div class="flex items-center gap-3 mt-2">
-      <p-checkbox></p-checkbox>
-      <label>Monthly</label><span>On the day</span> <input pInputText /> <span>of the month</span>
-    </div>
-  </div>
-  <div class="grid grid-cols-1 mt-4">
-    <label class="require col-span-1 font-bold">Where to send or submit the Invoice</label>
-    <input pInputText class="col-span-1 mt-2" />
-  </div>
-  <div class="grid grid-cols-12 gap-4 mt-4">
-    <div class="col-span-6">
-      <div class="require font-bold">Payment Terms</div>
-      <div class="grid grid-cols-6 gap-4 mt-2">
-        <div class="col-span-2"><input pInputText class="w-full" /></div>
-        <div class="col-span-4">
-          <p-dropdown class="w-full" />
+<app-form-layout
+  [visible]="visible"
+  pageTitle="Client General Info"
+  [full]="true"
+  (visibleChange)="visibleChange.emit($event)"
+  (close)="onClose()"
+  (save)="onSave()"
+>
+  <ng-template appTemplate="content">
+    <div class="form">
+      <div class="grid grid-cols-6">
+        <div class="col-span-3">
+          <label class="font-bold">Company Name:</label>
+          &nbsp;
+          <span class="font-bold">GTE Localize</span>
+        </div>
+        <div class="col-span-3 flex justify-end gap-4">
+          <p-button label="Create Rating" (onClick)="onAddRating()"></p-button>
+          <p-button label="Show log" (onClick)="onShowLog()"></p-button>
         </div>
       </div>
+      <div class="mt-4">
+        <div class="flex justify-start items-center gap-4">
+          <span class="font-bold">Credit Rating:</span>
+          <p-rating></p-rating>
+          <p-button label="Rating history" (onClick)="onShowHistory()"></p-button>
+        </div>
+      </div>
+      <div class="mt-4">
+        <app-invoicing-legal-info></app-invoicing-legal-info>
+      </div>
+      <div class="grid grid-cols-1 mt-4">
+        <label class="require col-span-1 font-bold">Payment Procedure</label>
+        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+      </div>
+      <div class="grid grid-cols-1 mt-4">
+        <label class="require col-span-1 font-bold">Cut-off Date</label>
+        <div class="flex items-center gap-3 mt-2">
+          <p-checkbox></p-checkbox>
+          <label>No cut-off date Invoice can be submitted anytime</label>
+        </div>
+        <div class="flex items-center gap-3 mt-2">
+          <p-checkbox></p-checkbox>
+          <label>Monthly</label><span>On the day</span> <input pInputText /> <span>of the month</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 mt-4">
+        <label class="require col-span-1 font-bold">Where to send or submit the Invoice</label>
+        <input pInputText class="col-span-1 mt-2" />
+      </div>
+      <div class="grid grid-cols-12 gap-4 mt-4">
+        <div class="col-span-6">
+          <div class="require font-bold">Payment Terms</div>
+          <div class="grid grid-cols-6 gap-4 mt-2">
+            <div class="col-span-2"><input pInputText class="w-full" /></div>
+            <div class="col-span-4">
+              <p-dropdown class="w-full" />
+            </div>
+          </div>
+        </div>
+        <div class="col-span-6 grid grid-cols-1">
+          <div class="require font-bold">Preferred Payment Method</div>
+          <div class="col-span-1 mt-2"><input pInputText class="w-full" /></div>
+        </div>
+      </div>
+      <div class="mt-4">
+        <app-invoicing-portal-system></app-invoicing-portal-system>
+      </div>
+      <div class="grid grid-cols-1 mt-4">
+        <label class="col-span-1 font-bold">Other Notes</label>
+        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+      </div>
     </div>
-    <div class="col-span-6 grid grid-cols-1">
-      <div class="require font-bold">Preferred Payment Method</div>
-      <div class="col-span-1 mt-2"><input pInputText class="w-full" /></div>
-    </div>
-  </div>
-  <div class="mt-4">
-    <app-invoicing-portal-system></app-invoicing-portal-system>
-  </div>
-  <div class="grid grid-cols-1 mt-4">
-    <label class="col-span-1 font-bold">Other Notes</label>
-    <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
-  </div>
-</div>
-<app-invoicing-rating-form
-  *ngIf="showRatingForm"
-  [(visible)]="showRatingForm"
-></app-invoicing-rating-form>
-<app-invoicing-log
-  *ngIf="showLog"
-  [(visible)]="showLog"
-></app-invoicing-log>
-<app-invoicing-history
-  *ngIf="showHistory"
-  [(visible)]="showHistory"
-></app-invoicing-history>
+    <app-invoicing-rating-form *ngIf="showRatingForm" [(visible)]="showRatingForm"></app-invoicing-rating-form>
+    <app-invoicing-log *ngIf="showLog" [(visible)]="showLog"></app-invoicing-log>
+    <app-invoicing-history *ngIf="showHistory" [(visible)]="showHistory"></app-invoicing-history>
+  </ng-template>
+</app-form-layout>

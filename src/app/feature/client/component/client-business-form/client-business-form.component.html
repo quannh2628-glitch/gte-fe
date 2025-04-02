@@ -7,82 +7,81 @@
   (save)="onSave()"
 >
   <ng-template appTemplate="content">
-<div class="form" [formGroup]="mForm">
-  <div class="grid grid-cols-6">
-    <div class="col-span-3">
-      <label class="font-bold">Company Name:</label>
-      &nbsp;
-      <span class="font-bold">GTE Localize</span>
-    </div>
-    <div class="col-span-3 flex justify-end gap-4">
-      <p-button label="Show report" (onClick)="onShowBusinessReport()"></p-button>
-      <p-button label="Show KPI" (onClick)="onShowBusinessKPI()"></p-button>
-      <p-button label="Show log" (onClick)="onShowBusinessLog()"></p-button>
-    </div>
-  </div>
-  <div class="grid grid-cols-1 mt-4">
-    <label class="require col-span-1 font-bold">Overview</label>
-    <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
-  </div>
-  <div class="grid grid-cols-1 mt-4">
-    <label class="require col-span-1 font-bold">Business Intelligence</label>
-    <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
-  </div>
-  <div class="grid grid-cols-6 mt-4">
-    <label class="require col-span-1 font-bold">Client Email Domain(s)</label>
-    <div class="col-span-5 flex gap-4">
-      <input pInputText class="flex-1" />
-      <p-button icon="pi pi-refresh"></p-button>
-      <p-button icon="pi pi-id-card" (click)="onShowBusinessContactList()"></p-button>
-    </div>
-  </div>
-  <div class="grid grid-cols-1 mt-4">
-    <label class="col-span-1 required font-bold">Communication Notes</label>
-    <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
-  </div>
-  <div class="mt-4">
-    <app-business-portal-system></app-business-portal-system>
-  </div>
-  <div class="mt-4">
-    <app-business-cat-discount-rate></app-business-cat-discount-rate>
-  </div>
-  <div class="mt-4">
-    <app-business-end-client-price></app-business-end-client-price>
-  </div>
-  <div class="grid grid-cols-1 mt-4">
-    <label class="require col-span-1 font-bold">Scope of Work</label>
-    <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
-  </div>
-  <div class="grid grid-cols-1 mt-4">
-    <label class="require col-span-1 font-bold">Client's Hand-off Process</label>
-    <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
-  </div>
-  <div class="grid grid-cols-1 mt-4">
-    <label class="require col-span-1 font-bold">Client's Hand-back Process</label>
-    <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
-  </div>
-  <div class="font-bold mt-4">Testimonial</div>
-  <div class="mt-2" formArrayName="testimonial">
-    <div *ngFor="let exchange of testimonial.controls; index as idx" [formGroupName]="idx">
-      <div class="grid grid-cols-10 gap-4 mt-3">
-        <div class="col-span-4">
-          <p-dropdown class="w-full"></p-dropdown>
+    <div class="form" [formGroup]="mForm">
+      <div class="grid grid-cols-6">
+        <div class="col-span-3">
+          <label class="font-bold">Company Name:</label>
+          &nbsp;
+          <span class="font-bold">GTE Localize</span>
         </div>
-        <div class="col-span-4">
-          <input pInputText class="w-full">
+        <div class="col-span-3 flex justify-end gap-4">
+          <app-button label="Show report" [type]="buttonType.Primary" (click)="onShowBusinessReport()" />
+          <app-button label="Show KPI" [type]="buttonType.Primary" (click)="onShowBusinessKPI()" />
+          <app-button label="Show log" [type]="buttonType.Primary" (click)="onShowBusinessLog()" />
         </div>
-        <div class="col-span-2 flex justify-end gap-4">
-          <p-button icon="pi pi-plus" (onClick)="addTestimonial()"></p-button>
-          <p-button severity="danger" icon="pi pi-trash" (onClick)="onRemoveTestimonial(idx)"></p-button>
+      </div>
+      <div class="grid grid-cols-1 mt-4">
+        <label class="require col-span-1 font-bold">Overview</label>
+        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+      </div>
+      <div class="grid grid-cols-1 mt-4">
+        <label class="require col-span-1 font-bold">Business Intelligence</label>
+        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+      </div>
+      <div class="grid grid-cols-6 mt-4">
+        <label class="require col-span-1 font-bold">Client Email Domain(s)</label>
+        <div class="col-span-5 flex gap-4">
+          <input pInputText class="flex-1" />
+          <app-button icon="repeat-04" [type]="buttonType.Primary" />
+          <app-button icon="user-square" [type]="buttonType.Primary" (click)="onShowBusinessContactList()" />
+        </div>
+      </div>
+      <div class="grid grid-cols-1 mt-4">
+        <label class="col-span-1 required font-bold">Communication Notes</label>
+        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+      </div>
+      <div class="mt-4">
+        <app-business-portal-system></app-business-portal-system>
+      </div>
+      <div class="mt-4">
+        <app-business-cat-discount-rate></app-business-cat-discount-rate>
+      </div>
+      <div class="mt-4">
+        <app-business-end-client-price></app-business-end-client-price>
+      </div>
+      <div class="grid grid-cols-1 mt-4">
+        <label class="require col-span-1 font-bold">Scope of Work</label>
+        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+      </div>
+      <div class="grid grid-cols-1 mt-4">
+        <label class="require col-span-1 font-bold">Client's Hand-off Process</label>
+        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+      </div>
+      <div class="grid grid-cols-1 mt-4">
+        <label class="require col-span-1 font-bold">Client's Hand-back Process</label>
+        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+      </div>
+      <div class="font-bold mt-4">Testimonial</div>
+      <div class="mt-2" formArrayName="testimonial">
+        <div *ngFor="let exchange of testimonial.controls; index as idx" [formGroupName]="idx">
+          <div class="grid grid-cols-10 gap-4 mt-3">
+            <div class="col-span-4">
+              <p-dropdown class="w-full"></p-dropdown>
+            </div>
+            <div class="col-span-4">
+              <input pInputText class="w-full" />
+            </div>
+            <div class="col-span-2 flex justify-end gap-4">
+              <app-button icon="plus" (click)="addTestimonial()" />
+              <app-button icon="trash-02" [type]="buttonType.Danger" (click)="onRemoveTestimonial(idx)" />
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</div>
-<app-business-report *ngIf="showBusinessReport" [(visible)]="showBusinessReport" [item]="item"></app-business-report>
-<app-business-kpi *ngIf="showBusinessKPI" [(visible)]="showBusinessKPI" [item]="item"></app-business-kpi>
-<app-business-log *ngIf="showBusinessLog" [(visible)]="showBusinessLog" [item]="item"></app-business-log>
-<app-business-contact-list *ngIf="showContactList" [(visible)]="showContactList"
-                           [item]="item"></app-business-contact-list>
+    <app-business-report *ngIf="showBusinessReport" [(visible)]="showBusinessReport" [item]="item"></app-business-report>
+    <app-business-kpi *ngIf="showBusinessKPI" [(visible)]="showBusinessKPI" [item]="item"></app-business-kpi>
+    <app-business-log *ngIf="showBusinessLog" [(visible)]="showBusinessLog" [item]="item"></app-business-log>
+    <app-business-contact-list *ngIf="showContactList" [(visible)]="showContactList" [item]="item"></app-business-contact-list>
   </ng-template>
 </app-form-layout>

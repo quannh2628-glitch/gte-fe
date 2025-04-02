@@ -8,7 +8,7 @@ import { InvoicingHistoryTableColumns } from '../../../config/invoicing-history.
 @Component({
   selector: 'app-invoicing-history',
   templateUrl: './invoicing-history.component.html',
-  styleUrl: './invoicing-history.component.scss'
+  styleUrl: './invoicing-history.component.scss',
 })
 export class InvoicingHistoryComponent {
   @Input() visible = false;
@@ -22,7 +22,5 @@ export class InvoicingHistoryComponent {
     this.visibleChange.emit(false);
   }
 
-  onSave() {
-
-  }
+  onSave() {}
 }
