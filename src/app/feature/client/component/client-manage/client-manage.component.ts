@@ -1,9 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ButtonType } from '@enum/button.type';
+import { FormType } from '@enum/layout.type';
 import { PermissionEnum } from '@enum/permission.enum';
 import { SizeEnum } from '@enum/size.enum';
+import { ApiResponseModel } from '@model/base/api-response.model';
+import { PTableLoadModel } from '@model/base/p-table-load.model';
 import { ClientModel } from '@model/client/client.model';
+import { VpAnnouncementModel } from '@model/vp-announcement/vp-announcement.model';
 import { ClientService } from '@service/client.service';
 import { ClientTableColumns } from '../../config/client.config';
 import { ClientDataService } from '../../service/client-data.service';
@@ -14,7 +18,7 @@ import { ClientDataService } from '../../service/client-data.service';
   styleUrl: './client-manage.component.scss',
   providers: [ClientDataService],
 })
-export class ClientManageComponent {
+export class ClientManageComponent implements OnInit {
   columns: any[] = [...ClientTableColumns];
   data: ClientModel[] = [];
   first = 0;
@@ -23,6 +27,11 @@ export class ClientManageComponent {
   selectedRow?: ClientModel;
   showClientForm: boolean = false;
   showClientGeneralForm: boolean = false;
+  showBusinessForm: boolean = false;
+  showProductionForm: boolean = false;
+  showInvoicingForm: boolean = false;
+  leadId?: string;
+  generalFormType: FormType = FormType.Update;
   buttonType = ButtonType;
   sizeEnum = SizeEnum;
   keyword = '';
@@ -47,13 +56,58 @@ export class ClientManageComponent {
     this.clientDataService.setSaleAMs(dropdownData);
     this.clientDataService.setSaleAMNAs(dropdownData);
     this.clientDataService.setPMs(dropdownData);
+
   }
 
+  ngOnInit(): void {
+    this.leadId = this.activatedRoute.snapshot.paramMap.get('leadId') || '';
+    this.activatedRoute.paramMap.subscribe(params => {
+      this.leadId = params.get('leadId') || '';
+    });
+    if(this.leadId) {
+      this.showClientGeneralForm = true;
+      this.generalFormType = FormType.Create;
+    }
+    this.getData();
+  }
   onViewClient() {
     this.showClientGeneralForm = true;
   }
 
   onDeleteClient() {}
 
-  getData() {}
+  getData(event?: PTableLoadModel) {
+    let pageNumber = 1;
+    if (event) {
+      this.pageSize = event.rows;
+      pageNumber = Math.round(event.first / event.rows + 1);
+    }
+    const body = {
+      pageNumber,
+      pageSize: this.pageSize
+    }
+    this.clientService.list(body).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.data = res.data as ClientModel[];
+        this.totalRecords = res.total!;
+      }
+    });
+  }
+
+  onViewGeneralInfo() {
+    this.leadId = undefined;
+    this.showClientGeneralForm = true;
+  }
+
+  onViewBusinessInfo() {
+    this.showBusinessForm = true;
+  }
+
+  onViewProductionInfo() {
+    this.showProductionForm = true;
+  }
+
+  onViewInvoicingInfo() {
+    this.showInvoicingForm = true;
+  }
 }

@@ -13,7 +13,7 @@ import { BusinessContactTableColumns } from '../../../config/business-contact.co
 export class BusinessContactListComponent {
   @Input() visible = false;
   @Output() visibleChange: EventEmitter<boolean> = new EventEmitter();
-  @Input() item?: ClientModel;
+  @Input() item?: any;
   actionList: ActionButtonModel[] = [{ ...ActBtnCancel, command: () => this.onClose() }];
   columns: TableColumModel[] = [...BusinessContactTableColumns];
   data: BusinessContactModel[] = [];

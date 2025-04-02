@@ -37,13 +37,13 @@
 
               &.left {
                 &.last-item {
-                  @apply border-r border-neutral-200;
+                  border-right: 1px solid $gray-200;
                 }
               }
 
               &.right {
                 &.first-item {
-                  @apply border-l border-neutral-200;
+                  border-left: 1px solid $gray-200;
                 }
               }
             }
@@ -81,11 +81,14 @@
                 line-height: $line-height-md;
                 &.action {
                   transition: unset;
-                  background: transparent;
+                  background: $gray-100;
                 }
                 &.template {
                   padding: unset;
                   padding-left: $space-md;
+                }
+                &.action {
+                  border-left: 1px solid $gray-200;
                 }
               }
             }
@@ -97,13 +100,13 @@
 
               &.left {
                 &.last-item {
-                  @apply border-r border-neutral-200;
+                  border-right: 1px solid $gray-200;
                 }
               }
 
               &.right {
                 &.first-item {
-                  @apply border-l border-neutral-200;
+                  border-left: 1px solid $gray-200;
                 }
               }
             }

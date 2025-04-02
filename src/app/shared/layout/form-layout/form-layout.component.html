@@ -11,16 +11,16 @@
   </ng-template>
   <div class="body">
     <ng-container *ngTemplateOutlet="contentTemplate"></ng-container>
-    <div class="line"></div>
   </div>
   <ng-template pTemplate="footer" *ngIf="isAction">
     <ng-container *ngFor="let item of actionList">
       <app-button
         [icon]="item.icon"
-        (click)="item.command"
+        (click)="item.command()"
         [label]="item.label"
         [type]="item.type"
       />
     </ng-container>
   </ng-template>
+
 </p-dialog>

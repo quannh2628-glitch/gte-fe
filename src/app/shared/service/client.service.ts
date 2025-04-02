@@ -6,9 +6,14 @@ import { HttpService } from '@service/http.service';
 })
 export class ClientService {
   constructor(private readonly http: HttpService) {
-
   }
 
+  list(body: any) {
+    return this.http.post(`client/get-list`, body);
+  }
+  getLeadById(id: string) {
+    return this.http.get(`lead-tracking/${id}`);
+  }
   getDropdownItems() {
     return this.http.get('client/dropdown-items');
   }

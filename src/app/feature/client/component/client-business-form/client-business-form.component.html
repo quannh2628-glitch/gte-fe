@@ -1,3 +1,12 @@
+<app-form-layout
+  [visible]="visible"
+  pageTitle="Client General Info"
+  [full]="true"
+  (visibleChange)="visibleChange.emit($event)"
+  (close)="onClose()"
+  (save)="onSave()"
+>
+  <ng-template appTemplate="content">
 <div class="form" [formGroup]="mForm">
   <div class="grid grid-cols-6">
     <div class="col-span-3">
@@ -75,3 +84,5 @@
 <app-business-log *ngIf="showBusinessLog" [(visible)]="showBusinessLog" [item]="item"></app-business-log>
 <app-business-contact-list *ngIf="showContactList" [(visible)]="showContactList"
                            [item]="item"></app-business-contact-list>
+  </ng-template>
+</app-form-layout>

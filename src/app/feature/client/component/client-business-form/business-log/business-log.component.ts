@@ -13,7 +13,7 @@ import { BusinessLogTableColumns } from '../../../config/business-log.config';
 export class BusinessLogComponent {
   @Input() visible = false;
   @Output() visibleChange: EventEmitter<boolean> = new EventEmitter();
-  @Input() item?: ClientModel;
+  @Input() item?: any;
   actionList: ActionButtonModel[] = [{ ...ActBtnCancel, command: () => this.onClose() }];
   columns: TableColumModel[] = [...BusinessLogTableColumns];
   data: BusinessLogModel[] = [];

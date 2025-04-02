@@ -1,3 +1,26 @@
 export interface ClientModel {
-  id: string;
+  "index": number,
+  "code": string,
+  "clientName": string,
+  "shortName": string,
+  "entity": string,
+  "stage": string,
+  "status": string,
+  "size": string,
+  "ltv": null,
+  "cF1": string,
+  "cF2": string,
+  "cF3": string,
+  "pMs": string,
+  "industry": string,
+  "source": string,
+  "onboardingDate": string,
+  "lastAssignedDate": string,
+  "bp": string,
+  "pp": string,
+  "ip": string,
+  "testimonial": string,
+  "rating": string,
+  "location": string,
+  "id": string
 }

@@ -1,10 +1,1 @@
 @import "variables";
-
-.body {
-  .line {
-    width: calc(100% - $space-md - $space-md);
-    height: 1px;
-    margin: auto;
-    background: $gray-200;
-  }
-}
