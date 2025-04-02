@@ -5,7 +5,10 @@ import { FormType } from '@enum/layout.type';
 import { PermissionEnum } from '@enum/permission.enum';
 import { SizeEnum } from '@enum/size.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
+import { DropdownFilterModel } from '@model/base/filter.model';
+import { OptionModel } from '@model/base/option.model';
 import { PTableLoadModel } from '@model/base/p-table-load.model';
+import { TableColumModel } from '@model/base/table-colum.model';
 import { ClientTableModel, QuickClientModel } from '@model/client/client.model';
 import { ClientService } from '@service/client.service';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
@@ -61,6 +64,7 @@ export class ClientManageComponent implements OnInit {
     this.clientDataService.setSaleAMs(dropdownData);
     this.clientDataService.setSaleAMNAs(dropdownData);
     this.clientDataService.setPMs(dropdownData);
+    this.addColumnFilterData();
   }
 
   ngOnInit(): void {
@@ -106,10 +110,37 @@ export class ClientManageComponent implements OnInit {
       id = (this.selectedQuickClient as QuickClientModel).id;
     }
 
+    const filter: any = {
+      clientName: this.columns[2].filterData,
+      shortName: this.columns[3].filterData,
+      entities: this.getCheckedItems(this.columns[4].filterData),
+      clientStages: this.getCheckedItems(this.columns[5].filterData),
+      clientSizes: this.getCheckedItems(this.columns[6].filterData),
+      clientStatus: this.getCheckedItems(this.columns[8].filterData),
+      cF1s: this.getCheckedItems(this.columns[9].filterData),
+      cF2s: this.getCheckedItems(this.columns[10].filterData),
+      pMs: this.getCheckedItems(this.columns[11].filterData),
+      industries: this.getCheckedItems(this.columns[12].filterData),
+      leadSourceTypes: this.getCheckedItems(this.columns[13].filterData),
+      countries: this.getCheckedItems(this.columns[21].filterData),
+    };
+
+    const obDateFilter = this.columns[14].filterData;
+    if (obDateFilter && obDateFilter?.length !== 0) {
+      filter['onboardingDateFrom'] = DatetimeHelper.dateToDateStr(obDateFilter[0], DatetimeHelper.DATE_FORMAT);
+      filter['onboardingDateTo'] = DatetimeHelper.dateToDateStr(obDateFilter[1], DatetimeHelper.DATE_FORMAT);
+    }
+    const lastAssignedDateFilter = this.columns[15].filterData;
+    if (lastAssignedDateFilter && lastAssignedDateFilter?.length !== 0) {
+      filter['lastAssignedDateFrom'] = DatetimeHelper.dateToDateStr(lastAssignedDateFilter[0], DatetimeHelper.DATE_FORMAT);
+      filter['lastAssignedDateTo'] = DatetimeHelper.dateToDateStr(lastAssignedDateFilter[1], DatetimeHelper.DATE_FORMAT);
+    }
+
     const body = {
       pageNumber,
       pageSize: this.pageSize,
       id,
+      filter,
     };
     this.clientService.list(body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
@@ -170,6 +201,66 @@ export class ClientManageComponent implements OnInit {
     if (typeof this.selectedQuickClient == 'string') {
       return;
     }
+    this.getData();
+  }
+
+  private addColumnFilterData() {
+    this.columns.forEach((column: TableColumModel) => {
+      switch (column.field) {
+        case 'entity':
+          column.filterData = this.toDropdownFilterItemModel(this.clientDataService.entities);
+          break;
+        case 'stage':
+          column.filterData = this.toDropdownFilterItemModel(this.clientDataService.accountStages);
+          break;
+        case 'size':
+          column.filterData = this.toDropdownFilterItemModel(this.clientDataService.accountSizes);
+          break;
+        case 'status':
+          column.filterData = this.toDropdownFilterItemModel(this.clientDataService.status);
+          break;
+        case 'cF1':
+          column.filterData = this.toDropdownFilterItemModel(this.clientDataService.clientFacings);
+          break;
+        case 'cF2':
+          column.filterData = this.toDropdownFilterItemModel(this.clientDataService.clientFacings);
+          break;
+        case 'pMs':
+          column.filterData = this.toDropdownFilterItemModel(this.clientDataService.pms);
+          break;
+        case 'industry':
+          column.filterData = this.toDropdownFilterItemModel(this.clientDataService.industries);
+          break;
+        case 'source':
+          column.filterData = this.toDropdownFilterItemModel(this.clientDataService.leadSourceTypes);
+          break;
+        case 'location':
+          column.filterData = this.toDropdownFilterItemModel(this.clientDataService.countries);
+          break;
+      }
+    });
+  }
+
+  private toDropdownFilterItemModel(data: OptionModel[]) {
+    if (data?.length === 0) {
+      return [];
+    }
+    return data.map((item) => ({
+      checked: false,
+      label: item.label,
+      value: item.value,
+    }));
+  }
+
+  private getCheckedItems(list: DropdownFilterModel[]) {
+    if (!list) {
+      return [];
+    }
+    return list.filter((item: any) => item.checked).map((item: any) => item.value);
+  }
+
+  onRefreshQuickSearch() {
+    this.selectedQuickClient = undefined;
     this.getData();
   }
 }

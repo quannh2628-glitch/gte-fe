@@ -10,3 +10,9 @@ export interface SortModel {
   field: string;
   direction: 'asc' | 'desc';
 }
+
+export interface DropdownFilterModel {
+  checked: boolean;
+  label: string;
+  value: string;
+}

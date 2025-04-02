@@ -1,6 +1,6 @@
 <app-table-layout tableName="Client Management">
   <ng-template appTemplate="header_left">
-    <div class="flex items-center gap-3">
+    <div class="any-search flex items-center gap-3">
       <p-autoComplete
         styleClass="any-search"
         placeholder="Type Client name, short name, ID, or email"
@@ -16,15 +16,16 @@
             <div>{{ client.code }} - {{ client.shortName }}</div>
             <div>{{ client.clientName }}</div>
             <div>
-              <app-icon></app-icon>
+              <app-icon svgIcon="mail-01"></app-icon>
               {{ client.email }}
             </div>
           </div>
         </ng-template>
       </p-autoComplete>
+      <app-icon svgIcon="repeat-04" (click)="onRefreshQuickSearch()"/>
     </div>
   </ng-template>
-  <ng-template appTemplate="header_right">
+  <ng-template appTemplate="header_right" >
     <div class="flex gap-4">
       <app-button label="Export" icon="download-01" [type]="buttonType.Secondary" (click)="onExport()" />
     </div>
@@ -37,6 +38,8 @@
       [first]="first"
       [pageSize]="pageSize"
       [totalRecords]="totalRecords"
+      (filter)="getData()"
+      (onLoad)="getData($event)"
     >
       <ng-template appTemplate="action" let-row>
         <div class="w-[150px] table-action">

@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { ButtonType } from '@enum/button.type';
 import { TableColumModel } from '@model/base/table-colum.model';
 
 @Component({
@@ -43,4 +44,6 @@ export class FilterDropdownComponent implements OnChanges, OnInit {
   onFilter() {
     this.filter.emit(this.displayList.filter((item: any) => item.checked));
   }
+
+  protected readonly buttonType = ButtonType;
 }
