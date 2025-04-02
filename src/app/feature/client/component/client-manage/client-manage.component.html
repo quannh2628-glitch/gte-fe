@@ -4,15 +4,29 @@
       <p-autoComplete
         styleClass="any-search"
         placeholder="Type Client name, short name, ID, or email"
-        [(ngModel)]="keyword"
-      ></p-autoComplete>
+        optionLabel="clientName"
+        [minLength]="3"
+        [(ngModel)]="selectedQuickClient"
+        (ngModelChange)="onQuickSearchChange()"
+        [suggestions]="quickClientList"
+        (completeMethod)="onSearchClient($event)"
+      >
+        <ng-template let-client #item>
+          <div>
+            <div>{{ client.code }} - {{ client.shortName }}</div>
+            <div>{{ client.clientName }}</div>
+            <div>
+              <app-icon></app-icon>
+              {{ client.email }}
+            </div>
+          </div>
+        </ng-template>
+      </p-autoComplete>
     </div>
   </ng-template>
   <ng-template appTemplate="header_right">
     <div class="flex gap-4">
-      <app-button label="View" icon="eye" (click)="onViewClient()" />
-      <app-button label="Delete" icon="trash-02" [type]="buttonType.Danger" />
-      <app-button label="Export" icon="download-01" [type]="buttonType.Secondary" />
+      <app-button label="Export" icon="download-01" [type]="buttonType.Secondary" (click)="onExport()" />
     </div>
   </ng-template>
   <ng-template appTemplate="content">
@@ -38,6 +52,9 @@
           <div class="line flex items-center gap-3" (click)="onViewInvoicingInfo()">
             <span class="label">Client Invoicing info</span>
           </div>
+          <div class="line flex items-center gap-3" (click)="onDeleteClient()">
+            <span class="label">Delete</span>
+          </div>
         </div>
       </ng-template>
     </app-table>
@@ -51,4 +68,4 @@
   [formType]="generalFormType"
   (reload)="getData()"
 ></app-client-general-form>
-<app-client-business-form *ngIf="showBusinessForm" [(visible)]="showBusinessForm" [item]="selectedRow"> </app-client-business-form>
+<app-client-business-form *ngIf="showBusinessForm" [(visible)]="showBusinessForm" [item]="selectedRow"></app-client-business-form>

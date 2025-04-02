@@ -50,3 +50,12 @@ export interface ClientTableModel {
   location: string;
   id: string;
 }
+
+export interface QuickClientModel {
+  id: string;
+  code: string;
+  clientName: string;
+  shortName: string;
+  phoneNumber: string;
+  email: string;
+}

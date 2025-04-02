@@ -16,4 +16,5 @@ export enum ColumnType {
 export enum FilterTypeEnum {
   Dropdown = 'dropdown',
   Contains = 'contains',
+  FromTo = 'from_to',
 }
