@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ButtonType } from '@enum/button.type';
 import { FormType } from '@enum/layout.type';
 import { ClientTableModel } from '@model/client/client.model';
 
@@ -17,6 +18,7 @@ export class ClientInvoicingFormComponent {
   showRatingForm = false;
   showLog = false;
   showHistory = false;
+  buttonType = ButtonType;
   onAddRating() {
     this.showRatingForm = true;
   }

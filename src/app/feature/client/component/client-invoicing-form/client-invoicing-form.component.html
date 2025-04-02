@@ -15,15 +15,31 @@
           <span class="font-bold">GTE Localize</span>
         </div>
         <div class="col-span-3 flex justify-end gap-4">
-          <p-button label="Create Rating" (onClick)="onAddRating()"></p-button>
-          <p-button label="Show log" (onClick)="onShowLog()"></p-button>
+          <app-button
+            icon=""
+            label="Create Rating"
+            [type]="buttonType.Primary"
+            (click)="onAddRating()"
+          />
+          <app-button
+            icon=""
+            label="Show log"
+            [type]="buttonType.Primary"
+            (click)="onShowLog()"
+          />
+
         </div>
       </div>
       <div class="mt-4">
         <div class="flex justify-start items-center gap-4">
           <span class="font-bold">Credit Rating:</span>
           <p-rating></p-rating>
-          <p-button label="Rating history" (onClick)="onShowHistory()"></p-button>
+          <app-button
+            icon=""
+            label="Rating history"
+            [type]="buttonType.Primary"
+            (click)="onShowHistory()"
+          />
         </div>
       </div>
       <div class="mt-4">

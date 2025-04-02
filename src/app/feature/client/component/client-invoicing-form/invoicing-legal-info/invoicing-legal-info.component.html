@@ -1,8 +1,7 @@
 <div>
-  <div>
+  <div class="flex items-center gap-4">
     <span class="font-bold">Legal Info</span>
-    &nbsp;
-    <p-button icon="pi pi-plus" (click)="onAdd()"></p-button>
+    <app-button icon="plus" (click)="onAdd()" />
   </div>
   <div class="mt-4">
     <app-table [columns]="columns" [data]="data"> </app-table>

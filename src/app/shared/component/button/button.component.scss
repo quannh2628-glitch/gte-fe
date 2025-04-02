@@ -6,6 +6,7 @@
   align-items: center;
   border-radius: $border-md;
   font-weight: $semibold;
+
   &:disabled {
     border: 1px solid $gray-200 !important;
     background: $gray-100 !important;
@@ -22,6 +23,10 @@
   }
 
   &.md {
+    &.icon-only {
+      height: 32px;
+      padding: 4px 8px;
+    }
     height: 36px;
     gap: 4px;
     padding: 6px 14px;
