@@ -1,9 +1,19 @@
 <div class="table-filter">
   <div class="filter-header flex justify-content-start align-items-center gap-2">
-    <input pInputText [(ngModel)]="col.filterData" placeholder="Search" />
+    <input pInputText [(ngModel)]="col.filterData" placeholder="Enter character" />
   </div>
-  <div class="filter-bottom flex justify-end gap-2 pt-4">
-    <p-button severity="info" label="OK" (onClick)="onFilter()"></p-button>
-    <p-button severity="info" variant="outlined" label="Clear" (onClick)="onClear()"></p-button>
+  <div class="filter-bottom flex justify-end gap-4 pt-4">
+    <app-button
+      label="Filter"
+      icon=""
+      [type]="buttonType.Primary"
+      (click)="onFilter()"
+    />
+    <app-button
+      label="Clear"
+      icon=""
+      [type]="buttonType.Secondary"
+      (click)="onClear()"
+    />
   </div>
 </div>

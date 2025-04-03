@@ -29,6 +29,40 @@
         >
           <div>
             <span class="header-text">{{ col.label }}</span>
+            <ng-container *ngIf="col.filterable && col.filterType === filterTypeEnum.Dropdown">
+              <p-columnFilter
+                matchMode="in"
+                display="menu"
+                [showMatchModes]="false"
+                [showOperator]="false"
+                [showAddButton]="false"
+                [showButtons]="false"
+                [showApplyButton]="false"
+                [showClearButton]="false"
+                class="column-filter-{{ col.field }}"
+              >
+                <ng-template pTemplate="filter">
+                  <app-filter-dropdown [col]="col" (filter)="onFilter(col.field, $event)" />
+                </ng-template>
+              </p-columnFilter>
+            </ng-container>
+            <ng-container *ngIf="col.filterable && col.filterType === filterTypeEnum.Contains">
+              <p-columnFilter
+                matchMode="in"
+                display="menu"
+                [showMatchModes]="false"
+                [showOperator]="false"
+                [showAddButton]="false"
+                [showButtons]="false"
+                [showApplyButton]="false"
+                [showClearButton]="false"
+                class="column-filter-{{ col.field }}"
+              >
+                <ng-template pTemplate="filter">
+                  <app-filter-contains [col]="col" (filter)="onFilter(col.field, $event)" />
+                </ng-template>
+              </p-columnFilter>
+            </ng-container>
           </div>
         </th>
         <ng-template #notFrozenHeader>
@@ -68,6 +102,23 @@
                 >
                   <ng-template pTemplate="filter">
                     <app-filter-contains [col]="col" (filter)="onFilter(col.field, $event)" />
+                  </ng-template>
+                </p-columnFilter>
+              </ng-container>
+              <ng-container *ngIf="col.filterable && col.filterType === filterTypeEnum.FromTo">
+                <p-columnFilter
+                  matchMode="in"
+                  display="menu"
+                  [showMatchModes]="false"
+                  [showOperator]="false"
+                  [showAddButton]="false"
+                  [showButtons]="false"
+                  [showApplyButton]="false"
+                  [showClearButton]="false"
+                  class="column-filter-{{ col.field }}"
+                >
+                  <ng-template pTemplate="filter">
+                    <app-filter-from-to [col]="col" (filter)="onFilter(col.field, $event)" />
                   </ng-template>
                 </p-columnFilter>
               </ng-container>

@@ -1,28 +1,76 @@
 <app-table-layout tableName="Client Management">
   <ng-template appTemplate="header_left">
-    <div class="flex items-center gap-3">
+    <div class="any-search flex items-center gap-3">
       <p-autoComplete
         styleClass="any-search"
         placeholder="Type Client name, short name, ID, or email"
-        [(ngModel)]="keyword"
-      ></p-autoComplete>
+        optionLabel="clientName"
+        [minLength]="3"
+        [(ngModel)]="selectedQuickClient"
+        (ngModelChange)="onQuickSearchChange()"
+        [suggestions]="quickClientList"
+        (completeMethod)="onSearchClient($event)"
+      >
+        <ng-template let-client #item>
+          <div>
+            <div>{{ client.code }} - {{ client.shortName }}</div>
+            <div>{{ client.clientName }}</div>
+            <div>
+              <app-icon svgIcon="mail-01"></app-icon>
+              {{ client.email }}
+            </div>
+          </div>
+        </ng-template>
+      </p-autoComplete>
+      <app-icon svgIcon="repeat-04" (click)="onRefreshQuickSearch()" />
     </div>
   </ng-template>
   <ng-template appTemplate="header_right">
     <div class="flex gap-4">
-      <app-button label="View" icon="eye" (click)="onViewClient()" />
-      <app-button label="Delete" icon="trash-02" [type]="buttonType.Danger" />
-      <app-button label="Export" icon="download-01" [type]="buttonType.Secondary" />
+      <app-button label="Export" icon="download-01" [type]="buttonType.Secondary" (click)="onExport()" />
     </div>
   </ng-template>
   <ng-template appTemplate="content">
-    <app-table [columns]="columns" [data]="data" [action]="false" [(selectedRow)]="selectedRow"></app-table>
+    <app-table
+      [columns]="columns"
+      [data]="data"
+      [(selectedRow)]="selectedRow"
+      [first]="first"
+      [pageSize]="pageSize"
+      [totalRecords]="totalRecords"
+      (filter)="getData()"
+      (onLoad)="getData($event)"
+    >
+      <ng-template appTemplate="action" let-row>
+        <div class="w-[150px] table-action">
+          <div class="line flex items-center gap-3" (click)="onViewGeneralInfo()">
+            <span class="label">Client General info</span>
+          </div>
+          <div class="line flex items-center gap-3" (click)="onViewBusinessInfo()">
+            <span class="label">Client Business info</span>
+          </div>
+          <div class="line flex items-center gap-3" (click)="onViewProductionInfo()">
+            <span class="label">Client Production info</span>
+          </div>
+          <div class="line flex items-center gap-3" (click)="onViewInvoicingInfo()">
+            <span class="label">Client Invoicing info</span>
+          </div>
+          <div class="line flex items-center gap-3" (click)="onDeleteClient()">
+            <span class="label">Delete</span>
+          </div>
+        </div>
+      </ng-template>
+    </app-table>
   </ng-template>
 </app-table-layout>
-<app-client-form *ngIf="showClientForm" [(visible)]="showClientForm" [item]="selectedRow" (reload)="getData()"></app-client-form>
 <app-client-general-form
   *ngIf="showClientGeneralForm"
   [(visible)]="showClientGeneralForm"
+  [leadId]="leadId"
   [item]="selectedRow"
+  [formType]="generalFormType"
   (reload)="getData()"
-></app-client-general-form>
+/>
+<app-client-business-form *ngIf="showBusinessForm" [(visible)]="showBusinessForm" [item]="selectedRow" />
+<app-client-production-form *ngIf="showProductionForm" [(visible)]="showProductionForm" [item]="selectedRow" />
+<app-client-invoicing-form *ngIf="showInvoicingForm" [(visible)]="showInvoicingForm" [item]="selectedRow" />

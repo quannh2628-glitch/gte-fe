@@ -27,4 +27,15 @@ export class LeadTrackingService {
   update(id: string, data: any): Observable<any> {
     return this.http.put(`lead-tracking/${id}`, data);
   }
+
+  createClient(id: string) {
+    return this.http.get(`lead-tracking/shortname-for-client/${id}`);
+  }
+
+  updateShortName(id: string, name: string) {
+    const body = {
+      shortName: name,
+    }
+    return this.http.put(`lead-tracking/update-shortname/${id}`, body);
+  }
 }

@@ -30,6 +30,7 @@ export class LeadTrackingComponent implements OnInit {
   constructor(
     private leadTrackingService: LeadTrackingService,
     private staffService: StaffService,
+    private router: Router,
   ) {}
 
   ngOnInit(): void {
@@ -144,7 +145,31 @@ export class LeadTrackingComponent implements OnInit {
 
   onCreateClient() {
     if (this.selectedRow) {
+      this.leadTrackingService.createClient(this.selectedRow.id).subscribe((res: ApiResponseModel) => {
+        console.log(res);
+        if(res.succeeded) {
+
+          const shortName = res.data.isShortNameExisting ? this.randomUppercaseLetters() : res.data.shortName;
+          this.leadTrackingService.updateShortName(this.selectedRow!.id, shortName).subscribe((res: ApiResponseModel) => {
+            console.log(res);
+            if(res.succeeded) {
+              this.router.navigate([`/client/${this.selectedRow!.id}`]);
+            } else {
+            }
+          });
+        }
+      });
     }
+  }
+
+  randomUppercaseLetters(length: number = 3): string {
+    const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    let result = '';
+    for (let i = 0; i < length; i++) {
+      const randomIndex = Math.floor(Math.random() * letters.length);
+      result += letters[randomIndex];
+    }
+    return result;
   }
 
   onExport() {

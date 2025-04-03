@@ -97,8 +97,8 @@
             />
           </label>
         </div>
-        <div class="col-span-6 grid grid-cols-6">
-          <label class="label col-span-2">Status</label>
+        <div class="field col-span-6 grid grid-cols-6" [class.error]="submitted && email.errors?.['required']">
+          <label class="label require col-span-2">Status</label>
           <label class="col-span-4">
             <p-dropdown
               class="w-full"
@@ -198,8 +198,7 @@
         <div class="col-span-6 grid grid-cols-6">
           <label class="label col-span-2">AM</label>
           <label class="col-span-4">
-            <p-dropdown class="w-full" [formControl]="am" [options]="clientDataService.saleAMNAs" optionLabel="label"
-                        optionValue="value" />
+            <p-dropdown class="w-full" [formControl]="am" [options]="clientDataService.saleAMNAs" optionLabel="label" optionValue="value" />
           </label>
         </div>
       </div>
@@ -220,8 +219,7 @@
         <div class="col-span-6 grid grid-cols-6">
           <label class="label col-span-2">PMS</label>
           <label class="col-span-4">
-            <p-multiSelect class="w-full" [formControl]="pms" [options]="clientDataService.pms" optionLabel="label"
-                           optionValue="value" />
+            <p-multiSelect class="w-full" [formControl]="pms" [options]="clientDataService.pms" optionLabel="label" optionValue="value" />
           </label>
         </div>
       </div>

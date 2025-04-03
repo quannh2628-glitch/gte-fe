@@ -24,6 +24,7 @@ import { TextareaModule } from 'primeng/textarea';
 import { ButtonComponent } from './component/button/button.component';
 import { FilterContainsComponent } from './component/filter-contains/filter-contains.component';
 import { FilterDropdownComponent } from './component/filter-dropdown/filter-dropdown.component';
+import { FilterFromToComponent } from './component/filter-from-to/filter-from-to.component';
 import { IconComponent } from './component/icon/icon.component';
 import { LoadingSpinnerComponent } from './component/loading-spinner/loading-spinner.component';
 import { TableComponent } from './component/table/table.component';
@@ -46,6 +47,7 @@ const components = [
   LoadingSpinnerComponent,
   FilterDropdownComponent,
   FilterContainsComponent,
+  FilterFromToComponent,
   AppTemplate,
   HasPermissionDirective,
   TagInputComponent,
@@ -71,12 +73,20 @@ const primengModules = [
   CalendarModule,
   RatingModule,
   AutoCompleteModule,
-  MultiSelectModule
+  MultiSelectModule,
 ];
 
 @NgModule({
   declarations: [...components],
-  imports: [CommonModule, NgTemplateOutlet, FormsModule, OverlayPanelModule, RouterLink, ReactiveFormsModule, ...primengModules],
+  imports: [
+    CommonModule,
+    NgTemplateOutlet,
+    FormsModule,
+    OverlayPanelModule,
+    RouterLink,
+    ReactiveFormsModule,
+    ...primengModules,
+  ],
   providers: [],
   bootstrap: [],
   exports: [CommonModule, FormsModule, ReactiveFormsModule, ...components, ...primengModules],

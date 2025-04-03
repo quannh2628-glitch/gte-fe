@@ -22,7 +22,5 @@ export class ProductionResourceFormComponent {
     this.visibleChange.emit(false);
   }
 
-  onSave() {
-
-  }
+  onSave() {}
 }

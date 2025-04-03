@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormType } from '@enum/layout.type';
+import { ClientTableModel } from '@model/client/client.model';
 
 @Component({
   selector: 'app-client-production-form',
@@ -7,7 +9,15 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
   styleUrl: './client-production-form.component.scss',
 })
 export class ClientProductionFormComponent {
+  @Input() visible = false;
+  @Input() item?: ClientTableModel;
+  @Input() leadId?: string;
+  @Input() formType = FormType.Create;
+  @Output() reload = new EventEmitter();
+  @Output() visibleChange = new EventEmitter();
+
   mForm: FormGroup;
+
   constructor(private fb: FormBuilder) {
     this.mForm = fb.group({
       overview: ['', [Validators.required]],
@@ -20,9 +30,11 @@ export class ClientProductionFormComponent {
       otherNote: [''],
     });
   }
+
   get overview() {
     return this.mForm.get('overview');
   }
+
   get scopeOfWork() {
     return this.mForm.get('scopeOfWork');
   }
@@ -50,4 +62,10 @@ export class ClientProductionFormComponent {
   get otherNote() {
     return this.mForm.get('otherNote');
   }
+
+  onClose() {
+    this.visibleChange.emit(false);
+  }
+
+  onSave() {}
 }

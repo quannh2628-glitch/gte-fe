@@ -15,16 +15,12 @@ export class LegalInfoFormComponent {
   @Output() reload = new EventEmitter();
   mForm: FormGroup;
   constructor(private fb: FormBuilder) {
-    this.mForm = fb.group({
-
-    });
+    this.mForm = fb.group({});
   }
 
   onClose() {
     this.visibleChange.emit(false);
   }
 
-  onSave() {
-
-  }
+  onSave() {}
 }

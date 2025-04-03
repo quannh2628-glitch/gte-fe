@@ -1,4 +1,4 @@
-<button class="app-button {{ size }} {{ type }}" [disabled]="disabled">
+<button class="app-button {{ size }} {{ type }} {{label? '' : 'icon-only'}}" [disabled]="disabled">
   <app-icon *ngIf="icon" [svgIcon]="icon"></app-icon>
   <span *ngIf="label">{{ label }}</span>
 </button>

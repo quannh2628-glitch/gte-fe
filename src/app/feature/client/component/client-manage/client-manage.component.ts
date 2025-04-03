@@ -1,10 +1,21 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ButtonType } from '@enum/button.type';
+import { FormType } from '@enum/layout.type';
 import { PermissionEnum } from '@enum/permission.enum';
 import { SizeEnum } from '@enum/size.enum';
-import { ClientModel } from '@model/client/client.model';
+import { ApiResponseModel } from '@model/base/api-response.model';
+import { DropdownFilterModel } from '@model/base/filter.model';
+import { OptionModel } from '@model/base/option.model';
+import { PTableLoadModel } from '@model/base/p-table-load.model';
+import { TableColumModel } from '@model/base/table-colum.model';
+import { ClientTableModel, QuickClientModel } from '@model/client/client.model';
 import { ClientService } from '@service/client.service';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
+import { ToastService } from '@service/toast.service';
+import { AutoCompleteCompleteEvent } from 'primeng/autocomplete';
+import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
+import { DownloadHelper } from '../../../../shared/helper/download.helper';
 import { ClientTableColumns } from '../../config/client.config';
 import { ClientDataService } from '../../service/client-data.service';
 
@@ -14,27 +25,33 @@ import { ClientDataService } from '../../service/client-data.service';
   styleUrl: './client-manage.component.scss',
   providers: [ClientDataService],
 })
-export class ClientManageComponent {
+export class ClientManageComponent implements OnInit {
   columns: any[] = [...ClientTableColumns];
-  data: ClientModel[] = [];
+  data: ClientTableModel[] = [];
   first = 0;
   pageSize = 10;
   totalRecords = 0;
-  selectedRow?: ClientModel;
-  showClientForm: boolean = false;
+  selectedRow?: ClientTableModel;
   showClientGeneralForm: boolean = false;
+  showBusinessForm: boolean = false;
+  showProductionForm: boolean = false;
+  showInvoicingForm: boolean = false;
+  leadId?: string;
+  generalFormType: FormType = FormType.Update;
   buttonType = ButtonType;
   sizeEnum = SizeEnum;
-  keyword = '';
+  selectedQuickClient?: QuickClientModel | string;
   permissionEnum = PermissionEnum;
+  quickClientList: QuickClientModel[] = [];
 
   constructor(
     public clientDataService: ClientDataService,
     private clientService: ClientService,
     private activatedRoute: ActivatedRoute,
+    private confirmService: ConfirmDialogService,
+    private toastService: ToastService,
   ) {
     const dropdownData = this.activatedRoute.snapshot.data['dropdownItems'];
-    console.log(dropdownData);
     this.clientDataService.setAccountSizes(dropdownData);
     this.clientDataService.setAccountStages(dropdownData);
     this.clientDataService.setCountries(dropdownData);
@@ -47,13 +64,203 @@ export class ClientManageComponent {
     this.clientDataService.setSaleAMs(dropdownData);
     this.clientDataService.setSaleAMNAs(dropdownData);
     this.clientDataService.setPMs(dropdownData);
+    this.addColumnFilterData();
   }
 
-  onViewClient() {
+  ngOnInit(): void {
+    this.leadId = this.activatedRoute.snapshot.paramMap.get('leadId') || '';
+    this.activatedRoute.paramMap.subscribe((params) => {
+      this.leadId = params.get('leadId') || '';
+    });
+    if (this.leadId) {
+      this.showClientGeneralForm = true;
+      this.generalFormType = FormType.Create;
+    }
+    this.getData();
+  }
+
+  onDeleteClient() {
+    this.confirmService.confirm(
+      'Are you sure you want to delete this item?',
+      () => {
+        this.clientService.delete(this.selectedRow?.id!).subscribe((res: ApiResponseModel) => {
+          if (res.succeeded) {
+            this.toastService.success('Delete successfully');
+            this.getData();
+            return;
+          }
+          this.toastService.error(res.message);
+        });
+      },
+      () => {},
+    );
+  }
+
+  getData(event?: PTableLoadModel) {
+    let pageNumber = 1;
+    if (event) {
+      this.pageSize = event.rows;
+      this.first = event.first;
+      pageNumber = Math.round(event.first / event.rows + 1);
+    } else {
+      pageNumber = Math.round(this.first / this.pageSize + 1);
+    }
+    let id = null;
+    if (this.selectedQuickClient && typeof this.selectedQuickClient !== 'string') {
+      id = (this.selectedQuickClient as QuickClientModel).id;
+    }
+
+    const filter: any = {
+      clientName: this.columns[2].filterData,
+      shortName: this.columns[3].filterData,
+      entities: this.getCheckedItems(this.columns[4].filterData),
+      clientStages: this.getCheckedItems(this.columns[5].filterData),
+      clientSizes: this.getCheckedItems(this.columns[6].filterData),
+      clientStatus: this.getCheckedItems(this.columns[8].filterData),
+      cF1s: this.getCheckedItems(this.columns[9].filterData),
+      cF2s: this.getCheckedItems(this.columns[10].filterData),
+      pMs: this.getCheckedItems(this.columns[11].filterData),
+      industries: this.getCheckedItems(this.columns[12].filterData),
+      leadSourceTypes: this.getCheckedItems(this.columns[13].filterData),
+      countries: this.getCheckedItems(this.columns[21].filterData),
+    };
+
+    const obDateFilter = this.columns[14].filterData;
+    if (obDateFilter && obDateFilter?.length !== 0) {
+      filter['onboardingDateFrom'] = DatetimeHelper.dateToDateStr(obDateFilter[0], DatetimeHelper.DATE_FORMAT);
+      filter['onboardingDateTo'] = DatetimeHelper.dateToDateStr(obDateFilter[1], DatetimeHelper.DATE_FORMAT);
+    }
+    const lastAssignedDateFilter = this.columns[15].filterData;
+    if (lastAssignedDateFilter && lastAssignedDateFilter?.length !== 0) {
+      filter['lastAssignedDateFrom'] = DatetimeHelper.dateToDateStr(lastAssignedDateFilter[0], DatetimeHelper.DATE_FORMAT);
+      filter['lastAssignedDateTo'] = DatetimeHelper.dateToDateStr(lastAssignedDateFilter[1], DatetimeHelper.DATE_FORMAT);
+    }
+
+    const body = {
+      pageNumber,
+      pageSize: this.pageSize,
+      id,
+      filter,
+    };
+    this.clientService.list(body).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.data = res.data as ClientTableModel[];
+        this.totalRecords = res.total!;
+      }
+    });
+  }
+
+  onViewGeneralInfo() {
+    this.leadId = undefined;
+    this.generalFormType = FormType.Update;
     this.showClientGeneralForm = true;
   }
 
-  onDeleteClient() {}
+  onViewBusinessInfo() {
+    this.generalFormType = FormType.Update;
+    this.showBusinessForm = true;
+  }
 
-  getData() {}
+  onViewProductionInfo() {
+    this.generalFormType = FormType.Update;
+    this.showProductionForm = true;
+  }
+
+  onViewInvoicingInfo() {
+    this.generalFormType = FormType.Update;
+    this.showInvoicingForm = true;
+  }
+
+  onSearchClient(event: AutoCompleteCompleteEvent) {
+    if (!event.query || event.query.length < 3) {
+      return;
+    }
+    this.clientService.search(event.query).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.quickClientList = res.data as QuickClientModel[];
+        return;
+      }
+      this.toastService.error(res.message);
+    });
+  }
+
+  onExport() {
+    const pageNumber = Math.round(this.first / this.pageSize + 1);
+    const body = {
+      pageNumber,
+      pageSize: this.pageSize,
+    };
+    this.clientService.export(body).subscribe((blob: Blob) => {
+      const date = DatetimeHelper.dateToDateStr(new Date(), DatetimeHelper.DATE_FILE_FORMAT);
+      DownloadHelper.downloadFile(blob, `GO_ListClient_${date}.xlsx`);
+    });
+  }
+
+  onQuickSearchChange() {
+    console.log(this.selectedQuickClient);
+    if (typeof this.selectedQuickClient == 'string') {
+      return;
+    }
+    this.getData();
+  }
+
+  private addColumnFilterData() {
+    this.columns.forEach((column: TableColumModel) => {
+      switch (column.field) {
+        case 'entity':
+          column.filterData = this.toDropdownFilterItemModel(this.clientDataService.entities);
+          break;
+        case 'stage':
+          column.filterData = this.toDropdownFilterItemModel(this.clientDataService.accountStages);
+          break;
+        case 'size':
+          column.filterData = this.toDropdownFilterItemModel(this.clientDataService.accountSizes);
+          break;
+        case 'status':
+          column.filterData = this.toDropdownFilterItemModel(this.clientDataService.status);
+          break;
+        case 'cF1':
+          column.filterData = this.toDropdownFilterItemModel(this.clientDataService.clientFacings);
+          break;
+        case 'cF2':
+          column.filterData = this.toDropdownFilterItemModel(this.clientDataService.clientFacings);
+          break;
+        case 'pMs':
+          column.filterData = this.toDropdownFilterItemModel(this.clientDataService.pms);
+          break;
+        case 'industry':
+          column.filterData = this.toDropdownFilterItemModel(this.clientDataService.industries);
+          break;
+        case 'source':
+          column.filterData = this.toDropdownFilterItemModel(this.clientDataService.leadSourceTypes);
+          break;
+        case 'location':
+          column.filterData = this.toDropdownFilterItemModel(this.clientDataService.countries);
+          break;
+      }
+    });
+  }
+
+  private toDropdownFilterItemModel(data: OptionModel[]) {
+    if (data?.length === 0) {
+      return [];
+    }
+    return data.map((item) => ({
+      checked: false,
+      label: item.label,
+      value: item.value,
+    }));
+  }
+
+  private getCheckedItems(list: DropdownFilterModel[]) {
+    if (!list) {
+      return [];
+    }
+    return list.filter((item: any) => item.checked).map((item: any) => item.value);
+  }
+
+  onRefreshQuickSearch() {
+    this.selectedQuickClient = undefined;
+    this.getData();
+  }
 }

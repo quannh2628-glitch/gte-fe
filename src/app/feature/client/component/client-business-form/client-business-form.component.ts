@@ -1,6 +1,7 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { ClientBusinessModel } from '@model/client/client-business.model';
+import { ButtonType } from '@enum/button.type';
+import { ClientTableModel } from '@model/client/client.model';
 
 @Component({
   selector: 'app-client-business-form',
@@ -8,13 +9,16 @@ import { ClientBusinessModel } from '@model/client/client-business.model';
   styleUrl: './client-business-form.component.scss',
 })
 export class ClientBusinessFormComponent {
-  @Input() item?: ClientBusinessModel;
+  @Input() visible = false;
+  @Output() reload = new EventEmitter();
+  @Output() visibleChange = new EventEmitter();
+  @Input() item?: ClientTableModel;
   mForm: FormGroup;
   showBusinessLog = false;
   showBusinessKPI = false;
   showBusinessReport = false;
   showContactList = false;
-
+  buttonType = ButtonType;
   constructor(private fb: FormBuilder) {
     this.mForm = this.fb.group({
       overview: ['', [Validators.required]],
@@ -28,6 +32,12 @@ export class ClientBusinessFormComponent {
     });
     this.addTestimonial();
   }
+
+  onClose() {
+    this.visibleChange.emit(false);
+  }
+
+  onSave() {}
 
   addTestimonial() {
     this.testimonial.push(
