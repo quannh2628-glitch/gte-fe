@@ -70,10 +70,6 @@ export class LeadTrackingComponent implements OnInit {
     });
   }
 
-  private setFilterData(columnIndex: number, data: any[]) {
-    this.columns[columnIndex].filterData = this.toDropdownFilterItemModel(data);
-  }
-
   onFilter($event: any) {
     this.loadData();
   }
