@@ -117,7 +117,9 @@ export const LeadTrackingTableColumns: TableColumModel[] = [
     field: 'onboardingDate',
     label: 'Lead OB Date',
     type: ColumnType.Text,
-    filterable: false,
+    width: '120px',
+    filterable: true,
+    filterType: FilterTypeEnum.FromTo,
   },
   {
     field: 'clientId',
