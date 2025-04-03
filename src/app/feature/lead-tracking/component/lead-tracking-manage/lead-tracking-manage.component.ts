@@ -87,7 +87,10 @@ export class LeadTrackingComponent implements OnInit {
     let pageNumber = 1;
     if (event) {
       this.pageSize = event.rows;
+      this.first = event.first;
       pageNumber = Math.round(event.first / event.rows + 1);
+    } else {
+      pageNumber = Math.round(this.first / this.pageSize + 1);
     }
 
     const body = {
@@ -111,8 +114,10 @@ export class LeadTrackingComponent implements OnInit {
       },
     };
     this.leadTrackingService.getList(body).subscribe((res: ApiResponseModel) => {
-      this.data = res.data as LeadTrackingItemModel[];
-      this.totalRecords = res.total!;
+      if (res.succeeded) {
+        this.data = res.data as LeadTrackingItemModel[];
+        this.totalRecords = res.total!;
+      }
     });
   }
 

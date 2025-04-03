@@ -24,7 +24,7 @@
       [pageSize]="pageSize"
       [totalRecords]="totalRecords"
       (filter)="onFilter($event)"
-      (onLoad)="this.loadData()"
+      (onLoad)="loadData($event)"
     ></app-table>
   </ng-template>
 </app-table-layout>
