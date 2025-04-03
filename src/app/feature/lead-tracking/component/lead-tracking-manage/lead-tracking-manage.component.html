@@ -25,26 +25,25 @@
       [totalRecords]="totalRecords"
       (filter)="onFilter($event)"
       (onLoad)="loadData($event)"
-    ></app-table>
+    >
+      <ng-template appTemplate="action" let-row>
+        <div class="w-[150px] table-action">
+          <div class="line flex items-center gap-3" (click)="onEdit()">
+            <span class="label">Edit Lead</span>
+          </div>
+          <div class="line flex items-center gap-3" (click)="onCreateQuote()">
+            <span class="label">Create Lead Quote</span>
+          </div>
+          <div class="line flex items-center gap-3" (click)="onCreateTestProject()">
+            <span class="label">Create Test Project</span>
+          </div>
+          <div class="line flex items-center gap-3" (click)="onCreateClient()">
+            <span class="label">Create Client</span>
+          </div>
+        </div>
+      </ng-template>
+    </app-table>
   </ng-template>
 </app-table-layout>
-
-<ng-template appTemplate="action" let-row>
-  <div class="w-[150px] table-action">
-    <div class="line flex items-center gap-3" (click)="onEdit()">
-      <span class="label">Edit Lead</span>
-    </div>
-    <div class="line flex items-center gap-3" (click)="onCreateQuote()">
-      <span class="label">Create Lead Quote</span>
-    </div>
-    <div class="line flex items-center gap-3" (click)="onCreateTestProject()">
-      <span class="label">Create Test Project</span>
-    </div>
-    <div class="line flex items-center gap-3" (click)="onCreateClient()">
-      <span class="label">Create Client</span>
-    </div>
-  </div>
-</ng-template>
-
 <app-lead-tracking-form *ngIf="showLeadTrackingForm" [(visible)]="showLeadTrackingForm" [item]="selectedRow"
                         (reload)="loadData()"></app-lead-tracking-form>

@@ -1,9 +1,11 @@
 @import 'variables';
+
 :host::ng-deep {
     .any-search {
         .p-autocomplete-input {
             width: 400px;
         }
+
         .app-icon {
             svg {
                 path {
