@@ -1,6 +1,5 @@
 <app-form-layout [visible]="visible" pageTitle="Add new Lead" (visibleChange)="visibleChange.emit($event)"
-                 (close)="onCancel()" (save)="onSubmit()" layoutWidth="1200px"
-                 styleClass="bg-yellow-400">
+                 (close)="onCancel()" (save)="onSubmit()" layoutWidth="1200px" styleClass="bg-yellow-400">
   <ng-template appTemplate="content">
     <div class="form p-4" [formGroup]="form">
       <div class="section">
@@ -9,218 +8,177 @@
         <!-- Row 1: Lead ID, Create By, Create Date, Short Name -->
         <div class="grid grid-cols-4 gap-4 mb-4">
           <div class="field flex flex-col">
-            <label class="mb-1 text-sm">Lead ID</label>
+            <label class="label mb-2">Lead ID</label>
             <input pInputText class="w-full" [readonly]="true" />
           </div>
           <div class="field flex flex-col">
-            <label class="mb-1 text-sm">Create By</label>
+            <label class="label mb-2">Create By</label>
             <input pInputText class="w-full" [value]="currentUser?.userName" [readonly]="true" />
           </div>
           <div class="field flex flex-col">
-            <label class="mb-1 text-sm">Create Date</label>
+            <label class="label mb-2">Create Date</label>
             <input pInputText class="w-full" [value]="currentDate" [readonly]="true" />
           </div>
           <div class="field flex flex-col">
-            <label class="mb-1 text-sm">Short Name</label>
-            <input pInputText class="w-full" formControlName="shortName" />
+            <label class="label mb-2">Short Name</label>
+            <input pInputText class="w-full" [formControl]="shortName" />
           </div>
         </div>
 
         <!-- Row 2: Lead Name, Lead Category, Lead OB Date, Handled by -->
         <div class="grid grid-cols-4 gap-4 mb-4">
-          <div class="field flex flex-col">
-            <label class="mb-1 text-sm">Lead Name <span class="text-red-500">*</span></label>
-            <input pInputText class="w-full" formControlName="companyName" placeholder="Placeholder" />
-            <small *ngIf="submitted && form.get('companyName')?.errors?.['required']" class="text-red-500">
-              This field is required
-            </small>
+          <div class="field flex flex-col" [class.error]="submitted && companyName.errors?.['required']">
+            <label class="label require mb-2">Lead Name</label>
+            <div>
+              <input pInputText class="w-full" [formControl]="companyName" placeholder="Placeholder" />
+              <p class="message">This field is required</p>
+            </div>
           </div>
-          <div class="field flex flex-col">
-            <label class="mb-1 text-sm">Lead Category <span class="text-red-500">*</span></label>
-            <p-dropdown
-              [options]="dropdownData.leadCategories"
-              formControlName="leadCategory"
-              optionLabel="text"
-              optionValue="value"
-              placeholder="Select Lead Category"
-              styleClass="w-full"
-              appendTo="body">
-            </p-dropdown>
-            <small *ngIf="submitted && form.get('leadCategory')?.errors?.['required']" class="text-red-500">
-              This field is required
-            </small>
+          <div class="field flex flex-col" [class.error]="submitted && leadCategory.errors?.['required']">
+            <label class="label require mb-2">Lead Category</label>
+            <div>
+              <p-dropdown [options]="dropdownData.leadCategories" [formControl]="leadCategory" optionLabel="text"
+                          optionValue="value" placeholder="Select Lead Category" styleClass="w-full" appendTo="body">
+              </p-dropdown>
+              <p class="message">This field is required</p>
+            </div>
           </div>
-          <div class="field flex flex-col">
-            <label class="mb-1 text-sm">Lead OB Date <span class="text-red-500">*</span></label>
-            <p-calendar
-              formControlName="onboardingDate"
-              [showIcon]="true"
-              dateFormat="dd/mm/yy"
-              styleClass="w-full"
-              [showOnFocus]="false"
-              appendTo="body">
-            </p-calendar>
-            <small *ngIf="submitted && form.get('onboardingDate')?.errors?.['required']" class="text-red-500">
-              This field is required
-            </small>
+          <div class="field flex flex-col" [class.error]="submitted && onboardingDate.errors?.['required']">
+            <label class="label require mb-2">Lead OB Date</label>
+            <div>
+              <p-calendar [formControl]="onboardingDate" [showIcon]="true" dateFormat="dd/mm/yy" styleClass="w-full"
+                          [showOnFocus]="false" appendTo="body">
+              </p-calendar>
+              <p class="message">This field is required</p>
+            </div>
           </div>
-          <div class="field flex flex-col">
-            <label class="mb-1 text-sm">Handled by <span class="text-red-500">*</span></label>
-            <p-dropdown
-              [options]="handlers"
-              formControlName="handledById"
-              optionLabel="label"
-              optionValue="value"
-              placeholder="Select PIC"
-              styleClass="w-full"
-              appendTo="body">
-            </p-dropdown>
-            <small *ngIf="submitted && form.get('handledById')?.errors?.['required']" class="text-red-500">
-              This field is required
-            </small>
+          <div class="field flex flex-col" [class.error]="submitted && handledById.errors?.['required']">
+            <label class="label require mb-2">Handled by</label>
+            <div>
+              <p-dropdown [options]="handlers" [formControl]="handledById" optionLabel="label" optionValue="value"
+                          placeholder="Select PIC" styleClass="w-full" appendTo="body">
+              </p-dropdown>
+              <p class="message">This field is required</p>
+            </div>
           </div>
         </div>
 
         <!-- Row 3: Lead Country, State/City, Website, Email Domain -->
         <div class="grid grid-cols-4 gap-4 mb-4">
-          <div class="field flex flex-col">
-            <label class="mb-1 text-sm">Lead Country <span class="text-red-500">*</span></label>
-            <p-dropdown
-              [options]="dropdownData.countries"
-              formControlName="country"
-              optionLabel="text"
-              optionValue="value"
-              placeholder="Select Country"
-              styleClass="w-full"
-              appendTo="body">
-            </p-dropdown>
-            <small *ngIf="submitted && form.get('country')?.errors?.['required']" class="text-red-500">
-              This field is required
-            </small>
+          <div class="field flex flex-col" [class.error]="submitted && country.errors?.['required']">
+            <label class="label require mb-2">Lead Country</label>
+            <div>
+              <p-dropdown [options]="dropdownData.countries" [formControl]="country" optionLabel="text"
+                          optionValue="value" placeholder="Select Country" styleClass="w-full" appendTo="body">
+              </p-dropdown>
+              <p class="message">This field is required</p>
+            </div>
           </div>
           <div class="field flex flex-col">
-            <label class="mb-1 text-sm">State/City <span class="text-red-500"></span></label>
-            <input pInputText class="w-full" formControlName="city" placeholder="Type State/City" />
+            <label class="label mb-2">State/City</label>
+            <div>
+              <input pInputText class="w-full" [formControl]="city" placeholder="Type State/City" />
+            </div>
           </div>
-          <div class="field flex flex-col">
-            <label class="mb-1 text-sm">Website <span class="text-red-500">*</span></label>
-            <input pInputText class="w-full" formControlName="website" placeholder="N/A" />
-            <small *ngIf="submitted && form.get('website')?.errors?.['required']" class="text-red-500">
-              This field is required
-            </small>
+          <div class="field flex flex-col" [class.error]="submitted && website.errors?.['required']">
+            <label class="label require mb-2">Website</label>
+            <div>
+              <input pInputText class="w-full" [formControl]="website" placeholder="N/A" />
+              <p class="message">This field is required</p>
+            </div>
           </div>
-          <div class="field flex flex-col">
-            <label class="mb-1 text-sm">Email Domain <span class="text-red-500">*</span></label>
-            <input pInputText class="w-full" formControlName="emailDomain" placeholder="domain1.com, domain2.com..." />
-            <small *ngIf="submitted && form.get('emailDomain')?.errors?.['required']" class="text-red-500">
-              This field is required
-            </small>
+          <div class="field flex flex-col" [class.error]="submitted && emailDomain.errors?.['required']">
+            <label class="label require mb-2">Email Domain</label>
+            <div>
+              <input pInputText class="w-full" [formControl]="emailDomain" placeholder="domain1.com, domain2.com..." />
+              <p class="message">This field is required</p>
+            </div>
           </div>
         </div>
 
         <!-- Row 4: Industry, Company Size -->
         <div class="grid grid-cols-4 gap-4 mb-4">
-          <div class="field flex flex-col">
-            <label class="mb-1 text-sm">Industry <span class="text-red-500">*</span></label>
-            <p-dropdown
-              [options]="dropdownData.industries"
-              formControlName="industryId"
-              optionLabel="text"
-              optionValue="value"
-              placeholder="Select Industry"
-              styleClass="w-full"
-              appendTo="body">
-            </p-dropdown>
-            <small *ngIf="submitted && form.get('industryId')?.errors?.['required']" class="text-red-500">
-              This field is required
-            </small>
+          <div class="field flex flex-col" [class.error]="submitted && industryId.errors?.['required']">
+            <label class="label require mb-2">Industry</label>
+            <div>
+              <p-dropdown [options]="dropdownData.industries" [formControl]="industryId" optionLabel="text"
+                          optionValue="value" placeholder="Select Industry" styleClass="w-full" appendTo="body">
+              </p-dropdown>
+              <p class="message">This field is required</p>
+            </div>
           </div>
-          <div class="field flex flex-col">
-            <label class="mb-1 text-sm">Company Size <span class="text-red-500">*</span></label>
-            <p-dropdown
-              [options]="dropdownData.companySizes"
-              formControlName="companySizeId"
-              optionLabel="text"
-              optionValue="value"
-              placeholder="1-10"
-              styleClass="w-full"
-              appendTo="body">
-            </p-dropdown>
-            <small *ngIf="submitted && form.get('companySizeId')?.errors?.['required']" class="text-red-500">
-              This field is required
-            </small>
+          <div class="field flex flex-col" [class.error]="submitted && companySizeId.errors?.['required']">
+            <label class="label require mb-2">Company Size</label>
+            <div>
+              <p-dropdown [options]="dropdownData.companySizes" [formControl]="companySizeId" optionLabel="text"
+                          optionValue="value" placeholder="1-10" styleClass="w-full" appendTo="body">
+              </p-dropdown>
+              <p class="message">This field is required</p>
+            </div>
           </div>
         </div>
 
         <!-- Row 5: Contact Person, Email, Title, Phone -->
         <div class="grid grid-cols-4 gap-4 mb-4">
           <div class="field flex flex-col">
-            <label class="mb-1 text-sm">Contact Person</label>
-            <input pInputText class="w-full" placeholder="Person Name" />
+            <label class="label mb-2">Contact Person</label>
+            <div>
+              <input pInputText class="w-full" placeholder="Person Name" />
+            </div>
           </div>
           <div class="field flex flex-col">
-            <label class="mb-1 text-sm">Email</label>
-            <input pInputText class="w-full" placeholder="Email Address" />
+            <label class="label mb-2">Email</label>
+            <div>
+              <input pInputText class="w-full" placeholder="Email Address" />
+            </div>
           </div>
           <div class="field flex flex-col">
-            <label class="mb-1 text-sm">Title</label>
-            <input pInputText class="w-full" placeholder="Title" />
+            <label class="label mb-2">Title</label>
+            <div>
+              <input pInputText class="w-full" placeholder="Title" />
+            </div>
           </div>
           <div class="field flex flex-col">
-            <label class="mb-1 text-sm">Phone</label>
-            <input pInputText class="w-full" placeholder="+1 (555) 000-0000" />
+            <label class="label mb-2">Phone</label>
+            <div>
+              <input pInputText class="w-full" placeholder="+1 (555) 000-0000" />
+            </div>
           </div>
         </div>
 
         <!-- Row 6: Lead Stage, Lead Score, Entity, Currency -->
         <div class="grid grid-cols-4 gap-4 mb-4">
           <div class="field flex flex-col">
-            <label class="mb-1 text-sm">Lead Stage <span class="text-red-500"></span></label>
-            <p-dropdown
-              [options]="dropdownData.leadStages"
-              formControlName="leadStageId"
-              optionLabel="text"
-              optionValue="value"
-              placeholder="New"
-              styleClass="w-full"
-              appendTo="body">
-            </p-dropdown>
+            <label class="label mb-2">Lead Stage</label>
+            <div>
+              <p-dropdown [options]="dropdownData.leadStages" [formControl]="leadStageId" optionLabel="text"
+                          optionValue="value" placeholder="New" styleClass="w-full" appendTo="body">
+              </p-dropdown>
+            </div>
           </div>
           <div class="field flex flex-col">
-            <label class="mb-1 text-sm">Lead Score <span class="text-red-500"></span></label>
-            <p-dropdown
-              [options]="dropdownData.leadScores"
-              formControlName="leadScore"
-              optionLabel="text"
-              optionValue="value"
-              placeholder="None"
-              styleClass="w-full"
-              appendTo="body">
-            </p-dropdown>
+            <label class="label mb-2">Lead Score</label>
+            <div>
+              <p-dropdown [options]="dropdownData.leadScores" [formControl]="leadScore" optionLabel="text"
+                          optionValue="value" placeholder="None" styleClass="w-full" appendTo="body">
+              </p-dropdown>
+            </div>
           </div>
           <div class="field flex flex-col">
-            <label class="mb-1 text-sm">Entity <span class="text-red-500"></span></label>
-            <p-dropdown
-              [options]="dropdownData.entities"
-              formControlName="entityId"
-              optionLabel="text"
-              optionValue="value"
-              placeholder="US"
-              styleClass="w-full"
-              appendTo="body">
-            </p-dropdown>
+            <label class="label mb-2">Entity</label>
+            <div>
+              <p-dropdown [options]="dropdownData.entities" [formControl]="entityId" optionLabel="text"
+                          optionValue="value" placeholder="US" styleClass="w-full" appendTo="body">
+              </p-dropdown>
+            </div>
           </div>
           <div class="field flex flex-col">
-            <label class="mb-1 text-sm">Currency <span class="text-red-500"></span></label>
-            <p-dropdown
-              [options]="dropdownData.currencies"
-              formControlName="currencyId"
-              optionLabel="text"
-              optionValue="value"
-              placeholder="Select Currency"
-              styleClass="w-full"
-              appendTo="body">
-            </p-dropdown>
+            <label class="label mb-2">Currency</label>
+            <div>
+              <p-dropdown [options]="dropdownData.currencies" [formControl]="currencyId" optionLabel="text"
+                          optionValue="value" placeholder="Select Currency" styleClass="w-full" appendTo="body">
+              </p-dropdown>
+            </div>
           </div>
         </div>
 
@@ -229,72 +187,55 @@
           <!-- MKT Row -->
           <div class="grid grid-cols-6 gap-4 mb-2">
             <div class="col-span-3 flex items-center gap-4">
-              <label class="text-sm w-24">Lead Source <span class="text-red-500">*</span></label>
+              <label class="label require mb-2 w-24">Lead Source</label>
               <div class="flex items-center gap-1">
                 <p-checkbox [(ngModel)]="mktChecked" (onChange)="onLeadSourceTypeChange(1, $event)" [binary]="true"
-                          [ngModelOptions]="{standalone: true}"></p-checkbox>
+                            [ngModelOptions]="{standalone: true}"></p-checkbox>
                 <label class="text-sm">MKT</label>
               </div>
               <div class="flex-1">
-                <p-dropdown
-                  *ngIf="isMKT()"
-                  [options]="dropdownData.leadSourcesMKT"
-                  formControlName="leadSourceId"
-                  optionLabel="text"
-                  optionValue="value"
-                  placeholder="Select channel"
-                  styleClass="w-full"
-                  appendTo="body">
+                <p-dropdown *ngIf="isMKT()" [options]="dropdownData.leadSourcesMKT" [formControl]="leadSourceId"
+                            optionLabel="text" optionValue="value" placeholder="Select channel" styleClass="w-full"
+                            appendTo="body">
                 </p-dropdown>
               </div>
               <div class="flex-1">
-                <input *ngIf="isMKT()" pInputText class="w-full" formControlName="leadSourceNote" placeholder="Channel Notes" />
+                <input *ngIf="isMKT()" pInputText class="w-full" [formControl]="leadSourceNote"
+                       placeholder="Channel Notes" />
               </div>
             </div>
 
             <!-- Lead Proof -->
             <div class="col-span-2 col-start-4">
-              <div class="flex items-center gap-2">
-                <label class="text-sm">Lead Proof <span class="text-red-500">*</span></label>
-                <i class="pi pi-download cursor-pointer" (click)="onProofSelect($event)"></i>
+              <div class="field">
+                <label class="label require mb-2">Lead Proof</label>
+                <div class="flex items-center gap-2">
+                  <i class="pi pi-download cursor-pointer" (click)="onProofSelect($event)"></i>
+                  <p *ngIf="hasProofFile" class="text-green-500 text-sm">File attached</p>
+                  <p class="message">This field is required</p>
+                </div>
               </div>
-              <small *ngIf="submitted && !hasProofFile" class="text-red-500">
-                This field is required
-              </small>
             </div>
           </div>
 
           <!-- Sales Row -->
           <div class="grid grid-cols-6 gap-4 mb-2">
             <div class="col-span-3 flex items-center gap-4">
-              <label class="text-sm w-24 invisible">Lead Source</label>
+              <label class="label w-24 invisible">Lead Source</label>
               <div class="flex items-center gap-1">
                 <p-checkbox [(ngModel)]="salesChecked" (onChange)="onLeadSourceTypeChange(2, $event)" [binary]="true"
-                          [ngModelOptions]="{standalone: true}"></p-checkbox>
+                            [ngModelOptions]="{standalone: true}"></p-checkbox>
                 <label class="text-sm">Sales</label>
               </div>
               <div class="flex-1">
-                <p-dropdown
-                  *ngIf="isSales()"
-                  [options]="dropdownData.leadSourcesSale"
-                  formControlName="leadSourceId"
-                  optionLabel="text"
-                  optionValue="value"
-                  placeholder="Select channel"
-                  styleClass="w-full"
-                  appendTo="body">
+                <p-dropdown *ngIf="isSales()" [options]="dropdownData.leadSourcesSale" [formControl]="leadSourceId"
+                            optionLabel="text" optionValue="value" placeholder="Select channel" styleClass="w-full"
+                            appendTo="body">
                 </p-dropdown>
               </div>
               <div class="flex-1">
-                <p-dropdown
-                  *ngIf="isSales()"
-                  [options]="sales"
-                  formControlName="leadSourceOeId"
-                  optionLabel="label"
-                  optionValue="value"
-                  placeholder="Select OE"
-                  styleClass="w-full"
-                  appendTo="body">
+                <p-dropdown *ngIf="isSales()" [options]="sales" [formControl]="leadSourceOeId" optionLabel="label"
+                            optionValue="value" placeholder="Select OE" styleClass="w-full" appendTo="body">
                 </p-dropdown>
               </div>
             </div>
@@ -303,14 +244,15 @@
           <!-- Comp Row -->
           <div class="grid grid-cols-6 gap-4">
             <div class="col-span-3 flex items-center gap-4">
-              <label class="text-sm w-24 invisible">Lead Source</label>
+              <label class="label w-24 invisible">Lead Source</label>
               <div class="flex items-center gap-1">
                 <p-checkbox [(ngModel)]="compChecked" (onChange)="onLeadSourceTypeChange(3, $event)" [binary]="true"
-                          [ngModelOptions]="{standalone: true}"></p-checkbox>
+                            [ngModelOptions]="{standalone: true}"></p-checkbox>
                 <label class="text-sm">Comp</label>
               </div>
               <div class="flex-1">
-                <input *ngIf="isComp()" pInputText class="w-full" formControlName="leadSourceNote" placeholder="Channel Notes" />
+                <input *ngIf="isComp()" pInputText class="w-full" [formControl]="leadSourceNote"
+                       placeholder="Channel Notes" />
               </div>
             </div>
           </div>
@@ -324,21 +266,21 @@
               <i class="pi pi-chevron-down cursor-pointer"></i>
             </div>
             <div class="flex gap-2">
-              <button pButton icon="pi pi-plus" class="p-button-sm p-button-success" (click)="addContact()"></button>
-              <button pButton icon="pi pi-minus" class="p-button-sm p-button-danger"></button>
+              <button pButton icon="pi pi-plus" class="p-button-sm p-button-outlined" (click)="addContact()"></button>
+              <button pButton icon="pi pi-minus" class="p-button-sm p-button-outlined p-button-danger"></button>
             </div>
           </div>
 
           <p-table [value]="contacts" styleClass="w-full">
             <ng-template pTemplate="header">
-              <tr>
-                <th>Name</th>
-                <th>Title</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Mailbox Date</th>
-                <th>Sync Date</th>
-                <th>Actions</th>
+              <tr class="bg-gray-50">
+                <th class="text-sm font-medium text-gray-700">Name</th>
+                <th class="text-sm font-medium text-gray-700">Title</th>
+                <th class="text-sm font-medium text-gray-700">Email</th>
+                <th class="text-sm font-medium text-gray-700">Phone</th>
+                <th class="text-sm font-medium text-gray-700">Mailbox Date</th>
+                <th class="text-sm font-medium text-gray-700">Sync Date</th>
+                <th class="text-sm font-medium text-gray-700">Actions</th>
               </tr>
             </ng-template>
             <ng-template pTemplate="body" let-contact let-i="index">
@@ -356,28 +298,18 @@
                   <input pInputText class="w-full" [(ngModel)]="contact.phone" [ngModelOptions]="{standalone: true}" />
                 </td>
                 <td>
-                  <p-calendar
-                    [(ngModel)]="contact.mailboxDate"
-                    [ngModelOptions]="{standalone: true}"
-                    [showIcon]="true"
-                    dateFormat="dd/mm/yy"
-                    styleClass="w-full"
-                    appendTo="body">
+                  <p-calendar [(ngModel)]="contact.mailboxDate" [ngModelOptions]="{standalone: true}" [showIcon]="true"
+                              dateFormat="dd/mm/yy" styleClass="w-full" appendTo="body">
                   </p-calendar>
                 </td>
                 <td>
-                  <p-calendar
-                    [(ngModel)]="contact.syncDate"
-                    [ngModelOptions]="{standalone: true}"
-                    [showIcon]="true"
-                    dateFormat="dd/mm/yy"
-                    styleClass="w-full"
-                    appendTo="body">
+                  <p-calendar [(ngModel)]="contact.syncDate" [ngModelOptions]="{standalone: true}" [showIcon]="true"
+                              dateFormat="dd/mm/yy" styleClass="w-full" appendTo="body">
                   </p-calendar>
                 </td>
                 <td>
-                  <button pButton icon="pi pi-trash" class="p-button-sm p-button-danger"
-                    (click)="removeContact(i)"></button>
+                  <button pButton icon="pi pi-trash" class="p-button-sm p-button-outlined p-button-danger"
+                          (click)="removeContact(i)"></button>
                 </td>
               </tr>
             </ng-template>

@@ -1,5 +1,5 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, OnInit, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms';
 import { LeadTrackingService } from '@service/lead-tracking.service';
 import { LocalStorageService } from '@service/local-storage.service';
 import { StaffService } from '@service/staff.service';
@@ -13,7 +13,7 @@ import { HandlerModel, SalesModel } from '@model/lead-tracking/handler.model';
   selector: 'app-lead-tracking-form',
   templateUrl: './lead-tracking-form.component.html',
 })
-export class LeadTrackingFormComponent implements OnInit {
+export class LeadTrackingFormComponent implements OnInit, OnChanges {
   @Input() visible = false;
   @Input() item: any;
   @Output() visibleChange = new EventEmitter<boolean>();
@@ -48,6 +48,87 @@ export class LeadTrackingFormComponent implements OnInit {
   mktChecked = false;
   salesChecked = false;
   compChecked = false;
+
+  // Getter cho các control của form để dễ sử dụng trong template
+  get companyName() {
+    return this.form.get('companyName') as FormControl;
+  }
+
+  get leadCategory() {
+    return this.form.get('leadCategory') as FormControl;
+  }
+
+  get onboardingDate() {
+    return this.form.get('onboardingDate') as FormControl;
+  }
+
+  get handledById() {
+    return this.form.get('handledById') as FormControl;
+  }
+
+  get country() {
+    return this.form.get('country') as FormControl;
+  }
+
+  get city() {
+    return this.form.get('city') as FormControl;
+  }
+
+  get website() {
+    return this.form.get('website') as FormControl;
+  }
+
+  get emailDomain() {
+    return this.form.get('emailDomain') as FormControl;
+  }
+
+  get industryId() {
+    return this.form.get('industryId') as FormControl;
+  }
+
+  get companySizeId() {
+    return this.form.get('companySizeId') as FormControl;
+  }
+
+  get entityId() {
+    return this.form.get('entityId') as FormControl;
+  }
+
+  get currencyId() {
+    return this.form.get('currencyId') as FormControl;
+  }
+
+  get leadStageId() {
+    return this.form.get('leadStageId') as FormControl;
+  }
+
+  get leadScore() {
+    return this.form.get('leadScore') as FormControl;
+  }
+
+  get leadSourceType() {
+    return this.form.get('leadSourceType') as FormControl;
+  }
+
+  get leadSourceId() {
+    return this.form.get('leadSourceId') as FormControl;
+  }
+
+  get leadSourceNote() {
+    return this.form.get('leadSourceNote') as FormControl;
+  }
+
+  get leadSourceOeId() {
+    return this.form.get('leadSourceOeId') as FormControl;
+  }
+
+  get note() {
+    return this.form.get('note') as FormControl;
+  }
+
+  get shortName() {
+    return this.form.get('shortName') as FormControl;
+  }
 
   constructor(
     private fb: FormBuilder,
@@ -91,6 +172,12 @@ export class LeadTrackingFormComponent implements OnInit {
     });
   }
 
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['item'] && changes['item'].currentValue) {
+      this.loadLeadDetail(changes['item'].currentValue.id);
+    }
+  }
+
   ngOnInit(): void {
     this.loadHandlersData();
     this.loadSalesData();
@@ -101,6 +188,85 @@ export class LeadTrackingFormComponent implements OnInit {
     this.mktChecked = initialSourceType === 1;
     this.salesChecked = initialSourceType === 2;
     this.compChecked = initialSourceType === 3;
+  }
+
+  loadLeadDetail(id: string) {
+    if (!id) return;
+    
+    this.loading = true;
+    this.leadTrackingService.get(id).subscribe({
+      next: (response: any) => {
+        if (response.succeeded) {
+          const leadData = response.data;
+          this.fillFormData(leadData);
+          this.loadContacts(id);
+          this.checkProof(id);
+        } else {
+          this.toastService.error(response.message);
+        }
+        this.loading = false;
+      },
+      error: () => {
+        this.loading = false;
+      }
+    });
+  }
+
+  fillFormData(leadData: any) {
+    if (!leadData) return;
+
+    this.form.patchValue({
+      companyName: leadData.companyName,
+      leadCategory: leadData.leadCategoryId,
+      onboardingDate: new Date(leadData.onboardingDate),
+      handledById: leadData.handledById,
+      country: leadData.countryId,
+      city: leadData.city,
+      website: leadData.website,
+      emailDomain: leadData.emailDomain,
+      industryId: leadData.industryId,
+      companySizeId: leadData.companySizeId,
+      entityId: leadData.entityId,
+      currencyId: leadData.currencyId,
+      leadStageId: leadData.leadStageId,
+      leadScore: leadData.leadScore,
+      leadSourceType: leadData.leadSourceType,
+      leadSourceId: leadData.leadSourceId,
+      leadSourceNote: leadData.leadSourceNote,
+      leadSourceOeId: leadData.leadSourceOeId,
+      note: leadData.note,
+      shortName: leadData.shortName
+    });
+
+    // Update checkbox states
+    this.mktChecked = leadData.leadSourceType === 1;
+    this.salesChecked = leadData.leadSourceType === 2;
+    this.compChecked = leadData.leadSourceType === 3;
+  }
+
+  loadContacts(leadId: string) {
+    this.leadTrackingService.get(`${leadId}/contacts`).subscribe({
+      next: (response: any) => {
+        if (response.succeeded) {
+          this.contacts = response.data || [];
+          this.contacts = this.contacts.map(contact => ({
+            ...contact,
+            mailboxDate: contact.mailboxDate ? new Date(contact.mailboxDate) : null,
+            syncDate: contact.syncDate ? new Date(contact.syncDate) : null
+          }));
+        }
+      }
+    });
+  }
+
+  checkProof(leadId: string) {
+    this.leadTrackingService.get(`${leadId}/proof/exists`).subscribe({
+      next: (response: any) => {
+        if (response.succeeded) {
+          this.hasProofFile = response.data;
+        }
+      }
+    });
   }
 
   isMKT(): boolean {
@@ -257,6 +423,10 @@ export class LeadTrackingFormComponent implements OnInit {
           } else {
             this.toastService.error(response.message);
           }
+          this.loading = false;
+        },
+        error: () => {
+          this.loading = false;
         }
       });
     }
@@ -269,6 +439,7 @@ export class LeadTrackingFormComponent implements OnInit {
     this.contacts = [];
     this.proofFile = null;
     this.submitted = false;
+    this.hasProofFile = false;
   }
 
   private formatDate(date: any): string {
