@@ -226,89 +226,91 @@
 
         <!-- Lead Source Section -->
         <div class="mb-4">
-          <label class="mb-2 block text-sm">Lead Source <span class="text-red-500">*</span></label>
-          
-          <div class="flex items-center gap-4 mb-2">
-            <div class="flex items-center gap-1">
-              <p-checkbox [(ngModel)]="mktChecked" (onChange)="onLeadSourceTypeChange(1, $event)" [binary]="true"
+          <!-- MKT Row -->
+          <div class="grid grid-cols-6 gap-4 mb-2">
+            <div class="col-span-3 flex items-center gap-4">
+              <label class="text-sm w-24">Lead Source <span class="text-red-500">*</span></label>
+              <div class="flex items-center gap-1">
+                <p-checkbox [(ngModel)]="mktChecked" (onChange)="onLeadSourceTypeChange(1, $event)" [binary]="true"
                           [ngModelOptions]="{standalone: true}"></p-checkbox>
-              <label class="text-sm">MKT</label>
+                <label class="text-sm">MKT</label>
+              </div>
+              <div class="flex-1">
+                <p-dropdown 
+                  *ngIf="isMKT()"
+                  [options]="dropdownData.leadSourcesMKT" 
+                  formControlName="leadSourceId"
+                  optionLabel="text" 
+                  optionValue="value" 
+                  placeholder="Select channel"
+                  styleClass="w-full"
+                  appendTo="body">
+                </p-dropdown>
+              </div>
+              <div class="flex-1">
+                <input *ngIf="isMKT()" pInputText class="w-full" formControlName="leadSourceNote" placeholder="Channel Notes" />
+              </div>
             </div>
             
-            <div class="flex items-center gap-1">
-              <p-checkbox [(ngModel)]="salesChecked" (onChange)="onLeadSourceTypeChange(2, $event)" [binary]="true"
-                        [ngModelOptions]="{standalone: true}"></p-checkbox>
-              <label class="text-sm">Sales</label>
-            </div>
-            
-            <div class="flex items-center gap-1">
-              <p-checkbox [(ngModel)]="compChecked" (onChange)="onLeadSourceTypeChange(3, $event)" [binary]="true"
-                        [ngModelOptions]="{standalone: true}"></p-checkbox>
-              <label class="text-sm">Comp</label>
-            </div>
-          </div>
-
-          <!-- Select channel area -->
-          <div class="grid grid-cols-1 gap-4 mb-2">
-            <!-- MKT Options -->
-            <div *ngIf="isMKT()" class="grid grid-cols-2 gap-4">
-              <p-dropdown 
-                [options]="dropdownData.leadSourcesMKT" 
-                formControlName="leadSourceId"
-                optionLabel="text" 
-                optionValue="value" 
-                placeholder="Select channel"
-                styleClass="w-full"
-                appendTo="body">
-              </p-dropdown>
-              
-              <p-dropdown 
-                [options]="sales" 
-                formControlName="leadSourceOeId"
-                optionLabel="label" 
-                optionValue="value" 
-                placeholder="Select OE"
-                styleClass="w-full"
-                appendTo="body">
-              </p-dropdown>
-            </div>
-
-            <!-- Sales Options -->
-            <div *ngIf="isSales()" class="grid grid-cols-2 gap-4">
-              <p-dropdown 
-                [options]="dropdownData.leadSourcesSale" 
-                formControlName="leadSourceId"
-                optionLabel="text" 
-                optionValue="value" 
-                placeholder="Select channel"
-                styleClass="w-full"
-                appendTo="body">
-              </p-dropdown>
-              
-              <p-dropdown 
-                [options]="sales" 
-                formControlName="leadSourceOeId"
-                optionLabel="label" 
-                optionValue="value" 
-                placeholder="Select OE"
-                styleClass="w-full"
-                appendTo="body">
-              </p-dropdown>
-            </div>
-
-            <!-- Comp Notes -->
-            <div *ngIf="isComp()">
-              <input pInputText class="w-full" formControlName="leadSourceNote" placeholder="Channel Notes" />
-            </div>
-          </div>
-
-          <!-- Lead Proof -->
-          <div class="grid grid-cols-2 gap-4 items-center">
-            <div class="flex items-center gap-2">
-              <label class="mb-1 text-sm">Lead Proof</label>
-              <p-fileUpload mode="basic" chooseLabel="Upload" [maxFileSize]="1000000" accept="image/*,application/pdf"
+            <!-- Lead Proof -->
+            <div class="col-span-2 col-start-4">
+              <label class="mb-1 text-sm block">Lead Proof</label>
+              <div class="flex items-center gap-2">
+                <p-fileUpload mode="basic" chooseLabel="Upload" [maxFileSize]="1000000" accept="image/*,application/pdf"
                             (onSelect)="onProofSelect($event)" styleClass="flex-1"></p-fileUpload>
-              <i class="pi pi-download cursor-pointer"></i>
+                <i class="pi pi-download cursor-pointer"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sales Row -->
+          <div class="grid grid-cols-6 gap-4 mb-2">
+            <div class="col-span-3 flex items-center gap-4">
+              <label class="text-sm w-24 invisible">Lead Source</label>
+              <div class="flex items-center gap-1">
+                <p-checkbox [(ngModel)]="salesChecked" (onChange)="onLeadSourceTypeChange(2, $event)" [binary]="true"
+                          [ngModelOptions]="{standalone: true}"></p-checkbox>
+                <label class="text-sm">Sales</label>
+              </div>
+              <div class="flex-1">
+                <p-dropdown 
+                  *ngIf="isSales()"
+                  [options]="dropdownData.leadSourcesSale" 
+                  formControlName="leadSourceId"
+                  optionLabel="text" 
+                  optionValue="value" 
+                  placeholder="Select channel"
+                  styleClass="w-full"
+                  appendTo="body">
+                </p-dropdown>
+              </div>
+              <div class="flex-1">
+                <p-dropdown 
+                  *ngIf="isSales()"
+                  [options]="sales" 
+                  formControlName="leadSourceOeId"
+                  optionLabel="label" 
+                  optionValue="value" 
+                  placeholder="Select OE"
+                  styleClass="w-full"
+                  appendTo="body">
+                </p-dropdown>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comp Row -->
+          <div class="grid grid-cols-6 gap-4">
+            <div class="col-span-3 flex items-center gap-4">
+              <label class="text-sm w-24 invisible">Lead Source</label>
+              <div class="flex items-center gap-1">
+                <p-checkbox [(ngModel)]="compChecked" (onChange)="onLeadSourceTypeChange(3, $event)" [binary]="true"
+                          [ngModelOptions]="{standalone: true}"></p-checkbox>
+                <label class="text-sm">Comp</label>
+              </div>
+              <div class="flex-1">
+                <input *ngIf="isComp()" pInputText class="w-full" formControlName="leadSourceNote" placeholder="Channel Notes" />
+              </div>
             </div>
           </div>
         </div>
