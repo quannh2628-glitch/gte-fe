@@ -37,11 +37,11 @@
           </div>
           <div class="field flex flex-col">
             <label class="mb-1 text-sm">Lead Category <span class="text-red-500">*</span></label>
-            <p-dropdown 
-              [options]="dropdownData.leadCategories" 
+            <p-dropdown
+              [options]="dropdownData.leadCategories"
               formControlName="leadCategory"
-              optionLabel="text" 
-              optionValue="value" 
+              optionLabel="text"
+              optionValue="value"
               placeholder="Select Lead Category"
               styleClass="w-full"
               appendTo="body">
@@ -52,9 +52,9 @@
           </div>
           <div class="field flex flex-col">
             <label class="mb-1 text-sm">Lead OB Date <span class="text-red-500">*</span></label>
-            <p-calendar 
-              formControlName="onboardingDate" 
-              [showIcon]="true" 
+            <p-calendar
+              formControlName="onboardingDate"
+              [showIcon]="true"
               dateFormat="dd/mm/yy"
               styleClass="w-full"
               [showOnFocus]="false"
@@ -66,11 +66,11 @@
           </div>
           <div class="field flex flex-col">
             <label class="mb-1 text-sm">Handled by <span class="text-red-500">*</span></label>
-            <p-dropdown 
-              [options]="handlers" 
-              formControlName="handledById" 
+            <p-dropdown
+              [options]="handlers"
+              formControlName="handledById"
               optionLabel="label"
-              optionValue="value" 
+              optionValue="value"
               placeholder="Select PIC"
               styleClass="w-full"
               appendTo="body">
@@ -85,11 +85,11 @@
         <div class="grid grid-cols-4 gap-4 mb-4">
           <div class="field flex flex-col">
             <label class="mb-1 text-sm">Lead Country <span class="text-red-500">*</span></label>
-            <p-dropdown 
-              [options]="dropdownData.countries" 
-              formControlName="country" 
+            <p-dropdown
+              [options]="dropdownData.countries"
+              formControlName="country"
               optionLabel="text"
-              optionValue="value" 
+              optionValue="value"
               placeholder="Select Country"
               styleClass="w-full"
               appendTo="body">
@@ -122,11 +122,11 @@
         <div class="grid grid-cols-4 gap-4 mb-4">
           <div class="field flex flex-col">
             <label class="mb-1 text-sm">Industry <span class="text-red-500">*</span></label>
-            <p-dropdown 
-              [options]="dropdownData.industries" 
+            <p-dropdown
+              [options]="dropdownData.industries"
               formControlName="industryId"
-              optionLabel="text" 
-              optionValue="value" 
+              optionLabel="text"
+              optionValue="value"
               placeholder="Select Industry"
               styleClass="w-full"
               appendTo="body">
@@ -137,11 +137,11 @@
           </div>
           <div class="field flex flex-col">
             <label class="mb-1 text-sm">Company Size <span class="text-red-500">*</span></label>
-            <p-dropdown 
-              [options]="dropdownData.companySizes" 
+            <p-dropdown
+              [options]="dropdownData.companySizes"
               formControlName="companySizeId"
-              optionLabel="text" 
-              optionValue="value" 
+              optionLabel="text"
+              optionValue="value"
               placeholder="1-10"
               styleClass="w-full"
               appendTo="body">
@@ -176,11 +176,11 @@
         <div class="grid grid-cols-4 gap-4 mb-4">
           <div class="field flex flex-col">
             <label class="mb-1 text-sm">Lead Stage <span class="text-red-500"></span></label>
-            <p-dropdown 
-              [options]="dropdownData.leadStages" 
+            <p-dropdown
+              [options]="dropdownData.leadStages"
               formControlName="leadStageId"
-              optionLabel="text" 
-              optionValue="value" 
+              optionLabel="text"
+              optionValue="value"
               placeholder="New"
               styleClass="w-full"
               appendTo="body">
@@ -188,11 +188,11 @@
           </div>
           <div class="field flex flex-col">
             <label class="mb-1 text-sm">Lead Score <span class="text-red-500"></span></label>
-            <p-dropdown 
-              [options]="dropdownData.leadScores" 
+            <p-dropdown
+              [options]="dropdownData.leadScores"
               formControlName="leadScore"
-              optionLabel="text" 
-              optionValue="value" 
+              optionLabel="text"
+              optionValue="value"
               placeholder="None"
               styleClass="w-full"
               appendTo="body">
@@ -200,23 +200,23 @@
           </div>
           <div class="field flex flex-col">
             <label class="mb-1 text-sm">Entity <span class="text-red-500"></span></label>
-            <p-dropdown 
-              [options]="dropdownData.entities" 
-              formControlName="entityId" 
+            <p-dropdown
+              [options]="dropdownData.entities"
+              formControlName="entityId"
               optionLabel="text"
-              optionValue="value" 
-              placeholder="US" 
+              optionValue="value"
+              placeholder="US"
               styleClass="w-full"
               appendTo="body">
             </p-dropdown>
           </div>
           <div class="field flex flex-col">
             <label class="mb-1 text-sm">Currency <span class="text-red-500"></span></label>
-            <p-dropdown 
-              [options]="dropdownData.currencies" 
+            <p-dropdown
+              [options]="dropdownData.currencies"
               formControlName="currencyId"
-              optionLabel="text" 
-              optionValue="value" 
+              optionLabel="text"
+              optionValue="value"
               placeholder="Select Currency"
               styleClass="w-full"
               appendTo="body">
@@ -236,12 +236,12 @@
                 <label class="text-sm">MKT</label>
               </div>
               <div class="flex-1">
-                <p-dropdown 
+                <p-dropdown
                   *ngIf="isMKT()"
-                  [options]="dropdownData.leadSourcesMKT" 
+                  [options]="dropdownData.leadSourcesMKT"
                   formControlName="leadSourceId"
-                  optionLabel="text" 
-                  optionValue="value" 
+                  optionLabel="text"
+                  optionValue="value"
                   placeholder="Select channel"
                   styleClass="w-full"
                   appendTo="body">
@@ -251,15 +251,16 @@
                 <input *ngIf="isMKT()" pInputText class="w-full" formControlName="leadSourceNote" placeholder="Channel Notes" />
               </div>
             </div>
-            
+
             <!-- Lead Proof -->
             <div class="col-span-2 col-start-4">
-              <label class="mb-1 text-sm block">Lead Proof</label>
               <div class="flex items-center gap-2">
-                <p-fileUpload mode="basic" chooseLabel="Upload" [maxFileSize]="1000000" accept="image/*,application/pdf"
-                            (onSelect)="onProofSelect($event)" styleClass="flex-1"></p-fileUpload>
-                <i class="pi pi-download cursor-pointer"></i>
+                <label class="text-sm">Lead Proof <span class="text-red-500">*</span></label>
+                <i class="pi pi-download cursor-pointer" (click)="onProofSelect($event)"></i>
               </div>
+              <small *ngIf="submitted && !hasProofFile" class="text-red-500">
+                This field is required
+              </small>
             </div>
           </div>
 
@@ -273,24 +274,24 @@
                 <label class="text-sm">Sales</label>
               </div>
               <div class="flex-1">
-                <p-dropdown 
+                <p-dropdown
                   *ngIf="isSales()"
-                  [options]="dropdownData.leadSourcesSale" 
+                  [options]="dropdownData.leadSourcesSale"
                   formControlName="leadSourceId"
-                  optionLabel="text" 
-                  optionValue="value" 
+                  optionLabel="text"
+                  optionValue="value"
                   placeholder="Select channel"
                   styleClass="w-full"
                   appendTo="body">
                 </p-dropdown>
               </div>
               <div class="flex-1">
-                <p-dropdown 
+                <p-dropdown
                   *ngIf="isSales()"
-                  [options]="sales" 
+                  [options]="sales"
                   formControlName="leadSourceOeId"
-                  optionLabel="label" 
-                  optionValue="value" 
+                  optionLabel="label"
+                  optionValue="value"
                   placeholder="Select OE"
                   styleClass="w-full"
                   appendTo="body">
@@ -327,7 +328,7 @@
               <button pButton icon="pi pi-minus" class="p-button-sm p-button-danger"></button>
             </div>
           </div>
-          
+
           <p-table [value]="contacts" styleClass="w-full">
             <ng-template pTemplate="header">
               <tr>
@@ -355,27 +356,27 @@
                   <input pInputText class="w-full" [(ngModel)]="contact.phone" [ngModelOptions]="{standalone: true}" />
                 </td>
                 <td>
-                  <p-calendar 
-                    [(ngModel)]="contact.mailboxDate" 
+                  <p-calendar
+                    [(ngModel)]="contact.mailboxDate"
                     [ngModelOptions]="{standalone: true}"
-                    [showIcon]="true" 
+                    [showIcon]="true"
                     dateFormat="dd/mm/yy"
                     styleClass="w-full"
                     appendTo="body">
                   </p-calendar>
                 </td>
                 <td>
-                  <p-calendar 
-                    [(ngModel)]="contact.syncDate" 
+                  <p-calendar
+                    [(ngModel)]="contact.syncDate"
                     [ngModelOptions]="{standalone: true}"
-                    [showIcon]="true" 
+                    [showIcon]="true"
                     dateFormat="dd/mm/yy"
                     styleClass="w-full"
                     appendTo="body">
                   </p-calendar>
                 </td>
                 <td>
-                  <button pButton icon="pi pi-trash" class="p-button-sm p-button-danger" 
+                  <button pButton icon="pi pi-trash" class="p-button-sm p-button-danger"
                     (click)="removeContact(i)"></button>
                 </td>
               </tr>

@@ -28,6 +28,7 @@ export class LeadTrackingFormComponent implements OnInit {
   proofFile: File | null = null;
   handlers: HandlerModel[] = [];
   sales: SalesModel[] = [];
+  hasProofFile: boolean = false;
 
   dropdownData: DropdownDataModel = {
     companySizes: [],
