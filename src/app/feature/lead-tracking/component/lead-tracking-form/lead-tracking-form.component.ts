@@ -152,16 +152,17 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       emailDomain: ['', Validators.required],
       industryId: [null, Validators.required],
       companySizeId: [null, Validators.required],
-      entityId: [null],
-      currencyId: [null],
-      leadStageId: [null],
-      leadScore: [null],
+      entityId: [null, Validators.required],
+      currencyId: [null, Validators.required],
+      leadStageId: [null, Validators.required],
+      leadScore: [null, Validators.required],
       leadSourceType: [null],
       leadSourceId: [null],
       leadSourceNote: [''],
       leadSourceOeId: [''],
       note: [''],
-      shortName: ['']
+      shortName: [''],
+      contactPerson: ['', Validators.required]
     });
 
     this.form.get('leadSourceType')?.valueChanges.subscribe(value => {
@@ -239,7 +240,8 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       leadSourceNote: leadData.leadSourceNote,
       leadSourceOeId: leadData.leadSourceOeId,
       note: leadData.note,
-      shortName: leadData.shortName
+      shortName: leadData.shortName,
+      contactPerson: leadData.contactPerson || ''
     });
 
     // Update checkbox states

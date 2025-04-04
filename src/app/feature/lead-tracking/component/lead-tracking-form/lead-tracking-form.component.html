@@ -143,7 +143,7 @@
         <div class="grid grid-cols-4 gap-4 mb-4">
           <div class="field flex flex-col" [class.error]="submitted && contactPerson.errors?.['required']">
             <div class="flex justify-between items-center mb-2">
-              <label class="label mb-2">Contact Person</label>
+              <label class="label require mb-2">Contact Person</label>
               <p class="message">This field is required.</p>
             </div>
             <div>
@@ -172,32 +172,44 @@
 
         <!-- Row 6: Lead Stage, Lead Score, Entity, Currency -->
         <div class="grid grid-cols-4 gap-4 mb-4">
-          <div class="field flex flex-col">
-            <label class="label mb-2">Lead Stage</label>
+          <div class="field flex flex-col" [class.error]="submitted && leadStageId.errors?.['required']">
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require mb-2">Lead Stage</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <p-dropdown [options]="dropdownData.leadStages" [formControl]="leadStageId" optionLabel="text"
                           optionValue="value" placeholder="New" styleClass="w-full" appendTo="body">
               </p-dropdown>
             </div>
           </div>
-          <div class="field flex flex-col">
-            <label class="label mb-2">Lead Score</label>
+          <div class="field flex flex-col" [class.error]="submitted && leadScore.errors?.['required']">
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require mb-2">Lead Score</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <p-dropdown [options]="dropdownData.leadScores" [formControl]="leadScore" optionLabel="text"
                           optionValue="value" placeholder="None" styleClass="w-full" appendTo="body">
               </p-dropdown>
             </div>
           </div>
-          <div class="field flex flex-col">
-            <label class="label mb-2">Entity</label>
+          <div class="field flex flex-col" [class.error]="submitted && entityId.errors?.['required']">
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require mb-2">Entity</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <p-dropdown [options]="dropdownData.entities" [formControl]="entityId" optionLabel="text"
                           optionValue="value" placeholder="US" styleClass="w-full" appendTo="body">
               </p-dropdown>
             </div>
           </div>
-          <div class="field flex flex-col">
-            <label class="label mb-2">Currency</label>
+          <div class="field flex flex-col" [class.error]="submitted && currencyId.errors?.['required']">
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require mb-2">Currency</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <p-dropdown [options]="dropdownData.currencies" [formControl]="currencyId" optionLabel="text"
                           optionValue="value" placeholder="Select Currency" styleClass="w-full" appendTo="body">
