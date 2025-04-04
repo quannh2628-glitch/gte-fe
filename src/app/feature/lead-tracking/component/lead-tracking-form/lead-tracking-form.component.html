@@ -28,37 +28,45 @@
         <!-- Row 2: Lead Name, Lead Category, Lead OB Date, Handled by -->
         <div class="grid grid-cols-4 gap-4 mb-4">
           <div class="field flex flex-col" [class.error]="submitted && companyName.errors?.['required']">
-            <label class="label require mb-2">Lead Name</label>
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require">Lead Name</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <input pInputText class="w-full" [formControl]="companyName" placeholder="Placeholder" />
-              <p class="message">This field is required</p>
             </div>
           </div>
           <div class="field flex flex-col" [class.error]="submitted && leadCategory.errors?.['required']">
-            <label class="label require mb-2">Lead Category</label>
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require">Lead Category</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <p-dropdown [options]="dropdownData.leadCategories" [formControl]="leadCategory" optionLabel="text"
                           optionValue="value" placeholder="Select Lead Category" styleClass="w-full" appendTo="body">
               </p-dropdown>
-              <p class="message">This field is required</p>
             </div>
           </div>
           <div class="field flex flex-col" [class.error]="submitted && onboardingDate.errors?.['required']">
-            <label class="label require mb-2">Lead OB Date</label>
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require mb-2">Lead OB Date</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <p-calendar [formControl]="onboardingDate" [showIcon]="true" dateFormat="dd/mm/yy" styleClass="w-full"
                           [showOnFocus]="false" appendTo="body">
               </p-calendar>
-              <p class="message">This field is required</p>
             </div>
           </div>
           <div class="field flex flex-col" [class.error]="submitted && handledById.errors?.['required']">
-            <label class="label require mb-2">Handled by</label>
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require mb-2">Handled by</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <p-dropdown [options]="handlers" [formControl]="handledById" optionLabel="label" optionValue="value"
                           placeholder="Select PIC" styleClass="w-full" appendTo="body">
               </p-dropdown>
-              <p class="message">This field is required</p>
             </div>
           </div>
         </div>
@@ -66,32 +74,41 @@
         <!-- Row 3: Lead Country, State/City, Website, Email Domain -->
         <div class="grid grid-cols-4 gap-4 mb-4">
           <div class="field flex flex-col" [class.error]="submitted && country.errors?.['required']">
-            <label class="label require mb-2">Lead Country</label>
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require mb-2">Lead Country</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <p-dropdown [options]="dropdownData.countries" [formControl]="country" optionLabel="text"
                           optionValue="value" placeholder="Select Country" styleClass="w-full" appendTo="body">
               </p-dropdown>
-              <p class="message">This field is required</p>
             </div>
           </div>
-          <div class="field flex flex-col">
-            <label class="label mb-2">State/City</label>
+          <div class="field flex flex-col" [class.error]="submitted && stageCity.errors?.['required']">
+            <div class="flex justify-between items-center mb-2">
+              <label class="label mb-2">State/City</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
-              <input pInputText class="w-full" [formControl]="city" placeholder="Type State/City" />
+              <input pInputText class="w-full" [formControl]="stageCity" placeholder="Type State/City" />
             </div>
           </div>
           <div class="field flex flex-col" [class.error]="submitted && website.errors?.['required']">
-            <label class="label require mb-2">Website</label>
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require mb-2">Website</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <input pInputText class="w-full" [formControl]="website" placeholder="N/A" />
-              <p class="message">This field is required</p>
             </div>
           </div>
           <div class="field flex flex-col" [class.error]="submitted && emailDomain.errors?.['required']">
-            <label class="label require mb-2">Email Domain</label>
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require mb-2">Email Domain</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <input pInputText class="w-full" [formControl]="emailDomain" placeholder="domain1.com, domain2.com..." />
-              <p class="message">This field is required</p>
             </div>
           </div>
         </div>
@@ -99,31 +116,38 @@
         <!-- Row 4: Industry, Company Size -->
         <div class="grid grid-cols-4 gap-4 mb-4">
           <div class="field flex flex-col" [class.error]="submitted && industryId.errors?.['required']">
-            <label class="label require mb-2">Industry</label>
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require mb-2">Industry</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <p-dropdown [options]="dropdownData.industries" [formControl]="industryId" optionLabel="text"
                           optionValue="value" placeholder="Select Industry" styleClass="w-full" appendTo="body">
               </p-dropdown>
-              <p class="message">This field is required</p>
             </div>
           </div>
           <div class="field flex flex-col" [class.error]="submitted && companySizeId.errors?.['required']">
-            <label class="label require mb-2">Company Size</label>
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require mb-2">Company Size</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <p-dropdown [options]="dropdownData.companySizes" [formControl]="companySizeId" optionLabel="text"
                           optionValue="value" placeholder="1-10" styleClass="w-full" appendTo="body">
               </p-dropdown>
-              <p class="message">This field is required</p>
             </div>
           </div>
         </div>
 
         <!-- Row 5: Contact Person, Email, Title, Phone -->
         <div class="grid grid-cols-4 gap-4 mb-4">
-          <div class="field flex flex-col">
-            <label class="label mb-2">Contact Person</label>
+          <div class="field flex flex-col" [class.error]="submitted && contactPerson.errors?.['required']">
+            <div class="flex justify-between items-center mb-2">
+              <label class="label mb-2">Contact Person</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
-              <input pInputText class="w-full" placeholder="Person Name" />
+              <input pInputText class="w-full" [formControl]="contactPerson" placeholder="Person Name" />
             </div>
           </div>
           <div class="field flex flex-col">

@@ -70,7 +70,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     return this.form.get('country') as FormControl;
   }
 
-  get city() {
+  get stageCity() {
     return this.form.get('city') as FormControl;
   }
 
@@ -92,6 +92,10 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
 
   get entityId() {
     return this.form.get('entityId') as FormControl;
+  }
+
+  get contactPerson() {
+    return this.form.get('contactPerson') as FormControl;
   }
 
   get currencyId() {
@@ -192,7 +196,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
 
   loadLeadDetail(id: string) {
     if (!id) return;
-    
+
     this.loading = true;
     this.leadTrackingService.get(id).subscribe({
       next: (response: any) => {
