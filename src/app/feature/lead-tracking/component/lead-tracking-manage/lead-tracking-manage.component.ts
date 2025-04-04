@@ -8,11 +8,15 @@ import { PTableLoadModel } from '@model/base/p-table-load.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { StaffService } from '@service/staff.service';
 import { LeadTrackingItemModel } from '@model/lead-tracking/lead-tracking-response.model';
+import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
+import { DropdownFilterModel } from '@model/base/filter.model';
+import { LeadTrackingDataService } from '../../service/lead-tracking-data.service';
 
 @Component({
   selector: 'app-lead-tracking',
   templateUrl: './lead-tracking-manage.component.html',
-  styleUrl: './lead-tracking-manage.component.scss'
+  styleUrl: './lead-tracking-manage.component.scss',
+  providers: [LeadTrackingDataService],
 })
 export class LeadTrackingComponent implements OnInit {
   columns: TableColumModel[] = LeadTrackingTableColumns;
@@ -28,6 +32,7 @@ export class LeadTrackingComponent implements OnInit {
   buttonType = ButtonType;
 
   constructor(
+    public leadTrackingDataService: LeadTrackingDataService,
     private leadTrackingService: LeadTrackingService,
     private staffService: StaffService,
     private router: Router,
@@ -43,58 +48,23 @@ export class LeadTrackingComponent implements OnInit {
       .subscribe(response => {
         if (response.succeeded) {
           const dropdownData = response.data;
-
-          this.columns[3].filterData = dropdownData.companySizes.map((item: any) => ({
-            checked: false,
-            label: item.text,
-            value: item.value,
-          }));
-          this.columns[4].filterData = dropdownData.entities.map((item: any) => ({
-            checked: false,
-            label: item.text,
-            value: item.value,
-          }));
-          this.columns[5].filterData = dropdownData.leadCategories.map((item: any) => ({
-            checked: false,
-            label: item.text,
-            value: item.value,
-          }));
-          this.columns[6].filterData = dropdownData.leadSourceTypes.map((item: any) => ({
-            checked: false,
-            label: item.text,
-            value: item.value,
-          }));
-          this.columns[7].filterData = dropdownData.leadStages.map((item: any) => ({
-            checked: false,
-            label: item.text,
-            value: item.value,
-          }));
-          this.columns[8].filterData = dropdownData.leadScores.map((item: any) => ({
-            checked: false,
-            label: item.text,
-            value: item.value,
-          }));
-          this.columns[10].filterData = dropdownData.industries.map((item: any) => ({
-            checked: false,
-            label: item.text,
-            value: item.value,
-          }));
-          this.columns[13].filterData = dropdownData.countries.map((item: any) => ({
-            checked: false,
-            label: item.text,
-            value: item.value,
-          }));
+          this.leadTrackingDataService.setCompanySizes(dropdownData);
+          this.leadTrackingDataService.setEntities(dropdownData);
+          this.leadTrackingDataService.setLeadCategories(dropdownData);
+          this.leadTrackingDataService.setLeadSourceTypes(dropdownData);
+          this.leadTrackingDataService.setLeadStages(dropdownData);
+          this.leadTrackingDataService.setLeadScores(dropdownData);
+          this.leadTrackingDataService.setIndustries(dropdownData);
+          this.leadTrackingDataService.setCountries(dropdownData);
+          this.addColumnFilterData();
         }
       });
 
     this.staffService.getSaleAM().subscribe({
       next: (res: any) => {
         if (res.succeeded) {
-          this.columns[9].filterData = (res.data || []).map((item: any) => ({
-            checked: false,
-            label: item.name,
-            value: item.name
-          }));
+          this.leadTrackingDataService.setSaleAMs(res.data);
+          this.columns[9].filterData = this.toDropdownFilterItemModel(this.leadTrackingDataService.saleAMs);
         }
       }
     });
@@ -108,32 +78,94 @@ export class LeadTrackingComponent implements OnInit {
     let pageNumber = 1;
     if (event) {
       this.pageSize = event.rows;
+      this.first = event.first;
       pageNumber = Math.round(event.first / event.rows + 1);
+    } else {
+      pageNumber = Math.round(this.first / this.pageSize + 1);
+    }
+
+    const filter: any = {
+      code: this.columns[1].filterData,
+      companyName: this.columns[2].filterData,
+      companySizes: this.getCheckedItems(this.columns[3].filterData),
+      entities: this.getCheckedItems(this.columns[4].filterData),
+      leadCategories: this.getCheckedItems(this.columns[5].filterData),
+      leadSourceTypes: this.getCheckedItems(this.columns[6].filterData),
+      leadStages: this.getCheckedItems(this.columns[7].filterData),
+      leadScores: this.getCheckedItems(this.columns[8].filterData),
+      handledBy: this.getCheckedItems(this.columns[9].filterData),
+      industries: this.getCheckedItems(this.columns[10].filterData),
+      contactPerson: this.columns[11].filterData,
+      email: this.columns[12].filterData,
+      countries: this.getCheckedItems(this.columns[13].filterData),
+      clientId: this.columns[16].filterData,
+    };
+
+    const obDateFilter = this.columns[14].filterData;
+    if (obDateFilter && obDateFilter?.length !== 0) {
+      filter['onboardingDateFrom'] = DatetimeHelper.dateToDateStr(obDateFilter[0], DatetimeHelper.DATE_FORMAT);
+      filter['onboardingDateTo'] = DatetimeHelper.dateToDateStr(obDateFilter[1], DatetimeHelper.DATE_FORMAT);
     }
 
     const body = {
       pageNumber,
       pageSize: this.pageSize,
-      filter: {
-        code: this.columns[1].filterData,
-        companyName: this.columns[2].filterData,
-        companySizes: (this.columns[3].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
-        entities: (this.columns[4].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
-        leadCategories: (this.columns[5].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
-        leadSourceTypes: (this.columns[6].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
-        leadStages: (this.columns[7].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
-        leadScores: (this.columns[8].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
-        handledBy: (this.columns[9].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
-        industries: (this.columns[10].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
-        contactPerson: this.columns[11].filterData,
-        email: this.columns[12].filterData,
-        countries: (this.columns[13].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
-        clientId: this.columns[16].filterData,
-      },
+      filter,
     };
     this.leadTrackingService.getList(body).subscribe((res: ApiResponseModel) => {
-      this.data = res.data as LeadTrackingItemModel[];
-      this.totalRecords = res.total!;
+      if (res.succeeded) {
+        this.data = res.data as LeadTrackingItemModel[];
+        this.totalRecords = res.total!;
+      }
+    });
+  }
+
+  private getCheckedItems(list: DropdownFilterModel[]) {
+    if (!list) {
+      return [];
+    }
+    return list.filter((item: any) => item.checked).map((item: any) => item.value);
+  }
+
+  private toDropdownFilterItemModel(data: any[]) {
+    if (!data || data.length === 0) {
+      return [];
+    }
+    return data.map((item) => ({
+      checked: false,
+      label: item.label,
+      value: item.value,
+    }));
+  }
+
+  private addColumnFilterData() {
+    this.columns.forEach((column: TableColumModel) => {
+      switch (column.field) {
+        case 'companySize':
+          column.filterData = this.toDropdownFilterItemModel(this.leadTrackingDataService.companySizes);
+          break;
+        case 'entity':
+          column.filterData = this.toDropdownFilterItemModel(this.leadTrackingDataService.entities);
+          break;
+        case 'leadCategory':
+          column.filterData = this.toDropdownFilterItemModel(this.leadTrackingDataService.leadCategories);
+          break;
+        case 'leadSourceType':
+          column.filterData = this.toDropdownFilterItemModel(this.leadTrackingDataService.leadSourceTypes);
+          break;
+        case 'leadStage':
+          column.filterData = this.toDropdownFilterItemModel(this.leadTrackingDataService.leadStages);
+          break;
+        case 'leadScore':
+          column.filterData = this.toDropdownFilterItemModel(this.leadTrackingDataService.leadScores);
+          break;
+        case 'industry':
+          column.filterData = this.toDropdownFilterItemModel(this.leadTrackingDataService.industries);
+          break;
+        case 'country':
+          column.filterData = this.toDropdownFilterItemModel(this.leadTrackingDataService.countries);
+          break;
+      }
     });
   }
 
@@ -167,15 +199,11 @@ export class LeadTrackingComponent implements OnInit {
   onCreateClient() {
     if (this.selectedRow) {
       this.leadTrackingService.createClient(this.selectedRow.id).subscribe((res: ApiResponseModel) => {
-        console.log(res);
         if(res.succeeded) {
-
           const shortName = res.data.isShortNameExisting ? this.randomUppercaseLetters() : res.data.shortName;
           this.leadTrackingService.updateShortName(this.selectedRow!.id, shortName).subscribe((res: ApiResponseModel) => {
-            console.log(res);
             if(res.succeeded) {
               this.router.navigate([`/client/${this.selectedRow!.id}`]);
-            } else {
             }
           });
         }
@@ -183,7 +211,7 @@ export class LeadTrackingComponent implements OnInit {
     }
   }
 
-  randomUppercaseLetters(length: number = 3): string {
+  private randomUppercaseLetters(length: number = 3): string {
     const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
     let result = '';
     for (let i = 0; i < length; i++) {
