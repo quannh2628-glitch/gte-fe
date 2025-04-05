@@ -45,6 +45,38 @@ export class ClientService {
   }
 
   export(body: any) {
-    return this.http.post(`client/export-data`, body, {responseType: 'blob'});
+    return this.http.post(`client/export-data`, body, { responseType: 'blob' });
+  }
+
+  getClientProductionProfile(clientId: string) {
+    return this.http.get(`client/client-pp?clientId=${clientId}`);
+  }
+
+  saveClientProductionProfile(body: any) {
+    return this.http.post(`client/client-pp`, body);
+  }
+
+  getClientPPPortalSystemList(clientId: string, pageNumber: number, pageSize: number) {
+    return this.http.get(`client/client-pp/portal-system?clientId=${clientId}&pageNumber=${pageNumber}&pageSize=${pageSize}`);
+  }
+
+  createClientPPPortalSystem(body: any) {
+    return this.http.post(`client/client-pp/portal-system`, body);
+  }
+
+  getClientPPPortalSystem(id: string) {
+    return this.http.post(`client/client-pp/portal-system/${id}`);
+  }
+
+  updateClientPPPortalSystem(id: string, body: any) {
+    return this.http.post(`client/client-pp/portal-system/${id}`, body);
+  }
+
+  deleteClientPPPortalSystem(id: string) {
+    return this.http.delete(`client/client-pp/portal-system/${id}`);
+  }
+
+  getClientPPHistoryList(clientId: string) {
+    return this.http.get(`client/client-pp/history?clientId=${clientId}`);
   }
 }
