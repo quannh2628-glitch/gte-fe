@@ -415,34 +415,28 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     this.contacts.splice(index, 1);
   }
 
-  /**
-   * Mở hộp thoại chọn file khi click vào icon
-   */
   onProofSelect(event: Event): void {
     event.preventDefault();
     this.fileInput.nativeElement.click();
   }
 
-  /**
-   * Xử lý sự kiện khi file được chọn
-   */
   onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {
       const file = input.files[0];
-      // Lưu file vào biến hoặc gửi lên server
+      this.proofFile = file;
       this.hasProofFile = true;
-      // Có thể thêm code để hiển thị tên file hoặc xử lý file tại đây
     }
   }
-
 
   onSubmit(): void {
     this.submitted = true;
 
-    if (!this.hasProofFile) {
+    if (!this.proofFile) {
       return;
     }
+
+    console.log(this.proofFile.name);
 
     if (!this.form.valid) {
       return;
@@ -483,10 +477,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
 
     formData.append('leadContactsJson', JSON.stringify(formattedContacts));
 
-    // Thêm file chứng minh nếu có
-    if (this.proofFile) {
-      formData.append('proof', this.proofFile);
-    }
+    formData.append('proof', this.proofFile);
 
     const service = this.item && this.item.id ?
       this.leadTrackingService.update(this.item.id, formData) :
@@ -520,6 +511,10 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     this.mktChecked = false;
     this.salesChecked = false;
     this.compChecked = false;
+
+    if (this.fileInput) {
+      this.fileInput.nativeElement.value = '';
+    }
 
     this.form.patchValue({
       leadSourceType: null
