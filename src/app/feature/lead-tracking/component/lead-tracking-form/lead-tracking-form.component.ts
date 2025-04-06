@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, OnChanges, SimpleChanges, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms';
 import { LeadTrackingService } from '@service/lead-tracking.service';
 import { LocalStorageService } from '@service/local-storage.service';
@@ -18,7 +18,6 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   @Input() item: any;
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() reload = new EventEmitter<void>();
-  @ViewChild('fileInput') fileInput!: ElementRef;
 
   form: FormGroup;
   loading = false;
@@ -229,18 +228,10 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
             this.loadContacts(id);
 
             this.checkProof(id);
-          } else {
-            this.toastService.error('Không tìm thấy dữ liệu của lead');
           }
         } else {
-          const errorMessage = response?.message || 'Không thể tải dữ liệu của lead';
-          this.toastService.error(errorMessage);
+          this.toastService.error(response.message);
         }
-        this.loading = false;
-      },
-      error: (error) => {
-        console.error('Lỗi khi tải chi tiết lead:', error);
-        this.toastService.error('Có lỗi xảy ra khi tải dữ liệu');
         this.loading = false;
       }
     });
@@ -415,92 +406,76 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     this.contacts.splice(index, 1);
   }
 
-  onProofSelect(event: Event): void {
-    event.preventDefault();
-    this.fileInput.nativeElement.click();
-  }
-
-  onFileSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
-      const file = input.files[0];
-      this.proofFile = file;
-      this.hasProofFile = true;
+  onProofSelect(event: any) {
+    if (event.files && event.files.length > 0) {
+      this.proofFile = event.files[0];
     }
   }
 
-  onSubmit(): void {
+  onSubmit() {
     this.submitted = true;
+    if (this.form.valid) {
+      this.loading = true;
 
-    if (!this.proofFile) {
-      return;
-    }
+      const formData = new FormData();
+      const formValue = this.form.value;
 
-    console.log(this.proofFile.name);
-
-    if (!this.form.valid) {
-      return;
-    }
-
-    this.loading = true;
-
-    const formData = new FormData();
-    const formValue = this.form.value;
-
-    Object.keys(formValue).forEach(key => {
-      if (formValue[key] !== null && formValue[key] !== undefined) {
-        if (key === 'onboardingDate') {
-          formData.append(key, this.formatDate(formValue[key]));
-        } else {
-          formData.append(key, formValue[key]);
+      Object.keys(formValue).forEach(key => {
+        if (formValue[key] !== null && formValue[key] !== undefined) {
+          if (key === 'onboardingDate') {
+            formData.append(key, this.formatDate(formValue[key]));
+          } else {
+            formData.append(key, formValue[key]);
+          }
         }
+      });
+
+      let formattedContacts = [];
+      if (this.contacts && this.contacts.length > 0) {
+        formattedContacts = this.contacts.map(contact => ({
+          ...contact,
+          mailboxDate: this.formatDate(contact.mailboxDate),
+          syncDate: this.formatDate(contact.syncDate)
+        }));
+      } else if (formValue.contactPerson) {
+        formattedContacts = [{
+          name: formValue.contactPerson,
+          email: formValue.contactEmail || '',
+          title: formValue.contactTitle || '',
+          phone: formValue.contactPhone || '',
+          mailboxDate: null,
+          syncDate: null
+        }];
       }
-    });
 
-    let formattedContacts = [];
-    if (this.contacts && this.contacts.length > 0) {
-      formattedContacts = this.contacts.map(contact => ({
-        ...contact,
-        mailboxDate: this.formatDate(contact.mailboxDate),
-        syncDate: this.formatDate(contact.syncDate)
-      }));
-    } else if (formValue.contactPerson) {
-      formattedContacts = [{
-        name: formValue.contactPerson,
-        email: formValue.contactEmail || '',
-        title: formValue.contactTitle || '',
-        phone: formValue.contactPhone || '',
-        mailboxDate: null,
-        syncDate: null
-      }];
-    }
+      formData.append('leadContactsJson', JSON.stringify(formattedContacts));
 
-    formData.append('leadContactsJson', JSON.stringify(formattedContacts));
+      if (this.proofFile) {
+        formData.append('proof', this.proofFile);
+      }
 
-    formData.append('proof', this.proofFile);
+      const service = this.item && this.item.id ?
+        this.leadTrackingService.update(this.item.id, formData) :
+        this.leadTrackingService.create(formData);
 
-    const service = this.item && this.item.id ?
-      this.leadTrackingService.update(this.item.id, formData) :
-      this.leadTrackingService.create(formData);
-
-    service.subscribe({
-      next: (response) => {
-        if (response && response.succeeded) {
-          this.toastService.success(this.item ? 'Updated successfully' : 'Created successfully');
-          this.onCancel();
-          this.reload.emit();
-        } else {
-          this.toastService.error(response.message);
+      service.subscribe({
+        next: (response) => {
+          if (response && response.succeeded) {
+            this.toastService.success(this.item ? 'Updated successfully' : 'Created successfully');
+            this.onCancel();
+            this.reload.emit();
+          } else {
+            this.toastService.error(response.messages);
+          }
+          this.loading = false;
         }
-        this.loading = false;
-      }
-    });
+      });
+    }
   }
 
   onCancel() {
     this.visible = false;
     this.visibleChange.emit(false);
-
     this.form.reset({
       onboardingDate: new Date()
     });
@@ -511,10 +486,6 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     this.mktChecked = false;
     this.salesChecked = false;
     this.compChecked = false;
-
-    if (this.fileInput) {
-      this.fileInput.nativeElement.value = '';
-    }
 
     this.form.patchValue({
       leadSourceType: null
