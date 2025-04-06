@@ -134,7 +134,7 @@
 
                 <!-- Row 5: Contact Person, Email, Title, Phone -->
                 <div class="grid grid-cols-4 gap-4 mb-4">
-                    <div class="field flex flex-col required" [class.error]="submitted && contactPerson.errors?.['required']">
+                    <div class="field flex flex-col" [class.error]="submitted && contactPerson.errors?.['required']">
                         <div class="flex justify-between items-center mb-2">
                             <label class="label require mb-2">Contact Person</label>
                             <p class="message">This field is required.</p>
