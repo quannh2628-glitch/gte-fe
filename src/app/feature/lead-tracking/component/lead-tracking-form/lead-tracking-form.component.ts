@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, OnChanges, SimpleChanges, ElementRef, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms';
 import { LeadTrackingService } from '@service/lead-tracking.service';
 import { LocalStorageService } from '@service/local-storage.service';
@@ -18,6 +18,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   @Input() item: any;
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() reload = new EventEmitter<void>();
+  @ViewChild('fileInput') fileInput!: ElementRef;
 
   form: FormGroup;
   loading = false;
@@ -414,102 +415,104 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     this.contacts.splice(index, 1);
   }
 
-  onProofSelect(event: any) {
-    if (event.files && event.files.length > 0) {
-      this.proofFile = event.files[0];
+  /**
+   * Mở hộp thoại chọn file khi click vào icon
+   */
+  onProofSelect(event: Event): void {
+    event.preventDefault();
+    this.fileInput.nativeElement.click();
+  }
+
+  /**
+   * Xử lý sự kiện khi file được chọn
+   */
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      const file = input.files[0];
+      // Lưu file vào biến hoặc gửi lên server
+      this.hasProofFile = true;
+      // Có thể thêm code để hiển thị tên file hoặc xử lý file tại đây
     }
   }
 
-  onSubmit() {
+
+  onSubmit(): void {
     this.submitted = true;
-    if (this.form.valid) {
-      this.loading = true;
 
-      const formData = new FormData();
-      const formValue = this.form.value;
-
-      // Thêm các giá trị vào FormData, bỏ qua null và undefined
-      Object.keys(formValue).forEach(key => {
-        if (formValue[key] !== null && formValue[key] !== undefined) {
-          if (key === 'onboardingDate') {
-            formData.append(key, this.formatDate(formValue[key]));
-          } else {
-            formData.append(key, formValue[key]);
-          }
-        }
-      });
-
-      // Xử lý contacts - thêm thông tin contact từ form nếu không có contacts
-      let formattedContacts = [];
-      if (this.contacts && this.contacts.length > 0) {
-        formattedContacts = this.contacts.map(contact => ({
-          ...contact,
-          mailboxDate: this.formatDate(contact.mailboxDate),
-          syncDate: this.formatDate(contact.syncDate)
-        }));
-      } else if (formValue.contactPerson) {
-        // Tạo contact từ thông tin nhập trong form
-        formattedContacts = [{
-          name: formValue.contactPerson,
-          email: formValue.contactEmail || '',
-          title: formValue.contactTitle || '',
-          phone: formValue.contactPhone || '',
-          mailboxDate: null,
-          syncDate: null
-        }];
-      }
-
-      formData.append('leadContactsJson', JSON.stringify(formattedContacts));
-
-      // Thêm file chứng minh nếu có
-      if (this.proofFile) {
-        formData.append('proof', this.proofFile);
-      }
-
-      // Xác định dịch vụ dựa trên việc có item hay không
-      const service = this.item && this.item.id ?
-        this.leadTrackingService.update(this.item.id, formData) :
-        this.leadTrackingService.create(formData);
-
-      // Gọi API và xử lý kết quả
-      service.subscribe({
-        next: (response) => {
-          if (response && response.succeeded) {
-            this.toastService.success(this.item ? 'Lead đã được cập nhật thành công' : 'Lead đã được tạo thành công');
-            this.onCancel();
-            this.reload.emit();
-          } else {
-            const errorMessage = response?.message || 'Có lỗi xảy ra';
-            this.toastService.error(errorMessage);
-          }
-          this.loading = false;
-        },
-        error: (error) => {
-          console.error('Lỗi khi lưu lead:', error);
-          this.toastService.error('Có lỗi xảy ra khi lưu dữ liệu');
-          this.loading = false;
-        }
-      });
-    } else {
-      // Hiển thị thông báo nếu form không hợp lệ
-      console.log('Form không hợp lệ. Vui lòng kiểm tra lại các trường bắt buộc.');
-      const invalidControls = Object.keys(this.form.controls)
-        .filter(key => this.form.controls[key].invalid)
-        .map(key => key);
-      console.log('Các trường không hợp lệ:', invalidControls);
+    if (!this.hasProofFile) {
+      return;
     }
+
+    if (!this.form.valid) {
+      return;
+    }
+
+    this.loading = true;
+
+    const formData = new FormData();
+    const formValue = this.form.value;
+
+    Object.keys(formValue).forEach(key => {
+      if (formValue[key] !== null && formValue[key] !== undefined) {
+        if (key === 'onboardingDate') {
+          formData.append(key, this.formatDate(formValue[key]));
+        } else {
+          formData.append(key, formValue[key]);
+        }
+      }
+    });
+
+    let formattedContacts = [];
+    if (this.contacts && this.contacts.length > 0) {
+      formattedContacts = this.contacts.map(contact => ({
+        ...contact,
+        mailboxDate: this.formatDate(contact.mailboxDate),
+        syncDate: this.formatDate(contact.syncDate)
+      }));
+    } else if (formValue.contactPerson) {
+      formattedContacts = [{
+        name: formValue.contactPerson,
+        email: formValue.contactEmail || '',
+        title: formValue.contactTitle || '',
+        phone: formValue.contactPhone || '',
+        mailboxDate: null,
+        syncDate: null
+      }];
+    }
+
+    formData.append('leadContactsJson', JSON.stringify(formattedContacts));
+
+    // Thêm file chứng minh nếu có
+    if (this.proofFile) {
+      formData.append('proof', this.proofFile);
+    }
+
+    const service = this.item && this.item.id ?
+      this.leadTrackingService.update(this.item.id, formData) :
+      this.leadTrackingService.create(formData);
+
+    service.subscribe({
+      next: (response) => {
+        if (response && response.succeeded) {
+          this.toastService.success(this.item ? 'Updated successfully' : 'Created successfully');
+          this.onCancel();
+          this.reload.emit();
+        } else {
+          this.toastService.error(response.message);
+        }
+        this.loading = false;
+      }
+    });
   }
 
   onCancel() {
     this.visible = false;
     this.visibleChange.emit(false);
 
-    // Reset form và các biến trạng thái
     this.form.reset({
-      onboardingDate: new Date() // Đặt lại giá trị mặc định cho onboardingDate
+      onboardingDate: new Date()
     });
-
-    // Reset các giá trị khác
     this.contacts = [];
     this.proofFile = null;
     this.submitted = false;
@@ -518,7 +521,6 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     this.salesChecked = false;
     this.compChecked = false;
 
-    // Đặt lại giá trị mặc định cho các checkbox
     this.form.patchValue({
       leadSourceType: null
     });
