@@ -44,12 +44,14 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     currencies: []
   };
 
-  // Thêm biến để theo dõi trạng thái checkbox
   mktChecked = false;
   salesChecked = false;
   compChecked = false;
 
-  // Getter cho các control của form để dễ sử dụng trong template
+  get leadId() {
+    return this.form.get('leadId') as FormControl;
+  }
+
   get companyName() {
     return this.form.get('companyName') as FormControl;
   }
@@ -96,6 +98,18 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
 
   get contactPerson() {
     return this.form.get('contactPerson') as FormControl;
+  }
+
+  get contactEmail() {
+    return this.form.get('contactEmail') as FormControl;
+  }
+
+  get contactTitle() {
+    return this.form.get('contactTitle') as FormControl;
+  }
+
+  get contactPhone() {
+    return this.form.get('contactPhone') as FormControl;
   }
 
   get currencyId() {
@@ -201,17 +215,31 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     this.loading = true;
     this.leadTrackingService.get(id).subscribe({
       next: (response: any) => {
-        if (response.succeeded) {
+        if (response && response.succeeded) {
           const leadData = response.data;
-          this.fillFormData(leadData);
-          this.loadContacts(id);
-          this.checkProof(id);
+
+          if (leadData) {
+            if (!leadData.leadId) {
+              leadData.leadId = id;
+            }
+
+            this.fillFormData(leadData);
+
+            this.loadContacts(id);
+
+            this.checkProof(id);
+          } else {
+            this.toastService.error('Không tìm thấy dữ liệu của lead');
+          }
         } else {
-          this.toastService.error(response.message);
+          const errorMessage = response?.message || 'Không thể tải dữ liệu của lead';
+          this.toastService.error(errorMessage);
         }
         this.loading = false;
       },
-      error: () => {
+      error: (error) => {
+        console.error('Lỗi khi tải chi tiết lead:', error);
+        this.toastService.error('Có lỗi xảy ra khi tải dữ liệu');
         this.loading = false;
       }
     });
@@ -221,58 +249,63 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     if (!leadData) return;
 
     this.form.patchValue({
-      companyName: leadData.companyName,
-      leadCategory: leadData.leadCategoryId,
-      onboardingDate: new Date(leadData.onboardingDate),
-      handledById: leadData.handledById,
-      country: leadData.countryId,
-      city: leadData.city,
-      website: leadData.website,
-      emailDomain: leadData.emailDomain,
-      industryId: leadData.industryId,
-      companySizeId: leadData.companySizeId,
-      entityId: leadData.entityId,
-      currencyId: leadData.currencyId,
-      leadStageId: leadData.leadStageId,
-      leadScore: leadData.leadScore,
-      leadSourceType: leadData.leadSourceType,
-      leadSourceId: leadData.leadSourceId,
-      leadSourceNote: leadData.leadSourceNote,
-      leadSourceOeId: leadData.leadSourceOeId,
-      note: leadData.note,
-      shortName: leadData.shortName,
-      contactPerson: leadData.contactPerson || ''
+      companyName: leadData.companyName || '',
+      leadCategory: leadData.leadCategoryId || null,
+      onboardingDate: leadData.onboardingDate ? new Date(leadData.onboardingDate) : new Date(),
+      handledById: leadData.handledById || '',
+      country: leadData.countryId || null,
+      city: leadData.city || '',
+      website: leadData.website || '',
+      emailDomain: leadData.emailDomain || '',
+      industryId: leadData.industryId || null,
+      companySizeId: leadData.companySizeId || null,
+      entityId: leadData.entityId || null,
+      currencyId: leadData.currencyId || null,
+      leadStageId: leadData.leadStageId || null,
+      leadScore: leadData.leadScore || null,
+      leadSourceType: leadData.leadSourceType || null,
+      leadSourceId: leadData.leadSourceId || null,
+      leadSourceNote: leadData.leadSourceNote || '',
+      leadSourceOeId: leadData.leadSourceOeId || '',
+      note: leadData.note || '',
+      shortName: leadData.shortName || '',
+      leadId: leadData.id || leadData.leadId || '',
+      // Contact Person
+      contactPerson: leadData.contactPerson || '',
+      contactEmail: leadData.contactEmail || '',
+      contactTitle: leadData.contactTitle || '',
+      contactPhone: leadData.contactPhone || ''
     });
 
-    // Update checkbox states
+    if (leadData.contacts && leadData.contacts.length > 0) {
+      this.contacts = leadData.contacts.map((contact: any) => ({
+        ...contact,
+        mailboxDate: contact.mailboxDate ? new Date(contact.mailboxDate) : null,
+        syncDate: contact.syncDate ? new Date(contact.syncDate) : null
+      }));
+
+      const mainContact = leadData.contacts[0];
+      if (mainContact) {
+        this.form.patchValue({
+          contactPerson: mainContact.name || leadData.contactPerson || '',
+          contactEmail: mainContact.email || leadData.contactEmail || '',
+          contactTitle: mainContact.title || leadData.contactTitle || '',
+          contactPhone: mainContact.phone || leadData.contactPhone || ''
+        });
+      }
+    }
+
     this.mktChecked = leadData.leadSourceType === 1;
     this.salesChecked = leadData.leadSourceType === 2;
     this.compChecked = leadData.leadSourceType === 3;
   }
 
   loadContacts(leadId: string) {
-    this.leadTrackingService.get(`${leadId}/contacts`).subscribe({
-      next: (response: any) => {
-        if (response.succeeded) {
-          this.contacts = response.data || [];
-          this.contacts = this.contacts.map(contact => ({
-            ...contact,
-            mailboxDate: contact.mailboxDate ? new Date(contact.mailboxDate) : null,
-            syncDate: contact.syncDate ? new Date(contact.syncDate) : null
-          }));
-        }
-      }
-    });
+
   }
 
   checkProof(leadId: string) {
-    this.leadTrackingService.get(`${leadId}/proof/exists`).subscribe({
-      next: (response: any) => {
-        if (response.succeeded) {
-          this.hasProofFile = response.data;
-        }
-      }
-    });
+
   }
 
   isMKT(): boolean {
@@ -395,6 +428,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       const formData = new FormData();
       const formValue = this.form.value;
 
+      // Thêm các giá trị vào FormData, bỏ qua null và undefined
       Object.keys(formValue).forEach(key => {
         if (formValue[key] !== null && formValue[key] !== undefined) {
           if (key === 'onboardingDate') {
@@ -405,47 +439,89 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
         }
       });
 
-      const formattedContacts = this.contacts.map(contact => ({
-        ...contact,
-        mailboxDate: this.formatDate(contact.mailboxDate),
-        syncDate: this.formatDate(contact.syncDate)
-      }));
+      // Xử lý contacts - thêm thông tin contact từ form nếu không có contacts
+      let formattedContacts = [];
+      if (this.contacts && this.contacts.length > 0) {
+        formattedContacts = this.contacts.map(contact => ({
+          ...contact,
+          mailboxDate: this.formatDate(contact.mailboxDate),
+          syncDate: this.formatDate(contact.syncDate)
+        }));
+      } else if (formValue.contactPerson) {
+        // Tạo contact từ thông tin nhập trong form
+        formattedContacts = [{
+          name: formValue.contactPerson,
+          email: formValue.contactEmail || '',
+          title: formValue.contactTitle || '',
+          phone: formValue.contactPhone || '',
+          mailboxDate: null,
+          syncDate: null
+        }];
+      }
 
       formData.append('leadContactsJson', JSON.stringify(formattedContacts));
+
+      // Thêm file chứng minh nếu có
       if (this.proofFile) {
         formData.append('proof', this.proofFile);
       }
 
-      const service = this.item ?
+      // Xác định dịch vụ dựa trên việc có item hay không
+      const service = this.item && this.item.id ?
         this.leadTrackingService.update(this.item.id, formData) :
         this.leadTrackingService.create(formData);
 
+      // Gọi API và xử lý kết quả
       service.subscribe({
         next: (response) => {
-          if (response.succeeded) {
-            this.toastService.success(this.item ? 'Updated successfully' : 'Created successfully');
+          if (response && response.succeeded) {
+            this.toastService.success(this.item ? 'Lead đã được cập nhật thành công' : 'Lead đã được tạo thành công');
             this.onCancel();
             this.reload.emit();
           } else {
-            this.toastService.error(response.message);
+            const errorMessage = response?.message || 'Có lỗi xảy ra';
+            this.toastService.error(errorMessage);
           }
           this.loading = false;
         },
-        error: () => {
+        error: (error) => {
+          console.error('Lỗi khi lưu lead:', error);
+          this.toastService.error('Có lỗi xảy ra khi lưu dữ liệu');
           this.loading = false;
         }
       });
+    } else {
+      // Hiển thị thông báo nếu form không hợp lệ
+      console.log('Form không hợp lệ. Vui lòng kiểm tra lại các trường bắt buộc.');
+      const invalidControls = Object.keys(this.form.controls)
+        .filter(key => this.form.controls[key].invalid)
+        .map(key => key);
+      console.log('Các trường không hợp lệ:', invalidControls);
     }
   }
 
   onCancel() {
     this.visible = false;
     this.visibleChange.emit(false);
-    this.form.reset();
+
+    // Reset form và các biến trạng thái
+    this.form.reset({
+      onboardingDate: new Date() // Đặt lại giá trị mặc định cho onboardingDate
+    });
+
+    // Reset các giá trị khác
     this.contacts = [];
     this.proofFile = null;
     this.submitted = false;
     this.hasProofFile = false;
+    this.mktChecked = false;
+    this.salesChecked = false;
+    this.compChecked = false;
+
+    // Đặt lại giá trị mặc định cho các checkbox
+    this.form.patchValue({
+      leadSourceType: null
+    });
   }
 
   private formatDate(date: any): string {
