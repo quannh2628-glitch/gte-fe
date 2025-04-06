@@ -23,6 +23,7 @@ import { InvoicingRatingFormComponent } from './component/client-invoicing-form/
 import { LegalInfoFormComponent } from './component/client-invoicing-form/legal-info-form/legal-info-form.component';
 import { ClientManageComponent } from './component/client-manage/client-manage.component';
 import { ClientProductionFormComponent } from './component/client-production-form/client-production-form.component';
+import { ProductionHistoryComponent } from './component/client-production-form/production-history/production-history.component';
 import { ProductionPortalSystemComponent } from './component/client-production-form/production-portal-system/production-portal-system.component';
 import { ProductionResourceFormComponent } from './component/client-production-form/production-resource-form/production-resource-form.component';
 import { ProductionResourceComponent } from './component/client-production-form/production-resource/production-resource.component';
@@ -55,6 +56,7 @@ import { PortalSystemFormComponent } from './component/portal-system-form/portal
     ProductionResourceFormComponent,
     InvoicingHistoryComponent,
     LegalInfoFormComponent,
+    ProductionHistoryComponent,
   ],
   imports: [
     RouterModule.forChild([

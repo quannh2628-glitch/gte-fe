@@ -5,6 +5,7 @@
   [style]="getFormStyle"
   [class.full-mode]="full"
   (visibleChange)="visibleChange.emit($event)"
+  styleClass="{{className}}"
 >
   <ng-template pTemplate="header">
     <h5>{{ pageTitle }}</h5>

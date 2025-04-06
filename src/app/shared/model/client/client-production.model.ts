@@ -1,3 +1,12 @@
 export interface ClientProductionModel {
-  id: string;
+  "companyName": string,
+  "clientId": string,
+  "overview": string,
+  "scopeOfWork": string,
+  "handOffProcess": string,
+  "handBackProcess": string,
+  "referenceMaterials": string,
+  "linguisticQueryManagement": string,
+  "technicalSupport": string,
+  "note": string
 }

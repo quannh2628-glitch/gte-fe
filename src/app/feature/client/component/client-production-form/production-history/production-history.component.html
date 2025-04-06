@@ -1,0 +1,20 @@
+<app-form-layout
+  [visible]="visible"
+  pageTitle="Credit Rating History"
+  (visibleChange)="visibleChange.emit($event)"
+  (close)="onClose()"
+  (save)="onSave()"
+  className="table-only"
+  layoutWidth="900px"
+>
+  <ng-template appTemplate="content">
+    <app-table
+      [columns]="columns"
+      [data]="data"
+      [action]="false"
+      [first]="first"
+      [pageSize]="pageSize"
+      [totalRecords]="totalRecords"
+    ></app-table>
+  </ng-template>
+</app-form-layout>

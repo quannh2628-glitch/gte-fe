@@ -3,6 +3,30 @@
     border-radius: $border-md-p;
     border: unset;
 
+    &.table-only {
+      .p-dialog-content {
+        padding-bottom: 0;
+
+        table {
+          tr {
+            background: white;
+
+            th {
+              background: white !important;
+            }
+
+            td {
+              background: white;
+            }
+          }
+        }
+
+        .p-paginator {
+          background: white !important;
+        }
+      }
+    }
+
     .p-dialog-header {
       padding: $space-md $space-d-sm;
       background: $brand-500;

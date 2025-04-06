@@ -37,6 +37,7 @@ export class AuthInterceptor implements HttpInterceptor {
     }
     const requestHeader = {
       Authorization: `Bearer ${token}`,
+      'x-header-timezone': String(-new Date().getTimezoneOffset() / 60),
     };
     req = req.clone({
       setHeaders: requestHeader,

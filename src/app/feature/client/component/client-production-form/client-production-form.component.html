@@ -1,6 +1,6 @@
 <app-form-layout
   [visible]="visible"
-  pageTitle="Client General Info"
+  pageTitle="Client Production Profile"
   [full]="true"
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
@@ -8,51 +8,55 @@
 >
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
-      <div class="grid grid-cols-6">
-        <div class="col-span-3">
+      <div class="flex justify-between items-center">
+        <div>
           <label>Company Name:</label>
           &nbsp;
-          <span>GTE Localize</span>
+          <span>{{ item?.clientName }}</span>
+        </div>
+        <div>
+          <app-button icon="" label="History" [type]="buttonType.Primary" (click)="onShowHistory()" />
         </div>
       </div>
       <div class="grid grid-cols-1 mt-4">
         <label class="require col-span-1 font-bold">Overview</label>
-        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+        <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="overview"></textarea>
       </div>
       <div class="grid grid-cols-1 mt-4">
         <label class="require col-span-1 font-bold">Scope of Work</label>
-        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+        <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="scopeOfWork"></textarea>
       </div>
       <div class="mt-4">
-        <app-production-portal-system></app-production-portal-system>
+        <app-production-portal-system [item]="item!"></app-production-portal-system>
       </div>
       <div class="grid grid-cols-1 mt-4">
         <label class="require col-span-1 font-bold">Client's Hand-off Process</label>
-        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+        <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="handOffProcess"></textarea>
       </div>
       <div class="grid grid-cols-1 mt-4">
         <label class="require col-span-1 font-bold">Client's Hand-back Process</label>
-        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+        <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="handBackProcess"></textarea>
       </div>
       <div class="grid grid-cols-1 mt-4">
         <label class="require col-span-1 font-bold">Reference/Linguistic Materials</label>
-        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+        <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="referenceMaterials"></textarea>
       </div>
       <div class="grid grid-cols-1 mt-4">
         <label class="require col-span-1 font-bold">Linguistic Query Management</label>
-        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+        <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="linguisticQueryManagement"></textarea>
       </div>
       <div class="grid grid-cols-1 mt-4">
         <label class="require col-span-1 font-bold">Technical Support</label>
-        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+        <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="technicalSupport"></textarea>
       </div>
       <div class="mt-4">
         <app-production-resource></app-production-resource>
       </div>
       <div class="grid grid-cols-1 mt-4">
         <label class="col-span-1 font-bold">Other Notes</label>
-        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+        <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="note"></textarea>
       </div>
     </div>
   </ng-template>
 </app-form-layout>
+<app-production-history *ngIf="showHistory" [(visible)]="showHistory" [item]="item" />
