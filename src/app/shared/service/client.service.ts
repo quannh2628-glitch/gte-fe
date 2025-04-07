@@ -95,4 +95,20 @@ export class ClientService {
   saveClientIPRating(body: any) {
     return this.http.post(`client/client-ip/rating`, body);
   }
+
+  getClientBP(clientId: string) {
+    return this.http.get(`client/client-bp?clientId=${clientId}`);
+  }
+
+  saveClientBP(body: any) {
+    return this.http.post(`client/client-bp`, body);
+  }
+
+  getClientBPHistoryList(clientId: string, pageNumber: number, pageSize: number) {
+    return this.http.get(`client/client-bp/history?clientId=${clientId}&pageNumber=${pageNumber}&pageSize=${pageSize}`);
+  }
+
+  getClientBPDropdownItems() {
+    return this.http.get('client/client-bp/dropdown-items');
+  }
 }
