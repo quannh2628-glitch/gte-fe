@@ -80,19 +80,29 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     this.mktChecked = initialSourceType === 1;
     this.salesChecked = initialSourceType === 2;
     this.compChecked = initialSourceType === 3;
+    this.updateActionList();
   }
 
   updateActionList(): void {
-    const approveLabel = this.isApproved ? 'Unapprove' : 'Approve';
-    this.customActionList = [
-      {
-        ...ActBtnApprove,
-        label: approveLabel,
-        command: () => this.onApprove(this.isApproved),
-      },
-      { ...ActBtnSave, command: () => this.onSave() },
-      { ...ActBtnCancel, command: () => this.onClose() },
-    ];
+    const isUpdateMode = this.item && this.item.id;
+
+    if (isUpdateMode) {
+      const approveLabel = this.isApproved ? 'Unapprove' : 'Approve';
+      this.customActionList = [
+        {
+          ...ActBtnApprove,
+          label: approveLabel,
+          command: () => this.onApprove(this.isApproved),
+        },
+        { ...ActBtnSave, command: () => this.onSave() },
+        { ...ActBtnCancel, command: () => this.onClose() },
+      ];
+    } else {
+      this.customActionList = [
+        { ...ActBtnSave, command: () => this.onSave() },
+        { ...ActBtnCancel, command: () => this.onClose() },
+      ];
+    }
   }
 
   get leadId() {
