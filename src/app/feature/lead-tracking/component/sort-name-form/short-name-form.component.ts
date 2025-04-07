@@ -12,6 +12,8 @@ export class ShortNameFormComponent implements OnChanges {
   @Input() item?: any;
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() reload = new EventEmitter();
+  @Input() suggestedShortName: string = '';
+  @Output() saveShortName = new EventEmitter<string>();
   mForm: FormGroup;
   submitted = false;
   detail?: any;
@@ -20,18 +22,26 @@ export class ShortNameFormComponent implements OnChanges {
     private fb: FormBuilder,
   ) {
     this.mForm = this.fb.group({
-
+      shortName: [''],
     });
   }
 
   ngOnChanges(changes: SimpleChanges): void {
   }
 
-  onClose() {
-
+  onSave(): void {
+    const shortNameValue = this.shortName.value || this.suggestedShortName;
+    this.saveShortName.emit(shortNameValue);
+    this.onClose();
   }
 
-  onSave() {
+  onClose(): void {
+    this.visible = false;
+    this.visibleChange.emit(false);
+    this.mForm.reset();
+  }
 
+  get shortName() {
+    return this.mForm.get('shortName') as FormControl;
   }
 }

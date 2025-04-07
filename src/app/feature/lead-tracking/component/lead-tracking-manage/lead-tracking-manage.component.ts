@@ -25,7 +25,7 @@ export class LeadTrackingComponent implements OnInit {
   first = 0;
   searchValue = '';
   showLeadTrackingForm = false;
-  showForm = false;
+  showShortNameForm = false;
   pageSize = 10;
   pageNumber = 1;
   totalRecords = 0;
@@ -193,6 +193,7 @@ export class LeadTrackingComponent implements OnInit {
 
   onCreateTestProject() {
     if (this.selectedRow) {
+      this.showShortNameForm = true;
     }
   }
 

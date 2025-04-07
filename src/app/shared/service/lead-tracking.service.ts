@@ -40,6 +40,14 @@ export class LeadTrackingService {
     return this.http.put(`lead-tracking/update-shortname/${id}`, body);
   }
 
+  getShortNameTestProject(id: string): Observable<any> {
+    return this.http.get(`lead-tracking/shortname-for-test-project/${id}`);
+  }
+
+  getShortNameCreateClient(id: string): Observable<any> {
+    return this.http.get(`lead-tracking/shortname-for-client/${id}`);
+  }
+
   approval(id: string, isApprove: boolean): Observable<any> {
     const params = new HttpParams().set('isApprove', isApprove.toString());
     return this.http.put(`lead-tracking/approval/${id}`, null, { params });
