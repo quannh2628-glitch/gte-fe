@@ -1,4 +1,14 @@
-import { Component, OnInit, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  Input,
+  Output,
+  EventEmitter,
+  OnChanges,
+  SimpleChanges,
+  ViewChild,
+  ElementRef
+} from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms';
 import { LeadTrackingService } from '@service/lead-tracking.service';
 import { LocalStorageService } from '@service/local-storage.service';
@@ -21,6 +31,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   @Output() reload = new EventEmitter<void>();
   isApproved: boolean = false;
   @Input() customActionList: ActionButtonModel[] = [];
+  @ViewChild('fileInput') fileInput!: ElementRef;
 
   form: FormGroup;
   loading = false;
@@ -440,6 +451,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   }
 
   onProofSelect(event: any) {
+    this.fileInput.nativeElement.click();
     if (event.files && event.files.length > 0) {
       this.proofFile = event.files[0];
     }

@@ -249,18 +249,14 @@
 
             <!-- Lead Proof -->
             <div class="col-span-2 col-start-4">
-              <div class="field" [class.error]="submitted && !hasProofFile">
-                <div class="flex justify-between items-center mb-2">
-                  <div class="label-with-upload">
-                    <label class="label require">Lead Proof</label>
-                    <i class="pi pi-upload upload-icon" (click)="onProofSelect($event)"></i>
-                  </div>
-                  <p class="message">This field is required.</p>
+              <div class="field" [class.error]="submitted && !hasProofFile" style="display: flex; align-items: center; gap: 10px;">
+                <div class="label-with-upload">
+                  <label class="label require">Lead Proof</label>
+                  <i class="pi pi-upload upload-icon" (click)="onProofSelect($event)"></i>
                 </div>
-                <div class="file-status">
-                  <p *ngIf="hasProofFile" class="file-success">File attached</p>
-                </div>
-                <input type="file" #fileInput class="hidden-file-input" (change)="onFileSelected($event)" />
+                <p *ngIf="hasProofFile" class="file-success">File attached</p>
+                <p *ngIf="submitted && !hasProofFile" class="message">This field is required.</p>
+                <input type="file" #fileInput style="display: none;" (change)="onFileSelected($event)" />
               </div>
             </div>
           </div>

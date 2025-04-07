@@ -5,8 +5,9 @@ import { SharedModule } from '../../shared/shared.module';
 import { LeadTrackingFormComponent } from './component/lead-tracking-form/lead-tracking-form.component';
 import { FileUpload } from 'primeng/fileupload';
 import { Toast } from 'primeng/toast';
+import { ShortNameFormComponent } from './component/sort-name-form/short-name-form.component';
 @NgModule({
-  declarations: [LeadTrackingComponent, LeadTrackingFormComponent],
+  declarations: [LeadTrackingComponent, LeadTrackingFormComponent, ShortNameFormComponent],
   imports: [
     RouterModule.forChild([
       {
