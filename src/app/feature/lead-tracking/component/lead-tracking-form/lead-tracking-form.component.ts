@@ -227,7 +227,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
 
             this.loadContacts(id);
 
-            this.checkProof(id);
+            this.checkProof(leadData);
           }
         } else {
           this.toastService.error(response.message);
@@ -242,10 +242,10 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
 
     this.form.patchValue({
       companyName: leadData.companyName || '',
-      leadCategory: leadData.leadCategoryId || null,
+      leadCategory: leadData.leadCategory || null,
       onboardingDate: leadData.onboardingDate ? new Date(leadData.onboardingDate) : new Date(),
       handledById: leadData.handledById || '',
-      country: leadData.countryId || null,
+      country: leadData.country || null,
       city: leadData.city || '',
       website: leadData.website || '',
       emailDomain: leadData.emailDomain || '',
@@ -296,8 +296,24 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
 
   }
 
-  checkProof(leadId: string) {
+  checkProof(leadData: any) {
+    if (!leadData || !leadData.leadProof) return;
 
+    const proofData = leadData.leadProof;
+    this.hasProofFile = true;
+
+    this.proofFile = new File([], proofData.name, {
+      type: 'application/octet-stream',
+      lastModified: new Date().getTime()
+    });
+
+    const fileInput = document.querySelector('.file-upload') as HTMLElement;
+    if (fileInput) {
+      const fileNameElement = fileInput.querySelector('.file-success');
+      if (fileNameElement) {
+        fileNameElement.textContent = proofData.name;
+      }
+    }
   }
 
   isMKT(): boolean {
@@ -480,7 +496,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       onboardingDate: new Date()
     });
     this.contacts = [];
-    this.proofFile = null;
+      this.proofFile = null;
     this.submitted = false;
     this.hasProofFile = false;
     this.mktChecked = false;
@@ -496,10 +512,11 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     return DatetimeHelper.dateToDateStr(date) || '';
   }
 
-  onFileSelected($event: Event) {
-    const input = $event.target as HTMLInputElement;
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {
       const file = input.files[0];
+
       this.proofFile = file;
       this.hasProofFile = true;
     }
