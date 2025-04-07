@@ -12,7 +12,7 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
       { label: 'Clients', icon: '', link: NavigationRouter.Client, role: [] },
       { label: 'Lead Tracking', icon: '', link: NavigationRouter.LeadTracking, role: [] },
       { label: 'Portfolio', icon: '', link: NavigationRouter.Task, role: [] },
-      { label: 'Pipeline', icon: '', link: NavigationRouter.VPAnnouncement, role: [] },
+      { label: 'Pipeline', icon: '', link: NavigationRouter.Pipeline, role: [] },
     ],
   },
   {

@@ -40,7 +40,11 @@ export const routes: Routes = [
         path: 'lead-tracking',
         loadChildren: () => import('./feature/lead-tracking/lead-tracking.module').then((m) => m.LeadTrackingModule),
       },
-      { path: '', redirectTo: 'currency', pathMatch: 'full' },
+      {
+        path: 'pipeline',
+        loadChildren: () => import('./feature/pipeline/pipeline.module').then((m) => m.PipelineModule),
+      },
+      { path: '', redirectTo: 'client', pathMatch: 'full' },
     ],
   },
   {

@@ -6,4 +6,5 @@ export enum NavigationRouter {
   Task = 'task',
   VPAnnouncement = 'vp-announcement',
   LeadTracking = 'lead-tracking',
+  Pipeline = 'pipeline',
 }

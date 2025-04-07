@@ -1,0 +1,13 @@
+@import 'variables';
+.deal-card {
+  .card-top {
+  }
+  .card-bottom {
+    font-size: $text-sm;
+    .line {
+      display: flex;
+      justify-content: space-between;
+      gap: $space-lg;
+    }
+  }
+}

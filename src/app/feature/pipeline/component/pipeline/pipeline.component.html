@@ -1,0 +1,34 @@
+<div class="pipeline">
+  <div class="pipeline-header">
+    <div class="left">
+      <input pInputText />
+      <p-dropdown></p-dropdown>
+      <p-datePicker></p-datePicker>
+      <p-datePicker></p-datePicker>
+    </div>
+    <div class="right">
+      <div class="money"></div>
+      <app-button icon="plus" label="Add New Deal" (click)="onAddDeal()" />
+    </div>
+  </div>
+  <div class="pipeline-content">
+    <div
+      *ngFor="let column of pipelineColumns"
+      class="pipeline-col"
+      cdkDropList
+      [cdkDropListData]="column.data"
+      [cdkDropListConnectedTo]="connectedDropListIds"
+      [id]="column.key"
+      (cdkDropListDropped)="onDrop($event)"
+    >
+      <div class="column-header">{{ column.label }}({{ column.data.length }})</div>
+      <div class="column-content">
+        <ng-container *ngFor="let card of column.data">
+          <div cdkDrag class="column-card">
+            <app-pipeline-card [card]="card"></app-pipeline-card>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>

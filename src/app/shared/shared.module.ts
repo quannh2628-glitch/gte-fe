@@ -8,6 +8,7 @@ import { CalendarModule } from 'primeng/calendar';
 import { CheckboxModule } from 'primeng/checkbox';
 import { DatePickerModule } from 'primeng/datepicker';
 import { DialogModule } from 'primeng/dialog';
+import { DragDropModule } from 'primeng/dragdrop';
 import { DropdownModule } from 'primeng/dropdown';
 import { EditorModule } from 'primeng/editor';
 import { IconFieldModule } from 'primeng/iconfield';
@@ -85,6 +86,7 @@ const primengModules = [
     OverlayPanelModule,
     RouterLink,
     ReactiveFormsModule,
+    DragDropModule,
     ...primengModules,
   ],
   providers: [],
