@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpService } from '@service/http.service';
 import { Observable } from 'rxjs';
+import { HttpParams } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root',
@@ -37,5 +38,10 @@ export class LeadTrackingService {
       shortName: name,
     }
     return this.http.put(`lead-tracking/update-shortname/${id}`, body);
+  }
+
+  approval(id: string, isApprove: boolean): Observable<any> {
+    const params = new HttpParams().set('isApprove', isApprove.toString());
+    return this.http.put(`lead-tracking/approval/${id}`, null, { params });
   }
 }

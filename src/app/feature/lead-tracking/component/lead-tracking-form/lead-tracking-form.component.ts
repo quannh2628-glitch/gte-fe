@@ -19,11 +19,8 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   @Input() item: any;
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() reload = new EventEmitter<void>();
-  @Input() customActionList: ActionButtonModel[] = [
-    { ...ActBtnApprove, command: () => this.onClose() },
-    { ...ActBtnSave, command: () => this.onSave() },
-    { ...ActBtnCancel, command: () => this.onClose() },
-  ];
+  isApproved: boolean = false;
+  @Input() customActionList: ActionButtonModel[] = [];
 
   form: FormGroup;
   loading = false;
@@ -53,6 +50,39 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   mktChecked = false;
   salesChecked = false;
   compChecked = false;
+
+
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['item'] && changes['item'].currentValue) {
+      this.loadLeadDetail(changes['item'].currentValue.id);
+    }
+  }
+
+  ngOnInit(): void {
+    this.loadHandlersData();
+    this.loadSalesData();
+    this.loadDropdownData();
+    this.currentUser = this.localStorageService.getUser();
+
+    const initialSourceType = this.form.get('leadSourceType')?.value;
+    this.mktChecked = initialSourceType === 1;
+    this.salesChecked = initialSourceType === 2;
+    this.compChecked = initialSourceType === 3;
+  }
+
+  updateActionList(): void {
+    const approveLabel = this.isApproved ? 'Unapprove' : 'Approve';
+    this.customActionList = [
+      {
+        ...ActBtnApprove,
+        label: approveLabel,
+        command: () => this.onApprove(this.isApproved),
+      },
+      { ...ActBtnSave, command: () => this.onSave() },
+      { ...ActBtnCancel, command: () => this.onClose() },
+    ];
+  }
 
   get leadId() {
     return this.form.get('leadId') as FormControl;
@@ -197,24 +227,6 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     });
   }
 
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['item'] && changes['item'].currentValue) {
-      this.loadLeadDetail(changes['item'].currentValue.id);
-    }
-  }
-
-  ngOnInit(): void {
-    this.loadHandlersData();
-    this.loadSalesData();
-    this.loadDropdownData();
-    this.currentUser = this.localStorageService.getUser();
-
-    const initialSourceType = this.form.get('leadSourceType')?.value;
-    this.mktChecked = initialSourceType === 1;
-    this.salesChecked = initialSourceType === 2;
-    this.compChecked = initialSourceType === 3;
-  }
-
   loadLeadDetail(id: string) {
     if (!id) return;
 
@@ -228,12 +240,10 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
             if (!leadData.leadId) {
               leadData.leadId = id;
             }
-
             this.fillFormData(leadData);
-
             this.loadContacts(id);
-
             this.checkProof(leadData);
+            this.updateActionList();
           }
         } else {
           this.toastService.error(response.message);
@@ -246,6 +256,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   fillFormData(leadData: any) {
     if (!leadData) return;
 
+    this.isApproved = leadData.isApproved;
     this.form.patchValue({
       companyName: leadData.companyName || '',
       leadCategory: leadData.leadCategory || null,
@@ -528,15 +539,25 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     }
   }
 
-  onSaveHandler() {
-    console.log('Save clicked');
-  }
+  onApprove(isApproved: boolean): void {
+    if (!this.item || !this.item.id) {
+      return;
+    }
 
-  onApproveHandler() {
-    console.log('Approve clicked');
-  }
-
-  onCloseHandler() {
-    console.log('Close clicked');
+    const id = this.item.id;
+    this.loading = true;
+    this.leadTrackingService.approval(id, !isApproved).subscribe({
+      next: (response) => {
+        if (response && response.succeeded) {
+          this.isApproved = !isApproved;
+          this.updateActionList();
+          this.toastService.success(!isApproved ? 'Approve successfully' : 'Unapprove successfully');
+          this.reload.emit();
+        } else {
+          this.toastService.error(response.message);
+        }
+        this.loading = false;
+      }
+    });
   }
 }

@@ -28,6 +28,6 @@ export const ActBtnApprove: ActionButtonModel = {
   icon: '',
   label: 'Approve',
   class: 'p-button-info p-button-outlined',
-  type: ButtonType.Primary,
+  type: ButtonType.Danger,
   command: () => {},
 };
