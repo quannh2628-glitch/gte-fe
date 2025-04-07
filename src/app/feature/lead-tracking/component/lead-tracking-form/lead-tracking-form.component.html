@@ -1,5 +1,11 @@
-<app-form-layout [visible]="visible" pageTitle="Add new Lead" (visibleChange)="visibleChange.emit($event)"
-                 (close)="onCancel()" (save)="onSubmit()" layoutWidth="1200px" styleClass="bg-yellow-400">
+<app-form-layout
+  [visible]="visible"
+  pageTitle="Add new Lead"
+  (visibleChange)="visibleChange.emit($event)"
+  [actionList]="customActionList" 
+  layoutWidth="1200px"
+  styleClass="bg-yellow-400"
+>
   <ng-template appTemplate="content">
     <div class="form p-4" [formGroup]="form">
       <div class="section">

@@ -8,6 +8,7 @@ import { DropdownDataModel } from '@model/lead-tracking/dropdown-data.model';
 import { ToastService } from '@service/toast.service';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { HandlerModel, SalesModel } from '@model/lead-tracking/handler.model';
+import { ActBtnApprove, ActBtnCancel, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
 
 @Component({
   selector: 'app-lead-tracking-form',
@@ -18,6 +19,11 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   @Input() item: any;
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() reload = new EventEmitter<void>();
+  @Input() customActionList: ActionButtonModel[] = [
+    { ...ActBtnApprove, command: () => this.onClose() },
+    { ...ActBtnSave, command: () => this.onSave() },
+    { ...ActBtnCancel, command: () => this.onClose() },
+  ];
 
   form: FormGroup;
   loading = false;
@@ -428,7 +434,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     }
   }
 
-  onSubmit() {
+  onSave() {
     this.submitted = true;
     if (this.form.valid) {
       this.loading = true;
@@ -478,7 +484,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
         next: (response) => {
           if (response && response.succeeded) {
             this.toastService.success(this.item ? 'Updated successfully' : 'Created successfully');
-            this.onCancel();
+            this.onClose();
             this.reload.emit();
           } else {
             this.toastService.error(response.messages);
@@ -489,7 +495,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     }
   }
 
-  onCancel() {
+  onClose() {
     this.visible = false;
     this.visibleChange.emit(false);
     this.form.reset({
@@ -520,5 +526,17 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       this.proofFile = file;
       this.hasProofFile = true;
     }
+  }
+
+  onSaveHandler() {
+    console.log('Save clicked');
+  }
+
+  onApproveHandler() {
+    console.log('Approve clicked');
+  }
+
+  onCloseHandler() {
+    console.log('Close clicked');
   }
 }
