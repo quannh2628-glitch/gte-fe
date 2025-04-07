@@ -9,7 +9,7 @@
         <div class="grid grid-cols-4 gap-4 mb-4">
           <div class="field flex flex-col">
             <label class="label mb-2">Lead ID</label>
-            <input pInputText class="w-full" [readonly]="true" />
+            <input pInputText class="w-full" [formControl]="leadId" [readonly]="true" />
           </div>
           <div class="field flex flex-col">
             <label class="label mb-2">Create By</label>
@@ -28,37 +28,45 @@
         <!-- Row 2: Lead Name, Lead Category, Lead OB Date, Handled by -->
         <div class="grid grid-cols-4 gap-4 mb-4">
           <div class="field flex flex-col" [class.error]="submitted && companyName.errors?.['required']">
-            <label class="label require mb-2">Lead Name</label>
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require">Lead Name</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <input pInputText class="w-full" [formControl]="companyName" placeholder="Placeholder" />
-              <p class="message">This field is required</p>
             </div>
           </div>
           <div class="field flex flex-col" [class.error]="submitted && leadCategory.errors?.['required']">
-            <label class="label require mb-2">Lead Category</label>
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require">Lead Category</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <p-dropdown [options]="dropdownData.leadCategories" [formControl]="leadCategory" optionLabel="text"
                           optionValue="value" placeholder="Select Lead Category" styleClass="w-full" appendTo="body">
               </p-dropdown>
-              <p class="message">This field is required</p>
             </div>
           </div>
           <div class="field flex flex-col" [class.error]="submitted && onboardingDate.errors?.['required']">
-            <label class="label require mb-2">Lead OB Date</label>
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require mb-2">Lead OB Date</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <p-calendar [formControl]="onboardingDate" [showIcon]="true" dateFormat="dd/mm/yy" styleClass="w-full"
                           [showOnFocus]="false" appendTo="body">
               </p-calendar>
-              <p class="message">This field is required</p>
             </div>
           </div>
           <div class="field flex flex-col" [class.error]="submitted && handledById.errors?.['required']">
-            <label class="label require mb-2">Handled by</label>
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require mb-2">Handled by</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <p-dropdown [options]="handlers" [formControl]="handledById" optionLabel="label" optionValue="value"
                           placeholder="Select PIC" styleClass="w-full" appendTo="body">
               </p-dropdown>
-              <p class="message">This field is required</p>
             </div>
           </div>
         </div>
@@ -66,32 +74,41 @@
         <!-- Row 3: Lead Country, State/City, Website, Email Domain -->
         <div class="grid grid-cols-4 gap-4 mb-4">
           <div class="field flex flex-col" [class.error]="submitted && country.errors?.['required']">
-            <label class="label require mb-2">Lead Country</label>
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require mb-2">Lead Country</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <p-dropdown [options]="dropdownData.countries" [formControl]="country" optionLabel="text"
                           optionValue="value" placeholder="Select Country" styleClass="w-full" appendTo="body">
               </p-dropdown>
-              <p class="message">This field is required</p>
             </div>
           </div>
-          <div class="field flex flex-col">
-            <label class="label mb-2">State/City</label>
+          <div class="field flex flex-col" [class.error]="submitted && stageCity.errors?.['required']">
+            <div class="flex justify-between items-center mb-2">
+              <label class="label mb-2">State/City</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
-              <input pInputText class="w-full" [formControl]="city" placeholder="Type State/City" />
+              <input pInputText class="w-full" [formControl]="stageCity" placeholder="Type State/City" />
             </div>
           </div>
           <div class="field flex flex-col" [class.error]="submitted && website.errors?.['required']">
-            <label class="label require mb-2">Website</label>
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require mb-2">Website</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <input pInputText class="w-full" [formControl]="website" placeholder="N/A" />
-              <p class="message">This field is required</p>
             </div>
           </div>
           <div class="field flex flex-col" [class.error]="submitted && emailDomain.errors?.['required']">
-            <label class="label require mb-2">Email Domain</label>
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require mb-2">Email Domain</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <input pInputText class="w-full" [formControl]="emailDomain" placeholder="domain1.com, domain2.com..." />
-              <p class="message">This field is required</p>
             </div>
           </div>
         </div>
@@ -99,81 +116,100 @@
         <!-- Row 4: Industry, Company Size -->
         <div class="grid grid-cols-4 gap-4 mb-4">
           <div class="field flex flex-col" [class.error]="submitted && industryId.errors?.['required']">
-            <label class="label require mb-2">Industry</label>
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require mb-2">Industry</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <p-dropdown [options]="dropdownData.industries" [formControl]="industryId" optionLabel="text"
                           optionValue="value" placeholder="Select Industry" styleClass="w-full" appendTo="body">
               </p-dropdown>
-              <p class="message">This field is required</p>
             </div>
           </div>
           <div class="field flex flex-col" [class.error]="submitted && companySizeId.errors?.['required']">
-            <label class="label require mb-2">Company Size</label>
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require mb-2">Company Size</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <p-dropdown [options]="dropdownData.companySizes" [formControl]="companySizeId" optionLabel="text"
                           optionValue="value" placeholder="1-10" styleClass="w-full" appendTo="body">
               </p-dropdown>
-              <p class="message">This field is required</p>
             </div>
           </div>
         </div>
 
         <!-- Row 5: Contact Person, Email, Title, Phone -->
         <div class="grid grid-cols-4 gap-4 mb-4">
-          <div class="field flex flex-col">
-            <label class="label mb-2">Contact Person</label>
+          <div class="field flex flex-col" [class.error]="submitted && contactPerson.errors?.['required']">
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require mb-2">Contact Person</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
-              <input pInputText class="w-full" placeholder="Person Name" />
+              <input pInputText class="w-full" [formControl]="contactPerson" placeholder="Person Name" />
             </div>
           </div>
           <div class="field flex flex-col">
             <label class="label mb-2">Email</label>
             <div>
-              <input pInputText class="w-full" placeholder="Email Address" />
+              <input pInputText class="w-full" [formControl]="contactEmail" placeholder="Email Address" />
             </div>
           </div>
           <div class="field flex flex-col">
             <label class="label mb-2">Title</label>
             <div>
-              <input pInputText class="w-full" placeholder="Title" />
+              <input pInputText class="w-full" [formControl]="contactTitle" placeholder="Title" />
             </div>
           </div>
           <div class="field flex flex-col">
             <label class="label mb-2">Phone</label>
             <div>
-              <input pInputText class="w-full" placeholder="+1 (555) 000-0000" />
+              <input pInputText class="w-full" [formControl]="contactPhone" placeholder="+1 (555) 000-0000" />
             </div>
           </div>
         </div>
 
         <!-- Row 6: Lead Stage, Lead Score, Entity, Currency -->
         <div class="grid grid-cols-4 gap-4 mb-4">
-          <div class="field flex flex-col">
-            <label class="label mb-2">Lead Stage</label>
+          <div class="field flex flex-col" [class.error]="submitted && leadStageId.errors?.['required']">
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require mb-2">Lead Stage</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <p-dropdown [options]="dropdownData.leadStages" [formControl]="leadStageId" optionLabel="text"
                           optionValue="value" placeholder="New" styleClass="w-full" appendTo="body">
               </p-dropdown>
             </div>
           </div>
-          <div class="field flex flex-col">
-            <label class="label mb-2">Lead Score</label>
+          <div class="field flex flex-col" [class.error]="submitted && leadScore.errors?.['required']">
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require mb-2">Lead Score</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <p-dropdown [options]="dropdownData.leadScores" [formControl]="leadScore" optionLabel="text"
                           optionValue="value" placeholder="None" styleClass="w-full" appendTo="body">
               </p-dropdown>
             </div>
           </div>
-          <div class="field flex flex-col">
-            <label class="label mb-2">Entity</label>
+          <div class="field flex flex-col" [class.error]="submitted && entityId.errors?.['required']">
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require mb-2">Entity</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <p-dropdown [options]="dropdownData.entities" [formControl]="entityId" optionLabel="text"
                           optionValue="value" placeholder="US" styleClass="w-full" appendTo="body">
               </p-dropdown>
             </div>
           </div>
-          <div class="field flex flex-col">
-            <label class="label mb-2">Currency</label>
+          <div class="field flex flex-col" [class.error]="submitted && currencyId.errors?.['required']">
+            <div class="flex justify-between items-center mb-2">
+              <label class="label require mb-2">Currency</label>
+              <p class="message">This field is required.</p>
+            </div>
             <div>
               <p-dropdown [options]="dropdownData.currencies" [formControl]="currencyId" optionLabel="text"
                           optionValue="value" placeholder="Select Currency" styleClass="w-full" appendTo="body">
@@ -187,7 +223,7 @@
           <!-- MKT Row -->
           <div class="grid grid-cols-6 gap-4 mb-2">
             <div class="col-span-3 flex items-center gap-4">
-              <label class="label require mb-2 w-24">Lead Source</label>
+              <label class="label w-30 require mb-2">Lead Source</label>
               <div class="flex items-center gap-1">
                 <p-checkbox [(ngModel)]="mktChecked" (onChange)="onLeadSourceTypeChange(1, $event)" [binary]="true"
                             [ngModelOptions]="{standalone: true}"></p-checkbox>
@@ -207,13 +243,18 @@
 
             <!-- Lead Proof -->
             <div class="col-span-2 col-start-4">
-              <div class="field">
-                <label class="label require mb-2">Lead Proof</label>
-                <div class="flex items-center gap-2">
-                  <i class="pi pi-download cursor-pointer" (click)="onProofSelect($event)"></i>
-                  <p *ngIf="hasProofFile" class="text-green-500 text-sm">File attached</p>
-                  <p class="message">This field is required</p>
+              <div class="field" [class.error]="submitted && !hasProofFile">
+                <div class="flex justify-between items-center mb-2">
+                  <div class="label-with-upload">
+                    <label class="label require">Lead Proof</label>
+                    <i class="pi pi-upload upload-icon" (click)="onProofSelect($event)"></i>
+                  </div>
+                  <p class="message">This field is required.</p>
                 </div>
+                <div class="file-status">
+                  <p *ngIf="hasProofFile" class="file-success">File attached</p>
+                </div>
+                <input type="file" #fileInput class="hidden-file-input" (change)="onFileSelected($event)" />
               </div>
             </div>
           </div>
@@ -221,7 +262,7 @@
           <!-- Sales Row -->
           <div class="grid grid-cols-6 gap-4 mb-2">
             <div class="col-span-3 flex items-center gap-4">
-              <label class="label w-24 invisible">Lead Source</label>
+              <label class="label w-30 invisible">Lead Source</label>
               <div class="flex items-center gap-1">
                 <p-checkbox [(ngModel)]="salesChecked" (onChange)="onLeadSourceTypeChange(2, $event)" [binary]="true"
                             [ngModelOptions]="{standalone: true}"></p-checkbox>
@@ -244,7 +285,7 @@
           <!-- Comp Row -->
           <div class="grid grid-cols-6 gap-4">
             <div class="col-span-3 flex items-center gap-4">
-              <label class="label w-24 invisible">Lead Source</label>
+              <label class="label w-30 invisible">Lead Source</label>
               <div class="flex items-center gap-1">
                 <p-checkbox [(ngModel)]="compChecked" (onChange)="onLeadSourceTypeChange(3, $event)" [binary]="true"
                             [ngModelOptions]="{standalone: true}"></p-checkbox>
