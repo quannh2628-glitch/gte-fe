@@ -47,6 +47,7 @@ export class InvoicingHistoryComponent implements OnChanges {
   getData(event?: PTableLoadModel) {
     let pageNumber = 1;
     if (event) {
+      this.first = event.first;
       this.pageSize = event.rows;
       pageNumber = Math.round(event.first / event.rows + 1);
     }

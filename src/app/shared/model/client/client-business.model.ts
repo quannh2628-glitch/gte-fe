@@ -1,3 +1,17 @@
+export interface BusinessTestimonialModel {
+  platform: string;
+  link: string;
+}
+
 export interface ClientBusinessModel {
-  id: string;
+  clientId: string;
+  clientName: string;
+  overview: string;
+  businessIntelligence: string;
+  clientDomain: string;
+  communicationNote: string;
+  scopeOfWork: string;
+  handOffProcess: string;
+  handBackProcess: string;
+  testimonial: BusinessTestimonialModel[];
 }

@@ -71,6 +71,6 @@
   [formType]="generalFormType"
   (reload)="getData()"
 />
-<app-client-business-form *ngIf="showBusinessForm" [(visible)]="showBusinessForm" [item]="selectedRow" />
+<app-client-business-form *ngIf="showBusinessForm" [(visible)]="showBusinessForm" [client]="selectedRow" />
 <app-client-production-form *ngIf="showProductionForm" [(visible)]="showProductionForm" [item]="selectedRow" />
 <app-client-invoicing-form *ngIf="showInvoicingForm" [(visible)]="showInvoicingForm" [item]="selectedRow!" />

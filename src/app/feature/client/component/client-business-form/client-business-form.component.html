@@ -12,7 +12,7 @@
         <div class="col-span-3">
           <label class="font-bold">Company Name:</label>
           &nbsp;
-          <span class="font-bold">GTE Localize</span>
+          <span class="font-bold">{{ client?.clientName }}</span>
         </div>
         <div class="col-span-3 flex justify-end gap-4">
           <app-button label="Show report" [type]="buttonType.Primary" (click)="onShowBusinessReport()" />
@@ -22,23 +22,23 @@
       </div>
       <div class="grid grid-cols-1 mt-4">
         <label class="require col-span-1 font-bold">Overview</label>
-        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+        <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="overview"></textarea>
       </div>
       <div class="grid grid-cols-1 mt-4">
         <label class="require col-span-1 font-bold">Business Intelligence</label>
-        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+        <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="businessIntelligence"></textarea>
       </div>
       <div class="grid grid-cols-6 mt-4">
         <label class="require col-span-1 font-bold">Client Email Domain(s)</label>
         <div class="col-span-5 flex gap-4">
-          <input pInputText class="flex-1" />
+          <input pInputText class="flex-1" [formControl]="clientDomain" />
           <app-button icon="repeat-04" [type]="buttonType.Primary" />
           <app-button icon="user-square" [type]="buttonType.Primary" (click)="onShowBusinessContactList()" />
         </div>
       </div>
       <div class="grid grid-cols-1 mt-4">
         <label class="col-span-1 required font-bold">Communication Notes</label>
-        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+        <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="communicationNote"></textarea>
       </div>
       <div class="mt-4">
         <app-business-portal-system></app-business-portal-system>
@@ -51,25 +51,25 @@
       </div>
       <div class="grid grid-cols-1 mt-4">
         <label class="require col-span-1 font-bold">Scope of Work</label>
-        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+        <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="scopeOfWork"></textarea>
       </div>
       <div class="grid grid-cols-1 mt-4">
         <label class="require col-span-1 font-bold">Client's Hand-off Process</label>
-        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+        <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="handOffProcess"></textarea>
       </div>
       <div class="grid grid-cols-1 mt-4">
         <label class="require col-span-1 font-bold">Client's Hand-back Process</label>
-        <textarea pTextarea [rows]="5" class="col-span-1"></textarea>
+        <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="handBackProcess"></textarea>
       </div>
       <div class="font-bold mt-4">Testimonial</div>
       <div class="mt-2" formArrayName="testimonial">
         <div *ngFor="let exchange of testimonial.controls; index as idx" [formGroupName]="idx">
           <div class="grid grid-cols-10 gap-4 mt-3">
             <div class="col-span-4">
-              <p-dropdown class="w-full"></p-dropdown>
+              <p-dropdown class="w-full" formControlName="platform"></p-dropdown>
             </div>
             <div class="col-span-4">
-              <input pInputText class="w-full" />
+              <input pInputText class="w-full" formControlName="link" />
             </div>
             <div class="col-span-2 flex justify-end gap-4">
               <app-button icon="plus" (click)="addTestimonial()" />
@@ -79,9 +79,9 @@
         </div>
       </div>
     </div>
-    <app-business-report *ngIf="showBusinessReport" [(visible)]="showBusinessReport" [item]="item"></app-business-report>
-    <app-business-kpi *ngIf="showBusinessKPI" [(visible)]="showBusinessKPI" [item]="item"></app-business-kpi>
-    <app-business-log *ngIf="showBusinessLog" [(visible)]="showBusinessLog" [item]="item"></app-business-log>
-    <app-business-contact-list *ngIf="showContactList" [(visible)]="showContactList" [item]="item"></app-business-contact-list>
+    <app-business-report *ngIf="showBusinessReport" [(visible)]="showBusinessReport" [item]="client"></app-business-report>
+    <app-business-kpi *ngIf="showBusinessKPI" [(visible)]="showBusinessKPI" [item]="client"></app-business-kpi>
+    <app-business-log *ngIf="showBusinessLog" [(visible)]="showBusinessLog" [client]="client"></app-business-log>
+    <app-business-contact-list *ngIf="showContactList" [(visible)]="showContactList" [item]="client"></app-business-contact-list>
   </ng-template>
 </app-form-layout>
