@@ -1,30 +1,89 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
 import { FormType } from '@enum/layout.type';
+import { ApiResponseModel } from '@model/base/api-response.model';
+import { ClientInvoicingModel } from '@model/client/client-invoicing.model';
 import { ClientTableModel } from '@model/client/client.model';
+import { ClientService } from '@service/client.service';
+import { ToastService } from '@service/toast.service';
+import { InvoicingDataService } from '../../service/invoicing-data.service';
 
 @Component({
   selector: 'app-client-invoicing-form',
   templateUrl: './client-invoicing-form.component.html',
   styleUrl: './client-invoicing-form.component.scss',
+  providers: [InvoicingDataService],
 })
-export class ClientInvoicingFormComponent {
+export class ClientInvoicingFormComponent implements OnChanges, OnInit {
   @Input() visible = false;
-  @Input() item?: ClientTableModel;
+  @Input() item!: ClientTableModel;
   @Input() leadId?: string;
   @Input() formType = FormType.Create;
   @Output() reload = new EventEmitter();
   @Output() visibleChange = new EventEmitter();
+  mForm: FormGroup;
+  submitted = false;
   showRatingForm = false;
-  showLog = false;
+  showRatingHistory = false;
   showHistory = false;
   buttonType = ButtonType;
+  detail?: ClientInvoicingModel;
+
+  constructor(
+    private fb: FormBuilder,
+    private clientService: ClientService,
+    private toastService: ToastService,
+    public invoicingDataService: InvoicingDataService,
+  ) {
+    this.mForm = this.fb.group({
+      paymentProcedure: ['', [Validators.required]],
+      paymentTerm: ['', [Validators.required]],
+      dayType: [''],
+      paymentMethodId: [''],
+      note: [''],
+    });
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    const { item } = changes;
+    if (!item || !item.currentValue) {
+      return;
+    }
+    this.clientService.getClientIP(this.item.id).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.detail = res.data as ClientInvoicingModel;
+        this.processData();
+      }
+    });
+  }
+
+  ngOnInit() {
+    this.clientService.getClientIPDropdownItems().subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.invoicingDataService.setCutoffDateTypes(res.data);
+        this.invoicingDataService.setPaymentTermDayTypes(res.data);
+        this.invoicingDataService.setPaymentMethods(res.data);
+        return;
+      }
+      this.toastService.error(res.message);
+    });
+  }
+
+  processData() {
+    this.paymentProcedure.setValue(this.detail?.paymentProcedure);
+    this.paymentTerm.setValue(this.detail?.paymentTerm);
+    this.dayType.setValue(this.detail?.dayType);
+    this.paymentMethodId.setValue(this.detail?.paymentMethodId);
+    this.note.setValue(this.detail?.note);
+  }
+
   onAddRating() {
     this.showRatingForm = true;
   }
 
-  onShowLog() {
-    this.showLog = true;
+  onShowRatingHistory() {
+    this.showRatingHistory = true;
   }
 
   onShowHistory() {
@@ -35,5 +94,44 @@ export class ClientInvoicingFormComponent {
     this.visibleChange.emit(false);
   }
 
-  onSave() {}
+  onSave() {
+    this.submitted = true;
+    if (this.mForm.invalid) {
+      return;
+    }
+    this.clientService
+      .saveClientIP({
+        clientId: this.item.id,
+        ...this.mForm.value,
+      })
+      .subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          this.toastService.success('Update client invoicing successfully!');
+          this.reload.emit();
+          this.visibleChange.emit(false);
+          return;
+        }
+        this.toastService.error(res.message);
+      });
+  }
+
+  get paymentProcedure() {
+    return this.mForm.get('paymentProcedure') as FormControl;
+  }
+
+  get paymentTerm() {
+    return this.mForm.get('paymentTerm') as FormControl;
+  }
+
+  get dayType() {
+    return this.mForm.get('dayType') as FormControl;
+  }
+
+  get paymentMethodId() {
+    return this.mForm.get('paymentMethodId') as FormControl;
+  }
+
+  get note() {
+    return this.mForm.get('note') as FormControl;
+  }
 }

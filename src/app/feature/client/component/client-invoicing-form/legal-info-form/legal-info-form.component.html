@@ -4,32 +4,68 @@
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
   (save)="onSave()"
-  layoutWidth="600px"
+  layoutWidth="1056px"
 >
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
-      <div class="grid grid-cols-7">
-        <label class="label col-span-2 require">Legal Name</label>
-        <div class="col-span-5">
-          <input pInputText class="w-full" />
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 grid grid-cols-7">
+          <label class="label col-span-2 require">Legal Name</label>
+          <div class="col-span-5">
+            <input pInputText class="w-full" [formControl]="legalName" />
+          </div>
+        </div>
+        <div class="col-span-1 grid grid-cols-7">
+          <label class="label col-span-2 require">Tax Number</label>
+          <div class="col-span-5">
+            <input pInputText class="w-full" [formControl]="taxNumber" />
+          </div>
         </div>
       </div>
       <div class="grid grid-cols-7 mt-4">
-        <label class="label col-span-2 require">Entity</label>
-        <div class="col-span-5">
-          <input pInputText class="w-full" />
+        <label class="label col-span-1 require">Client's Address</label>
+        <div class="col-span-6">
+          <input pInputText class="w-full" [formControl]="clientAddress" />
         </div>
       </div>
-      <div class="grid grid-cols-7 mt-4">
-        <label class="label col-span-2 require">Invoicing Address</label>
-        <div class="col-span-5">
-          <input pInputText class="w-full" />
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 grid grid-cols-7 mt-4">
+          <label class="label col-span-2 require">Contact Name</label>
+          <div class="col-span-5">
+            <input pInputText class="w-full" [formControl]="contactName" />
+          </div>
+        </div>
+        <div class="col-span-1 grid grid-cols-7 mt-4">
+          <label class="label col-span-2 require">Invoicing Email</label>
+          <div class="col-span-5">
+            <input pInputText class="w-full" [formControl]="invoicingEmail" />
+          </div>
         </div>
       </div>
-      <div class="grid grid-cols-7 mt-4">
-        <label class="label col-span-2 require">Tax Number</label>
-        <div class="col-span-5">
-          <input pInputText class="w-full" />
+      <div class="grid grid-cols-1 mt-4">
+        <label class="require col-span-1 font-bold">Cut-off Date</label>
+        <div class="flex items-center gap-3 mt-2">
+          <p-checkbox
+            [value]="0"
+            [trueValue]="0"
+            [falseValue]="1"
+            [formControl]="cutOffDateType"
+            (onChange)="onCheckboxChange($event)"
+          ></p-checkbox>
+          <label>No cut-off date</label>
+        </div>
+        <div class="flex items-center gap-3 mt-2">
+          <p-checkbox
+            [value]="1"
+            [trueValue]="1"
+            [falseValue]="0"
+            [formControl]="cutOffDateType"
+            (onChange)="onCheckboxChange($event)"
+          ></p-checkbox>
+          <label>Monthly</label>
+          <span>On the day</span>
+          <p-dropdown [options]="dateInMonthOptions" optionLabel="label" optionValue="value" appendTo="body" [formControl]="cutOffDate" />
+          <span>of the month</span>
         </div>
       </div>
     </div>
