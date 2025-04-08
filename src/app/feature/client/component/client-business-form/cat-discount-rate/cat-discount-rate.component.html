@@ -11,26 +11,26 @@
       <div class="grid grid-cols-7">
         <label class="label require col-span-2">Task Unit</label>
         <div class="col-span-5">
-          <input pInputText class="w-full" />
+          <input pInputText class="w-full" [formControl]="taskUnit" />
         </div>
       </div>
       <div class="grid grid-cols-7 mt-4">
         <label class="label require col-span-2">Task</label>
         <div class="col-span-5">
-          <input pInputText class="w-full" />
+          <input pInputText class="w-full" [formControl]="task" />
         </div>
       </div>
       <div class="grid grid-cols-7 mt-4">
         <label class="label require col-span-2">Discount Rate</label>
         <div class="col-span-5 flex gap-4">
-          <input pInputText class="flex-1" />
+          <input pInputText class="flex-1" [formControl]="discountRate" />
           <label>%</label>
         </div>
       </div>
       <div class="grid grid-cols-7 mt-4">
-        <label class="label require col-span-2">Task Unit</label>
+        <label class="label col-span-2">Note</label>
         <div class="col-span-5">
-          <input pInputText class="w-full" />
+          <input pInputText class="w-full" [formControl]="note" />
         </div>
       </div>
     </div>

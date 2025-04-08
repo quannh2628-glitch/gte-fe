@@ -1,8 +1,10 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { ApiResponseModel } from '@model/base/api-response.model';
 import { BusinessCatDiscountRateModel } from '@model/client/business-cat-discount-rate.model';
-import { BusinessPortalSystemModel } from '@model/client/business-portal-system.model';
-import { SharedModule } from '../../../../../shared/shared.module';
+import { ClientTableModel } from '@model/client/client.model';
+import { ClientBpCatDiscountRateService } from '@service/client/client-bp-cat-discount-rate.service';
+import { ToastService } from '@service/toast.service';
 
 @Component({
   selector: 'app-cat-discount-rate',
@@ -11,16 +13,22 @@ import { SharedModule } from '../../../../../shared/shared.module';
 })
 export class CatDiscountRateComponent {
   @Input() visible = false;
+  @Input() client!: ClientTableModel;
   @Input() item?: BusinessCatDiscountRateModel;
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() reload = new EventEmitter();
   mForm: FormGroup;
-  constructor(private fb: FormBuilder) {
+  submitted = false;
+
+  constructor(
+    private fb: FormBuilder,
+    private clientBpCatDiscountRateService: ClientBpCatDiscountRateService,
+    private toastService: ToastService,
+  ) {
     this.mForm = fb.group({
-      name: ['', [Validators.required]],
-      url: ['', [Validators.required]],
-      username: ['', [Validators.required]],
-      password: ['', [Validators.required]],
+      taskUnit: ['', [Validators.required]],
+      task: ['', [Validators.required]],
+      discountRate: ['', [Validators.required]],
       note: [''],
     });
   }
@@ -29,5 +37,51 @@ export class CatDiscountRateComponent {
     this.visibleChange.emit(false);
   }
 
-  onSave() {}
+  onSave() {
+    this.submitted = true;
+    if (this.mForm.invalid) {
+      return;
+    }
+    const body = {
+      clientId: this.client.id,
+      ...this.mForm.value,
+    };
+    if (this.item) {
+      this.clientBpCatDiscountRateService.update(this.item.id, body).subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          this.toastService.success('Update successful');
+          this.reload.emit();
+          this.onClose();
+          return;
+        }
+        this.toastService.error(res.message);
+      });
+      return;
+    }
+    this.clientBpCatDiscountRateService.create(body).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.toastService.success('Create successful');
+        this.reload.emit();
+        this.onClose();
+        return;
+      }
+      this.toastService.error(res.message);
+    });
+  }
+
+  get taskUnit() {
+    return this.mForm.get('taskUnit') as FormControl;
+  }
+
+  get task() {
+    return this.mForm.get('task') as FormControl;
+  }
+
+  get discountRate() {
+    return this.mForm.get('discountRate') as FormControl;
+  }
+
+  get note() {
+    return this.mForm.get('note') as FormControl;
+  }
 }

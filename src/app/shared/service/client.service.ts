@@ -115,4 +115,7 @@ export class ClientService {
   getClientBPPortalSystemList(clientId: string, pageNumber: number, pageSize: number) {
     return this.http.get(`client/client-bp/portal-system?clientId=${clientId}&pageNumber=${pageNumber}&pageSize=${pageSize}`);
   }
+  getClientBPCatDiscountRateList(clientId: string, pageNumber: number, pageSize: number) {
+    return this.http.get(`client/client-bp/cat-discount-rate?clientId=${clientId}&pageNumber=${pageNumber}&pageSize=${pageSize}`);
+  }
 }
