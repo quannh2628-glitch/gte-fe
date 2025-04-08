@@ -22,7 +22,7 @@ export class ClientBpCatDiscountRateService implements CrudService {
   }
 
   getById(id: string): Observable<any> {
-    return of(undefined);
+    return this.httpService.get(`client/client-bp/cat-discount-rate/${id}`);
   }
 
   update(id: string, item: any): Observable<any> {

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { BusinessCatDiscountRateModel } from '@model/client/business-cat-discount-rate.model';
@@ -11,7 +11,7 @@ import { ToastService } from '@service/toast.service';
   templateUrl: './cat-discount-rate.component.html',
   styleUrl: './cat-discount-rate.component.scss',
 })
-export class CatDiscountRateComponent {
+export class CatDiscountRateComponent implements OnChanges {
   @Input() visible = false;
   @Input() client!: ClientTableModel;
   @Input() item?: BusinessCatDiscountRateModel;
@@ -19,7 +19,7 @@ export class CatDiscountRateComponent {
   @Output() reload = new EventEmitter();
   mForm: FormGroup;
   submitted = false;
-
+  detail?: BusinessCatDiscountRateModel;
   constructor(
     private fb: FormBuilder,
     private clientBpCatDiscountRateService: ClientBpCatDiscountRateService,
@@ -30,6 +30,22 @@ export class CatDiscountRateComponent {
       task: ['', [Validators.required]],
       discountRate: ['', [Validators.required]],
       note: [''],
+    });
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    const { item } = changes;
+    if (!item || !item.currentValue) {
+      return;
+    }
+    this.clientBpCatDiscountRateService.getById(this.item!.id).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.mForm.patchValue({
+          ...res.data,
+        });
+        return;
+      }
+      this.toastService.error(res.message);
     });
   }
 
@@ -84,4 +100,5 @@ export class CatDiscountRateComponent {
   get note() {
     return this.mForm.get('note') as FormControl;
   }
+
 }
