@@ -33,6 +33,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   isApproved: boolean = false;
   @Input() customActionList: ActionButtonModel[] = [];
   @ViewChild('fileInput') fileInput!: ElementRef;
+  contactGroups: FormGroup[] = [];
 
   form: FormGroup;
   loading = false;
@@ -62,6 +63,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   mktChecked = false;
   salesChecked = false;
   compChecked = false;
+  showContactList: any;
 
 
 
@@ -72,6 +74,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   }
 
   ngOnInit(): void {
+    this.addContactGroup();
     this.loadHandlersData();
     this.loadSalesData();
     this.loadDropdownData();
@@ -234,7 +237,10 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       leadSourceOeId: [''],
       note: [''],
       shortName: [''],
-      contactPerson: ['', Validators.required]
+      contactPerson: ['', Validators.required],
+      contactEmail: ['', Validators.required],
+      contactTitle: ['', Validators.required],
+      contactPhone: ['', Validators.required],
     });
 
     this.form.get('leadSourceType')?.valueChanges.subscribe(value => {
@@ -446,19 +452,20 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       });
   }
 
-  addContact() {
-    this.contacts.push({
-      name: '',
-      title: '',
-      email: '',
-      phone: '',
-      mailboxDate: null,
-      syncDate: null
+  addContactGroup(): void {
+    const newGroup = this.fb.group({
+      contactPerson: ['', Validators.required],
+      contactEmail: [''],
+      contactTitle: [''],
+      contactPhone: [''],
     });
+    this.contactGroups.push(newGroup);
   }
 
-  removeContact(index: number) {
-    this.contacts.splice(index, 1);
+  removeContactGroup(index: number): void {
+    if (this.contactGroups.length > 1) {
+      this.contactGroups.splice(index, 1);
+    }
   }
 
   onProofSelect(event: any) {
@@ -485,27 +492,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
           }
         }
       });
-
-      let formattedContacts = [];
-      if (this.contacts && this.contacts.length > 0) {
-        formattedContacts = this.contacts.map(contact => ({
-          ...contact,
-          mailboxDate: this.formatDate(contact.mailboxDate),
-          syncDate: this.formatDate(contact.syncDate)
-        }));
-      } else if (formValue.contactPerson) {
-        formattedContacts = [{
-          name: formValue.contactPerson,
-          email: formValue.contactEmail || '',
-          title: formValue.contactTitle || '',
-          phone: formValue.contactPhone || '',
-          mailboxDate: null,
-          syncDate: null
-        }];
-      }
-
-      formData.append('leadContactsJson', JSON.stringify(formattedContacts));
-
+      
       if (this.proofFile) {
         formData.append('proof', this.proofFile);
       }
@@ -582,5 +569,9 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
         this.loading = false;
       }
     });
+  }
+
+  toggleContactList() {
+
   }
 }
