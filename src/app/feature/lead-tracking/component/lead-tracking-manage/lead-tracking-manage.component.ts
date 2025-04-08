@@ -196,7 +196,19 @@ export class LeadTrackingComponent implements OnInit {
 
   onCreateTestProject() {
     if (this.selectedRow) {
-      this.showShortNameForm = true;
+      this.leadTrackingService.getShortNameTestProject(this.selectedRow.id).subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          const dataShortName = res.data;
+          if (dataShortName.isShortNameExisting) {
+            this.navigateToCreateClient();
+          } else {
+            this.suggestedShortName = dataShortName.shortName;
+            this.showShortNameForm = true;
+          }
+        } else {
+          this.toastService.error(res.message);
+        }
+      });
     }
   }
 

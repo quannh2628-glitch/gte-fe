@@ -31,8 +31,9 @@ export class ShortNameFormComponent implements OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['suggestedShortName'] && this.suggestedShortName) {
-      this.shortName.setValue(this.suggestedShortName);
+    const { suggestedShortName: item } = changes;
+    if (item && item.currentValue) {
+      this.shortName.setValue(item.currentValue);
     }
   }
 
