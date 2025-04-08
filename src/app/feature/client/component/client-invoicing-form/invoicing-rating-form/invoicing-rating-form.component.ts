@@ -1,6 +1,9 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
-import { BusinessPortalSystemModel } from '@model/client/business-portal-system.model';
+import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { ApiResponseModel } from '@model/base/api-response.model';
+import { ClientTableModel } from '@model/client/client.model';
+import { ClientService } from '@service/client.service';
+import { ToastService } from '@service/toast.service';
 
 @Component({
   selector: 'app-invoicing-rating-form',
@@ -9,17 +12,52 @@ import { BusinessPortalSystemModel } from '@model/client/business-portal-system.
 })
 export class InvoicingRatingFormComponent {
   @Input() visible = false;
-  @Input() item?: BusinessPortalSystemModel;
+  @Input() client?: ClientTableModel;
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() reload = new EventEmitter();
   mForm: FormGroup;
-  constructor(private fb: FormBuilder) {
-    this.mForm = fb.group({});
+  submitted = false;
+
+  constructor(
+    private fb: FormBuilder,
+    private clientService: ClientService,
+    private toastService: ToastService,
+  ) {
+    this.mForm = this.fb.group({
+      rate: [0],
+      note: [''],
+    });
   }
 
   onClose() {
     this.visibleChange.emit(false);
   }
 
-  onSave() {}
+  onSave() {
+    this.submitted = true;
+    if (this.mForm.invalid) {
+      return;
+    }
+    this.clientService
+      .saveClientIPRating({
+        clientId: this.client?.id,
+        ...this.mForm.value,
+      })
+      .subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          this.toastService.success('Credit Rating is saved.');
+          this.visibleChange.emit(false);
+          return;
+        }
+        this.toastService.error(res.message);
+      });
+  }
+
+  get rate() {
+    return this.mForm.get('rate') as FormControl;
+  }
+
+  get note() {
+    return this.mForm.get('note') as FormControl;
+  }
 }

@@ -4,7 +4,32 @@
     <app-button icon="plus" (click)="onAdd()" />
   </div>
   <div class="mt-4">
-    <app-table [columns]="columns" [data]="data"> </app-table>
+    <app-table
+      [columns]="columns"
+      [data]="data"
+      [first]="first"
+      [pageSize]="pageSize"
+      [totalRecords]="totalRecords"
+      [(selectedRow)]="selectedRow"
+    >
+      <ng-template appTemplate="action" let-row>
+        <div class="w-[100px] table-action">
+          <div class="line flex items-center gap-3" (click)="onEdit()">
+            <span class="label">Edit</span>
+          </div>
+          <div class="line flex items-center gap-3" (click)="onDelete()">
+            <span class="label">Delete</span>
+          </div>
+        </div>
+      </ng-template>
+    </app-table>
   </div>
 </div>
-<app-portal-system-form *ngIf="showForm" [(visible)]="showForm"></app-portal-system-form>
+<app-portal-system-form
+  *ngIf="showForm"
+  [(visible)]="showForm"
+  [service]="clientIpPortalSystemService"
+  [client]="client"
+  [item]="selectedRow"
+  (reload)="getData()"
+></app-portal-system-form>

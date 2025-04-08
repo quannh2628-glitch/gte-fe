@@ -1,0 +1,31 @@
+import { Injectable } from '@angular/core';
+import { CrudService } from '@service/crud-service';
+import { HttpService } from '@service/http.service';
+import { Observable, of } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class ClientIpPortalSystemService implements CrudService {
+  constructor(private httpService: HttpService) {}
+
+  create(body: any): Observable<any> {
+    return this.httpService.post('client/client-ip/portal-system', body);
+  }
+
+  delete(id: string): Observable<any> {
+    return this.httpService.delete(`client/client-ip/portal-system/${id}`);
+  }
+
+  getAll(): Observable<any> {
+    return of(undefined);
+  }
+
+  getById(id: string): Observable<any> {
+    return of(undefined);
+  }
+
+  update(id: string, item: any): Observable<any> {
+    return this.httpService.put(`client/client-ip/portal-system/${id}`, item);
+  }
+}

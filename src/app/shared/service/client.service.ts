@@ -60,23 +60,62 @@ export class ClientService {
     return this.http.get(`client/client-pp/portal-system?clientId=${clientId}&pageNumber=${pageNumber}&pageSize=${pageSize}`);
   }
 
-  createClientPPPortalSystem(body: any) {
-    return this.http.post(`client/client-pp/portal-system`, body);
-  }
-
-  getClientPPPortalSystem(id: string) {
-    return this.http.post(`client/client-pp/portal-system/${id}`);
-  }
-
-  updateClientPPPortalSystem(id: string, body: any) {
-    return this.http.post(`client/client-pp/portal-system/${id}`, body);
-  }
-
-  deleteClientPPPortalSystem(id: string) {
-    return this.http.delete(`client/client-pp/portal-system/${id}`);
-  }
-
   getClientPPHistoryList(clientId: string) {
     return this.http.get(`client/client-pp/history?clientId=${clientId}`);
+  }
+
+  getClientIP(clientId: string) {
+    return this.http.get(`client/client-ip?clientId=${clientId}`);
+  }
+
+  saveClientIP(body: any) {
+    return this.http.post(`client/client-ip`, body);
+  }
+
+  getClientIPHistoryList(clientId: string, pageNumber: number, pageSize: number) {
+    return this.http.get(`client/client-ip/history?clientId=${clientId}&pageNumber=${pageNumber}&pageSize=${pageSize}`);
+  }
+
+  getClientIPDropdownItems() {
+    return this.http.get('client/client-ip/dropdown-items');
+  }
+
+  getClientIPPortalSystemList(clientId: string, pageNumber: number, pageSize: number) {
+    return this.http.get(`client/client-ip/portal-system?clientId=${clientId}&pageNumber=${pageNumber}&pageSize=${pageSize}`);
+  }
+
+  getClientIPLegalInfoList(clientId: string, pageNumber: number, pageSize: number) {
+    return this.http.get(`client/client-ip/legal-info?clientId=${clientId}&pageNumber=${pageNumber}&pageSize=${pageSize}`);
+  }
+
+  getClientIPRatingHistoryList(clientId: string, pageNumber: number, pageSize: number) {
+    return this.http.get(`client/client-ip/rating?clientId=${clientId}&pageNumber=${pageNumber}&pageSize=${pageSize}`);
+  }
+
+  saveClientIPRating(body: any) {
+    return this.http.post(`client/client-ip/rating`, body);
+  }
+
+  getClientBP(clientId: string) {
+    return this.http.get(`client/client-bp?clientId=${clientId}`);
+  }
+
+  saveClientBP(body: any) {
+    return this.http.post(`client/client-bp`, body);
+  }
+
+  getClientBPHistoryList(clientId: string, pageNumber: number, pageSize: number) {
+    return this.http.get(`client/client-bp/history?clientId=${clientId}&pageNumber=${pageNumber}&pageSize=${pageSize}`);
+  }
+
+  getClientBPDropdownItems() {
+    return this.http.get('client/client-bp/dropdown-items');
+  }
+
+  getClientBPPortalSystemList(clientId: string, pageNumber: number, pageSize: number) {
+    return this.http.get(`client/client-bp/portal-system?clientId=${clientId}&pageNumber=${pageNumber}&pageSize=${pageSize}`);
+  }
+  getClientBPCatDiscountRateList(clientId: string, pageNumber: number, pageSize: number) {
+    return this.http.get(`client/client-bp/cat-discount-rate?clientId=${clientId}&pageNumber=${pageNumber}&pageSize=${pageSize}`);
   }
 }

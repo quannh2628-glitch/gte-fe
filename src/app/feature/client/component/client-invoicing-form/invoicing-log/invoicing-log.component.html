@@ -7,6 +7,14 @@
   layoutWidth="80%"
 >
   <ng-template appTemplate="content">
-    <app-table [columns]="columns" [data]="data"></app-table>
+    <app-table
+      [columns]="columns"
+      [data]="data"
+      [action]="false"
+      [first]="first"
+      [pageSize]="pageSize"
+      [totalRecords]="totalRecords"
+      (onLoad)="getData($event)"
+    ></app-table>
   </ng-template>
 </app-form-layout>

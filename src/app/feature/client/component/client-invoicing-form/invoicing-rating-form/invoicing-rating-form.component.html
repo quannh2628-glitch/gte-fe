@@ -10,13 +10,13 @@
     <div class="grid grid-cols-6">
       <label class="col-span-2 require">Rating</label>
       <div class="col-span-4">
-        <p-rating></p-rating>
+        <p-rating [stars]="3" [formControl]="rate"></p-rating>
       </div>
     </div>
     <div class="grid grid-cols-6 mt-4">
       <label class="col-span-2 require">Feedback</label>
       <div class="col-span-4">
-        <textarea pTextarea rows="5" class="w-full"></textarea>
+        <textarea pTextarea rows="5" class="w-full" [formControl]="note"></textarea>
       </div>
     </div>
   </ng-template>
