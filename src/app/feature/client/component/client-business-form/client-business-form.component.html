@@ -1,6 +1,6 @@
 <app-form-layout
   [visible]="visible"
-  pageTitle="Client General Info"
+  pageTitle="Client Business Profile"
   [full]="true"
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
@@ -12,7 +12,7 @@
         <div class="col-span-3">
           <label class="font-bold">Company Name:</label>
           &nbsp;
-          <span class="font-bold">{{ client?.clientName }}</span>
+          <span class="font-bold">{{ client.clientName }}</span>
         </div>
         <div class="col-span-3 flex justify-end gap-4">
           <app-button label="Show report" [type]="buttonType.Primary" (click)="onShowBusinessReport()" />
@@ -41,7 +41,7 @@
         <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="communicationNote"></textarea>
       </div>
       <div class="mt-4">
-        <app-business-portal-system></app-business-portal-system>
+        <app-business-portal-system [client]="client"></app-business-portal-system>
       </div>
       <div class="mt-4">
         <app-business-cat-discount-rate></app-business-cat-discount-rate>

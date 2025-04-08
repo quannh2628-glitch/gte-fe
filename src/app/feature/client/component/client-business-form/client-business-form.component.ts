@@ -18,7 +18,7 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
   @Input() visible = false;
   @Output() reload = new EventEmitter();
   @Output() visibleChange = new EventEmitter();
-  @Input() client?: ClientTableModel;
+  @Input() client!: ClientTableModel;
   detail?: ClientBusinessModel;
   mForm: FormGroup;
   showBusinessLog = false;

@@ -111,4 +111,8 @@ export class ClientService {
   getClientBPDropdownItems() {
     return this.http.get('client/client-bp/dropdown-items');
   }
+
+  getClientBPPortalSystemList(clientId: string, pageNumber: number, pageSize: number) {
+    return this.http.get(`client/client-bp/portal-system?clientId=${clientId}&pageNumber=${pageNumber}&pageSize=${pageSize}`);
+  }
 }
