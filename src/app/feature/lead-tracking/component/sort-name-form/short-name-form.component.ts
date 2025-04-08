@@ -39,13 +39,10 @@ export class ShortNameFormComponent implements OnChanges {
   onSave(): void {
     const shortNameValue = this.shortName.value || this.suggestedShortName;
 
-    // Kiểm tra nếu id không tồn tại
     if (!this.id) {
-      this.toastService.error('ID của lead không hợp lệ');
       return;
     }
 
-    // Gọi API updateShortName
     this.leadTrackingService.updateShortName(this.id, shortNameValue).subscribe({
       next: (res: ApiResponseModel) => {
         if (res.succeeded && res.data === true) {

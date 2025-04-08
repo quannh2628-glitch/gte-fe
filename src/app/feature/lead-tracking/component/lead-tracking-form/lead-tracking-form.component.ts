@@ -23,6 +23,7 @@ import { ActBtnApprove, ActBtnCancel, ActBtnSave, ActionButtonModel } from '@mod
 @Component({
   selector: 'app-lead-tracking-form',
   templateUrl: './lead-tracking-form.component.html',
+  styleUrls: ['./lead-tracking-form.component.scss']
 })
 export class LeadTrackingFormComponent implements OnInit, OnChanges {
   @Input() visible = false;

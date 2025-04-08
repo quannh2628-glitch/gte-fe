@@ -218,7 +218,6 @@ export class LeadTrackingComponent implements OnInit {
     }
   }
 
-  // Hàm hỗ trợ chuyển hướng đến trang tạo client
   private navigateToCreateClient() {
     this.router.navigate([`/client/${this.selectedRow!.id}`]);
   }

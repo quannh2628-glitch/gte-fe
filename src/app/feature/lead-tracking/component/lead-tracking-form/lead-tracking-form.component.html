@@ -4,7 +4,6 @@
   (visibleChange)="visibleChange.emit($event)"
   [actionList]="customActionList"
   layoutWidth="1200px"
-  styleClass="bg-yellow-400"
 >
   <ng-template appTemplate="content">
     <div class="form p-4" [formGroup]="form">
@@ -249,14 +248,14 @@
 
             <!-- Lead Proof -->
             <div class="col-span-2 col-start-4">
-              <div class="field" [class.error]="submitted && !hasProofFile" style="display: flex; align-items: center; gap: 10px;">
+              <div class="field" [class.error]="submitted && !hasProofFile">
                 <div class="label-with-upload">
                   <label class="label require">Lead Proof</label>
                   <i class="pi pi-upload upload-icon" (click)="onProofSelect($event)"></i>
                 </div>
                 <p *ngIf="hasProofFile" class="file-success">File attached</p>
                 <p *ngIf="submitted && !hasProofFile" class="message">This field is required.</p>
-                <input type="file" #fileInput style="display: none;" (change)="onFileSelected($event)" />
+                <input type="file" #fileInput class="file-input-hidden" (change)="onFileSelected($event)" />
               </div>
             </div>
           </div>
