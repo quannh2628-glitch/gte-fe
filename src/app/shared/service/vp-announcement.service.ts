@@ -1,18 +1,21 @@
 import { Injectable } from '@angular/core';
+import { CrudService } from '@service/crud-service';
 import { HttpService } from '@service/http.service';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
-export class VPAnnouncementService {
+export class VPAnnouncementService implements CrudService {
   constructor(private http: HttpService) {}
-
-  list(pageNumber: number, pageSize: number): Observable<any> {
+  getAll(): Observable<any> {
+    return of([]);
+  }
+  getPage(pageNumber: number, pageSize: number): Observable<any> {
     return this.http.get(`vendor-notify?PageNumber=${pageNumber}&PageSize=${pageSize}`);
   }
 
-  get(id: string): Observable<any> {
+  getById(id: string): Observable<any> {
     return this.http.get(`vendor-notify/${id}`);
   }
 
@@ -22,5 +25,9 @@ export class VPAnnouncementService {
 
   update(id: string, data: any) {
     return this.http.put(`vendor-notify/${id}`, data);
+  }
+
+  delete(id: string): Observable<any> {
+    return of([]);
   }
 }

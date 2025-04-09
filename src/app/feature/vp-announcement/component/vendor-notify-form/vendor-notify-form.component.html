@@ -4,53 +4,52 @@
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
   (save)="onSave()"
-  layoutWidth="900px"
+  [layoutWidth]="dialogSize.MD"
 >
   <ng-template appTemplate="content">
-    <div class="form grid grid-cols-9 gap-4" [formGroup]="mForm">
-      <div class="field grid grid-cols-9 items-center col-span-9" [class.error]="submitted && title.errors?.['required']">
-        <label class="label require col-span-1">Title:</label>
-        <div class="col-span-8">
-          <input pInputText class="w-full" [formControl]="title" />
+    <div class="form" [formGroup]="mForm">
+      <div class="field mb-4" [class.error]="submitted && title.errors?.['required']">
+        <div class="top">
+          <label class="label require">Title</label>
           <p class="message">This field is required</p>
         </div>
+        <input pInputText class="w-full" [formControl]="title" />
       </div>
-      <div
-        class="field grid grid-cols-9 items-center col-span-9"
-        [class.error]="submitted && (validForm.errors?.['required'] || validTo.errors?.['required'])"
-      >
-        <label class="label require col-span-1">Valid Form:</label>
-        <div class="col-span-3">
+      <div class="grid grid-cols-2 gap-8 mb-4">
+        <div class="field col-span-1" [class.error]="submitted && validForm.errors?.['required']">
+          <div class="top">
+            <label class="label require">Valid Form</label>
+            <p class="message">This field is required</p>
+          </div>
           <p-datepicker
             [showIcon]="true"
             [showOnFocus]="false"
-            formControlName="validForm"
+            [formControl]="validForm"
             styleClass="w-full"
             dateFormat="dd/mm/yy"
             appendTo="body"
           ></p-datepicker>
-          <p class="message">This field is required</p>
         </div>
-
-        <!-- Valid To -->
-        <label class="label require col-span-1 col-start-6">Valid To:</label>
-        <div class="col-span-3 col-start-7">
+        <div class="field col-span-1" [class.error]="submitted && validTo.errors?.['required']">
+          <div class="top">
+            <label class="label require">Valid To</label>
+            <p class="message">This field is required</p>
+          </div>
           <p-datepicker
             [showIcon]="true"
             [showOnFocus]="false"
-            formControlName="validTo"
+            [formControl]="validTo"
             styleClass="w-full"
             dateFormat="dd/mm/yy"
             appendTo="body"
           ></p-datepicker>
-          <p class="message">This field is required</p>
         </div>
       </div>
-      <div class="field grid grid-cols-9 items-center col-span-9">
-        <label class="col-span-1">Content:</label>
-        <div class="col-span-8">
-          <p-editor class="w-full" [style]="{ height: '320px' }" [formControl]="content" />
+      <div class="field">
+        <div class="top">
+          <label class="label">Content</label>
         </div>
+        <p-editor class="w-full" [style]="{ height: '320px' }" [formControl]="content" />
       </div>
     </div>
   </ng-template>

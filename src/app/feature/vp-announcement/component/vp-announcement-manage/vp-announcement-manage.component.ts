@@ -1,15 +1,12 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ButtonType } from '@enum/button.type';
-import { FormType } from '@enum/layout.type';
 import { PermissionEnum } from '@enum/permission.enum';
 import { SizeEnum } from '@enum/size.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { PTableLoadModel } from '@model/base/p-table-load.model';
-import { CurrencyModel } from '@model/currency/currency.model';
+import { VpAnnouncementModel } from '@model/vp-announcement/vp-announcement.model';
 import { VPAnnouncementService } from '@service/vp-announcement.service';
 import { VPAnnouncementTableColumns } from '../../config/vp-announcement.config';
-import { VpAnnouncementModule } from '../../vp-announcement.module';
-import { VpAnnouncementModel } from '@model/vp-announcement/vp-announcement.model';
 
 @Component({
   selector: 'app-vp-announcement-manage',
@@ -25,6 +22,9 @@ export class VpAnnouncementManageComponent implements OnInit {
   selectedRow?: VpAnnouncementModel;
   showVendorNotifyForm = false;
   buttonType = ButtonType;
+  sizeEnum = SizeEnum;
+  permissionEnum = PermissionEnum;
+
   constructor(private vpAnnouncementService: VPAnnouncementService) {}
 
   onAddVendorNotify() {
@@ -42,7 +42,7 @@ export class VpAnnouncementManageComponent implements OnInit {
       this.pageSize = event.rows;
       pageNumber = Math.round(event.first / event.rows + 1);
     }
-    this.vpAnnouncementService.list(pageNumber, this.pageSize).subscribe((res: ApiResponseModel) => {
+    this.vpAnnouncementService.getPage(pageNumber, this.pageSize).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
         this.data = res.data as VpAnnouncementModel[];
         this.totalRecords = res.total!;
@@ -53,10 +53,4 @@ export class VpAnnouncementManageComponent implements OnInit {
   onEdit() {
     this.showVendorNotifyForm = true;
   }
-
-  get permissionEnum() {
-    return PermissionEnum;
-  }
-
-  protected readonly sizeEnum = SizeEnum;
 }

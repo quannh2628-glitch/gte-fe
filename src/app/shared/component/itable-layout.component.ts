@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
 
 @Directive()
 export abstract class ITableLayoutComponent<T> {
-  protected dataSource: T[] = [];
+  protected data: T[] = [];
   abstract columns: TableColumModel[];
   protected pageSize = 10;
   protected first = 0;
@@ -24,7 +24,7 @@ export abstract class ITableLayoutComponent<T> {
 
   abstract identify(): any;
   abstract $getByPage(param: any): Observable<any>;
-  abstract toTableModel(item: any): any;
+  abstract toTableModel(item: any): T;
 
   protected constructor(
     protected service: CrudService,
@@ -47,14 +47,11 @@ export abstract class ITableLayoutComponent<T> {
     this.$getByPage(params).subscribe(
       (res: ApiResponseModel) => {
         if (res.succeeded) {
-          this.dataSource = res.data.map((item: any) => this.toTableModel(item));
+          this.data = res.data.map((item: any) => this.toTableModel(item));
           this.totalRecords = res.total!;
           return;
         }
         this.toastService.error(res.message);
-      },
-      (error) => {
-        this.toastService.error('');
       },
     );
   }
