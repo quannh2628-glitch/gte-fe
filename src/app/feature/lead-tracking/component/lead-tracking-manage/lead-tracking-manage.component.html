@@ -5,7 +5,6 @@
       <i class="pi pi-search"></i>
       <i class="pi pi-trash"></i>
     </div>
-
   </ng-template>
   <ng-template appTemplate="header_right">
     <div class="flex gap-4">
@@ -45,7 +44,16 @@
     </app-table>
   </ng-template>
 </app-table-layout>
-<app-lead-tracking-form *ngIf="showLeadTrackingForm" [(visible)]="showLeadTrackingForm" [item]="selectedRow"
-                        (reload)="loadData()"></app-lead-tracking-form>
-<app-short-name-form *ngIf="showShortNameForm" [(visible)]="showShortNameForm" [id]="selectedRow ? selectedRow.id : ''" [suggestedShortName]="suggestedShortName"
-                     (reload)="loadData()"></app-short-name-form>
+<app-lead-tracking-form
+  *ngIf="showLeadTrackingForm"
+  [(visible)]="showLeadTrackingForm"
+  [item]="selectedRow"
+  (reload)="loadData()"
+></app-lead-tracking-form>
+<app-short-name-form
+  *ngIf="showShortNameForm"
+  [(visible)]="showShortNameForm"
+  [id]="selectedRow ? selectedRow.id : ''"
+  [suggestedShortName]="suggestedShortName"
+  (reload)="loadData()"
+></app-short-name-form>

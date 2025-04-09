@@ -38,7 +38,7 @@ export class LeadTrackingComponent implements OnInit {
     private leadTrackingService: LeadTrackingService,
     private staffService: StaffService,
     private router: Router,
-    private toastService: ToastService
+    private toastService: ToastService,
   ) {}
 
   ngOnInit(): void {
@@ -47,21 +47,20 @@ export class LeadTrackingComponent implements OnInit {
   }
 
   loadDropdownData() {
-    this.leadTrackingService.getDropdownItems()
-      .subscribe(response => {
-        if (response.succeeded) {
-          const dropdownData = response.data;
-          this.leadTrackingDataService.setCompanySizes(dropdownData);
-          this.leadTrackingDataService.setEntities(dropdownData);
-          this.leadTrackingDataService.setLeadCategories(dropdownData);
-          this.leadTrackingDataService.setLeadSourceTypes(dropdownData);
-          this.leadTrackingDataService.setLeadStages(dropdownData);
-          this.leadTrackingDataService.setLeadScores(dropdownData);
-          this.leadTrackingDataService.setIndustries(dropdownData);
-          this.leadTrackingDataService.setCountries(dropdownData);
-          this.addColumnFilterData();
-        }
-      });
+    this.leadTrackingService.getDropdownItems().subscribe((response) => {
+      if (response.succeeded) {
+        const dropdownData = response.data;
+        this.leadTrackingDataService.setCompanySizes(dropdownData);
+        this.leadTrackingDataService.setEntities(dropdownData);
+        this.leadTrackingDataService.setLeadCategories(dropdownData);
+        this.leadTrackingDataService.setLeadSourceTypes(dropdownData);
+        this.leadTrackingDataService.setLeadStages(dropdownData);
+        this.leadTrackingDataService.setLeadScores(dropdownData);
+        this.leadTrackingDataService.setIndustries(dropdownData);
+        this.leadTrackingDataService.setCountries(dropdownData);
+        this.addColumnFilterData();
+      }
+    });
 
     this.staffService.getSaleAM().subscribe({
       next: (res: any) => {
@@ -69,7 +68,7 @@ export class LeadTrackingComponent implements OnInit {
           this.leadTrackingDataService.setSaleAMs(res.data);
           this.columns[9].filterData = this.toDropdownFilterItemModel(this.leadTrackingDataService.saleAMs);
         }
-      }
+      },
     });
   }
 
@@ -244,6 +243,5 @@ export class LeadTrackingComponent implements OnInit {
     return result;
   }
 
-  onExport() {
-  }
+  onExport() {}
 }

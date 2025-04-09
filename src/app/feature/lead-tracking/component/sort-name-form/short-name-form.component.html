@@ -10,16 +10,12 @@
     <div class="form p-4" [formGroup]="mForm">
       <div class="section">
         <p class="mb-4 text-sm">
-          The lead will have a short name <strong>{{ suggestedShortName }}</strong>. Press OK to create a test project. OR type the new short name here to change & press OK.
+          The lead will have a short name <strong>{{ suggestedShortName }}</strong
+          >. Press OK to create a test project. OR type the new short name here to change & press OK.
         </p>
 
         <div class="field flex flex-col mb-4">
-          <input
-            pInputText
-            class="w-full"
-            [formControl]="shortName"
-            placeholder="Enter short name"
-          />
+          <input pInputText class="w-full" [formControl]="shortName" placeholder="Enter short name" />
         </div>
       </div>
     </div>

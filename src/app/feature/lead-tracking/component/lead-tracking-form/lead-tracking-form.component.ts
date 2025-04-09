@@ -1,14 +1,4 @@
-import {
-  Component,
-  OnInit,
-  Input,
-  Output,
-  EventEmitter,
-  OnChanges,
-  SimpleChanges,
-  ViewChild,
-  ElementRef
-} from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, OnChanges, SimpleChanges, ViewChild, ElementRef } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms';
 import { LeadTrackingService } from '@service/lead-tracking.service';
 import { LocalStorageService } from '@service/local-storage.service';
@@ -23,7 +13,7 @@ import { ActBtnApprove, ActBtnCancel, ActBtnSave, ActionButtonModel } from '@mod
 @Component({
   selector: 'app-lead-tracking-form',
   templateUrl: './lead-tracking-form.component.html',
-  styleUrls: ['./lead-tracking-form.component.scss']
+  styleUrls: ['./lead-tracking-form.component.scss'],
 })
 export class LeadTrackingFormComponent implements OnInit, OnChanges {
   @Input() visible = false;
@@ -57,15 +47,13 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     leadScores: [],
     countries: [],
     industries: [],
-    currencies: []
+    currencies: [],
   };
 
   mktChecked = false;
   salesChecked = false;
   compChecked = false;
   showContactList: any;
-
-
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['item'] && changes['item'].currentValue) {
@@ -243,10 +231,10 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       contactPhone: ['', Validators.required],
     });
 
-    this.form.get('leadSourceType')?.valueChanges.subscribe(value => {
+    this.form.get('leadSourceType')?.valueChanges.subscribe((value) => {
       this.form.patchValue({
         leadSourceId: null,
-        leadSourceOeId: null
+        leadSourceOeId: null,
       });
 
       this.mktChecked = value === 1;
@@ -277,7 +265,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
           this.toastService.error(response.message);
         }
         this.loading = false;
-      }
+      },
     });
   }
 
@@ -311,14 +299,14 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       contactPerson: leadData.contactPerson || '',
       contactEmail: leadData.contactEmail || '',
       contactTitle: leadData.contactTitle || '',
-      contactPhone: leadData.contactPhone || ''
+      contactPhone: leadData.contactPhone || '',
     });
 
     if (leadData.contacts && leadData.contacts.length > 0) {
       this.contacts = leadData.contacts.map((contact: any) => ({
         ...contact,
         mailboxDate: contact.mailboxDate ? new Date(contact.mailboxDate) : null,
-        syncDate: contact.syncDate ? new Date(contact.syncDate) : null
+        syncDate: contact.syncDate ? new Date(contact.syncDate) : null,
       }));
 
       const mainContact = leadData.contacts[0];
@@ -327,7 +315,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
           contactPerson: mainContact.name || leadData.contactPerson || '',
           contactEmail: mainContact.email || leadData.contactEmail || '',
           contactTitle: mainContact.title || leadData.contactTitle || '',
-          contactPhone: mainContact.phone || leadData.contactPhone || ''
+          contactPhone: mainContact.phone || leadData.contactPhone || '',
         });
       }
     }
@@ -337,9 +325,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     this.compChecked = leadData.leadSourceType === 3;
   }
 
-  loadContacts(leadId: string) {
-
-  }
+  loadContacts(leadId: string) {}
 
   checkProof(leadData: any) {
     if (!leadData || !leadData.leadProof) return;
@@ -349,7 +335,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
 
     this.proofFile = new File([], proofData.name, {
       type: 'application/octet-stream',
-      lastModified: new Date().getTime()
+      lastModified: new Date().getTime(),
     });
 
     const fileInput = document.querySelector('.file-upload') as HTMLElement;
@@ -395,21 +381,21 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
         if (res.succeeded) {
           this.handlers = (res.data || []).map((item: any) => ({
             label: item.name,
-            value: item.id
+            value: item.id,
           }));
 
           if (this.item?.handledById) {
             const selectedHandler = this.handlers.find((h: HandlerModel) => h.value === this.item.handledById);
             if (selectedHandler) {
               this.form.patchValue({
-                handledById: selectedHandler.value
+                handledById: selectedHandler.value,
               });
             }
           }
-        }else{
+        } else {
           this.toastService.error(res.message);
         }
-      }
+      },
     });
   }
 
@@ -419,37 +405,36 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
         if (res.succeeded) {
           this.sales = (res.data || []).map((item: any) => ({
             label: item.name,
-            value: item.id
+            value: item.id,
           }));
 
           if (this.item?.saleId) {
             const selectedSale = this.sales.find((h: SalesModel) => h.value === this.item.saleId);
             if (selectedSale) {
               this.form.patchValue({
-                saleId: selectedSale.value
+                saleId: selectedSale.value,
               });
             }
           }
-        }else{
+        } else {
           this.toastService.error(res.message);
         }
-      }
+      },
     });
   }
 
   loadDropdownData() {
     this.loading = true;
-    this.leadTrackingService.getDropdownItems()
-      .subscribe({
-        next: (response) => {
-          if (response.succeeded) {
-            this.dropdownData = response.data;
-          }else{
-            this.toastService.error(response.message);
-          }
-          this.loading = false;
+    this.leadTrackingService.getDropdownItems().subscribe({
+      next: (response) => {
+        if (response.succeeded) {
+          this.dropdownData = response.data;
+        } else {
+          this.toastService.error(response.message);
         }
-      });
+        this.loading = false;
+      },
+    });
   }
 
   addContactGroup(): void {
@@ -483,7 +468,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       const formData = new FormData();
       const formValue = this.form.value;
 
-      Object.keys(formValue).forEach(key => {
+      Object.keys(formValue).forEach((key) => {
         if (formValue[key] !== null && formValue[key] !== undefined) {
           if (key === 'onboardingDate') {
             formData.append(key, this.formatDate(formValue[key]));
@@ -492,14 +477,13 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
           }
         }
       });
-      
+
       if (this.proofFile) {
         formData.append('proof', this.proofFile);
       }
 
-      const service = this.item && this.item.id ?
-        this.leadTrackingService.update(this.item.id, formData) :
-        this.leadTrackingService.create(formData);
+      const service =
+        this.item && this.item.id ? this.leadTrackingService.update(this.item.id, formData) : this.leadTrackingService.create(formData);
 
       service.subscribe({
         next: (response) => {
@@ -511,7 +495,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
             this.toastService.error(response.messages);
           }
           this.loading = false;
-        }
+        },
       });
     }
   }
@@ -520,10 +504,10 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     this.visible = false;
     this.visibleChange.emit(false);
     this.form.reset({
-      onboardingDate: new Date()
+      onboardingDate: new Date(),
     });
     this.contacts = [];
-      this.proofFile = null;
+    this.proofFile = null;
     this.submitted = false;
     this.hasProofFile = false;
     this.mktChecked = false;
@@ -531,7 +515,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     this.compChecked = false;
 
     this.form.patchValue({
-      leadSourceType: null
+      leadSourceType: null,
     });
   }
 
@@ -567,11 +551,9 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
           this.toastService.error(response.message);
         }
         this.loading = false;
-      }
+      },
     });
   }
 
-  toggleContactList() {
-
-  }
+  toggleContactList() {}
 }

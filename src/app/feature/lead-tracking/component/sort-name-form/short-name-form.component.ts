@@ -7,7 +7,7 @@ import { ApiResponseModel } from '@model/base/api-response.model';
 
 @Component({
   selector: 'app-short-name-form',
-  templateUrl: './short-name-form.component.html'
+  templateUrl: './short-name-form.component.html',
 })
 export class ShortNameFormComponent implements OnChanges {
   @Input() visible = false;
@@ -52,7 +52,7 @@ export class ShortNameFormComponent implements OnChanges {
           this.toastService.error(res.message);
         }
         this.onClose();
-      }
+      },
     });
   }
 

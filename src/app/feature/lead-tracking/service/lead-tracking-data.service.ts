@@ -62,4 +62,4 @@ export class LeadTrackingDataService {
   setSaleAMs(data: any): void {
     this.saleAMs = this.staffToOptionModel(data.saleAMs);
   }
-} 
+}
