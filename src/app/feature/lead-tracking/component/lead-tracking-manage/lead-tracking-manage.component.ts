@@ -11,6 +11,7 @@ import { LeadTrackingItemModel } from '@model/lead-tracking/lead-tracking-respon
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { DropdownFilterModel } from '@model/base/filter.model';
 import { LeadTrackingDataService } from '../../service/lead-tracking-data.service';
+import { ToastService } from '@service/toast.service';
 
 @Component({
   selector: 'app-lead-tracking',
@@ -25,17 +26,19 @@ export class LeadTrackingComponent implements OnInit {
   first = 0;
   searchValue = '';
   showLeadTrackingForm = false;
-  showForm = false;
+  showShortNameForm = false;
   pageSize = 10;
   pageNumber = 1;
   totalRecords = 0;
   buttonType = ButtonType;
+  suggestedShortName: string = '';
 
   constructor(
     public leadTrackingDataService: LeadTrackingDataService,
     private leadTrackingService: LeadTrackingService,
     private staffService: StaffService,
     private router: Router,
+    private toastService: ToastService
   ) {}
 
   ngOnInit(): void {
@@ -193,22 +196,42 @@ export class LeadTrackingComponent implements OnInit {
 
   onCreateTestProject() {
     if (this.selectedRow) {
+      this.leadTrackingService.getShortNameTestProject(this.selectedRow.id).subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          const dataShortName = res.data;
+          if (dataShortName.isShortNameExisting) {
+            this.navigateToCreateClient();
+          } else {
+            this.suggestedShortName = dataShortName.shortName;
+            this.showShortNameForm = true;
+          }
+        } else {
+          this.toastService.error(res.message);
+        }
+      });
     }
   }
 
   onCreateClient() {
     if (this.selectedRow) {
-      this.leadTrackingService.createClient(this.selectedRow.id).subscribe((res: ApiResponseModel) => {
-        if(res.succeeded) {
-          const shortName = res.data.isShortNameExisting ? this.randomUppercaseLetters() : res.data.shortName;
-          this.leadTrackingService.updateShortName(this.selectedRow!.id, shortName).subscribe((res: ApiResponseModel) => {
-            if(res.succeeded) {
-              this.router.navigate([`/client/${this.selectedRow!.id}`]);
-            }
-          });
+      this.leadTrackingService.getShortNameCreateClient(this.selectedRow.id).subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          const dataShortName = res.data;
+          if (dataShortName.isShortNameExisting) {
+            this.navigateToCreateClient();
+          } else {
+            this.suggestedShortName = dataShortName.shortName;
+            this.showShortNameForm = true;
+          }
+        } else {
+          this.toastService.error(res.message);
         }
       });
     }
+  }
+
+  private navigateToCreateClient() {
+    this.router.navigate([`/client/${this.selectedRow!.id}`]);
   }
 
   private randomUppercaseLetters(length: number = 3): string {

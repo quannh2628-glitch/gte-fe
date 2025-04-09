@@ -1,4 +1,14 @@
-import { Component, OnInit, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  Input,
+  Output,
+  EventEmitter,
+  OnChanges,
+  SimpleChanges,
+  ViewChild,
+  ElementRef
+} from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms';
 import { LeadTrackingService } from '@service/lead-tracking.service';
 import { LocalStorageService } from '@service/local-storage.service';
@@ -8,16 +18,22 @@ import { DropdownDataModel } from '@model/lead-tracking/dropdown-data.model';
 import { ToastService } from '@service/toast.service';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { HandlerModel, SalesModel } from '@model/lead-tracking/handler.model';
+import { ActBtnApprove, ActBtnCancel, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
 
 @Component({
   selector: 'app-lead-tracking-form',
   templateUrl: './lead-tracking-form.component.html',
+  styleUrls: ['./lead-tracking-form.component.scss']
 })
 export class LeadTrackingFormComponent implements OnInit, OnChanges {
   @Input() visible = false;
   @Input() item: any;
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() reload = new EventEmitter<void>();
+  isApproved: boolean = false;
+  @Input() customActionList: ActionButtonModel[] = [];
+  @ViewChild('fileInput') fileInput!: ElementRef;
+  contactGroups: FormGroup[] = [];
 
   form: FormGroup;
   loading = false;
@@ -47,6 +63,51 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   mktChecked = false;
   salesChecked = false;
   compChecked = false;
+  showContactList: any;
+
+
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['item'] && changes['item'].currentValue) {
+      this.loadLeadDetail(changes['item'].currentValue.id);
+    }
+  }
+
+  ngOnInit(): void {
+    this.addContactGroup();
+    this.loadHandlersData();
+    this.loadSalesData();
+    this.loadDropdownData();
+    this.currentUser = this.localStorageService.getUser();
+
+    const initialSourceType = this.form.get('leadSourceType')?.value;
+    this.mktChecked = initialSourceType === 1;
+    this.salesChecked = initialSourceType === 2;
+    this.compChecked = initialSourceType === 3;
+    this.updateActionList();
+  }
+
+  updateActionList(): void {
+    const isUpdateMode = this.item && this.item.id;
+
+    if (isUpdateMode) {
+      const approveLabel = this.isApproved ? 'Unapprove' : 'Approve';
+      this.customActionList = [
+        {
+          ...ActBtnApprove,
+          label: approveLabel,
+          command: () => this.onApprove(this.isApproved),
+        },
+        { ...ActBtnSave, command: () => this.onSave() },
+        { ...ActBtnCancel, command: () => this.onClose() },
+      ];
+    } else {
+      this.customActionList = [
+        { ...ActBtnSave, command: () => this.onSave() },
+        { ...ActBtnCancel, command: () => this.onClose() },
+      ];
+    }
+  }
 
   get leadId() {
     return this.form.get('leadId') as FormControl;
@@ -176,7 +237,10 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       leadSourceOeId: [''],
       note: [''],
       shortName: [''],
-      contactPerson: ['', Validators.required]
+      contactPerson: ['', Validators.required],
+      contactEmail: ['', Validators.required],
+      contactTitle: ['', Validators.required],
+      contactPhone: ['', Validators.required],
     });
 
     this.form.get('leadSourceType')?.valueChanges.subscribe(value => {
@@ -189,24 +253,6 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       this.salesChecked = value === 2;
       this.compChecked = value === 3;
     });
-  }
-
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['item'] && changes['item'].currentValue) {
-      this.loadLeadDetail(changes['item'].currentValue.id);
-    }
-  }
-
-  ngOnInit(): void {
-    this.loadHandlersData();
-    this.loadSalesData();
-    this.loadDropdownData();
-    this.currentUser = this.localStorageService.getUser();
-
-    const initialSourceType = this.form.get('leadSourceType')?.value;
-    this.mktChecked = initialSourceType === 1;
-    this.salesChecked = initialSourceType === 2;
-    this.compChecked = initialSourceType === 3;
   }
 
   loadLeadDetail(id: string) {
@@ -222,12 +268,10 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
             if (!leadData.leadId) {
               leadData.leadId = id;
             }
-
             this.fillFormData(leadData);
-
             this.loadContacts(id);
-
-            this.checkProof(id);
+            this.checkProof(leadData);
+            this.updateActionList();
           }
         } else {
           this.toastService.error(response.message);
@@ -240,12 +284,13 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   fillFormData(leadData: any) {
     if (!leadData) return;
 
+    this.isApproved = leadData.isApproved;
     this.form.patchValue({
       companyName: leadData.companyName || '',
-      leadCategory: leadData.leadCategoryId || null,
+      leadCategory: leadData.leadCategory || null,
       onboardingDate: leadData.onboardingDate ? new Date(leadData.onboardingDate) : new Date(),
       handledById: leadData.handledById || '',
-      country: leadData.countryId || null,
+      country: leadData.country || null,
       city: leadData.city || '',
       website: leadData.website || '',
       emailDomain: leadData.emailDomain || '',
@@ -296,8 +341,24 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
 
   }
 
-  checkProof(leadId: string) {
+  checkProof(leadData: any) {
+    if (!leadData || !leadData.leadProof) return;
 
+    const proofData = leadData.leadProof;
+    this.hasProofFile = true;
+
+    this.proofFile = new File([], proofData.name, {
+      type: 'application/octet-stream',
+      lastModified: new Date().getTime()
+    });
+
+    const fileInput = document.querySelector('.file-upload') as HTMLElement;
+    if (fileInput) {
+      const fileNameElement = fileInput.querySelector('.file-success');
+      if (fileNameElement) {
+        fileNameElement.textContent = proofData.name;
+      }
+    }
   }
 
   isMKT(): boolean {
@@ -391,28 +452,30 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       });
   }
 
-  addContact() {
-    this.contacts.push({
-      name: '',
-      title: '',
-      email: '',
-      phone: '',
-      mailboxDate: null,
-      syncDate: null
+  addContactGroup(): void {
+    const newGroup = this.fb.group({
+      contactPerson: ['', Validators.required],
+      contactEmail: [''],
+      contactTitle: [''],
+      contactPhone: [''],
     });
+    this.contactGroups.push(newGroup);
   }
 
-  removeContact(index: number) {
-    this.contacts.splice(index, 1);
+  removeContactGroup(index: number): void {
+    if (this.contactGroups.length > 1) {
+      this.contactGroups.splice(index, 1);
+    }
   }
 
   onProofSelect(event: any) {
+    this.fileInput.nativeElement.click();
     if (event.files && event.files.length > 0) {
       this.proofFile = event.files[0];
     }
   }
 
-  onSubmit() {
+  onSave() {
     this.submitted = true;
     if (this.form.valid) {
       this.loading = true;
@@ -429,27 +492,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
           }
         }
       });
-
-      let formattedContacts = [];
-      if (this.contacts && this.contacts.length > 0) {
-        formattedContacts = this.contacts.map(contact => ({
-          ...contact,
-          mailboxDate: this.formatDate(contact.mailboxDate),
-          syncDate: this.formatDate(contact.syncDate)
-        }));
-      } else if (formValue.contactPerson) {
-        formattedContacts = [{
-          name: formValue.contactPerson,
-          email: formValue.contactEmail || '',
-          title: formValue.contactTitle || '',
-          phone: formValue.contactPhone || '',
-          mailboxDate: null,
-          syncDate: null
-        }];
-      }
-
-      formData.append('leadContactsJson', JSON.stringify(formattedContacts));
-
+      
       if (this.proofFile) {
         formData.append('proof', this.proofFile);
       }
@@ -462,7 +505,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
         next: (response) => {
           if (response && response.succeeded) {
             this.toastService.success(this.item ? 'Updated successfully' : 'Created successfully');
-            this.onCancel();
+            this.onClose();
             this.reload.emit();
           } else {
             this.toastService.error(response.messages);
@@ -473,14 +516,14 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     }
   }
 
-  onCancel() {
+  onClose() {
     this.visible = false;
     this.visibleChange.emit(false);
     this.form.reset({
       onboardingDate: new Date()
     });
     this.contacts = [];
-    this.proofFile = null;
+      this.proofFile = null;
     this.submitted = false;
     this.hasProofFile = false;
     this.mktChecked = false;
@@ -496,12 +539,39 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     return DatetimeHelper.dateToDateStr(date) || '';
   }
 
-  onFileSelected($event: Event) {
-    const input = $event.target as HTMLInputElement;
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {
       const file = input.files[0];
+
       this.proofFile = file;
       this.hasProofFile = true;
     }
+  }
+
+  onApprove(isApproved: boolean): void {
+    if (!this.item || !this.item.id) {
+      return;
+    }
+
+    const id = this.item.id;
+    this.loading = true;
+    this.leadTrackingService.approval(id, !isApproved).subscribe({
+      next: (response) => {
+        if (response && response.succeeded) {
+          this.isApproved = !isApproved;
+          this.updateActionList();
+          this.toastService.success(!isApproved ? 'Approve successfully' : 'Unapprove successfully');
+          this.reload.emit();
+        } else {
+          this.toastService.error(response.message);
+        }
+        this.loading = false;
+      }
+    });
+  }
+
+  toggleContactList() {
+
   }
 }

@@ -1,0 +1,28 @@
+<app-form-layout
+  [visible]="visible"
+  pageTitle="Create Short Name"
+  (visibleChange)="visibleChange.emit($event)"
+  (close)="onClose()"
+  (save)="onSave()"
+  layoutWidth="500px"
+>
+  <ng-template appTemplate="content">
+    <div class="form p-4" [formGroup]="mForm">
+      <div class="section">
+        <p class="mb-4 text-sm">
+          The lead will have a short name <strong>{{ suggestedShortName }}</strong>. Press OK to create a test project. OR type the new short name here to change & press OK.
+        </p>
+
+        <div class="field flex flex-col mb-4">
+          <input
+            pInputText
+            class="w-full"
+            [formControl]="shortName"
+            placeholder="Enter short name"
+          />
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>
+<p-toast></p-toast>

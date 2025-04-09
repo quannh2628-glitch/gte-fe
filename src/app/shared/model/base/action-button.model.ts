@@ -23,3 +23,11 @@ export const ActBtnCancel: ActionButtonModel = {
   type: ButtonType.Secondary,
   command: () => {},
 };
+
+export const ActBtnApprove: ActionButtonModel = {
+  icon: '',
+  label: 'Approve',
+  class: 'p-button-info p-button-outlined',
+  type: ButtonType.Danger,
+  command: () => {},
+};

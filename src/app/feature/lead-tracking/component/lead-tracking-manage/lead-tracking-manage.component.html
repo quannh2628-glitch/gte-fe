@@ -47,3 +47,5 @@
 </app-table-layout>
 <app-lead-tracking-form *ngIf="showLeadTrackingForm" [(visible)]="showLeadTrackingForm" [item]="selectedRow"
                         (reload)="loadData()"></app-lead-tracking-form>
+<app-short-name-form *ngIf="showShortNameForm" [(visible)]="showShortNameForm" [id]="selectedRow ? selectedRow.id : ''" [suggestedShortName]="suggestedShortName"
+                     (reload)="loadData()"></app-short-name-form>
