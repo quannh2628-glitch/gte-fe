@@ -1,10 +1,17 @@
 .form {
   .field {
     &.error {
-      .label {
-        color: red;
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        .label {
+          color: red;
+        }
+        .message {
+          display: block;
+        }
       }
-
       .p-inputtext {
         border: 1px solid red;
       }
@@ -23,33 +30,23 @@
           }
         }
       }
+    }
+    .top {
+      margin-bottom: $space-sm-p;
+      .require {
+        &::after {
+          content: ' *';
+          color: $brand-600;
+        }
+      }
 
       .message {
-        display: block;
-      }
-    }
-
-    .label {
-      transform: translateY(4px);
-
-      &.origin {
-        transform: translateY(0);
-      }
-    }
-
-    .require {
-      &::after {
-        content: ' *';
         color: red;
-      }
-    }
-
-    .message {
-      color: red;
-      display: none;
-      @apply mt-2 text-xs;
-      &::before {
-        content: '* ';
+        display: none;
+        font-size: $text-sm;
+        &::before {
+          content: '* ';
+        }
       }
     }
   }
@@ -58,6 +55,6 @@
 .require {
   &::after {
     content: ' *';
-    color: red;
+    color: $brand-600;
   }
 }

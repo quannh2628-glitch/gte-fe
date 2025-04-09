@@ -1,14 +1,14 @@
-import { Component, OnInit, Input, Output, EventEmitter, OnChanges, SimpleChanges, ViewChild, ElementRef } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms';
+import { Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { ActBtnApprove, ActBtnCancel, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
+import { UserModel } from '@model/base/user.model';
+import { DropdownDataModel } from '@model/lead-tracking/dropdown-data.model';
+import { HandlerModel, SalesModel } from '@model/lead-tracking/handler.model';
 import { LeadTrackingService } from '@service/lead-tracking.service';
 import { LocalStorageService } from '@service/local-storage.service';
 import { StaffService } from '@service/staff.service';
-import { UserModel } from '@model/base/user.model';
-import { DropdownDataModel } from '@model/lead-tracking/dropdown-data.model';
 import { ToastService } from '@service/toast.service';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
-import { HandlerModel, SalesModel } from '@model/lead-tracking/handler.model';
-import { ActBtnApprove, ActBtnCancel, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
 
 @Component({
   selector: 'app-lead-tracking-form',
@@ -28,7 +28,6 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   form: FormGroup;
   loading = false;
   submitted = false;
-  currentDate = new Date().toLocaleDateString();
   currentUser?: UserModel;
   contacts: any[] = [];
   proofFile: File | null = null;
@@ -97,106 +96,6 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     }
   }
 
-  get leadId() {
-    return this.form.get('leadId') as FormControl;
-  }
-
-  get companyName() {
-    return this.form.get('companyName') as FormControl;
-  }
-
-  get leadCategory() {
-    return this.form.get('leadCategory') as FormControl;
-  }
-
-  get onboardingDate() {
-    return this.form.get('onboardingDate') as FormControl;
-  }
-
-  get handledById() {
-    return this.form.get('handledById') as FormControl;
-  }
-
-  get country() {
-    return this.form.get('country') as FormControl;
-  }
-
-  get stageCity() {
-    return this.form.get('city') as FormControl;
-  }
-
-  get website() {
-    return this.form.get('website') as FormControl;
-  }
-
-  get emailDomain() {
-    return this.form.get('emailDomain') as FormControl;
-  }
-
-  get industryId() {
-    return this.form.get('industryId') as FormControl;
-  }
-
-  get companySizeId() {
-    return this.form.get('companySizeId') as FormControl;
-  }
-
-  get entityId() {
-    return this.form.get('entityId') as FormControl;
-  }
-
-  get contactPerson() {
-    return this.form.get('contactPerson') as FormControl;
-  }
-
-  get contactEmail() {
-    return this.form.get('contactEmail') as FormControl;
-  }
-
-  get contactTitle() {
-    return this.form.get('contactTitle') as FormControl;
-  }
-
-  get contactPhone() {
-    return this.form.get('contactPhone') as FormControl;
-  }
-
-  get currencyId() {
-    return this.form.get('currencyId') as FormControl;
-  }
-
-  get leadStageId() {
-    return this.form.get('leadStageId') as FormControl;
-  }
-
-  get leadScore() {
-    return this.form.get('leadScore') as FormControl;
-  }
-
-  get leadSourceType() {
-    return this.form.get('leadSourceType') as FormControl;
-  }
-
-  get leadSourceId() {
-    return this.form.get('leadSourceId') as FormControl;
-  }
-
-  get leadSourceNote() {
-    return this.form.get('leadSourceNote') as FormControl;
-  }
-
-  get leadSourceOeId() {
-    return this.form.get('leadSourceOeId') as FormControl;
-  }
-
-  get note() {
-    return this.form.get('note') as FormControl;
-  }
-
-  get shortName() {
-    return this.form.get('shortName') as FormControl;
-  }
-
   constructor(
     private fb: FormBuilder,
     private leadTrackingService: LeadTrackingService,
@@ -205,6 +104,10 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     private toastService: ToastService,
   ) {
     this.form = this.fb.group({
+      leadId: [{ value: '', disabled: true }],
+      createdBy: [{ value: this.currentUser?.userName, disabled: true }],
+      createDate: [{ value: DatetimeHelper.dateToDateStr(new Date()), disabled: true }],
+      shortName: [{ value: '', disabled: true }],
       companyName: ['', Validators.required],
       leadCategory: [null, Validators.required],
       onboardingDate: [new Date(), Validators.required],
@@ -224,7 +127,6 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       leadSourceNote: [''],
       leadSourceOeId: [''],
       note: [''],
-      shortName: [''],
       contactPerson: ['', Validators.required],
       contactEmail: ['', Validators.required],
       contactTitle: ['', Validators.required],
@@ -555,5 +457,109 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     });
   }
 
-  toggleContactList() {}
+  get leadId() {
+    return this.form.get('leadId') as FormControl;
+  }
+
+  get createdBy() {
+    return this.form.get('createdBy') as FormControl;
+  }
+
+  get createDate() {
+    return this.form.get('createDate') as FormControl;
+  }
+  get shortName() {
+    return this.form.get('shortName') as FormControl;
+  }
+  get companyName() {
+    return this.form.get('companyName') as FormControl;
+  }
+
+  get leadCategory() {
+    return this.form.get('leadCategory') as FormControl;
+  }
+
+  get onboardingDate() {
+    return this.form.get('onboardingDate') as FormControl;
+  }
+
+  get handledById() {
+    return this.form.get('handledById') as FormControl;
+  }
+
+  get country() {
+    return this.form.get('country') as FormControl;
+  }
+
+  get stageCity() {
+    return this.form.get('city') as FormControl;
+  }
+
+  get website() {
+    return this.form.get('website') as FormControl;
+  }
+
+  get emailDomain() {
+    return this.form.get('emailDomain') as FormControl;
+  }
+
+  get industryId() {
+    return this.form.get('industryId') as FormControl;
+  }
+
+  get companySizeId() {
+    return this.form.get('companySizeId') as FormControl;
+  }
+
+  get entityId() {
+    return this.form.get('entityId') as FormControl;
+  }
+
+  get contactPerson() {
+    return this.form.get('contactPerson') as FormControl;
+  }
+
+  get contactEmail() {
+    return this.form.get('contactEmail') as FormControl;
+  }
+
+  get contactTitle() {
+    return this.form.get('contactTitle') as FormControl;
+  }
+
+  get contactPhone() {
+    return this.form.get('contactPhone') as FormControl;
+  }
+
+  get currencyId() {
+    return this.form.get('currencyId') as FormControl;
+  }
+
+  get leadStageId() {
+    return this.form.get('leadStageId') as FormControl;
+  }
+
+  get leadScore() {
+    return this.form.get('leadScore') as FormControl;
+  }
+
+  get leadSourceType() {
+    return this.form.get('leadSourceType') as FormControl;
+  }
+
+  get leadSourceId() {
+    return this.form.get('leadSourceId') as FormControl;
+  }
+
+  get leadSourceNote() {
+    return this.form.get('leadSourceNote') as FormControl;
+  }
+
+  get leadSourceOeId() {
+    return this.form.get('leadSourceOeId') as FormControl;
+  }
+
+  get note() {
+    return this.form.get('note') as FormControl;
+  }
 }

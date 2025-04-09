@@ -1,3 +1,12 @@
+@import 'variables';
+
+.lead-tracking {
+  .header {
+    font-size: $text-xl;
+    font-weight: $semibold;
+    margin-bottom: $space-lg;
+  }
+}
 .file-input-hidden {
   display: none;
 }

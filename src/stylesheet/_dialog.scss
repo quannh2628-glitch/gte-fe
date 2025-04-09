@@ -2,7 +2,7 @@
   &.p-dialog {
     border-radius: $border-md-p;
     border: unset;
-
+    max-width: 92% !important;
     &.dialog-table-only {
       .p-dialog-content {
         padding-bottom: 0;
