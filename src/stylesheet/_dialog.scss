@@ -54,7 +54,7 @@
       position: relative;
 
       &::before {
-        content: "";
+        content: '';
         position: absolute;
         width: calc(100% - #{$space-d-sm} * 2);
         height: 1px;

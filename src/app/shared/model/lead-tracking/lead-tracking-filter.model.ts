@@ -9,4 +9,4 @@ export interface LeadTrackingFilterModel {
   industryId?: string;
   handledById?: string;
   searchText?: string;
-} 
+}

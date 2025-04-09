@@ -11,4 +11,4 @@ export const TaskTypeTableColumns: TableColumModel[] = [
   { field: 'unitPerTranslationWord', label: 'Unit Per Translation Word', type: ColumnType.Number },
   { field: 'qualityCriteria', label: 'Quality Criteria', type: ColumnType.Text },
   { field: 'serviceCriteria', label: 'Service Criteria', type: ColumnType.Text },
-]
+];

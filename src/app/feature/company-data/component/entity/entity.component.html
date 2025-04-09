@@ -26,8 +26,16 @@
     </div>
   </ng-template>
   <ng-template appTemplate="content">
-    <app-table [data]="data" [columns]="columns" [action]="false" [(selectedRow)]="selectedRow"
-    [first]="first" [pageSize]="pageSize" [totalRecords]="totalRecords" (onLoad)="loadData($event)"></app-table>
+    <app-table
+      [data]="data"
+      [columns]="columns"
+      [action]="false"
+      [(selectedRow)]="selectedRow"
+      [first]="first"
+      [pageSize]="pageSize"
+      [totalRecords]="totalRecords"
+      (onLoad)="loadData($event)"
+    ></app-table>
   </ng-template>
 </app-table-layout>
 <app-entity-form *ngIf="showEntityForm" [(visible)]="showEntityForm" [item]="selectedRow" (reload)="loadData()"></app-entity-form>

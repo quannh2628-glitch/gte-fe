@@ -8,7 +8,7 @@ import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 @Component({
   selector: 'app-vendor-notify-form',
   templateUrl: './vendor-notify-form.component.html',
-  styleUrl: './vendor-notify-form.component.scss'
+  styleUrl: './vendor-notify-form.component.scss',
 })
 export class VendorNotifyFormComponent implements OnChanges {
   @Input() visible = false;
@@ -37,13 +37,13 @@ export class VendorNotifyFormComponent implements OnChanges {
   constructor(
     private fb: FormBuilder,
     private vpAnnouncementService: VPAnnouncementService,
-    private toastService: ToastService
+    private toastService: ToastService,
   ) {
     this.mForm = this.fb.group({
       title: ['', [Validators.required]],
       validForm: [null, [Validators.required]],
       validTo: [null, [Validators.required]],
-      content: [null, [Validators.required]]
+      content: [null, [Validators.required]],
     });
   }
 
@@ -55,7 +55,7 @@ export class VendorNotifyFormComponent implements OnChanges {
           this.mForm.patchValue({
             ...res.data,
             validForm: this.item && this.item?.validDate ? new Date(this.item.validDate) : null,
-            validTo: this.item && this.item?.validDate ? new Date(this.item.expiredDate) : null
+            validTo: this.item && this.item?.validDate ? new Date(this.item.expiredDate) : null,
           });
           return;
         }
@@ -75,12 +75,10 @@ export class VendorNotifyFormComponent implements OnChanges {
       title: this.mForm.value.title,
       validDate: this.formatDate(this.mForm.value.validForm),
       expiredDate: this.formatDate(this.mForm.value.validTo),
-      content: this.mForm.value.content
+      content: this.mForm.value.content,
     };
 
-    const request = this.item
-      ? this.vpAnnouncementService.update(this.item.id!, formData)
-      : this.vpAnnouncementService.create(formData);
+    const request = this.item ? this.vpAnnouncementService.update(this.item.id!, formData) : this.vpAnnouncementService.create(formData);
 
     request.subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
@@ -96,7 +94,6 @@ export class VendorNotifyFormComponent implements OnChanges {
   private formatDate(date: any): string {
     return DatetimeHelper.dateToDateStr(date) || '';
   }
-
 
   onClose() {
     this.visibleChange.emit(false);

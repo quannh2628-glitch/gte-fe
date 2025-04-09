@@ -100,5 +100,4 @@ export class CatDiscountRateComponent implements OnChanges {
   get note() {
     return this.mForm.get('note') as FormControl;
   }
-
 }

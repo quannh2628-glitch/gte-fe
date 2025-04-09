@@ -9,9 +9,8 @@ import { OptionModel } from '@model/base/option.model';
 @Component({
   selector: 'app-task-type-form',
   templateUrl: './task-type-form.component.html',
-  styleUrl: './task-type-form.component.scss'
+  styleUrl: './task-type-form.component.scss',
 })
-
 export class TaskTypeFormComponent implements OnInit, OnChanges {
   @Input() visible = false;
   @Input() item?: TaskTypeModel;
@@ -20,7 +19,6 @@ export class TaskTypeFormComponent implements OnInit, OnChanges {
   mForm: FormGroup;
   submitted = false;
   priceUnitList: OptionModel[] = [];
-
 
   get index() {
     return this.mForm.get('index') as FormControl;
@@ -42,7 +40,6 @@ export class TaskTypeFormComponent implements OnInit, OnChanges {
     return this.mForm.get('unitId') as FormControl;
   }
 
-
   get unitPerHour() {
     return this.mForm.get('unitPerHour') as FormControl;
   }
@@ -62,7 +59,7 @@ export class TaskTypeFormComponent implements OnInit, OnChanges {
   constructor(
     private fb: FormBuilder,
     private taskTypeService: TaskTypeService,
-    private toastService: ToastService
+    private toastService: ToastService,
   ) {
     this.mForm = this.fb.group({
       index: ['', [Validators.required]],
@@ -73,9 +70,8 @@ export class TaskTypeFormComponent implements OnInit, OnChanges {
       description: [''],
       qualityCriteria: [[]],
       serviceCriteria: [[]],
-      unitId: ['', [Validators.required]]
+      unitId: ['', [Validators.required]],
     });
-
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -84,12 +80,12 @@ export class TaskTypeFormComponent implements OnInit, OnChanges {
       this.taskTypeService.get(this.item!.id!).subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
           this.loadPriceUnit();
-          const matchedUnit = this.priceUnitList.find(unit => unit.label === res.data.unit);
+          const matchedUnit = this.priceUnitList.find((unit) => unit.label === res.data.unit);
           this.mForm.patchValue({
             ...res.data,
-            qualityCriteria:  res.data.qualityCriteria || [],
+            qualityCriteria: res.data.qualityCriteria || [],
             serviceCriteria: res.data.serviceCriteria || [],
-            unitId: matchedUnit ? matchedUnit.value : null
+            unitId: matchedUnit ? matchedUnit.value : null,
           });
           return;
         }
@@ -119,12 +115,10 @@ export class TaskTypeFormComponent implements OnInit, OnChanges {
       unitPerHour: Number(this.mForm.value.unitPerHour),
       unitPerTransactionWord: Number(this.mForm.value.unitPerTransactionWord),
       qualityCriteria: this.mForm.value.qualityCriteria || [],
-      serviceCriteria: this.mForm.value.serviceCriteria || []
+      serviceCriteria: this.mForm.value.serviceCriteria || [],
     };
 
-    const request = this.item
-      ? this.taskTypeService.update(this.item.id!, formData)
-      : this.taskTypeService.create(formData);
+    const request = this.item ? this.taskTypeService.update(this.item.id!, formData) : this.taskTypeService.create(formData);
 
     request.subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {

@@ -30,7 +30,6 @@
     </app-table>
   </ng-template>
 </app-table-layout>
-<app-task-type-form *ngIf="showTaskTypeForm" [(visible)]="showTaskTypeForm" [item]="selectedRow"
-                    (onTaskTypeSaved)="getTaskType()">
+<app-task-type-form *ngIf="showTaskTypeForm" [(visible)]="showTaskTypeForm" [item]="selectedRow" (onTaskTypeSaved)="getTaskType()">
   >
 </app-task-type-form>

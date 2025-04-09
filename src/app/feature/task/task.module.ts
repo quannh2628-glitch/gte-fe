@@ -10,7 +10,6 @@ import { WorkflowTemplateComponent } from './component/workflow-template/workflo
 @NgModule({
   declarations: [TaskManageComponent, TaskTypeComponent, WorkflowTemplateComponent, WorkflowTemplateFormComponent, TaskTypeFormComponent],
   imports: [RouterModule.forChild([{ path: '', component: TaskManageComponent }]), SharedModule],
-  exports: []
+  exports: [],
 })
-export class TaskModule {
-}
+export class TaskModule {}

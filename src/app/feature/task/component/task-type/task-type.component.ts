@@ -12,7 +12,7 @@ import { ConfirmDialogService } from '@service/confirm-dialog.service';
 @Component({
   selector: 'app-task-type',
   templateUrl: './task-type.component.html',
-  styleUrl: './task-type.component.scss'
+  styleUrl: './task-type.component.scss',
 })
 export class TaskTypeComponent {
   columns = [...TaskTypeTableColumns];
@@ -28,9 +28,8 @@ export class TaskTypeComponent {
   constructor(
     private taskTypeService: TaskTypeService,
     private confirmService: ConfirmDialogService,
-    private toastService: ToastService
-  ) {
-  }
+    private toastService: ToastService,
+  ) {}
 
   ngOnInit() {
     this.getTaskType();
@@ -72,8 +71,7 @@ export class TaskTypeComponent {
           this.toastService.error(res.message);
         });
       },
-      () => {
-      }
+      () => {},
     );
   }
 }

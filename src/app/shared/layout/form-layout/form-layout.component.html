@@ -5,7 +5,7 @@
   [style]="getFormStyle"
   [class.full-mode]="full"
   (visibleChange)="visibleChange.emit($event)"
-  styleClass="{{className}}"
+  styleClass="{{ className }}"
 >
   <ng-template pTemplate="header">
     <h5>{{ pageTitle }}</h5>
@@ -15,13 +15,7 @@
   </div>
   <ng-template pTemplate="footer" *ngIf="isAction">
     <ng-container *ngFor="let item of actionList">
-      <app-button
-        [icon]="item.icon"
-        (click)="item.command()"
-        [label]="item.label"
-        [type]="item.type"
-      />
+      <app-button [icon]="item.icon" (click)="item.command()" [label]="item.label" [type]="item.type" />
     </ng-container>
   </ng-template>
-
 </p-dialog>

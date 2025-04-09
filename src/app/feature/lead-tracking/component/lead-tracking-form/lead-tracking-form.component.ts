@@ -1,5 +1,6 @@
 import { Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { ButtonType } from '@enum/button.type';
 import { ActBtnApprove, ActBtnCancel, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
 import { UserModel } from '@model/base/user.model';
 import { DropdownDataModel } from '@model/lead-tracking/dropdown-data.model';
@@ -18,11 +19,13 @@ import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 export class LeadTrackingFormComponent implements OnInit, OnChanges {
   @Input() visible = false;
   @Input() item: any;
+  @Input() customActionList: ActionButtonModel[] = [];
+
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() reload = new EventEmitter<void>();
-  isApproved: boolean = false;
-  @Input() customActionList: ActionButtonModel[] = [];
   @ViewChild('fileInput') fileInput!: ElementRef;
+
+  isApproved: boolean = false;
   contactGroups: FormGroup[] = [];
 
   form: FormGroup;
@@ -34,7 +37,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   handlers: HandlerModel[] = [];
   sales: SalesModel[] = [];
   hasProofFile: boolean = false;
-
+  buttonType = ButtonType;
   dropdownData: DropdownDataModel = {
     companySizes: [],
     entities: [],

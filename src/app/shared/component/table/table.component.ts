@@ -1,13 +1,15 @@
 import {
   AfterContentInit,
-  Component, ContentChildren,
+  Component,
+  ContentChildren,
   EventEmitter,
   Input,
   OnChanges,
   OnInit,
-  Output, QueryList,
+  Output,
+  QueryList,
   SimpleChanges,
-  TemplateRef
+  TemplateRef,
 } from '@angular/core';
 import { ColumnType, FilterTypeEnum } from '@enum/column.type';
 import { SizeEnum } from '@enum/size.enum';
@@ -42,8 +44,7 @@ export class TableComponent implements OnChanges, OnInit, AfterContentInit {
   actionTemplate?: TemplateRef<any>;
 
   sizeEnum = SizeEnum;
-  constructor() {
-  }
+  constructor() {}
 
   ngOnInit(): void {}
 

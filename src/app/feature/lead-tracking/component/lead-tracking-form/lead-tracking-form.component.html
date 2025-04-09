@@ -9,7 +9,7 @@
     <div class="lead-tracking form" [formGroup]="form">
       <div class="header">Lead General Info</div>
       <!-- Row 1: Lead ID, Create By, Create Date, Short Name -->
-      <div class="grid grid-cols-4 gap-4 mb-4">
+      <div class="grid grid-cols-4 gap-8 mb-4">
         <div class="field flex flex-col">
           <div class="top">
             <label class="label mb-2">Lead ID</label>
@@ -37,7 +37,7 @@
       </div>
 
       <!-- Row 2: Lead Name, Lead Category, Lead OB Date, Handled by -->
-      <div class="grid grid-cols-4 gap-4 mb-4">
+      <div class="grid grid-cols-4 gap-8 mb-4">
         <div class="field flex flex-col" [class.error]="submitted && companyName.errors?.['required']">
           <div class="top">
             <label class="label require">Lead Name</label>
@@ -96,7 +96,7 @@
       </div>
 
       <!-- Row 3: Lead Country, State/City, Website, Email Domain -->
-      <div class="grid grid-cols-4 gap-4 mb-4">
+      <div class="grid grid-cols-4 gap-8 mb-4">
         <div class="field flex flex-col" [class.error]="submitted && country.errors?.['required']">
           <div class="top">
             <label class="label require">Lead Country</label>
@@ -137,7 +137,7 @@
       </div>
 
       <!-- Row 4: Industry, Company Size -->
-      <div class="grid grid-cols-4 gap-4 mb-4">
+      <div class="grid grid-cols-4 gap-8 mb-4">
         <div class="field flex flex-col" [class.error]="submitted && industryId.errors?.['required']">
           <div class="top">
             <label class="label require">Industry</label>
@@ -178,7 +178,7 @@
         <div class="flex justify-between items-center mb-2">
           <label class="label require">Contact Person</label>
         </div>
-        <div class="grid grid-cols-4 gap-4">
+        <div class="grid grid-cols-4 gap-8">
           <div class="field flex flex-col" [class.error]="submitted && contactPerson.errors?.['required']">
             <input pInputText class="w-full" [formControl]="contactPerson" placeholder="Person Name" />
           </div>
@@ -191,20 +191,15 @@
           <div class="field flex flex-col" [class.error]="submitted && contactPhone.errors?.['required']">
             <div class="flex items-center gap-2">
               <input pInputText class="w-full" [formControl]="contactPhone" placeholder="US + Phone number" />
-              <button pButton icon="pi pi-plus" class="p-button-sm p-button-outlined" (click)="addContactGroup()"></button>
-              <button
-                pButton
-                icon="pi pi-minus"
-                class="p-button-sm p-button-outlined p-button-danger"
-                (click)="removeContactGroup(i)"
-              ></button>
+              <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="addContactGroup()"></app-button>
+              <app-button icon="red-minus" [type]="buttonType.Danger" (click)="removeContactGroup(i)"></app-button>
             </div>
           </div>
         </div>
       </div>
 
       <!-- Row 6: Lead Stage, Lead Score, Entity, Currency -->
-      <div class="grid grid-cols-4 gap-4 mb-4">
+      <div class="grid grid-cols-4 gap-8 mb-4">
         <div class="field flex flex-col" [class.error]="submitted && leadStageId.errors?.['required']">
           <div class="top">
             <label class="label require">Lead Stage</label>
@@ -272,13 +267,13 @@
       </div>
 
       <!-- Lead Source Section -->
-      <div class="mt-4">
+      <div class="mt-8">
         <!-- MKT Row -->
-        <div class="grid grid-cols-12 gap-4">
-          <div class="col-span-8 grid grid-cols-7">
+        <div class="grid grid-cols-12 gap-8">
+          <div class="col-span-6 grid grid-cols-7">
             <label class="label require col-span-1 mt-2">Lead Source</label>
             <div class="col-span-6">
-              <div class="grid grid-cols-7 h-[36px] gap-4">
+              <div class="grid grid-cols-7 h-[36px] gap-8">
                 <div class="col-span-1 flex items-center gap-4">
                   <p-checkbox
                     [(ngModel)]="mktChecked"
@@ -304,7 +299,7 @@
                   <input *ngIf="isMKT()" pInputText class="w-full" [formControl]="leadSourceNote" placeholder="Company Referral Notes" />
                 </div>
               </div>
-              <div class="grid grid-cols-7 h-[36px] gap-4">
+              <div class="grid grid-cols-7 h-[36px] gap-8">
                 <div class="col-span-1 flex items-center gap-4">
                   <p-checkbox
                     [(ngModel)]="salesChecked"
@@ -355,7 +350,7 @@
               </div>
             </div>
           </div>
-          <div class="col-span-4">
+          <div class="col-span-6">
             <div class="field mt-2" [class.error]="submitted && !hasProofFile">
               <div class="label-with-upload">
                 <label class="label require">Lead Proof</label>
@@ -368,9 +363,7 @@
           </div>
         </div>
       </div>
-      <div class="mt-4">
-
-      </div>
+      <div class="mt-4"></div>
     </div>
   </ng-template>
 </app-form-layout>

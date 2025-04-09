@@ -36,7 +36,7 @@ export class LeadTrackingService {
   updateShortName(id: string, name: string) {
     const body = {
       shortName: name,
-    }
+    };
     return this.http.put(`lead-tracking/update-shortname/${id}`, body);
   }
 

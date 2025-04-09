@@ -11,18 +11,17 @@ import { VpAnnouncementManageComponent } from './component/vp-announcement-manag
 import { VendorNotifyFormComponent } from './component/vendor-notify-form/vendor-notify-form.component';
 import { Calendar } from 'primeng/calendar';
 
-
 @NgModule({
   declarations: [VpAnnouncementManageComponent, VendorNotifyFormComponent],
   imports: [
     RouterModule.forChild([
       {
         path: '',
-        component: VpAnnouncementManageComponent
-      }
+        component: VpAnnouncementManageComponent,
+      },
     ]),
     SharedModule,
-    Calendar
+    Calendar,
   ],
   providers: [],
   bootstrap: [],

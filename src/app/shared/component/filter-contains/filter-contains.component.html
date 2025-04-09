@@ -1,22 +1,12 @@
 <div class="table-filter">
   <div class="filter-header flex justify-content-start align-items-center gap-2 relative">
-    <input pInputText [(ngModel)]="col.filterData" placeholder="Enter character"/>
+    <input pInputText [(ngModel)]="col.filterData" placeholder="Enter character" />
     <div class="absolute top-2 left-2">
-    <app-icon svgIcon="search-lg"/>
+      <app-icon svgIcon="search-lg" />
     </div>
   </div>
   <div class="filter-bottom flex justify-end gap-4 pt-4">
-    <app-button
-      label="Filter"
-      icon=""
-      [type]="buttonType.Primary"
-      (click)="onFilter()"
-    />
-    <app-button
-      label="Clear"
-      icon=""
-      [type]="buttonType.Secondary"
-      (click)="onClear()"
-    />
+    <app-button label="Filter" icon="" [type]="buttonType.Primary" (click)="onFilter()" />
+    <app-button label="Clear" icon="" [type]="buttonType.Secondary" (click)="onClear()" />
   </div>
 </div>

@@ -12,7 +12,7 @@ export class StaffService {
     return this.http.post('staff', body);
   }
 
-  getSales(){
+  getSales() {
     return this.http.get('staff/active-sales');
   }
 

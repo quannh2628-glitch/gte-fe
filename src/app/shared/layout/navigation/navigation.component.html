@@ -1,8 +1,7 @@
 <div class="navigation">
   <div class="logo-wrapper" [class.full]="showFull">
     <img *ngIf="showFull" src="assets/image/logo.svg" alt="logo" class="w-auto cursor-pointer" (click)="onToggle()" />
-    <img *ngIf="!showFull" src="assets/image/logo-mark.svg" alt="logo" class="w-auto cursor-pointer"
-         (click)="onToggle()" />
+    <img *ngIf="!showFull" src="assets/image/logo-mark.svg" alt="logo" class="w-auto cursor-pointer" (click)="onToggle()" />
   </div>
   <div class="menu-wrapper">
     <ng-container *ngFor="let menu of navigationList">
