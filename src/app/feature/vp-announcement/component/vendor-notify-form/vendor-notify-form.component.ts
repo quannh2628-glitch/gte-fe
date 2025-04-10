@@ -19,6 +19,7 @@ export class VendorNotifyFormComponent extends IFormLayoutComponent<VpAnnounceme
   needReload = true;
   createdMessage = 'Announcement is created!';
   updatedMessage = 'Announcement is updated!';
+
   constructor(
     protected vpAnnouncementService: VPAnnouncementService,
     fb: FormBuilder,
@@ -48,8 +49,8 @@ export class VendorNotifyFormComponent extends IFormLayoutComponent<VpAnnounceme
   onGetDetailSuccess(): void {
     this.mForm.patchValue({
       ...this.detail,
-      validForm: this.detail && this.detail.validDate ? new Date(this.item.validDate) : null,
-      validTo: this.detail && this.detail.validDate ? new Date(this.item.expiredDate) : null,
+      validForm: this.detail?.validDate ? new Date(this.item.validDate) : null,
+      validTo: this.detail?.validDate ? new Date(this.item.expiredDate) : null,
     });
   }
 
@@ -59,22 +60,18 @@ export class VendorNotifyFormComponent extends IFormLayoutComponent<VpAnnounceme
       return;
     }
 
-    const formData: VpAnnouncementModel = {
+    const body = {
       id: this.item ? this.item.id : '',
       title: this.mForm.value.title,
-      validDate: this.formatDate(this.mForm.value.validForm),
-      expiredDate: this.formatDate(this.mForm.value.validTo),
+      validDate: DatetimeHelper.dateToDateStr(this.mForm.value.validForm),
+      expiredDate: DatetimeHelper.dateToDateStr(this.mForm.value.validTo),
       content: this.mForm.value.content,
     };
     if (!this.item) {
-      this.create(formData);
+      this.create(body);
       return;
     }
-    this.update(formData);
-  }
-
-  private formatDate(date: any): string {
-    return DatetimeHelper.dateToDateStr(date) || '';
+    this.update(body);
   }
 
   get title() {

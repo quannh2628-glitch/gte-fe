@@ -19,12 +19,11 @@
       [first]="first"
       [pageSize]="pageSize"
       [totalRecords]="totalRecords"
-      (onLoad)="getVendorNotifyList($event)"
+      (onLoad)="getByPage($event)"
     >
       <ng-template appTemplate="action" let-row>
-        <div class="w-[100px] table-action">
+        <div class="w-[60px] table-action">
           <div class="line flex items-center gap-3" (click)="onEdit()">
-            <app-icon svgIcon="edit-03" [size]="sizeEnum.SM" />
             <span class="label">Edit</span>
           </div>
         </div>
@@ -36,5 +35,5 @@
   *ngIf="showVendorNotifyForm"
   [(visible)]="showVendorNotifyForm"
   [item]="selectedRow"
-  (reload)="getVendorNotifyList()"
+  (reload)="getByPage()"
 ></app-vendor-notify-form>

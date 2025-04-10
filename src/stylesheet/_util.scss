@@ -33,6 +33,10 @@
     }
     .top {
       margin-bottom: $space-sm-p;
+      .label {
+        color: $gray-700;
+        font-weight: $medium;
+      }
       .require {
         &::after {
           content: ' *';

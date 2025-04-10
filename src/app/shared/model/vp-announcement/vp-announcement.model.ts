@@ -5,3 +5,10 @@ export interface VpAnnouncementModel {
   expiredDate: string;
   content: string;
 }
+
+export interface VpAnnouncementTableModel {
+  id: string;
+  title: string;
+  validDate: string;
+  expiredDate: string;
+}

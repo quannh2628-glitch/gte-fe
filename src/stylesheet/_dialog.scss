@@ -28,7 +28,7 @@
     }
 
     .p-dialog-header {
-      padding: $space-md $space-d-sm;
+      padding: $space-md $space-md-p $space-md $space-d-sm;
       background: $brand-500;
       border-top-left-radius: $border-md-p;
       border-top-right-radius: $border-md-p;
@@ -37,8 +37,12 @@
       line-height: $line-height-d-xs;
       color: $gray-900;
 
-      .p-dialog-header-icon {
-        color: $gray-900;
+      .p-dialog-close-button {
+        svg {
+          path {
+            fill: black;
+          }
+        }
       }
     }
 

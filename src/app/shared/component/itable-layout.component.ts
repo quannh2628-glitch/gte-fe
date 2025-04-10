@@ -1,6 +1,6 @@
 import { Directive } from '@angular/core';
 import { ApiResponseModel } from '@model/base/api-response.model';
-import { FilterModel, SortModel } from '@model/base/filter.model';
+import { ParamModel } from '@model/base/filter.model';
 import { TableColumModel } from '@model/base/table-colum.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { CrudService } from '@service/crud-service';
@@ -11,25 +11,27 @@ import { Observable } from 'rxjs';
 export abstract class ITableLayoutComponent<T> {
   protected data: T[] = [];
   abstract columns: TableColumModel[];
+  abstract deleteConfirmMessage: string;
+  abstract deleteSuccessMessage: string;
+
   protected pageSize = 10;
   protected first = 0;
   protected totalRecords = 0;
-  abstract filter: FilterModel;
+
   keyword = '';
-  abstract sort: SortModel;
   showForm = false;
-  selectedItem: any;
-  deleteConfirmMessage = '';
-  deleteSuccessMessage = '';
+  selectedItem?: T;
 
   abstract identify(): any;
-  abstract $getByPage(param: any): Observable<any>;
+
+  abstract getByPage$(param: any): Observable<any>;
+
   abstract toTableModel(item: any): T;
 
   protected constructor(
     protected service: CrudService,
     protected toastService: ToastService,
-    protected mConfirmService: ConfirmDialogService,
+    protected confirmService: ConfirmDialogService,
   ) {}
 
   getByPage(event: any = null) {
@@ -39,36 +41,24 @@ export abstract class ITableLayoutComponent<T> {
       this.pageSize = event.rows;
       pageIndex = event.first / event.rows + 1;
     }
-    const params = {
+    const params: ParamModel = {
       pageNumber: pageIndex,
       pageSize: this.pageSize,
       searchText: this.keyword,
     };
-    this.$getByPage(params).subscribe(
-      (res: ApiResponseModel) => {
-        if (res.succeeded) {
-          this.data = res.data.map((item: any) => this.toTableModel(item));
-          this.totalRecords = res.total!;
-          return;
-        }
-        this.toastService.error(res.message);
-      },
-    );
-  }
-
-  onCreate() {
-    this.selectedItem = undefined;
-    this.showForm = true;
-  }
-
-  onEdit(item: any) {
-    this.selectedItem = item;
-    this.showForm = true;
+    this.getByPage$(params).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.data = res.data.map((item: any) => this.toTableModel(item));
+        this.totalRecords = res.total!;
+        return;
+      }
+      this.toastService.error(res.message);
+    });
   }
 
   onDelete(item: any) {
     this.selectedItem = item;
-    this.mConfirmService.confirm(
+    this.confirmService.confirm(
       this.deleteConfirmMessage,
       () => this.accept(),
       () => this.notAccept(),
@@ -76,7 +66,7 @@ export abstract class ITableLayoutComponent<T> {
   }
 
   accept() {
-    this.service.delete(this.selectedItem[this.identify()]).subscribe((res: ApiResponseModel) => {
+    this.service.delete(this.identify()).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
         this.toastService.success(this.deleteSuccessMessage);
         this.getByPage();

@@ -1,3 +1,8 @@
+export interface ParamModel {
+  pageNumber: number;
+  pageSize: number;
+  searchText: string;
+}
 export interface FilterModel {
   keyword: string;
   filter: {
