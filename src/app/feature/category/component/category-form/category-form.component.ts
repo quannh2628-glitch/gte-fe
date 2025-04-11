@@ -1,52 +1,52 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { Component, Input, OnChanges } from '@angular/core';
+import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { CategoryModel } from '@model/category/category.model';
 import { CategoryService } from '@service/category.service';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
+import { IFormLayoutComponent } from '../../../../shared/component/iform-layout.component';
 
 @Component({
   selector: 'app-category-form',
   templateUrl: './category-form.component.html',
   styleUrl: './category-form.component.scss',
 })
-export class CategoryFormComponent implements OnChanges {
-  @Input() visible = false;
+export class CategoryFormComponent extends IFormLayoutComponent<CategoryModel> implements OnChanges {
   @Input() typeId?: number;
-  @Input() item?: CategoryModel;
-  @Output() visibleChange = new EventEmitter<boolean>();
-  @Output() reload = new EventEmitter();
-  mForm: FormGroup;
-  submitted = false;
 
-  get name() {
-    return this.mForm.get('name') as FormControl;
+  createdMessage = 'Item is created!';
+  updatedMessage = 'Item is updated!';
+
+  identify(): string | number {
+    return this.item.id;
   }
 
-  get description() {
-    return this.mForm.get('description') as FormControl;
-  }
-
-  constructor(
-    private fb: FormBuilder,
-    private categoryService: CategoryService,
-    private toastService: ToastService,
-  ) {
+  initForm(): void {
     this.mForm = this.fb.group({
       name: ['', [Validators.required]],
       description: [''],
     });
   }
 
-  ngOnChanges(changes: SimpleChanges): void {
-    const { item } = changes;
-    if (item && item.currentValue) {
-      this.mForm.patchValue(this.item!);
-    }
+  needDetail = true;
+  needReload = true;
+
+  onGetDetailSuccess(data: any): void {
+    this.mForm.patchValue(this.detail!);
   }
 
-  onClose() {
-    this.visibleChange.emit(false);
+  toModel(data: any): CategoryModel {
+    return data as CategoryModel;
+  }
+
+  constructor(
+    private categoryService: CategoryService,
+    fb: FormBuilder,
+    toastService: ToastService,
+    confirmService: ConfirmDialogService,
+  ) {
+    super(categoryService, fb, toastService, confirmService);
   }
 
   onSave() {
@@ -73,5 +73,13 @@ export class CategoryFormComponent implements OnChanges {
       }
       this.toastService.error(res.message);
     });
+  }
+
+  get name() {
+    return this.mForm.get('name') as FormControl;
+  }
+
+  get description() {
+    return this.mForm.get('description') as FormControl;
   }
 }

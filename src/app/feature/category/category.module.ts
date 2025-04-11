@@ -1,14 +1,9 @@
-import { CommonModule, NgIf } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { Button } from 'primeng/button';
-import { DropdownModule } from 'primeng/dropdown';
-import { InputText } from 'primeng/inputtext';
-import { Textarea } from 'primeng/textarea';
 import { SharedModule } from '../../shared/shared.module';
 import { CategoryFormComponent } from './component/category-form/category-form.component';
 import { CategoryManageComponent } from './component/category-manage/category-manage.component';
+import { CategoryTypeResolver } from './helper/category-type.resolver';
 
 @NgModule({
   declarations: [CategoryManageComponent, CategoryFormComponent],
@@ -17,6 +12,9 @@ import { CategoryManageComponent } from './component/category-manage/category-ma
       {
         path: '',
         component: CategoryManageComponent,
+        resolve: {
+          categoryTypeList: CategoryTypeResolver,
+        },
       },
     ]),
     SharedModule,

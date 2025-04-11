@@ -1,10 +1,12 @@
 import { Injectable } from '@angular/core';
+import { CrudService } from '@service/crud-service';
 import { HttpService } from '@service/http.service';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
-export class CategoryService {
+export class CategoryService implements CrudService {
   constructor(private http: HttpService) {}
 
   create(typeId: number, data: any) {
@@ -19,7 +21,19 @@ export class CategoryService {
     return this.http.delete(`category/${id}`);
   }
 
-  list(type: number, pageNumber: number, pageSize: number) {
+  getPage(type: number, pageNumber: number, pageSize: number) {
     return this.http.get(`category/category-by-type/${type}?pageNumber=${pageNumber}&pageSize=${pageSize}`);
+  }
+
+  getById(id: string | number): Observable<any> {
+    return this.http.get(`category/${id}`);
+  }
+
+  getAll() {
+    return this.http.get(`category/category-by-type`);
+  }
+
+  getCategoryTypeList() {
+    return this.http.get('category/type');
   }
 }
