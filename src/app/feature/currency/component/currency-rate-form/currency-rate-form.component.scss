@@ -1,0 +1,13 @@
+@import "variables";
+
+:host::ng-deep {
+  .save-btn {
+    .app-button {
+      svg {
+        path {
+          stroke: $success-500 !important;
+        }
+      }
+    }
+  }
+}

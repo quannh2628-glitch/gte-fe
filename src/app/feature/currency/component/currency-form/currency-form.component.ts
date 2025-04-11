@@ -1,43 +1,47 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { ApiResponseModel } from '@model/base/api-response.model';
+import { Component, OnChanges } from '@angular/core';
+import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { CurrencyModel } from '@model/currency/currency.model';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { CurrencyService } from '@service/currency.service';
 import { ToastService } from '@service/toast.service';
+import { IFormLayoutComponent } from '../../../../shared/component/iform-layout.component';
 
 @Component({
   selector: 'app-currency-form',
   templateUrl: './currency-form.component.html',
   styleUrl: './currency-form.component.scss',
 })
-export class CurrencyFormComponent implements OnChanges {
-  @Input() visible = false;
-  @Input() item?: CurrencyModel;
-  @Output() reload = new EventEmitter();
-  @Output() visibleChange = new EventEmitter();
-  mForm: FormGroup;
-  submitted = false;
+export class CurrencyFormComponent extends IFormLayoutComponent<CurrencyModel> implements OnChanges {
+  createdMessage = 'Currency is created!';
+  updatedMessage = 'Currency is updated!';
+  needDetail = true;
+  needReload = true;
 
-  get name() {
-    return this.mForm.get('name') as FormControl;
+  identify(): string | number {
+    return this.item.id;
   }
 
-  constructor(
-    private fb: FormBuilder,
-    private currencyService: CurrencyService,
-    private toastService: ToastService,
-  ) {
+  initForm(): void {
     this.mForm = this.fb.group({
       name: ['', [Validators.required]],
     });
   }
 
-  ngOnChanges(changes: SimpleChanges): void {
-    const { item } = changes;
-    if (item && item.currentValue) {
-      console.log(this.item);
-      this.mForm.patchValue(this.item!);
-    }
+  onGetDetailSuccess(): void {
+    this.mForm.patchValue(this.detail!);
+  }
+
+  toModel(data: any): CurrencyModel {
+    return data as CurrencyModel;
+  }
+
+  constructor(
+    private currencyService: CurrencyService,
+    fb: FormBuilder,
+    toastService: ToastService,
+    confirmService: ConfirmDialogService,
+  ) {
+    super(currencyService, fb, toastService, confirmService);
   }
 
   onSave() {
@@ -45,30 +49,10 @@ export class CurrencyFormComponent implements OnChanges {
     if (this.mForm.invalid) {
       return;
     }
-    if (this.item) {
-      this.currencyService.update(this.item.id, this.mForm.value).subscribe((res: ApiResponseModel) => {
-        if (res.succeeded) {
-          this.visibleChange.emit(false);
-          this.reload.emit();
-          this.toastService.success('Update currency successfully');
-          return;
-        }
-        this.toastService.error(res.message);
-      });
-      return;
-    }
-    this.currencyService.create(this.mForm.value).subscribe((res: ApiResponseModel) => {
-      if (res.succeeded) {
-        this.visibleChange.emit(false);
-        this.reload.emit();
-        this.toastService.success('Create currency successfully');
-        return;
-      }
-      this.toastService.error(res.message);
-    });
+    this.item ? this.update() : this.create();
   }
 
-  onClose() {
-    this.visibleChange.emit(false);
+  get name() {
+    return this.mForm.get('name') as FormControl;
   }
 }

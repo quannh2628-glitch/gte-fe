@@ -8,28 +8,24 @@
     <app-table
       [columns]="columns"
       [data]="data"
-      [(selectedRow)]="selectedRow"
+      [(selectedRow)]="selectedItem"
       [first]="first"
       [pageSize]="pageSize"
       [totalRecords]="totalRecords"
-      (onLoad)="getCurrencyList($event)"
+      (onLoad)="getByPage($event)"
     >
       <ng-template appTemplate="action" let-row>
-        <div class="w-[150px] table-action">
+        <div class="w-[120px] table-action">
           <div *hasPermission="permissionEnum.SYS_CURR_EDT" class="line flex items-center gap-3" (click)="onEdit()">
-            <app-icon svgIcon="edit-03" [size]="sizeEnum.SM" />
             <span class="label">Edit currency</span>
           </div>
           <div *hasPermission="permissionEnum.SYS_CURR_RATE" class="line flex items-center gap-3" (click)="onAddRate()">
-            <app-icon svgIcon="plus" [size]="sizeEnum.SM" />
             <span class="label">Add currency rate</span>
           </div>
           <div *hasPermission="permissionEnum.SYS_CURR_RATE" class="line flex items-center gap-3" (click)="onEditRate()">
-            <app-icon svgIcon="edit-03" [size]="sizeEnum.SM" />
             <span class="label">Edit currency rate</span>
           </div>
           <div *hasPermission="permissionEnum.SYS_CURR_RATE" class="line flex items-center gap-3" (click)="onShowLog()">
-            <app-icon svgIcon="info-circle" [size]="sizeEnum.SM" />
             <span class="label">History log</span>
           </div>
         </div>
@@ -37,17 +33,12 @@
     </app-table>
   </ng-template>
 </app-table-layout>
-<app-currency-form
-  *ngIf="showCurrencyForm"
-  [(visible)]="showCurrencyForm"
-  [item]="selectedRow"
-  (reload)="getCurrencyList()"
-></app-currency-form>
+<app-currency-form *ngIf="showCurrencyForm" [(visible)]="showCurrencyForm" [item]="selectedItem" (reload)="getByPage()"></app-currency-form>
 <app-currency-rate-form
   *ngIf="showRateForm"
   [(visible)]="showRateForm"
-  [item]="selectedRow"
+  [item]="selectedItem"
   [mode]="rateFormMode"
-  (reload)="getCurrencyList()"
+  (reload)="getByPage()"
 ></app-currency-rate-form>
-<app-currency-log *ngIf="showLog" [(visible)]="showLog" [item]="selectedRow"></app-currency-log>
+<app-currency-log *ngIf="showLog" [(visible)]="showLog" [item]="selectedItem"></app-currency-log>

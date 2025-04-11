@@ -1,11 +1,18 @@
 import { Injectable } from '@angular/core';
+import { CrudService } from '@service/crud-service';
+import { data } from 'autoprefixer';
+import { Observable } from 'rxjs';
 import { HttpService } from './http.service';
 
 @Injectable({
   providedIn: 'root',
 })
-export class CurrencyService {
+export class CurrencyService implements CrudService {
   constructor(private http: HttpService) {}
+
+  getAll(): Observable<any> {
+    return this.http.get('currency/all');
+  }
 
   create(data: any) {
     return this.http.post('currency', data);
@@ -15,8 +22,16 @@ export class CurrencyService {
     return this.http.put(`currency/${id}`, data);
   }
 
-  list(pageNumber: number, pageSize: number) {
+  delete(id: string): Observable<any> {
+    return this.http.delete(`currency/${id}`);
+  }
+
+  getPage(pageNumber: number, pageSize: number) {
     return this.http.get(`currency?pageNumber=${pageNumber}&pageSize=${pageSize}`);
+  }
+
+  getById(id: string) {
+    return this.http.get(`currency/${id}`);
   }
 
   currencyLog(id: string) {

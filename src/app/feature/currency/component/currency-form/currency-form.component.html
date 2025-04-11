@@ -4,16 +4,16 @@
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
   (save)="onSave()"
-  layoutWidth="500px"
+  [layoutWidth]="dialogSize.SM"
 >
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
-      <div class="field m-auto grid grid-cols-8" [class.error]="submitted && name.errors?.['required']">
-        <label class="label require col-span-1">Name</label>
-        <div class="col-span-7">
-          <input pInputText class="w-full" [formControl]="name" />
+      <div class="field" [class.error]="submitted && name.errors?.['required']">
+        <div class="top">
+          <label class="label require">Name</label>
           <p class="message">This field is required</p>
         </div>
+        <input pInputText class="w-full" [formControl]="name" />
       </div>
     </div>
   </ng-template>

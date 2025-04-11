@@ -1,4 +1,5 @@
 import { AfterContentInit, Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, TemplateRef, ViewChild } from '@angular/core';
+import { DialogSize } from '@enum/dialog.size';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { CurrencyLogModel } from '@model/currency/currency-log.model';
 import { CurrencyModel } from '@model/currency/currency.model';
@@ -18,6 +19,7 @@ export class CurrencyLogComponent implements OnChanges, AfterContentInit {
 
   columns = CurrencyLogTableColumns;
   data: CurrencyLogModel[] = [];
+  dialogSize = DialogSize;
 
   @ViewChild('logTemplate', { static: true }) logTemplate?: TemplateRef<any>;
 

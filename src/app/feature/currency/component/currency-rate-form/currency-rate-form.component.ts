@@ -1,9 +1,12 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
-import { AbstractControl, FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { AbstractControl, FormArray, FormBuilder, Validators } from '@angular/forms';
 import { FormType } from '@enum/layout.type';
 import { ApiResponseModel } from '@model/base/api-response.model';
-import { CurrencyService } from '@service/currency.service';
+import { CurrencyRateModel } from '@model/currency/currency-rate.model';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
+import { CurrencyExchangeService } from '@service/currency-exchange.service';
 import { ToastService } from '@service/toast.service';
+import { IFormLayoutComponent } from '../../../../shared/component/iform-layout.component';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 
 @Component({
@@ -11,53 +14,63 @@ import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
   templateUrl: './currency-rate-form.component.html',
   styleUrl: './currency-rate-form.component.scss',
 })
-export class CurrencyRateFormComponent implements OnChanges {
-  @Input() mode = FormType.Create;
-  @Input() visible = false;
-  @Input() item?: any;
-
-  mForm: FormGroup;
-  submitted = false;
+export class CurrencyRateFormComponent extends IFormLayoutComponent<CurrencyRateModel> implements OnChanges {
   isAction = true;
-  @Output() visibleChange = new EventEmitter();
-  @Output() reload = new EventEmitter();
-  get exchangeList() {
-    return this.mForm.get('exchangeList') as FormArray;
+  @Input() mode = FormType.Create;
+
+  createdMessage = 'Exchange rate is added!';
+  updatedMessage = 'Exchange rate is added!';
+  needDetail = true;
+  needReload = true;
+
+  identify(): string | number {
+    return this.item.id;
   }
 
-  constructor(
-    private fb: FormBuilder,
-    private currencyService: CurrencyService,
-    private toastService: ToastService,
-  ) {
+  initForm(): void {
     this.mForm = this.fb.group({
       exchangeList: this.fb.array([]),
     });
   }
 
-  ngOnChanges(changes: SimpleChanges): void {
-    const { item, mode } = changes;
-    if (item && item.currentValue) {
-      this.currencyService.exchangeRateList(this.item.id).subscribe((res: ApiResponseModel) => {
-        if (res.succeeded) {
-          if (res.data.length === 0 || this.mode === FormType.Create) {
-            this.onAddExchange();
-            return;
-          }
-          if (this.mode === FormType.Update) {
-            (res.data || []).forEach((item: any) => {
-              this.exchangeList.push(
-                this.fb.group({
-                  id: [item.id],
-                  value: [item.value, [Validators.required]],
-                  effectiveFrom: [DatetimeHelper.dateStrToDate(item.effectiveFrom), [Validators.required]],
-                }),
-              );
-            });
-          }
-        }
+  onGetDetailSuccess(data: CurrencyRateModel[]): void {
+    if (data.length === 0 || this.mode === FormType.Create) {
+      this.onAddExchange();
+      return;
+    }
+    if (this.mode === FormType.Update) {
+      (data || []).forEach((item: any) => {
+        this.exchangeList.push(
+          this.fb.group({
+            id: [item.id],
+            value: [item.value, [Validators.required]],
+            effectiveFrom: [DatetimeHelper.dateStrToDate(item.effectiveFrom), [Validators.required]],
+          }),
+        );
       });
     }
+  }
+
+  toModel(data: any): CurrencyRateModel {
+    return data as CurrencyRateModel;
+  }
+
+  get exchangeList() {
+    return this.mForm.get('exchangeList') as FormArray;
+  }
+
+  constructor(
+    private currencyExchangeService: CurrencyExchangeService,
+    fb: FormBuilder,
+    toastService: ToastService,
+    confirmService: ConfirmDialogService,
+  ) {
+    super(currencyExchangeService, fb, toastService, confirmService);
+  }
+
+  override ngOnChanges(changes: SimpleChanges): void {
+    super.ngOnChanges(changes);
+    const { item, mode } = changes;
     if (mode && mode.currentValue) {
       this.isAction = this.mode === FormType.Create;
     }
@@ -74,28 +87,14 @@ export class CurrencyRateFormComponent implements OnChanges {
     if (formArrInvalid) {
       return;
     }
-    this.currencyService
-      .createExchangeRate({
-        currencyId: this.item.id,
-        exchangeRates: (this.exchangeList.value || []).map((item: any) => ({
-          ...item,
-          effectiveFrom: DatetimeHelper.dateToDateStr(item.effectiveFrom),
-        })),
-      })
-      .subscribe((res: ApiResponseModel) => {
-        if (res.succeeded) {
-          this.reload.emit();
-          this.toastService.success('Save successfully');
-          this.visibleChange.emit(false);
-          return;
-        }
-        this.toastService.error(res.message);
-      });
-  }
-
-  onClose() {
-    this.reload.emit();
-    this.visibleChange.emit(false);
+    const body = {
+      currencyId: this.item.id,
+      exchangeRates: (this.exchangeList.value || []).map((item: any) => ({
+        ...item,
+        effectiveFrom: DatetimeHelper.dateToDateStr(item.effectiveFrom),
+      })),
+    };
+    this.create(body);
   }
 
   onAddExchange() {
@@ -112,22 +111,14 @@ export class CurrencyRateFormComponent implements OnChanges {
     this.exchangeList.removeAt(idx);
   }
 
-  get dateFormat() {
-    return DatetimeHelper.DATE_FORMAT;
-  }
-
-  get formType() {
-    return FormType;
-  }
-
   onSaveExchange(exchangeForm: AbstractControl<any>) {
     this.submitted = true;
     if (exchangeForm.invalid) {
       return;
     }
     const exchange = exchangeForm.value;
-    this.currencyService
-      .updateExchangeRate(exchange.id, {
+    this.currencyExchangeService
+      .update(exchange.id, {
         ...exchange,
         effectiveFrom: DatetimeHelper.dateToDateStr(exchange.effectiveFrom),
       })

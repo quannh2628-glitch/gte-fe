@@ -1,5 +1,6 @@
 import { Directive } from '@angular/core';
 import { ButtonType } from '@enum/button.type';
+import { PermissionEnum } from '@enum/permission.enum';
 import { SizeEnum } from '@enum/size.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ParamModel } from '@model/base/filter.model';
@@ -23,8 +24,10 @@ export abstract class ITableLayoutComponent<T> {
   keyword = '';
   showForm = false;
   selectedItem?: T;
+
   sizeEnum = SizeEnum;
   buttonType = ButtonType;
+  permissionEnum = PermissionEnum;
 
   abstract identify(): any;
 

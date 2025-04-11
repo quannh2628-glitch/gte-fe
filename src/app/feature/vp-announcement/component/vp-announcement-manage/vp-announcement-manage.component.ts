@@ -19,12 +19,12 @@ import { VPAnnouncementTableColumns } from '../../config/vp-announcement.config'
   styleUrl: './vp-announcement-manage.component.scss',
 })
 export class VpAnnouncementManageComponent extends ITableLayoutComponent<VpAnnouncementTableModel> {
+  deleteConfirmMessage = 'Are you sure you want to delete this item?';
+  deleteSuccessMessage = 'Delete successfully';
+
   columns = [...VPAnnouncementTableColumns];
   selectedRow?: VpAnnouncementTableModel;
   showVendorNotifyForm = false;
-  permissionEnum = PermissionEnum;
-  deleteConfirmMessage = 'Are you sure you want to delete this item?';
-  deleteSuccessMessage = 'Delete successfully';
 
   constructor(
     private vpAnnouncementService: VPAnnouncementService,

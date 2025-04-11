@@ -2,6 +2,7 @@ import { Directive, EventEmitter, Input, OnChanges, Output, SimpleChanges } from
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
 import { DialogSize } from '@enum/dialog.size';
+import { FormType } from '@enum/layout.type';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { CrudService } from '@service/crud-service';
@@ -21,7 +22,7 @@ export abstract class IFormLayoutComponent<T> implements OnChanges {
   abstract createdMessage: string;
   abstract updatedMessage : string;
 
-  detail?: T;
+  detail?: T | any;
   mForm!: FormGroup;
   submitted = false;
   closeAfterCreate = true;
@@ -29,6 +30,7 @@ export abstract class IFormLayoutComponent<T> implements OnChanges {
 
   dialogSize = DialogSize;
   buttonType = ButtonType;
+  formType = FormType;
 
   abstract initForm(): void;
 
@@ -36,7 +38,7 @@ export abstract class IFormLayoutComponent<T> implements OnChanges {
 
   abstract toModel(data: any): T;
 
-  abstract onGetDetailSuccess(): void;
+  abstract onGetDetailSuccess(data?: any): void;
 
   abstract onSave(): void;
 
@@ -60,7 +62,7 @@ export abstract class IFormLayoutComponent<T> implements OnChanges {
     this.service.getById(this.identify()).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
         this.detail = this.toModel(res.data);
-        this.onGetDetailSuccess();
+        this.onGetDetailSuccess(res.data);
         return;
       }
       this.toastService.error(res.message);

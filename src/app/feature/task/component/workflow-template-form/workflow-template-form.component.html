@@ -4,7 +4,7 @@
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
   (save)="onSave()"
-  layoutWidth="900px"
+  [layoutWidth]="dialogSize.MD"
 >
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
