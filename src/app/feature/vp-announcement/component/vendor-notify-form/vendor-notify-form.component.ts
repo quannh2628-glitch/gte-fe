@@ -1,6 +1,5 @@
 import { Component, OnChanges } from '@angular/core';
 import { FormBuilder, FormControl, Validators } from '@angular/forms';
-import { DialogSize } from '@enum/dialog.size';
 import { VpAnnouncementModel } from '@model/vp-announcement/vp-announcement.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
@@ -14,7 +13,6 @@ import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
   styleUrl: './vendor-notify-form.component.scss',
 })
 export class VendorNotifyFormComponent extends IFormLayoutComponent<VpAnnouncementModel> implements OnChanges {
-  dialogSize = DialogSize;
   needDetail = true;
   needReload = true;
   createdMessage = 'Announcement is created!';

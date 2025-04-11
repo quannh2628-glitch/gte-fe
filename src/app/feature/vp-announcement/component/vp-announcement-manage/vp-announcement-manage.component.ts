@@ -22,8 +22,6 @@ export class VpAnnouncementManageComponent extends ITableLayoutComponent<VpAnnou
   columns = [...VPAnnouncementTableColumns];
   selectedRow?: VpAnnouncementTableModel;
   showVendorNotifyForm = false;
-  buttonType = ButtonType;
-  sizeEnum = SizeEnum;
   permissionEnum = PermissionEnum;
   deleteConfirmMessage = 'Are you sure you want to delete this item?';
   deleteSuccessMessage = 'Delete successfully';

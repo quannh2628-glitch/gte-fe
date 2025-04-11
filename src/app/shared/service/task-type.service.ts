@@ -1,14 +1,16 @@
 import { Injectable } from '@angular/core';
-import { HttpService } from '@service/http.service';
-import { BehaviorSubject, Observable } from 'rxjs';
-import { OptionModel } from '@model/base/option.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
+import { OptionModel } from '@model/base/option.model';
+import { CrudService } from '@service/crud-service';
+import { HttpService } from '@service/http.service';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
-export class TaskTypeService {
+export class TaskTypeService implements CrudService {
   constructor(private http: HttpService) {}
+
   priceUnitList$ = new BehaviorSubject<any>([]);
   priceUnitList: OptionModel[] = [];
 
@@ -22,11 +24,15 @@ export class TaskTypeService {
     }
   }
 
-  list(pageNumber: number, pageSize: number) {
+  getAll() {
+    return of([]);
+  }
+
+  getPage(pageNumber: number, pageSize: number) {
     return this.http.get(`task-type?pageNumber=${pageNumber}&pageSize=${pageSize}`);
   }
 
-  get(id: string): Observable<any> {
+  getById(id: string): Observable<any> {
     return this.http.get(`task-type/${id}`);
   }
 

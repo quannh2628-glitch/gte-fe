@@ -1,4 +1,6 @@
 import { Directive } from '@angular/core';
+import { ButtonType } from '@enum/button.type';
+import { SizeEnum } from '@enum/size.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ParamModel } from '@model/base/filter.model';
 import { TableColumModel } from '@model/base/table-colum.model';
@@ -21,6 +23,8 @@ export abstract class ITableLayoutComponent<T> {
   keyword = '';
   showForm = false;
   selectedItem?: T;
+  sizeEnum = SizeEnum;
+  buttonType = ButtonType;
 
   abstract identify(): any;
 

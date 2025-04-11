@@ -51,6 +51,9 @@
         }
       }
     }
+    &:hover {
+      background: $brand-600;
+    }
   }
 
   &.outline-success {
@@ -75,6 +78,9 @@
           stroke: $btn-secondary-fg;
         }
       }
+    }
+    &:hover {
+      background: $gray-50;
     }
   }
 

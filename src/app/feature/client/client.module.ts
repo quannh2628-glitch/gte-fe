@@ -12,7 +12,6 @@ import { BusinessReportComponent } from './component/client-business-form/busine
 import { CatDiscountRateComponent } from './component/client-business-form/cat-discount-rate/cat-discount-rate.component';
 import { ClientBusinessFormComponent } from './component/client-business-form/client-business-form.component';
 import { ProductLinePriceFormComponent } from './component/client-business-form/product-line-price-form/product-line-price-form.component';
-import { ClientFormComponent } from './component/client-form/client-form.component';
 import { ClientGeneralFormComponent } from './component/client-general-form/client-general-form.component';
 import { ClientInvoicingFormComponent } from './component/client-invoicing-form/client-invoicing-form.component';
 import { InvoicingHistoryComponent } from './component/client-invoicing-form/invoicing-history/invoicing-history.component';
@@ -32,7 +31,6 @@ import { PortalSystemFormComponent } from './component/portal-system-form/portal
 @NgModule({
   declarations: [
     ClientManageComponent,
-    ClientFormComponent,
     ClientGeneralFormComponent,
     ClientBusinessFormComponent,
     BusinessPortalSystemComponent,

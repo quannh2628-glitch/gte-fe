@@ -1,105 +1,129 @@
 <app-form-layout
   [visible]="visible"
   pageTitle="Client General Info"
-  [full]="true"
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
   (save)="onSave()"
+  layoutWidth="1440px"
 >
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
-      <div class="grid grid-cols-12 gap-8">
-        <div class="field col-span-6 grid grid-cols-6" [class.error]="submitted && clientName.errors?.['required']">
-          <label class="label require col-span-2">Company Name</label>
-          <label class="col-span-4">
-            <input pInputText class="w-full" [formControl]="clientName" />
-          </label>
+      <div class="grid grid-cols-3 gap-8 mb-4">
+        <div class="field col-span-1" [class.error]="submitted && clientName.errors?.['required']">
+          <div class="top">
+            <label class="label require">Company Name</label>
+            <p class="message">This field is required</p>
+          </div>
+          <input pInputText class="w-full" [formControl]="clientName" />
         </div>
-        <div class="col-span-6 grid grid-cols-6 gap-4">
-          <div class="col-span-2">
+        <div class="col-span-1 grid grid-cols-2 gap-4">
+          <div class="field col-span-1">
+            <div class="top">
+              <label class="label">&nbsp;</label>
+            </div>
             <input pInputText class="w-full" [formControl]="shortName" />
           </div>
-          <div class="col-span-2">
+          <div class="field col-span-1">
+            <div class="top">
+              <label class="label">&nbsp;</label>
+            </div>
             <input pInputText class="w-full" [formControl]="id" />
           </div>
         </div>
-      </div>
-      <div class="grid grid-cols-12 gap-8 mt-4">
-        <div class="field col-span-6 grid grid-cols-6" [class.error]="submitted && website.errors?.['required']">
-          <label class="label require col-span-2">Website</label>
-          <label class="col-span-4">
-            <input pInputText class="w-full" [formControl]="website" />
-          </label>
-        </div>
-        <div class="field col-span-6 grid grid-cols-6" [class.error]="submitted && currencyId.errors?.['required']">
-          <label class="label require col-span-2">Currency</label>
-          <label class="col-span-4">
-            <p-dropdown
-              class="w-full"
-              [formControl]="currencyId"
-              [options]="clientDataService.currencies"
-              optionLabel="label"
-              optionValue="value"
-            />
-          </label>
+        <div class="field col-span-1" [class.error]="submitted && onboardingDate.errors?.['required']">
+          <div class="top">
+            <label class="label require">Onboarding Date</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-calendar [showIcon]="true" appendTo="body" styleClass="w-full" [formControl]="onboardingDate" />
         </div>
       </div>
-      <div class="field grid grid-cols-12 gap-8 mt-4">
-        <div class="col-span-6 grid grid-cols-6">
-          <label class="label col-span-2">Main Location</label>
-          <label class="col-span-4">
-            <p-dropdown
-              class="w-full"
-              [formControl]="country"
-              [options]="clientDataService.countries"
-              optionLabel="label"
-              optionValue="value"
-            />
-          </label>
+      <div class="grid grid-cols-3 gap-8 mb-4">
+        <div class="col-span-1 field" [class.error]="submitted && website.errors?.['required']">
+          <div class="top">
+            <label class="label require">Website</label>
+            <p class="message">This field is required</p>
+          </div>
+          <input pInputText class="w-full" [formControl]="website" />
         </div>
-        <div class="col-span-6 grid grid-cols-6">
-          <label class="label col-span-2">Main Timezone</label>
-          <label class="col-span-4">
-            <input pInputText class="w-full" [formControl]="timeZone" />
-          </label>
+        <div class="col-span-1 field">
+          <div class="top">
+            <label class="label">Main Location</label>
+          </div>
+          <p-dropdown
+            class="w-full"
+            [formControl]="country"
+            [options]="clientDataService.countries"
+            optionLabel="label"
+            optionValue="value"
+          />
         </div>
-      </div>
-      <div class="grid grid-cols-12 gap-8 mt-4">
-        <div class="field col-span-6 grid grid-cols-6" [class.error]="submitted && entityId.errors?.['required']">
-          <label class="label require col-span-2">Entity</label>
-          <label class="col-span-4">
-            <p-dropdown
-              class="w-full"
-              [formControl]="entityId"
-              [options]="clientDataService.entities"
-              optionLabel="label"
-              optionValue="value"
-            />
-          </label>
-        </div>
-        <div class="col-span-6 grid grid-cols-6">
-          <label class="label col-span-2">Onboarding Date</label>
-          <label class="col-span-4">
-            <p-calendar appendTo="body" class="w-full" [formControl]="onboardingDate" />
-          </label>
+        <div class="col-span-1 field">
+          <div class="top">
+            <label class="label col-span-2">Main Timezone</label>
+          </div>
+          <input pInputText class="w-full" [formControl]="timeZone" />
         </div>
       </div>
-      <div class="grid grid-cols-12 gap-8 mt-4">
-        <div class="field col-span-6 grid grid-cols-6" [class.error]="submitted && industryId.errors?.['required']">
-          <label class="label require col-span-2">Industry</label>
-          <label class="col-span-4">
-            <p-dropdown
-              class="w-full"
-              [formControl]="industryId"
-              [options]="clientDataService.industries"
-              optionLabel="label"
-              optionValue="value"
-            />
-          </label>
+      <div class="grid grid-cols-3 gap-8 mb-4">
+        <div class="col-span-1 field" [class.error]="submitted && entityId.errors?.['required']">
+          <div class="top">
+            <label class="label require">Entity</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-dropdown
+            class="w-full"
+            [formControl]="entityId"
+            [options]="clientDataService.entities"
+            optionLabel="label"
+            optionValue="value"
+          />
         </div>
-        <div class="field col-span-6 grid grid-cols-6" [class.error]="submitted && email.errors?.['required']">
-          <label class="label require col-span-2">Status</label>
-          <label class="col-span-4">
+        <div class="field col-span-1" [class.error]="submitted && industryId.errors?.['required']">
+          <div class="top">
+            <label class="label require">Industry</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-dropdown
+            class="w-full"
+            [formControl]="industryId"
+            [options]="clientDataService.industries"
+            optionLabel="label"
+            optionValue="value"
+          />
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Lead Source</label>
+          </div>
+          <p-dropdown
+            class="w-full"
+            [formControl]="leadSource"
+            [options]="clientDataService.leadSourceTypes"
+            optionLabel="label"
+            optionValue="value"
+          />
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-8 mb-4">
+        <div class="field col-span-1" [class.error]="submitted && currencyId.errors?.['required']">
+          <div class="top">
+            <label class="label require">Currency</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-dropdown
+            class="w-full"
+            [formControl]="currencyId"
+            [options]="clientDataService.currencies"
+            optionLabel="label"
+            optionValue="value"
+          />
+        </div>
+        <div class="col-span-1 grid grid-cols-2 gap-4">
+          <div class="field col-span-1" [class.error]="submitted && status.errors?.['required']">
+            <div class="top">
+              <label class="label">Status</label>
+            </div>
             <p-dropdown
               class="w-full"
               [formControl]="status"
@@ -107,25 +131,11 @@
               optionLabel="label"
               optionValue="value"
             />
-          </label>
-        </div>
-      </div>
-      <div class="field grid grid-cols-12 gap-8 mt-4">
-        <div class="col-span-6 grid grid-cols-6">
-          <label class="label col-span-2">Lead Source</label>
-          <label class="col-span-4">
-            <p-dropdown
-              class="w-full"
-              [formControl]="leadSource"
-              [options]="clientDataService.leadSourceTypes"
-              optionLabel="label"
-              optionValue="value"
-            />
-          </label>
-        </div>
-        <div class="col-span-6 grid grid-cols-6">
-          <label class="label col-span-2">Account Stage</label>
-          <label class="col-span-4">
+          </div>
+          <div class="field col-span-1">
+            <div class="top">
+              <label class="label">Account Stage</label>
+            </div>
             <p-dropdown
               class="w-full"
               [formControl]="stage"
@@ -133,118 +143,115 @@
               optionLabel="label"
               optionValue="value"
             />
-          </label>
+          </div>
+        </div>
+        <div class="field col-span-1" [class.error]="submitted && size.errors?.['required']">
+          <div class="top">
+            <label class="label require">Account size</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-dropdown
+            class="w-full"
+            [formControl]="size"
+            [options]="clientDataService.accountSizes"
+            optionLabel="label"
+            optionValue="value"
+          />
         </div>
       </div>
-      <div class="grid grid-cols-12 gap-8 mt-4">
-        <div class="col-span-6 grid grid-cols-6"></div>
-        <div class="field col-span-6 grid grid-cols-6" [class.error]="submitted && size.errors?.['required']">
-          <label class="label require col-span-2">Account size</label>
-          <label class="col-span-4">
-            <p-dropdown
-              class="w-full"
-              [formControl]="size"
-              [options]="clientDataService.accountSizes"
-              optionLabel="label"
-              optionValue="value"
-            />
-          </label>
+      <div class="font-bold mb-4">Client facing staff</div>
+      <div class="grid grid-cols-3 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Client Facing 1</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-dropdown
+            class="w-full"
+            [formControl]="facingStaff1"
+            [options]="clientDataService.clientFacings"
+            optionLabel="label"
+            optionValue="value"
+          />
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Client Facing 2</label>
+          </div>
+          <p-dropdown
+            class="w-full"
+            [formControl]="facingStaff2"
+            [options]="clientDataService.clientFacings"
+            optionLabel="label"
+            optionValue="value"
+          />
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Client Facing 3</label>
+          </div>
+          <p-dropdown
+            class="w-full"
+            [formControl]="facingStaff3"
+            [options]="clientDataService.clientFacings"
+            optionLabel="label"
+            optionValue="value"
+          />
         </div>
       </div>
-      <div class="grid grid-cols-12 gap-8 mt-8">
-        <div class="col-span-6 font-bold">Client facing staff</div>
-        <div class="col-span-6 font-bold">Account Setup</div>
-      </div>
-      <div class="field grid grid-cols-12 gap-8 mt-4">
-        <div class="col-span-6 grid grid-cols-6">
-          <label class="label require col-span-2">Client Facing 1</label>
-          <label class="col-span-4">
-            <p-dropdown
-              class="w-full"
-              [formControl]="facingStaff1"
-              [options]="clientDataService.clientFacings"
-              optionLabel="label"
-              optionValue="value"
-            />
-          </label>
+      <div class="grid grid-cols-3 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Sales</label>
+          </div>
+          <p-multiSelect
+            class="w-full"
+            [formControl]="sales"
+            [options]="clientDataService.saleAMs"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+          />
         </div>
-        <div class="col-span-6 grid grid-cols-6">
-          <label class="label col-span-2">Sales</label>
-          <label class="col-span-4">
-            <p-multiSelect
-              class="w-full"
-              [formControl]="sales"
-              [options]="clientDataService.saleAMs"
-              optionLabel="label"
-              optionValue="value"
-            />
-          </label>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">AM</label>
+          </div>
+          <p-dropdown
+            class="w-full"
+            [formControl]="am"
+            [options]="clientDataService.saleAMNAs"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+          />
         </div>
-      </div>
-
-      <div class="field grid grid-cols-12 gap-8 mt-4">
-        <div class="col-span-6 grid grid-cols-6">
-          <label class="label col-span-2">Client Facing 2</label>
-          <label class="col-span-4">
-            <p-dropdown
-              class="w-full"
-              [formControl]="facingStaff2"
-              [options]="clientDataService.clientFacings"
-              optionLabel="label"
-              optionValue="value"
-            />
-          </label>
-        </div>
-        <div class="col-span-6 grid grid-cols-6">
-          <label class="label col-span-2">AM</label>
-          <label class="col-span-4">
-            <p-dropdown class="w-full" [formControl]="am" [options]="clientDataService.saleAMNAs" optionLabel="label" optionValue="value" />
-          </label>
+        <div class="field col-span-1">
+          <label class="label">PMS</label>
+          <p-multiSelect
+            class="w-full"
+            [formControl]="pms"
+            [options]="clientDataService.pms"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+          />
         </div>
       </div>
-
-      <div class="field grid grid-cols-12 gap-8 mt-4">
-        <div class="col-span-6 grid grid-cols-6">
-          <label class="label col-span-2">Client Facing 3</label>
-          <label class="col-span-4">
-            <p-dropdown
-              class="w-full"
-              [formControl]="facingStaff3"
-              [options]="clientDataService.clientFacings"
-              optionLabel="label"
-              optionValue="value"
-            />
-          </label>
+      <div class="field mb-4">
+        <div class="top">
+          <label class="label">CF History</label>
         </div>
-        <div class="col-span-6 grid grid-cols-6">
-          <label class="label col-span-2">PMS</label>
-          <label class="col-span-4">
-            <p-multiSelect class="w-full" [formControl]="pms" [options]="clientDataService.pms" optionLabel="label" optionValue="value" />
-          </label>
-        </div>
+        <textarea pTextarea rows="3" class="w-full" [formControl]="cfHistory"></textarea>
       </div>
-
-      <div class="grid grid-cols-12 gap-8 mt-4">
-        <div class="col-span-6 font-bold">Our Contract</div>
-        <div class="col-span-6"></div>
-      </div>
-      <div class="grid grid-cols-12 gap-8 mt-4">
-        <div class="field col-span-6 grid grid-cols-6" [class.error]="submitted && email.errors?.['required']">
-          <label class="label require col-span-2">Email</label>
-          <label class="col-span-4">
-            <input pInputText class="w-full" [formControl]="email" />
-          </label>
+      <div class="grid grid-cols-3 gap-8 mb-4">
+        <div class="field col-span-1" [class.error]="submitted && email.errors?.['required']">
+          <div class="top">
+            <label class="label require">Our Contract</label>
+            <p class="message">This field is required</p>
+          </div>
+          <input pInputText class="w-full" [formControl]="email" />
         </div>
-        <div class="col-span-6 grid grid-cols-6"></div>
-      </div>
-      <div class="field grid grid-cols-12 gap-8 mt-4">
-        <div class="col-span-6 grid grid-cols-6">
-          <label class="label col-span-2">CF History</label>
-          <label class="col-span-4">
-            <textarea pTextarea rows="5" class="w-full" [formControl]="cfHistory"></textarea>
-          </label>
-        </div>
-        <div class="col-span-6 grid grid-cols-6"></div>
       </div>
     </div>
   </ng-template>

@@ -1,6 +1,6 @@
 <app-form-layout
   [visible]="visible"
-  [pageTitle]="(item ? 'Edit' : 'Add new') + ' Notification'"
+  [pageTitle]="(item ? 'Update' : 'Add') + ' Notification'"
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
   (save)="onSave()"

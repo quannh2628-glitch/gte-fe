@@ -8,21 +8,19 @@
     <app-table
       [columns]="columns"
       [data]="data"
-      [(selectedRow)]="selectedRow"
+      [(selectedRow)]="selectedItem"
       [action]="true"
       [first]="first"
       [pageSize]="pageSize"
       [totalRecords]="totalRecords"
-      (onLoad)="getTaskType($event)"
+      (onLoad)="getByPage($event)"
     >
       <ng-template appTemplate="action" let-row>
         <div class="w-[100px] table-action">
           <div class="line flex items-center gap-3" (click)="onEdit()">
-            <app-icon svgIcon="edit-03" [size]="sizeEnum.SM" />
             <span class="label">Edit</span>
           </div>
-          <div class="line flex items-center gap-3" (click)="onDelete()">
-            <app-icon svgIcon="trash-02" [size]="sizeEnum.SM" />
+          <div class="line flex items-center gap-3" (click)="onDelete(row)">
             <span class="label">Delete</span>
           </div>
         </div>
@@ -30,6 +28,11 @@
     </app-table>
   </ng-template>
 </app-table-layout>
-<app-task-type-form *ngIf="showTaskTypeForm" [(visible)]="showTaskTypeForm" [item]="selectedRow" (onTaskTypeSaved)="getTaskType()">
-  >
+<app-task-type-form
+  *ngIf="showTaskTypeForm"
+  [(visible)]="showTaskTypeForm"
+  [item]="selectedItem"
+  [priceUnitList]="priceUnitList"
+  (reload)="getByPage()"
+>
 </app-task-type-form>
