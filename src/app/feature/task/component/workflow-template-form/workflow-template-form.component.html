@@ -1,6 +1,6 @@
 <app-form-layout
   [visible]="visible"
-  pageTitle="Add new Workflow"
+  pageTitle="{{ item ? 'Update' : 'Add' }} Workflow Template"
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
   (save)="onSave()"
@@ -8,35 +8,37 @@
 >
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
-      <div class="field m-auto grid grid-cols-6 pt-4 gap-4">
-        <div class="col-span-3 grid grid-cols-3">
-          <label class="label require col-span-1">Index</label>
-          <div class="col-span-2">
-            <p-inputNumber class="w-full" [formControl]="index"></p-inputNumber>
+      <div class="grid grid-cols-2 gap-8 mb-4">
+        <div class="field col-span-1" [class.error]="submitted && index.errors?.['required']">
+          <div class="top">
+            <label class="label require">Index</label>
             <p class="message">This field is required</p>
           </div>
+          <p-inputNumber class="w-full" [formControl]="index"></p-inputNumber>
         </div>
-        <div class="col-span-3 grid grid-cols-3">
-          <label class="label require col-span-1">Workflow name</label>
-          <div class="col-span-2">
-            <input pInputText class="w-full" [formControl]="name" />
+        <div class="field col-span-1" [class.error]="submitted && name.errors?.['required']">
+          <div class="top">
+            <label class="label require">Workflow name</label>
             <p class="message">This field is required</p>
           </div>
+          <input pInputText class="w-full" [formControl]="name" />
         </div>
       </div>
-      <div class="field m-auto grid grid-cols-6 pt-4">
-        <label class="label require col-span-1">Description</label>
-        <div class="col-span-5">
-          <textarea pTextarea class="w-full" [formControl]="description"></textarea>
+      <div class="field mb-4">
+        <div class="top">
+          <label class="label">Description</label>
         </div>
+        <textarea pTextarea class="w-full" [formControl]="description"></textarea>
       </div>
 
-      <div class="field m-auto grid grid-cols-6 pt-4">
-        <label class="label require col-span-1">Flows</label>
+      <div class="field">
+        <div class="top">
+          <label class="label require">Flows</label>
+        </div>
         <div class="col-span-5" formArrayName="flowList">
           <ng-container *ngFor="let item of flowList.controls; index as idx" [formGroupName]="idx">
-            <div class="grid grid-cols-5 mt-4 gap-4">
-              <div class="col-span-3">
+            <div class="grid grid-cols-5 mt-4 gap-8">
+              <div class="field col-span-3" [class.error]="submitted && item.get('taskTypeId')?.errors?.['required']">
                 <p-dropdown
                   [options]="taskTypeList"
                   appendTo="body"
@@ -47,8 +49,13 @@
               </div>
               <div class="col-span-1"><input pInputText class="w-full" formControlName="code" /></div>
               <div class="col-span-1 flex justify-end gap-4">
-                <p-button label="+" severity="success" (onClick)="onAddFlow()"></p-button>
-                <p-button label="-" severity="danger" (onClick)="onRemoveFlow(idx)"></p-button>
+                <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="onAddFlow()"></app-button>
+                <app-button
+                  *ngIf="idx !== 0 || flowList.controls!.length > 1"
+                  icon="red-minus"
+                  [type]="buttonType.Danger"
+                  (click)="onRemoveFlow(idx)"
+                ></app-button>
               </div>
             </div>
           </ng-container>

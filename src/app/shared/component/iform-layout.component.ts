@@ -1,5 +1,6 @@
 import { Directive, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
+import { ButtonType } from '@enum/button.type';
 import { DialogSize } from '@enum/dialog.size';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
@@ -25,7 +26,9 @@ export abstract class IFormLayoutComponent<T> implements OnChanges {
   submitted = false;
   closeAfterCreate = true;
   created$ = new BehaviorSubject(0);
+
   dialogSize = DialogSize;
+  buttonType = ButtonType;
 
   abstract initForm(): void;
 

@@ -1,84 +1,82 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { Component, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { FormArray, FormBuilder, FormControl, Validators } from '@angular/forms';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { WorkflowTemplateModel } from '@model/task/workflow-template.model';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { TaskTypeService } from '@service/task-type.service';
 import { ToastService } from '@service/toast.service';
 import { WorkflowTemplateService } from '@service/workflow-template.service';
 import { DropdownChangeEvent } from 'primeng/dropdown';
+import { IFormLayoutComponent } from '../../../../shared/component/iform-layout.component';
 
 @Component({
   selector: 'app-workflow-template-form',
   templateUrl: './workflow-template-form.component.html',
   styleUrl: './workflow-template-form.component.scss',
 })
-export class WorkflowTemplateFormComponent implements OnChanges, OnInit {
-  @Input() visible = false;
-  @Input() item?: WorkflowTemplateModel;
-  @Output() visibleChange = new EventEmitter();
-  @Output() reload = new EventEmitter();
-  mForm: FormGroup;
+export class WorkflowTemplateFormComponent extends IFormLayoutComponent<WorkflowTemplateModel> implements OnChanges, OnInit {
+  createdMessage = 'Workflow Template is created!';
+  updatedMessage = 'Workflow Template is updated!';
+  needDetail = true;
+  needReload = true;
+
   taskTypeList: any[] = [];
 
-  get index() {
-    return this.mForm.get('index') as FormControl;
+  identify(): string | number {
+    return this.item.id;
   }
 
-  get name() {
-    return this.mForm.get('name') as FormControl;
-  }
-
-  get description() {
-    return this.mForm.get('description') as FormControl;
-  }
-
-  get flowList() {
-    return this.mForm.get('flowList') as FormArray;
-  }
-
-  constructor(
-    private fb: FormBuilder,
-    private taskTypeService: TaskTypeService,
-    private workflowTemplateService: WorkflowTemplateService,
-    private toastService: ToastService,
-  ) {
-    this.mForm = fb.group({
-      index: [0],
-      name: [''],
-      description: [''],
-      flowList: fb.array([]),
+  onGetDetailSuccess(): void {
+    this.mForm.reset();
+    this.mForm.patchValue({
+      ...this.detail,
+    });
+    const flows = this.detail!.flows || [];
+    if (flows.length === 0) {
+      this.onAddFlow();
+      return;
+    }
+    this.flowList.clear();
+    flows.forEach((i: any, idx: number) => {
+      this.flowList.push(
+        this.fb.group({
+          id: [i.id],
+          index: [i.indx],
+          codeIndex: [i.codeIndex],
+          code: [{ value: i.code, disabled: true }],
+          taskTypeId: [i.taskTypeId, Validators.required],
+        }),
+      );
     });
   }
 
-  ngOnChanges(changes: SimpleChanges): void {
+  toModel(data: any): WorkflowTemplateModel {
+    return data as WorkflowTemplateModel;
+  }
+
+  constructor(
+    private taskTypeService: TaskTypeService,
+    private workflowTemplateService: WorkflowTemplateService,
+    fb: FormBuilder,
+    toastService: ToastService,
+    confirmService: ConfirmDialogService,
+  ) {
+    super(workflowTemplateService, fb, toastService, confirmService);
+  }
+
+  initForm(): void {
+    this.mForm = this.fb.group({
+      index: [0, [Validators.required]],
+      name: ['', [Validators.required]],
+      description: [''],
+      flowList: this.fb.array([]),
+    });
+  }
+
+  override ngOnChanges(changes: SimpleChanges): void {
+    super.ngOnChanges(changes);
     const { item } = changes;
-    if (item && item.currentValue) {
-      this.workflowTemplateService.get(this.item!.id).subscribe((res: ApiResponseModel) => {
-        if (res.succeeded) {
-          this.mForm.reset();
-          this.mForm.patchValue({
-            ...res.data,
-          });
-          const flows = res.data.flows || [];
-          if (flows.length === 0) {
-            this.onAddFlow();
-            return;
-          }
-          this.flowList.clear();
-          flows.forEach((i: any, idx: number) => {
-            this.flowList.push(
-              this.fb.group({
-                id: [i.id],
-                index: [i.indx],
-                codeIndex: [i.codeIndex],
-                code: [{ value: i.code, disabled: true }],
-                taskTypeId: [i.taskTypeId],
-              }),
-            );
-          });
-        }
-      });
-    } else {
+    if (!item || !item.currentValue) {
       this.onAddFlow();
     }
   }
@@ -95,15 +93,16 @@ export class WorkflowTemplateFormComponent implements OnChanges, OnInit {
     });
   }
 
-  submitted = false;
-
-  onClose() {
-    this.visibleChange.emit(false);
-  }
-
   onSave() {
     this.submitted = true;
+    let isValid = true;
     if (this.mForm.invalid) {
+      isValid = false;
+    }
+    if (this.flowList.invalid) {
+      isValid = false;
+    }
+    if (!isValid) {
       return;
     }
 
@@ -115,28 +114,7 @@ export class WorkflowTemplateFormComponent implements OnChanges, OnInit {
       ...this.mForm.value,
       flows,
     };
-
-    if (!this.item) {
-      this.workflowTemplateService.create(body).subscribe((res: ApiResponseModel) => {
-        if (res.succeeded) {
-          this.toastService.success('Create workflow template successfully');
-          this.visibleChange.emit(false);
-          this.reload.emit();
-          return;
-        }
-        this.toastService.error('Create workflow template failed');
-      });
-      return;
-    }
-    this.workflowTemplateService.update(this.item.id, body).subscribe((res: ApiResponseModel) => {
-      if (res.succeeded) {
-        this.toastService.success('Update workflow template successfully');
-        this.visibleChange.emit(false);
-        this.reload.emit();
-        return;
-      }
-      this.toastService.error('Update workflow template failed');
-    });
+    this.item ? this.update(body) : this.create(body);
   }
 
   onAddFlow() {
@@ -146,31 +124,62 @@ export class WorkflowTemplateFormComponent implements OnChanges, OnInit {
         index: [this.flowList.value.length],
         codeIndex: [''],
         code: [{ value: '', disabled: true }],
-        taskTypeId: [''],
+        taskTypeId: ['', [Validators.required]],
       }),
     );
   }
 
   onRemoveFlow(idx: number) {
     this.flowList.removeAt(idx);
+    this.generateFlowCode();
   }
 
   onFlowTypeChange(event: DropdownChangeEvent, idx: number) {
     const value = event.value;
     const item = this.taskTypeList.find((t) => t.value === value);
     this.flowList.at(idx).patchValue({
-      code: item.code,
       taskTypeId: item.value,
     });
+    this.generateFlowCode();
+  }
+
+  private generateFlowCode() {
     const flowValueList = this.flowList.value;
-    const sameList = flowValueList.filter((t: any) => t.taskTypeId === value);
-    const sameIndexList = sameList.map((i: any) => i.index);
-    sameIndexList.forEach((i: number, codeIdx: number) => {
-      const gi = this.flowList.at(i);
-      gi.patchValue({
-        code: item.code + `0${idx < 10 ? '0' + (codeIdx + 1) : codeIdx + 1}`,
-        codeIndex: codeIdx + 1,
-      });
+    flowValueList.forEach((i: any, idx: number) => {
+      i.idx = idx;
     });
+    const mapByTaskTypeId = new Map<string, any>();
+    flowValueList.forEach((item: any) => {
+      if (!mapByTaskTypeId.has(item.taskTypeId)) {
+        mapByTaskTypeId.set(item.taskTypeId, []);
+      }
+      mapByTaskTypeId.get(item.taskTypeId).push(item);
+    });
+    for (const [key, value] of mapByTaskTypeId) {
+      value.forEach((item: any, idx: number) => {
+        const gi = this.flowList.at(item.idx);
+        const taskType = this.taskTypeList.find((t) => t.value === key);
+        gi.patchValue({
+          code: taskType.code + `0${idx < 10 ? '0' + (idx + 1) : idx + 1}`,
+          codeIndex: idx + 1,
+        });
+      });
+    }
+  }
+
+  get index() {
+    return this.mForm.get('index') as FormControl;
+  }
+
+  get name() {
+    return this.mForm.get('name') as FormControl;
+  }
+
+  get description() {
+    return this.mForm.get('description') as FormControl;
+  }
+
+  get flowList() {
+    return this.mForm.get('flowList') as FormArray;
   }
 }

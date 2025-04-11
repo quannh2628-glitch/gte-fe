@@ -1,25 +1,25 @@
 <app-table-layout>
   <ng-template appTemplate="header_right">
-    <div class="flex gap-2">
-      <app-button icon="plus" label="Add new" [type]="buttonType.Primary" />
+    <div class="flex">
+      <app-button icon="plus" label="Add new" [type]="buttonType.Primary" (click)="onAdd()" />
     </div>
   </ng-template>
   <ng-template appTemplate="content">
     <app-table
       [columns]="columns"
       [data]="data"
-      [(selectedRow)]="selectedRow"
+      [(selectedRow)]="selectedItem"
       [first]="first"
       [pageSize]="pageSize"
       [totalRecords]="totalRecords"
-      (onLoad)="getData($event)"
+      (onLoad)="getByPage($event)"
     >
       <ng-template appTemplate="action" let-row>
         <div class="w-[60px] table-action">
           <div class="line flex items-center gap-3" (click)="onEdit()">
             <span class="label">Edit</span>
           </div>
-          <div class="line flex items-center gap-3" (click)="onDelete()">
+          <div class="line flex items-center gap-3" (click)="onDelete(row)">
             <span class="label">Delete</span>
           </div>
         </div>
@@ -30,6 +30,6 @@
 <app-workflow-template-form
   *ngIf="showWorkflowForm"
   [(visible)]="showWorkflowForm"
-  [item]="selectedRow"
-  (reload)="getData()"
+  [item]="selectedItem"
+  (reload)="getByPage()"
 ></app-workflow-template-form>

@@ -3,4 +3,5 @@ export interface WorkflowTemplateModel {
   index: number;
   name: string;
   description: string;
+  flows: any[];
 }
