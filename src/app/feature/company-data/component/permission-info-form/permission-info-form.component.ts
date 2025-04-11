@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@angular/core';
+import { DialogSize } from '@enum/dialog.size';
 import { PermissionService } from '@service/permission.service';
 import { PermissionLayerModel } from '@model/permission/permission-layer.model';
 import { RoleModel } from '@model/company-data/role.model';
@@ -19,7 +20,7 @@ export class PermissionInfoFormComponent implements OnInit {
   @Output() visibleChange = new EventEmitter();
   permissionList: PermissionLayerModel[] = [];
   selectedPermissions: Set<string> = new Set();
-
+  dialogSize = DialogSize;
   constructor(
     private permissionService: PermissionService,
     private toastService: ToastService,

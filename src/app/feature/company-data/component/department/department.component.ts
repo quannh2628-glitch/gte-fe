@@ -1,7 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { ApiResponseModel } from '@model/base/api-response.model';
 import { DepartmentModel } from '@model/company-data/department.model';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { DepartmentService } from '@service/department.service';
+import { ToastService } from '@service/toast.service';
+import { Observable } from 'rxjs';
+import { ITableLayoutComponent } from '../../../../shared/component/itable-layout.component';
 import { DepartmentTableColumns } from '../../config/department.config';
 
 @Component({
@@ -9,22 +12,31 @@ import { DepartmentTableColumns } from '../../config/department.config';
   templateUrl: './department.component.html',
   styleUrl: './department.component.scss',
 })
-export class DepartmentComponent implements OnInit {
-  data: DepartmentModel[] = [];
+export class DepartmentComponent extends ITableLayoutComponent<DepartmentModel> implements OnInit {
+  deleteConfirmMessage = '';
+  deleteSuccessMessage = '';
   columns = DepartmentTableColumns;
   selectedRow?: DepartmentModel;
 
-  constructor(private departmentService: DepartmentService) {}
-
-  ngOnInit(): void {
-    this.loadData();
+  constructor(
+    private departmentService: DepartmentService,
+    toastService: ToastService,
+    confirmService: ConfirmDialogService,
+  ) {
+    super(departmentService, toastService, confirmService);
   }
 
-  private loadData() {
-    this.departmentService.list().subscribe((res: ApiResponseModel) => {
-      if (res.succeeded) {
-        this.data = res.data;
-      }
-    });
+  ngOnInit(): void {}
+
+  getByPage$(param: any): Observable<any> {
+    return this.departmentService.getPage(param.pageNumber, param.pageSize);
+  }
+
+  identify(): any {
+    return this.selectedItem?.id;
+  }
+
+  toTableModel(item: any): DepartmentModel {
+    return item as DepartmentModel;
   }
 }

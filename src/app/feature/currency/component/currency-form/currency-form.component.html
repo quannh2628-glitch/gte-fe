@@ -1,6 +1,6 @@
 <app-form-layout
   [visible]="visible"
-  pageTitle="Add new Currency"
+  pageTitle="{{ item ? 'Update' : 'Add new' }} Currency"
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
   (save)="onSave()"

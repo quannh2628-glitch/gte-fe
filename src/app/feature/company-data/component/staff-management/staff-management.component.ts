@@ -1,11 +1,12 @@
 import { Component, OnInit } from '@angular/core';
-import { ButtonType } from '@enum/button.type';
-import { PermissionEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
-import { PTableLoadModel } from '@model/base/p-table-load.model';
 import { StaffModel } from '@model/company-data/staff.model';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { RoleService } from '@service/role.service';
 import { StaffService } from '@service/staff.service';
+import { ToastService } from '@service/toast.service';
+import { Observable } from 'rxjs';
+import { ITableLayoutComponent } from '../../../../shared/component/itable-layout.component';
 import { PermissionType } from '../../config/enums/model.type';
 import { StaffManagementTableColumns } from '../../config/staff-management.config';
 
@@ -14,35 +15,17 @@ import { StaffManagementTableColumns } from '../../config/staff-management.confi
   templateUrl: './staff-management.component.html',
   styleUrl: './staff-management.component.scss',
 })
-export class StaffManagementComponent implements OnInit {
+export class StaffManagementComponent extends ITableLayoutComponent<StaffModel> implements OnInit {
+  deleteConfirmMessage = 'Are you sure to delete this item?';
+  deleteSuccessMessage = 'Item is deleted!';
   columns = [...StaffManagementTableColumns];
-  data: StaffModel[] = [];
-  first = 0;
-  pageSize = 10;
-  totalRecords = 0;
   selectedRow?: StaffModel;
   itemType = PermissionType;
   showPermissionInfo = false;
-  buttonType = ButtonType;
-  constructor(
-    private staffService: StaffService,
-    private roleService: RoleService,
-  ) {}
 
-  ngOnInit(): void {
-    this.loadData();
-    this.getRoleList();
-  }
-
-  loadData(event?: PTableLoadModel) {
-    let pageNumber = 1;
-    if (event) {
-      this.pageSize = event.rows;
-      pageNumber = Math.round(event.first / event.rows + 1);
-    }
-
+  getByPage$(param: any): Observable<any> {
     const body = {
-      pageNumber,
+      pageNumber: param.pageNumber,
       pageSize: this.pageSize,
       filter: {
         code: this.columns[1].filterData,
@@ -52,14 +35,32 @@ export class StaffManagementComponent implements OnInit {
         status: (this.columns[7].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
       },
     };
-    this.staffService.getList(body).subscribe((res: ApiResponseModel) => {
-      this.data = res.data as StaffModel[];
-      this.totalRecords = res.total!;
-    });
+    return this.staffService.getPage(body);
+  }
+
+  identify(): any {
+    return this.selectedItem?.id;
+  }
+
+  toTableModel(item: any): StaffModel {
+    return item as StaffModel;
+  }
+
+  constructor(
+    private staffService: StaffService,
+    private roleService: RoleService,
+    toastService: ToastService,
+    confirmService: ConfirmDialogService,
+  ) {
+    super(staffService, toastService, confirmService);
+  }
+
+  ngOnInit(): void {
+    this.getRoleList();
   }
 
   onFilter($event: any) {
-    this.loadData();
+    this.getByPage($event);
   }
 
   onShowPermissionInfo() {
@@ -67,7 +68,7 @@ export class StaffManagementComponent implements OnInit {
   }
 
   private getRoleList() {
-    this.roleService.all().subscribe((res: ApiResponseModel) => {
+    this.roleService.getAll().subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
         this.columns[6].filterData = res.data.map((role: any) => ({
           checked: false,
@@ -76,9 +77,5 @@ export class StaffManagementComponent implements OnInit {
         }));
       }
     });
-  }
-
-  get permissionEnum() {
-    return PermissionEnum;
   }
 }

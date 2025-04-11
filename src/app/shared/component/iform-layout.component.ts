@@ -20,7 +20,7 @@ export abstract class IFormLayoutComponent<T> implements OnChanges {
   abstract needDetail: boolean;
   abstract needReload: boolean;
   abstract createdMessage: string;
-  abstract updatedMessage : string;
+  abstract updatedMessage: string;
 
   detail?: T | any;
   mForm!: FormGroup;

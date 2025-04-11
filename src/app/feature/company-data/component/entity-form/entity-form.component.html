@@ -1,39 +1,43 @@
 <app-form-layout
   [visible]="visible"
-  pageTitle="Add new Entity"
+  pageTitle="{{ item ? 'Update' : 'Add new' }} Entity"
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
   (save)="onSave()"
-  layoutWidth="900px"
+  [layoutWidth]="dialogSize.LG"
 >
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
-      <div class="field m-auto grid grid-cols-6 pt-4" [class.error]="submitted && code.errors?.['required']">
-        <label class="label require col-span-1">Code</label>
-        <div class="col-span-5">
+      <div class="grid grid-cols-3 gap-8 mb-4">
+        <div class="field col-span-1" [class.error]="submitted && code.errors?.['required']">
+          <div class="top">
+            <label class="label require">Code</label>
+            <p class="message">This field is required</p>
+          </div>
           <input pInputText class="w-full" [formControl]="code" />
-          <p class="message">This field is required</p>
         </div>
-      </div>
-      <div class="field m-auto grid grid-cols-6 pt-4" [class.error]="submitted && name.errors?.['required']">
-        <label class="label require col-span-1">Name</label>
-        <div class="col-span-5">
+        <div class="field col-span-2" [class.error]="submitted && name.errors?.['required']">
+          <div class="top">
+            <label class="label require">Name</label>
+            <p class="message">This field is required</p>
+          </div>
           <input pInputText class="w-full" [formControl]="name" />
-          <p class="message">This field is required</p>
         </div>
       </div>
-      <div class="field m-auto grid grid-cols-6 pt-4" [class.error]="submitted && phoneNumber.errors?.['required']">
-        <label class="label require col-span-1">Phone Number</label>
-        <div class="col-span-5">
+      <div class="grid grid-cols-3 gap-8">
+        <div class="field col-span-1" [class.error]="submitted && phoneNumber.errors?.['required']">
+          <div class="top">
+            <label class="label require">Phone Number</label>
+            <p class="message">This field is required</p>
+          </div>
           <input pInputText class="w-full" [formControl]="phoneNumber" />
-          <p class="message">This field is required</p>
         </div>
-      </div>
-      <div class="field m-auto grid grid-cols-6 pt-4" [class.error]="submitted && address.errors?.['required']">
-        <label class="label require col-span-1">Address</label>
-        <div class="col-span-5">
+        <div class="field col-span-2" [class.error]="submitted && address.errors?.['required']">
+          <div class="top">
+            <label class="label require">Address</label>
+            <p class="message">This field is required</p>
+          </div>
           <input pInputText class="w-full" [formControl]="address" />
-          <p class="message">This field is required</p>
         </div>
       </div>
     </div>

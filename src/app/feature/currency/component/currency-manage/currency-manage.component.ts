@@ -41,12 +41,11 @@ export class CurrencyManageComponent extends ITableLayoutComponent<CurrencyModel
     return item as CurrencyModel;
   }
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
   constructor(
     private currencyService: CurrencyService,
     toastService: ToastService,
-    confirmService: ConfirmDialogService
+    confirmService: ConfirmDialogService,
   ) {
     super(currencyService, toastService, confirmService);
   }
@@ -73,5 +72,4 @@ export class CurrencyManageComponent extends ITableLayoutComponent<CurrencyModel
   onShowLog() {
     this.showLog = true;
   }
-
 }

@@ -15,15 +15,15 @@
       (onLoad)="getByPage($event)"
     >
       <ng-template appTemplate="action" let-row>
-        <div class="w-[120px] table-action">
+        <div class="w-[100px] table-action">
           <div *hasPermission="permissionEnum.SYS_CURR_EDT" class="line flex items-center gap-3" (click)="onEdit()">
-            <span class="label">Edit currency</span>
+            <span class="label">Edit</span>
           </div>
           <div *hasPermission="permissionEnum.SYS_CURR_RATE" class="line flex items-center gap-3" (click)="onAddRate()">
-            <span class="label">Add currency rate</span>
+            <span class="label">Add rate</span>
           </div>
           <div *hasPermission="permissionEnum.SYS_CURR_RATE" class="line flex items-center gap-3" (click)="onEditRate()">
-            <span class="label">Edit currency rate</span>
+            <span class="label">Edit rate</span>
           </div>
           <div *hasPermission="permissionEnum.SYS_CURR_RATE" class="line flex items-center gap-3" (click)="onShowLog()">
             <span class="label">History log</span>

@@ -9,18 +9,10 @@
         (click)="onAdd()"
       ></app-button>
       <app-button
-        *hasPermission="permissionEnum.SYS_ENT_EDT"
-        icon="edit-03"
-        label="Edit"
-        [disabled]="!selectedRow"
-        [type]="buttonType.Secondary"
-        (click)="onEdit()"
-      ></app-button>
-      <app-button
         icon="bank"
         label="Bank Info"
         [type]="buttonType.Secondary"
-        [disabled]="!selectedRow"
+        [disabled]="!selectedItem"
         (click)="onShowBankInfo()"
       ></app-button>
     </div>
@@ -29,14 +21,22 @@
     <app-table
       [data]="data"
       [columns]="columns"
-      [action]="false"
-      [(selectedRow)]="selectedRow"
+      [action]="true"
+      [(selectedRow)]="selectedItem"
       [first]="first"
       [pageSize]="pageSize"
       [totalRecords]="totalRecords"
-      (onLoad)="loadData($event)"
-    ></app-table>
+      (onLoad)="getByPage($event)"
+    >
+      <ng-template appTemplate="action" let-row>
+        <div class="w-[100px] table-action">
+          <div class="line flex items-center gap-3" (click)="onEdit()">
+            <span class="label">Edit</span>
+          </div>
+        </div>
+      </ng-template>
+    </app-table>
   </ng-template>
 </app-table-layout>
-<app-entity-form *ngIf="showEntityForm" [(visible)]="showEntityForm" [item]="selectedRow" (reload)="loadData()"></app-entity-form>
-<app-entity-bank-info-form *ngIf="showBankInfoForm" [(visible)]="showBankInfoForm" [item]="selectedRow"></app-entity-bank-info-form>
+<app-entity-form *ngIf="showEntityForm" [(visible)]="showEntityForm" [item]="selectedItem" (reload)="getByPage()"></app-entity-form>
+<app-entity-bank-info-form *ngIf="showBankInfoForm" [(visible)]="showBankInfoForm" [item]="selectedItem"></app-entity-bank-info-form>

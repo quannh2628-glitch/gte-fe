@@ -6,18 +6,27 @@
         icon="shield-01"
         label="Permission"
         [type]="buttonType.Primary"
-        [disabled]="!selectedRow"
+        [disabled]="!selectedItem"
         (click)="onShowPermissionInfo()"
       />
     </div>
   </ng-template>
   <ng-template appTemplate="content">
-    <app-table [data]="data" [columns]="columns" [action]="false" [(selectedRow)]="selectedRow"></app-table>
+    <app-table
+      [data]="data"
+      [columns]="columns"
+      [action]="false"
+      [(selectedRow)]="selectedItem"
+      [first]="first"
+      [pageSize]="pageSize"
+      [totalRecords]="totalRecords"
+      (onLoad)="getByPage($event)"
+    ></app-table>
   </ng-template>
 </app-table-layout>
 <app-permission-info-form
   *ngIf="showPermissionInfo"
   [(visible)]="showPermissionInfo"
-  [item]="selectedRow"
+  [item]="selectedItem"
   [itemType]="itemType.Role"
 ></app-permission-info-form>

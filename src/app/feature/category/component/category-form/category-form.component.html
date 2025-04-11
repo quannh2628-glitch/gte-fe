@@ -1,10 +1,10 @@
 <app-form-layout
   [visible]="visible"
-  pageTitle="Add new Category"
+  pageTitle="{{ item ? 'Update' : 'Add new' }} Category"
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
   (save)="onSave()"
-  layoutWidth="600px"
+  [layoutWidth]="dialogSize.SM"
 >
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">

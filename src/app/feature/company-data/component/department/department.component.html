@@ -1,5 +1,13 @@
 <app-table-layout tableName="">
   <ng-template appTemplate="content">
-    <app-table [data]="data" [columns]="columns" [action]="false"></app-table>
+    <app-table
+      [data]="data"
+      [columns]="columns"
+      [action]="false"
+      [first]="first"
+      [pageSize]="pageSize"
+      [totalRecords]="totalRecords"
+      (onLoad)="getByPage($event)"
+    ></app-table>
   </ng-template>
 </app-table-layout>

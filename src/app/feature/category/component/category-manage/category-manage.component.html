@@ -1,7 +1,6 @@
 <app-table-layout tableName="Category management">
   <ng-template appTemplate="header_left">
     <div class="flex items-center gap-2">
-      <span>Category List</span>
       <p-dropdown
         [options]="categoryTypeList"
         [(ngModel)]="selectedType"
@@ -14,8 +13,7 @@
   </ng-template>
   <ng-template appTemplate="header_right">
     <div class="flex gap-2">
-      <app-button *hasPermission="permissionEnum.SYS_CTGY_CRE" icon="plus" label="Add new" [type]="buttonType.Primary"
-                  (click)="onAdd()" />
+      <app-button *hasPermission="permissionEnum.SYS_CTGY_CRE" icon="plus" label="Add new" [type]="buttonType.Primary" (click)="onAdd()" />
     </div>
   </ng-template>
   <ng-template appTemplate="content">
