@@ -10,15 +10,15 @@
       [first]="first"
       [pageSize]="pageSize"
       [totalRecords]="totalRecords"
-      (onLoad)="getData($event)"
-      [(selectedRow)]="selectedRow"
+      (onLoad)="getByPage($event)"
+      [(selectedRow)]="selectedItem"
     >
       <ng-template appTemplate="action" let-row>
         <div class="w-[100px] table-action">
           <div class="line flex items-center gap-3" (click)="onEdit()">
             <span class="label">Edit</span>
           </div>
-          <div class="line flex items-center gap-3" (click)="onDelete()">
+          <div class="line flex items-center gap-3" (click)="onDelete(row)">
             <span class="label">Delete</span>
           </div>
         </div>
@@ -30,7 +30,7 @@
   *ngIf="showForm"
   [(visible)]="showForm"
   [client]="client"
-  [item]="selectedRow"
+  [item]="selectedItem"
   [service]="clientBpPortalSystemService"
-  (reload)="getData()"
+  (reload)="getByPage()"
 ></app-portal-system-form>

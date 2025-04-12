@@ -1,42 +1,48 @@
 <app-form-layout
   [visible]="visible"
-  pageTitle="Add new Portal & System"
+  pageTitle="{{ item ? 'Update' : 'Add new' }} Portal & System"
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
   (save)="onSave()"
-  layoutWidth="600px"
+  [layoutWidth]="dialogSize.MD"
 >
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
-      <div class="grid grid-cols-7">
-        <label class="label require col-span-2">Name</label>
-        <div class="col-span-5">
-          <input pInputText class="w-full" [formControl]="name" />
+      <div class="field mb-4" [class.error]="submitted && name.errors?.['required']">
+        <div class="top">
+          <label class="label require">Name</label>
+          <p class="message">This field is required</p>
         </div>
+        <input pInputText class="w-full" [formControl]="name" />
       </div>
-      <div class="grid grid-cols-7 mt-4">
-        <label class="label require col-span-2">URL</label>
-        <div class="col-span-5">
-          <input pInputText class="w-full" [formControl]="url" />
+      <div class="field mb-4" [class.error]="submitted && url.errors?.['required']">
+        <div class="top">
+          <label class="label require">URL</label>
+          <p class="message">This field is required</p>
         </div>
+        <input pInputText class="w-full" [formControl]="url" />
       </div>
-      <div class="grid grid-cols-7 mt-4">
-        <label class="label require col-span-2">Username</label>
-        <div class="col-span-5">
+      <div class="grid grid-cols-2 gap-8 mb-4">
+        <div class="field col-span-1" [class.error]="submitted && userName.errors?.['required']">
+          <div class="top">
+            <label class="label require">Username</label>
+            <p class="message">This field is required</p>
+          </div>
           <input pInputText class="w-full" [formControl]="userName" />
         </div>
-      </div>
-      <div class="grid grid-cols-7 mt-4">
-        <label class="label require col-span-2">Password</label>
-        <div class="col-span-5">
+        <div class="field col-span-1" [class.error]="submitted && password.errors?.['required']">
+          <div class="top">
+            <label class="label require">Password</label>
+            <p class="message">This field is required</p>
+          </div>
           <input pInputText class="w-full" [formControl]="password" />
         </div>
       </div>
-      <div class="grid grid-cols-7 mt-4">
-        <label class="label require col-span-2">Note</label>
-        <div class="col-span-5">
-          <input pInputText class="w-full" [formControl]="note" />
+      <div class="field">
+        <div class="top">
+          <label class="label require">Note</label>
         </div>
+        <input pInputText class="w-full" [formControl]="note" />
       </div>
     </div>
   </ng-template>

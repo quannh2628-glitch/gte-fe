@@ -10,15 +10,15 @@
       [first]="first"
       [pageSize]="pageSize"
       [totalRecords]="totalRecords"
-      [(selectedRow)]="selectedRow"
-      (onLoad)="getData($event)"
+      [(selectedRow)]="selectedItem"
+      (onLoad)="getByPage($event)"
     >
       <ng-template appTemplate="action" let-row>
         <div class="w-[100px] table-action">
           <div class="line flex items-center gap-3" (click)="onEdit()">
             <span class="label">Edit</span>
           </div>
-          <div class="line flex items-center gap-3" (click)="onDelete()">
+          <div class="line flex items-center gap-3" (click)="onDelete(row)">
             <span class="label">Delete</span>
           </div>
         </div>
@@ -30,6 +30,6 @@
   *ngIf="showForm"
   [(visible)]="showForm"
   [client]="client"
-  [item]="selectedRow"
-  (reload)="getData()"
+  [item]="selectedItem"
+  (reload)="getByPage()"
 ></app-cat-discount-rate>

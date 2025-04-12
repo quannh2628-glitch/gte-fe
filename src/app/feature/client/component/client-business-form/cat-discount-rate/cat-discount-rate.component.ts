@@ -1,31 +1,31 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { ApiResponseModel } from '@model/base/api-response.model';
+import { Component, Input, OnChanges } from '@angular/core';
+import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { BusinessCatDiscountRateModel } from '@model/client/business-cat-discount-rate.model';
 import { ClientTableModel } from '@model/client/client.model';
 import { ClientBpCatDiscountRateService } from '@service/client/client-bp-cat-discount-rate.service';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
+import { IFormLayoutComponent } from '../../../../../shared/component/iform-layout.component';
 
 @Component({
   selector: 'app-cat-discount-rate',
   templateUrl: './cat-discount-rate.component.html',
   styleUrl: './cat-discount-rate.component.scss',
 })
-export class CatDiscountRateComponent implements OnChanges {
-  @Input() visible = false;
+export class CatDiscountRateComponent extends IFormLayoutComponent<BusinessCatDiscountRateModel> implements OnChanges {
+  createdMessage = 'New record is created.';
+  updatedMessage = 'Record is updated!';
+  needDetail = true;
+  needReload = true;
+
   @Input() client!: ClientTableModel;
-  @Input() item?: BusinessCatDiscountRateModel;
-  @Output() visibleChange = new EventEmitter<boolean>();
-  @Output() reload = new EventEmitter();
-  mForm: FormGroup;
-  submitted = false;
-  detail?: BusinessCatDiscountRateModel;
-  constructor(
-    private fb: FormBuilder,
-    private clientBpCatDiscountRateService: ClientBpCatDiscountRateService,
-    private toastService: ToastService,
-  ) {
-    this.mForm = fb.group({
+
+  identify(): string | number {
+    return this.item?.id;
+  }
+
+  initForm(): void {
+    this.mForm = this.fb.group({
       taskUnit: ['', [Validators.required]],
       task: ['', [Validators.required]],
       discountRate: ['', [Validators.required]],
@@ -33,24 +33,23 @@ export class CatDiscountRateComponent implements OnChanges {
     });
   }
 
-  ngOnChanges(changes: SimpleChanges): void {
-    const { item } = changes;
-    if (!item || !item.currentValue) {
-      return;
-    }
-    this.clientBpCatDiscountRateService.getById(this.item!.id).subscribe((res: ApiResponseModel) => {
-      if (res.succeeded) {
-        this.mForm.patchValue({
-          ...res.data,
-        });
-        return;
-      }
-      this.toastService.error(res.message);
+  onGetDetailSuccess(data: any): void {
+    this.mForm.patchValue({
+      ...this.detail,
     });
   }
 
-  onClose() {
-    this.visibleChange.emit(false);
+  toModel(data: any): BusinessCatDiscountRateModel {
+    return data as BusinessCatDiscountRateModel;
+  }
+
+  constructor(
+    private clientBpCatDiscountRateService: ClientBpCatDiscountRateService,
+    fb: FormBuilder,
+    toastService: ToastService,
+    confirmService: ConfirmDialogService,
+  ) {
+    super(clientBpCatDiscountRateService, fb, toastService, confirmService);
   }
 
   onSave() {
@@ -62,27 +61,7 @@ export class CatDiscountRateComponent implements OnChanges {
       clientId: this.client.id,
       ...this.mForm.value,
     };
-    if (this.item) {
-      this.clientBpCatDiscountRateService.update(this.item.id, body).subscribe((res: ApiResponseModel) => {
-        if (res.succeeded) {
-          this.toastService.success('Update successful');
-          this.reload.emit();
-          this.onClose();
-          return;
-        }
-        this.toastService.error(res.message);
-      });
-      return;
-    }
-    this.clientBpCatDiscountRateService.create(body).subscribe((res: ApiResponseModel) => {
-      if (res.succeeded) {
-        this.toastService.success('Create successful');
-        this.reload.emit();
-        this.onClose();
-        return;
-      }
-      this.toastService.error(res.message);
-    });
+    this.item ? this.update(body) : this.create(body);
   }
 
   get taskUnit() {

@@ -27,7 +27,7 @@ export class ClientPpPortalSystemService implements CrudService {
 
   getPage(body: any): Observable<any> {
     const { clientId, pageNumber, pageSize } = body;
-    return this.http.get(`client/client-pp/portal-system?clientId=${clientId}&pageNumber=${pageNumber}&pageSize=${pageSize}`);;
+    return this.http.get(`client/client-pp/portal-system?clientId=${clientId}&pageNumber=${pageNumber}&pageSize=${pageSize}`);
   }
 
   update(id: string, item: any): Observable<any> {

@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { DialogSize } from '@enum/dialog.size';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ClientTableModel } from '@model/client/client.model';
 import { CrudService } from '@service/crud-service';
@@ -19,7 +20,7 @@ export class PortalSystemFormComponent implements OnChanges {
   @Output() reload = new EventEmitter();
   mForm: FormGroup;
   submitted = false;
-
+  dialogSize = DialogSize;
   constructor(
     private fb: FormBuilder,
     private toastService: ToastService,
@@ -35,7 +36,6 @@ export class PortalSystemFormComponent implements OnChanges {
 
   ngOnChanges(changes: SimpleChanges): void {
     const { item } = changes;
-    console.log(item);
     if (item && item.currentValue) {
       this.mForm.patchValue({
         ...this.item,
@@ -60,7 +60,7 @@ export class PortalSystemFormComponent implements OnChanges {
         })
         .subscribe((res: ApiResponseModel) => {
           if (res.succeeded) {
-            this.toastService.success('Update portal system successfully.');
+            this.toastService.success('Record is updated!');
             this.onClose();
             this.reload.emit();
             return;
@@ -75,7 +75,7 @@ export class PortalSystemFormComponent implements OnChanges {
         })
         .subscribe((res: ApiResponseModel) => {
           if (res.succeeded) {
-            this.toastService.success('Create portal system successfully.');
+            this.toastService.success('New record is created!');
             this.onClose();
             this.reload.emit();
             return;
