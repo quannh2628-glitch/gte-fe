@@ -7,25 +7,29 @@ import { Observable, of } from 'rxjs';
   providedIn: 'root',
 })
 export class ClientIpPortalSystemService implements CrudService {
-  constructor(private httpService: HttpService) {}
+  constructor(private http: HttpService) {}
 
   create(body: any): Observable<any> {
-    return this.httpService.post('client/client-ip/portal-system', body);
+    return this.http.post('client/client-ip/portal-system', body);
   }
 
   delete(id: string): Observable<any> {
-    return this.httpService.delete(`client/client-ip/portal-system/${id}`);
+    return this.http.delete(`client/client-ip/portal-system/${id}`);
   }
 
   getAll(): Observable<any> {
     return of(undefined);
   }
 
+  getPage(body: any): Observable<any> {
+    const { clientId, pageNumber, pageSize } = body;
+    return this.http.get(`client/client-ip/portal-system?clientId=${clientId}&pageNumber=${pageNumber}&pageSize=${pageSize}`);
+  }
   getById(id: string): Observable<any> {
     return of(undefined);
   }
 
   update(id: string, item: any): Observable<any> {
-    return this.httpService.put(`client/client-ip/portal-system/${id}`, item);
+    return this.http.put(`client/client-ip/portal-system/${id}`, item);
   }
 }

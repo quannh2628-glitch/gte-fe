@@ -13,7 +13,8 @@ export class WorkflowTemplateService implements CrudService {
     return this.http.get('workflow-template');
   }
 
-  getPage(pageNumber: number, pageSize: number): Observable<any> {
+  getPage(body: any): Observable<any> {
+    const { pageNumber, pageSize } = body;
     return this.http.get(`workflow-template?pageNumber=${pageNumber}&pageSize=${pageSize}`);
   }
 

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { ActBtnCancel, ActionButtonModel } from '@model/base/action-button.model';
 import { TableColumModel } from '@model/base/table-colum.model';
 import { BusinessLogModel } from '@model/client/business-log.model';
@@ -26,7 +26,10 @@ export class BusinessLogComponent extends ITableLayoutComponent<BusinessLogModel
   deleteSuccessMessage = '';
 
   getByPage$(param: any): Observable<any> {
-    return this.clientBPLogService.getPage(this.client!.id, param.pageNumber, param.pageSize);
+    return this.clientBPLogService.getPage({
+      clientId: this.client!.id,
+      ...param,
+    });
   }
 
   identify(): any {

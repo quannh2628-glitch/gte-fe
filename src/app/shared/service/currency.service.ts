@@ -26,7 +26,8 @@ export class CurrencyService implements CrudService {
     return this.http.delete(`currency/${id}`);
   }
 
-  getPage(pageNumber: number, pageSize: number) {
+  getPage(body: any): Observable<any> {
+    const { pageNumber, pageSize } = body;
     return this.http.get(`currency?pageNumber=${pageNumber}&pageSize=${pageSize}`);
   }
 

@@ -21,7 +21,8 @@ export class CategoryService implements CrudService {
     return this.http.delete(`category/${id}`);
   }
 
-  getPage(type: number, pageNumber: number, pageSize: number) {
+  getPage(body: any): Observable<any> {
+    const { type, pageNumber, pageSize } = body;
     return this.http.get(`category/category-by-type/${type}?pageNumber=${pageNumber}&pageSize=${pageSize}`);
   }
 

@@ -37,7 +37,7 @@ export class WorkflowTemplateComponent extends ITableLayoutComponent<WorkflowTem
   }
 
   getByPage$(param: any): Observable<any> {
-    return this.workflowTemplateService.getPage(param.pageNumber, this.pageSize);
+    return this.workflowTemplateService.getPage(param);
   }
 
   identify(): any {

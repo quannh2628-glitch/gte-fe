@@ -1,10 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { ButtonType } from '@enum/button.type';
-import { PermissionEnum } from '@enum/permission.enum';
-import { SizeEnum } from '@enum/size.enum';
-import { ApiResponseModel } from '@model/base/api-response.model';
+import { Component } from '@angular/core';
 import { ParamModel } from '@model/base/filter.model';
-import { PTableLoadModel } from '@model/base/p-table-load.model';
 import { VpAnnouncementTableModel } from '@model/vp-announcement/vp-announcement.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
@@ -35,7 +30,7 @@ export class VpAnnouncementManageComponent extends ITableLayoutComponent<VpAnnou
   }
 
   getByPage$(param: ParamModel): Observable<any> {
-    return this.vpAnnouncementService.getPage(param.pageNumber, param.pageSize);
+    return this.vpAnnouncementService.getPage(param);
   }
 
   toTableModel(item: any): VpAnnouncementTableModel {

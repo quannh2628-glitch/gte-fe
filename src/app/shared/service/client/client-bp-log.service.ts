@@ -9,7 +9,8 @@ import { Observable } from 'rxjs';
 export class ClientBpLogService implements CrudService {
   constructor(private http: HttpService) {}
 
-  getPage(clientId: string, pageNumber: number, pageSize: number) {
+  getPage(body: any) {
+    const { pageNumber, pageSize, clientId } = body;
     return this.http.get(`client/client-bp/history?clientId=${clientId}&pageNumber=${pageNumber}&pageSize=${pageSize}`);
   }
 

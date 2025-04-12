@@ -28,7 +28,8 @@ export class TaskTypeService implements CrudService {
     return of([]);
   }
 
-  getPage(pageNumber: number, pageSize: number) {
+  getPage(body: any): Observable<any> {
+    const { pageNumber, pageSize } = body;
     return this.http.get(`task-type?pageNumber=${pageNumber}&pageSize=${pageSize}`);
   }
 

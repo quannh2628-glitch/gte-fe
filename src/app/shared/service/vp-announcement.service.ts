@@ -11,7 +11,8 @@ export class VPAnnouncementService implements CrudService {
   getAll(): Observable<any> {
     return of([]);
   }
-  getPage(pageNumber: number, pageSize: number): Observable<any> {
+  getPage(body: any): Observable<any> {
+    const { pageNumber, pageSize } = body;
     return this.http.get(`vendor-notify?PageNumber=${pageNumber}&PageSize=${pageSize}`);
   }
 

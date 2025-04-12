@@ -24,7 +24,10 @@ export class CategoryManageComponent extends ITableLayoutComponent<CategoryModel
   columns: TableColumModel[] = [...CategoryTableColumns];
 
   getByPage$(param: any): Observable<any> {
-    return this.categoryService.getPage(this.selectedType!, param.pageNumber, this.pageSize);
+    return this.categoryService.getPage({
+      type: this.selectedType!,
+      ...param,
+    });
   }
 
   identify(): any {

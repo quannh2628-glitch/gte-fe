@@ -54,7 +54,7 @@ export class TaskTypeComponent extends ITableLayoutComponent<TaskTypeModel> impl
   }
 
   getByPage$(param: any): Observable<any> {
-    return this.taskTypeService.getPage(param.pageNumber, this.pageSize);
+    return this.taskTypeService.getPage(param);
   }
 
   identify(): any {

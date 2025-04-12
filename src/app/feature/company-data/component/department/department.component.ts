@@ -29,7 +29,7 @@ export class DepartmentComponent extends ITableLayoutComponent<DepartmentModel> 
   ngOnInit(): void {}
 
   getByPage$(param: any): Observable<any> {
-    return this.departmentService.getPage(param.pageNumber, param.pageSize);
+    return this.departmentService.getPage(param);
   }
 
   identify(): any {

@@ -30,7 +30,7 @@ export class CurrencyManageComponent extends ITableLayoutComponent<CurrencyModel
   showLog = false;
 
   getByPage$(param: any): Observable<any> {
-    return this.currencyService.getPage(param.pageNumber, this.pageSize);
+    return this.currencyService.getPage(param);
   }
 
   identify(): any {

@@ -9,7 +9,8 @@ import { Observable } from 'rxjs';
 export class DepartmentService implements CrudService {
   constructor(private http: HttpService) {}
 
-  getPage(pageNumber: number, pageSize: number): Observable<any> {
+  getPage(body: any): Observable<any> {
+    const { pageNumber, pageSize } = body;
     return this.http.get(`department?pageNumber=${pageNumber}&pageSize=${pageSize}`);
   }
 

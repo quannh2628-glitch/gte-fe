@@ -37,7 +37,7 @@ export class RoleComponent extends ITableLayoutComponent<RoleModel> implements O
   protected readonly ItemType = PermissionType;
 
   getByPage$(param: any): Observable<any> {
-    return this.roleService.getPage(param.pageNumber, this.pageSize);
+    return this.roleService.getPage(param);
   }
 
   identify(): any {

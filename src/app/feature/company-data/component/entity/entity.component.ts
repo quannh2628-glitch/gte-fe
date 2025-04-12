@@ -18,7 +18,7 @@ export class EntityComponent extends ITableLayoutComponent<EntityModel> implemen
   deleteSuccessMessage = 'Delete successfully';
 
   getByPage$(param: any): Observable<any> {
-    return this.entityService.getPage(param.pageNumber, this.pageSize);
+    return this.entityService.getPage(param);
   }
 
   identify(): any {

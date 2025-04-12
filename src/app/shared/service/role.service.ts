@@ -9,7 +9,8 @@ import { Observable } from 'rxjs';
 export class RoleService implements CrudService {
   constructor(private http: HttpService) {}
 
-  getPage(pageNumber: number, pageSize: number) {
+  getPage(body: any): Observable<any> {
+    const { pageNumber, pageSize } = body;
     return this.http.get(`role?pageNumber=${pageNumber}&pageSize=${pageSize}`);
   }
 
