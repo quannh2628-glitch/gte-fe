@@ -8,7 +8,7 @@
 >
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
-      <div class="grid grid-cols-6">
+      <div class="grid grid-cols-6 mb-4">
         <div class="col-span-3">
           <label class="font-bold">Company Name:</label>
           &nbsp;
@@ -20,48 +20,48 @@
           <app-button label="Show log" [type]="buttonType.Primary" (click)="onShowBusinessLog()" />
         </div>
       </div>
-      <div class="grid grid-cols-1 mt-4">
-        <label class="require col-span-1 font-bold">Overview</label>
+      <div class="grid grid-cols-1 mb-4">
+        <label class="require col-span-1 font-bold mb-2">Overview</label>
         <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="overview"></textarea>
       </div>
-      <div class="grid grid-cols-1 mt-4">
-        <label class="require col-span-1 font-bold">Business Intelligence</label>
+      <div class="grid grid-cols-1 mb-4">
+        <label class="require col-span-1 font-bold mb-2">Business Intelligence</label>
         <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="businessIntelligence"></textarea>
       </div>
-      <div class="grid grid-cols-6 mt-4">
-        <label class="require col-span-1 font-bold">Client Email Domain(s)</label>
+      <div class="grid grid-cols-6 mb-4">
+        <label class="require col-span-1 font-bold mb-2">Client Email Domain(s)</label>
         <div class="col-span-5 flex gap-4">
           <input pInputText class="flex-1" [formControl]="clientDomain" />
           <app-button icon="repeat-04" [type]="buttonType.Primary" />
           <app-button icon="user-square" [type]="buttonType.Primary" (click)="onShowBusinessContactList()" />
         </div>
       </div>
-      <div class="grid grid-cols-1 mt-4">
-        <label class="col-span-1 required font-bold">Communication Notes</label>
+      <div class="grid grid-cols-1 mb-4">
+        <label class="col-span-1 required font-bold mb-2">Communication Notes</label>
         <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="communicationNote"></textarea>
       </div>
-      <div class="mt-4 dialog-table">
+      <div class="mb-4 dialog-table">
         <app-business-portal-system [client]="client"></app-business-portal-system>
       </div>
-      <div class="mt-4 dialog-table">
+      <div class="mb-4 dialog-table">
         <app-business-cat-discount-rate [client]="client"></app-business-cat-discount-rate>
       </div>
-      <div class="mt-4 dialog-table">
+      <div class="mb-4 dialog-table">
         <app-business-end-client-price></app-business-end-client-price>
       </div>
-      <div class="grid grid-cols-1 mt-4">
-        <label class="require col-span-1 font-bold">Scope of Work</label>
+      <div class="grid grid-cols-1 mb-4">
+        <label class="require col-span-1 font-bold mb-2">Scope of Work</label>
         <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="scopeOfWork"></textarea>
       </div>
-      <div class="grid grid-cols-1 mt-4">
-        <label class="require col-span-1 font-bold">Client's Hand-off Process</label>
+      <div class="grid grid-cols-1 mb-4">
+        <label class="require col-span-1 font-bold mb-2">Client's Hand-off Process</label>
         <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="handOffProcess"></textarea>
       </div>
-      <div class="grid grid-cols-1 mt-4">
-        <label class="require col-span-1 font-bold">Client's Hand-back Process</label>
+      <div class="grid grid-cols-1 mb-4">
+        <label class="require col-span-1 font-bold mb-2">Client's Hand-back Process</label>
         <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="handBackProcess"></textarea>
       </div>
-      <div class="font-bold mt-4">Testimonial</div>
+      <div class="font-bold mb-4">Testimonial</div>
       <div class="mt-2" formArrayName="testimonial">
         <div *ngFor="let exchange of testimonial.controls; index as idx" [formGroupName]="idx">
           <div class="grid grid-cols-10 gap-4 mt-3">
