@@ -5,6 +5,7 @@ import { ApiResponseModel } from '@model/base/api-response.model';
 import { ClientBusinessModel } from '@model/client/client-business.model';
 import { ClientTableModel } from '@model/client/client.model';
 import { ClientService } from '@service/client.service';
+import { ClientBpProductLineService } from '@service/client/client-bp-product-line.service';
 import { ToastService } from '@service/toast.service';
 import { BusinessDataService } from '../../service/business-data.service';
 
@@ -21,6 +22,7 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
   @Input() client!: ClientTableModel;
   detail?: ClientBusinessModel;
   mForm: FormGroup;
+  submitted = false;
   showBusinessLog = false;
   showBusinessKPI = false;
   showBusinessReport = false;
@@ -31,7 +33,8 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
     private fb: FormBuilder,
     private clientService: ClientService,
     private toastService: ToastService,
-    private businessDataService: BusinessDataService,
+    protected businessDataService: BusinessDataService,
+    private clientBpProductLineService: ClientBpProductLineService,
   ) {
     this.mForm = this.fb.group({
       overview: ['', [Validators.required]],
@@ -64,14 +67,19 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
   ngOnInit(): void {
     this.clientService.getClientBPDropdownItems().subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
-        this.businessDataService.setCountries(res.data);
-        this.businessDataService.setLeadSourceTypes(res.data);
-        this.businessDataService.setAccountSizes(res.data);
-        this.businessDataService.setAccountStages(res.data);
-        this.businessDataService.setStatus(res.data);
-        this.businessDataService.setCurrencies(res.data);
-        this.businessDataService.setEntities(res.data);
-        this.businessDataService.setIndustries(res.data);
+        this.businessDataService.setTestimonial(res.data);
+        return;
+      }
+      this.toastService.error(res.message);
+    });
+    this.clientBpProductLineService.getDropdownItems().subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.businessDataService.setServiceTypes(res.data);
+        this.businessDataService.setServices(res.data);
+        this.businessDataService.setExpertises(res.data);
+        this.businessDataService.setLanguages(res.data);
+        this.businessDataService.setUnits(res.data);
+        this.businessDataService.setPriceStatus(res.data);
         return;
       }
       this.toastService.error(res.message);
@@ -87,26 +95,52 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
     this.handOffProcess.setValue(this.detail?.handOffProcess);
     this.handBackProcess.setValue(this.detail?.handBackProcess);
     this.testimonial.clear();
-    this.detail?.testimonial.forEach((item) => {
-      this.testimonial.push(
-        this.fb.group({
-          platform: [item.platform],
-          link: [item.link],
-        }),
-      );
-    });
+    if (this.detail?.testimonial?.length !== 0) {
+      this.detail?.testimonial.forEach((item) => {
+        this.testimonial.push(
+          this.fb.group({
+            platform: [item.platform],
+            link: [item.link],
+          }),
+        );
+      });
+    } else {
+      this.addTestimonial();
+    }
   }
 
   onClose() {
     this.visibleChange.emit(false);
   }
 
-  onSave() {}
+  onSave() {
+    this.submitted = true;
+    if (this.mForm.invalid) {
+      return;
+    }
+
+    const testimonial = this.testimonial.getRawValue();
+
+    const body = {
+      clientId: this.client.id,
+      ...this.mForm.value,
+      testimonial,
+    };
+    this.clientService.saveClientBP(body).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.toastService.success(res.message);
+        this.reload.emit();
+        this.onClose();
+        return;
+      }
+      this.toastService.error(res.message);
+    });
+  }
 
   addTestimonial() {
     this.testimonial.push(
       this.fb.group({
-        name: [''],
+        platform: [''],
         link: [''],
       }),
     );

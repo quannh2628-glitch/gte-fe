@@ -1,88 +1,141 @@
 <app-form-layout
   [visible]="visible"
-  pageTitle="Product Line & Price"
+  pageTitle="{{ item ? 'Update' : 'Add new' }} Product Line & Price"
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
   (save)="onSave()"
-  layoutWidth="900px"
+  [layoutWidth]="dialogSize.LG"
 >
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
-      <div class="grid grid-cols-12 gap-4">
-        <div class="col-span-6 grid grid-cols-6">
-          <label class="label col-span-2">Product Line</label>
+      <div class="grid grid-cols-3 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Product Line</label>
+          </div>
+          <input pInputText class="w-full" [formControl]="productLine" />
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Service type</label>
+          </div>
           <div class="col-span-4">
-            <input pInputText class="w-full" />
+            <p-dropdown
+              [options]="businessDataService.serviceTypes"
+              class="w-full"
+              optionLabel="label"
+              optionValue="value"
+              appendTo="body"
+              [formControl]="serviceTypeId"
+            ></p-dropdown>
           </div>
         </div>
-        <div class="col-span-6 grid grid-cols-6">
-          <label class="label col-span-2">Service type</label>
-          <div class="col-span-4">
-            <p-dropdown pInputText class="w-full"></p-dropdown>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label col-span-2">Service</label>
           </div>
-        </div>
-      </div>
-      <div class="grid grid-cols-12 gap-4 mt-4">
-        <div class="col-span-6 grid grid-cols-6">
-          <label class="label col-span-2">Service</label>
           <div class="col-span-4">
-            <p-dropdown class="w-full"></p-dropdown>
-          </div>
-        </div>
-        <div class="col-span-6 grid grid-cols-6">
-          <label class="label col-span-2">Expertise</label>
-          <div class="col-span-4">
-            <p-dropdown pInputText class="w-full"></p-dropdown>
-          </div>
-        </div>
-      </div>
-      <div class="grid grid-cols-12 gap-4 mt-4">
-        <div class="col-span-6 grid grid-cols-6">
-          <label class="label require col-span-2">Source Language</label>
-          <div class="col-span-4">
-            <p-dropdown class="w-full"></p-dropdown>
-          </div>
-        </div>
-        <div class="col-span-6 grid grid-cols-6">
-          <label class="label require col-span-2">Target Language</label>
-          <div class="col-span-4">
-            <p-dropdown pInputText class="w-full"></p-dropdown>
+            <p-dropdown
+              [options]="businessDataService.services"
+              class="w-full"
+              optionLabel="label"
+              optionValue="value"
+              appendTo="body"
+              [formControl]="serviceId"
+            ></p-dropdown>
           </div>
         </div>
       </div>
-      <div class="grid grid-cols-12 gap-4 mt-4">
-        <div class="col-span-6 grid grid-cols-6">
-          <label class="label require col-span-2">Unit</label>
-          <div class="col-span-4">
-            <p-dropdown class="w-full"></p-dropdown>
+      <div class="grid grid-cols-3 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Expertise</label>
           </div>
+          <p-dropdown
+            [options]="businessDataService.expertises"
+            class="w-full"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+            [formControl]="expertiseId"
+          ></p-dropdown>
         </div>
-        <div class="col-span-6 grid grid-cols-6">
-          <label class="label require col-span-2">Unit Price</label>
-          <div class="col-span-4">
-            <input pInputText class="w-full" />
+        <div class="field col-span-1" [class.error]="submitted && sourceLanguage.errors?.['required']">
+          <div class="top">
+            <label class="label require">Source Language</label>
+            <p class="message">This field is required</p>
           </div>
+          <p-dropdown
+            [options]="businessDataService.languages"
+            class="w-full"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+            [formControl]="sourceLanguage"
+          ></p-dropdown>
+        </div>
+        <div class="field col-span-1" [class.error]="submitted && targetLanguage.errors?.['required']">
+          <div class="top">
+            <label class="label require">Target Language</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-dropdown
+            [options]="businessDataService.languages"
+            class="w-full"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+            [formControl]="targetLanguage"
+          ></p-dropdown>
         </div>
       </div>
-      <div class="grid grid-cols-12 gap-4 mt-4">
-        <div class="col-span-6 grid grid-cols-6">
-          <label class="label require col-span-2">Price Status</label>
-          <div class="col-span-4">
-            <p-dropdown class="w-full"></p-dropdown>
+      <div class="grid grid-cols-3 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Unit</label>
           </div>
+          <p-dropdown
+            [options]="businessDataService.units"
+            class="w-full"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+            [formControl]="unit"
+          ></p-dropdown>
         </div>
-        <div class="col-span-6 grid grid-cols-6">
-          <label class="label require col-span-2">Effective date</label>
-          <div class="col-span-4">
-            <p-datepicker styleClass="w-full" showIcon appendTo="body"></p-datepicker>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Unit Price</label>
           </div>
+          <input pInputText class="w-full" [formControl]="unitPrice" />
         </div>
       </div>
-      <div class="grid grid-cols-12 gap-4 mt-4">
-        <label class="label col-span-2">Note</label>
-        <div class="col-span-10">
-          <textarea pTextarea rows="5" class="w-full"></textarea>
+      <div class="grid grid-cols-3 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Price Status</label>
+          </div>
+          <p-dropdown
+            [options]="businessDataService.priceStatus"
+            class="w-full"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+            [formControl]="priceStatus"
+          ></p-dropdown>
         </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Effective date</label>
+          </div>
+          <p-datepicker styleClass="w-full" showIcon appendTo="body" [formControl]="effectiveDate"></p-datepicker>
+        </div>
+      </div>
+      <div class="field">
+        <div class="top">
+          <label class="label">Note</label>
+        </div>
+        <textarea pTextarea rows="5" class="w-full" [formControl]="note"></textarea>
       </div>
     </div>
   </ng-template>

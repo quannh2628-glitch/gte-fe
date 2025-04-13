@@ -8,8 +8,8 @@
 >
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
-      <div class="flex justify-between items-center">
-        <div>
+      <div class="flex justify-between items-center mb-4">
+        <div class="bold">
           <label>Company Name:</label>
           &nbsp;
           <span>{{ item?.clientName }}</span>
@@ -18,42 +18,42 @@
           <app-button icon="" label="History" [type]="buttonType.Primary" (click)="onShowHistory()" />
         </div>
       </div>
-      <div class="grid grid-cols-1 mt-4">
-        <label class="require col-span-1 font-bold">Overview</label>
+      <div class="grid grid-cols-1 mb-4">
+        <label class="require col-span-1 font-bold mb-2">Overview</label>
         <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="overview"></textarea>
       </div>
-      <div class="grid grid-cols-1 mt-4">
-        <label class="require col-span-1 font-bold">Scope of Work</label>
+      <div class="grid grid-cols-1 mb-4">
+        <label class="require col-span-1 font-bold mb-2">Scope of Work</label>
         <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="scopeOfWork"></textarea>
       </div>
-      <div class="mt-4 dialog-table">
+      <div class="mb-4 dialog-table">
         <app-production-portal-system [item]="item!"></app-production-portal-system>
       </div>
-      <div class="grid grid-cols-1 mt-4">
-        <label class="require col-span-1 font-bold">Client's Hand-off Process</label>
+      <div class="grid grid-cols-1 mb-4">
+        <label class="require col-span-1 font-bold mb-2">Client's Hand-off Process</label>
         <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="handOffProcess"></textarea>
       </div>
-      <div class="grid grid-cols-1 mt-4">
-        <label class="require col-span-1 font-bold">Client's Hand-back Process</label>
+      <div class="grid grid-cols-1 mb-4">
+        <label class="require col-span-1 font-bold mb-2">Client's Hand-back Process</label>
         <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="handBackProcess"></textarea>
       </div>
-      <div class="grid grid-cols-1 mt-4">
-        <label class="require col-span-1 font-bold">Reference/Linguistic Materials</label>
+      <div class="grid grid-cols-1 mb-4">
+        <label class="require col-span-1 font-bold mb-2">Reference/Linguistic Materials</label>
         <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="referenceMaterials"></textarea>
       </div>
-      <div class="grid grid-cols-1 mt-4">
-        <label class="require col-span-1 font-bold">Linguistic Query Management</label>
+      <div class="grid grid-cols-1 mb-4">
+        <label class="require col-span-1 font-bold mb-2">Linguistic Query Management</label>
         <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="linguisticQueryManagement"></textarea>
       </div>
-      <div class="grid grid-cols-1 mt-4">
-        <label class="require col-span-1 font-bold">Technical Support</label>
+      <div class="grid grid-cols-1 mb-4">
+        <label class="require col-span-1 font-bold mb-2">Technical Support</label>
         <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="technicalSupport"></textarea>
       </div>
-      <div class="mt-4 dialog-table">
+      <div class="mb-4 dialog-table">
         <app-production-resource></app-production-resource>
       </div>
-      <div class="grid grid-cols-1 mt-4">
-        <label class="col-span-1 font-bold">Other Notes</label>
+      <div class="grid grid-cols-1 mb-4">
+        <label class="col-span-1 font-bold mb-2">Other Notes</label>
         <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="note"></textarea>
       </div>
     </div>

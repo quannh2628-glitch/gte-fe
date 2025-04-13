@@ -43,7 +43,7 @@
             <label class="label require">Lead Name</label>
             <p class="message">This field is required.</p>
           </div>
-          <input pInputText class="w-full" [formControl]="companyName" placeholder="Type Full Name" />
+          <input pInputText class="w-full" [formControl]="companyName" placeholder="Type Lead Name" />
         </div>
         <div class="field flex flex-col" [class.error]="submitted && leadCategory.errors?.['required']">
           <div class="top">
@@ -51,11 +51,11 @@
             <p class="message">This field is required.</p>
           </div>
           <p-dropdown
-            [options]="dropdownData.leadCategories"
+            [options]="leadTrackingDataService.leadCategories"
             [formControl]="leadCategory"
-            optionLabel="text"
+            optionLabel="label"
             optionValue="value"
-            placeholder="UL - Unqualified Lead"
+            placeholder="Select Lead Category"
             styleClass="w-full"
             appendTo="body"
           >
@@ -83,11 +83,11 @@
             <p class="message">This field is required.</p>
           </div>
           <p-dropdown
-            [options]="handlers"
+            [options]="leadTrackingDataService.saleAMs"
             [formControl]="handledById"
             optionLabel="label"
             optionValue="value"
-            placeholder="Holden S"
+            placeholder="Select Handled by"
             styleClass="w-full"
             appendTo="body"
           >
@@ -103,9 +103,9 @@
             <p class="message">This field is required.</p>
           </div>
           <p-dropdown
-            [options]="dropdownData.countries"
+            [options]="leadTrackingDataService.countries"
             [formControl]="country"
-            optionLabel="text"
+            optionLabel="label"
             optionValue="value"
             placeholder="Select Country"
             styleClass="w-full"
@@ -125,7 +125,7 @@
             <label class="label require">Website</label>
             <p class="message">This field is required.</p>
           </div>
-          <input pInputText class="w-full" [formControl]="website" placeholder="N/A" />
+          <input pInputText class="w-full" [formControl]="website" placeholder="Type Website" />
         </div>
         <div class="field flex flex-col" [class.error]="submitted && emailDomain.errors?.['required']">
           <div class="top">
@@ -144,9 +144,9 @@
             <p class="message">This field is required.</p>
           </div>
           <p-dropdown
-            [options]="dropdownData.industries"
+            [options]="leadTrackingDataService.industries"
             [formControl]="industryId"
-            optionLabel="text"
+            optionLabel="label"
             optionValue="value"
             placeholder="Select Industry"
             styleClass="w-full"
@@ -160,44 +160,45 @@
             <p class="message">This field is required.</p>
           </div>
           <p-dropdown
-            [options]="dropdownData.companySizes"
+            [options]="leadTrackingDataService.companySizes"
             [formControl]="companySizeId"
-            optionLabel="text"
+            optionLabel="label"
             optionValue="value"
-            placeholder="1-10"
             styleClass="w-full"
             appendTo="body"
+            placeholder="Select Company Size"
           >
           </p-dropdown>
         </div>
         <div class="col-span-2"></div>
       </div>
 
-      <!-- Row 5: Contact Person, Email, Title, Phone -->
-      <div *ngFor="let group of contactGroups; let i = index" class="mb-4">
+      <div formArrayName="contact">
         <div class="flex justify-between items-center mb-2">
           <label class="label require">Contact Person</label>
         </div>
-        <div class="grid grid-cols-4 gap-8">
-          <div class="field flex flex-col" [class.error]="submitted && contactPerson.errors?.['required']">
-            <input pInputText class="w-full" [formControl]="contactPerson" placeholder="Person Name" />
-          </div>
-          <div class="field flex flex-col" [class.error]="submitted && contactEmail.errors?.['required']">
-            <input pInputText class="w-full" [formControl]="contactEmail" placeholder="Email Address" />
-          </div>
-          <div class="field flex flex-col" [class.error]="submitted && contactTitle.errors?.['required']">
-            <input pInputText class="w-full" [formControl]="contactTitle" placeholder="Title" />
-          </div>
-          <div class="field flex flex-col" [class.error]="submitted && contactPhone.errors?.['required']">
-            <div class="flex items-center gap-2">
-              <input pInputText class="w-full" [formControl]="contactPhone" placeholder="US + Phone number" />
-              <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="addContactGroup()"></app-button>
-              <app-button icon="red-minus" [type]="buttonType.Danger" (click)="removeContactGroup(i)"></app-button>
+        <!-- Row 5: Contact Person, Email, Title, Phone -->
+        <div *ngFor="let item of contact.controls; let i = index" class="mb-4" [formGroupName]="i">
+          <div class="grid grid-cols-4 gap-8">
+            <div class="field flex flex-col" [class.error]="submitted && item.get('contactPerson')?.errors?.['required']">
+              <input pInputText class="w-full" formControlName="contactPerson" placeholder="Person Name" />
+            </div>
+            <div class="field flex flex-col" [class.error]="submitted && item.get('contactEmail')?.errors?.['required']">
+              <input pInputText class="w-full" formControlName="contactEmail" placeholder="Email Address" />
+            </div>
+            <div class="field flex flex-col" [class.error]="submitted && item.get('contactTitle')?.errors?.['required']">
+              <input pInputText class="w-full" formControlName="contactTitle" placeholder="Title" />
+            </div>
+            <div class="field flex flex-col" [class.error]="submitted && item.get('contactPhone')?.errors?.['required']">
+              <div class="flex items-center gap-4">
+                <input pInputText class="w-full" formControlName="contactPhone" placeholder="Phone number" />
+                <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="addContactGroup()"></app-button>
+                <app-button icon="red-minus" [type]="buttonType.Danger" (click)="removeContactGroup(i)"></app-button>
+              </div>
             </div>
           </div>
         </div>
       </div>
-
       <!-- Row 6: Lead Stage, Lead Score, Entity, Currency -->
       <div class="grid grid-cols-4 gap-8 mb-4">
         <div class="field flex flex-col" [class.error]="submitted && leadStageId.errors?.['required']">
@@ -206,11 +207,11 @@
             <p class="message">This field is required.</p>
           </div>
           <p-dropdown
-            [options]="dropdownData.leadStages"
+            [options]="leadTrackingDataService.leadStages"
             [formControl]="leadStageId"
-            optionLabel="text"
+            optionLabel="label"
             optionValue="value"
-            placeholder="New"
+            placeholder="Select Lead Stage"
             styleClass="w-full"
             appendTo="body"
           >
@@ -222,11 +223,11 @@
             <p class="message">This field is required.</p>
           </div>
           <p-dropdown
-            [options]="dropdownData.leadScores"
+            [options]="leadTrackingDataService.leadScores"
             [formControl]="leadScore"
-            optionLabel="text"
+            optionLabel="label"
             optionValue="value"
-            placeholder="None"
+            placeholder="Select Lead Score"
             styleClass="w-full"
             appendTo="body"
           >
@@ -238,11 +239,11 @@
             <p class="message">This field is required.</p>
           </div>
           <p-dropdown
-            [options]="dropdownData.entities"
+            [options]="leadTrackingDataService.entities"
             [formControl]="entityId"
-            optionLabel="text"
+            optionLabel="label"
             optionValue="value"
-            placeholder="US"
+            placeholder="Select Entity"
             styleClass="w-full"
             appendTo="body"
           >
@@ -254,9 +255,9 @@
             <p class="message">This field is required.</p>
           </div>
           <p-dropdown
-            [options]="dropdownData.currencies"
+            [options]="leadTrackingDataService.currencies"
             [formControl]="currencyId"
-            optionLabel="text"
+            optionLabel="label"
             optionValue="value"
             placeholder="Select Currency"
             styleClass="w-full"
@@ -286,9 +287,9 @@
                 <div class="col-span-2">
                   <p-dropdown
                     *ngIf="isMKT()"
-                    [options]="dropdownData.leadSourcesMKT"
+                    [options]="leadTrackingDataService.leadSourcesMKT"
                     [formControl]="leadSourceId"
-                    optionLabel="text"
+                    optionLabel="label"
                     optionValue="value"
                     placeholder="Select channel"
                     styleClass="w-full"
@@ -312,9 +313,9 @@
                 <div class="col-span-2">
                   <p-dropdown
                     *ngIf="isSales()"
-                    [options]="dropdownData.leadSourcesSale"
+                    [options]="leadTrackingDataService.leadSourcesSale"
                     [formControl]="leadSourceId"
-                    optionLabel="text"
+                    optionLabel="label"
                     optionValue="value"
                     placeholder="Select channel"
                     styleClass="w-full"
@@ -324,7 +325,7 @@
                 <div class="col-span-4">
                   <p-dropdown
                     *ngIf="isSales()"
-                    [options]="sales"
+                    [options]="leadTrackingDataService.sales"
                     [formControl]="leadSourceOeId"
                     optionLabel="label"
                     optionValue="value"

@@ -1,17 +1,17 @@
 import { Component, OnInit } from '@angular/core';
-import { LeadTrackingService } from '@service/lead-tracking.service';
-import { TableColumModel } from '@model/base/table-colum.model';
 import { Router } from '@angular/router';
 import { ButtonType } from '@enum/button.type';
-import { LeadTrackingTableColumns } from '../../config/lead-tracking.config';
-import { PTableLoadModel } from '@model/base/p-table-load.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
-import { StaffService } from '@service/staff.service';
-import { LeadTrackingItemModel } from '@model/lead-tracking/lead-tracking-response.model';
-import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { DropdownFilterModel } from '@model/base/filter.model';
-import { LeadTrackingDataService } from '../../service/lead-tracking-data.service';
+import { PTableLoadModel } from '@model/base/p-table-load.model';
+import { TableColumModel } from '@model/base/table-colum.model';
+import { LeadTrackingItemModel } from '@model/lead-tracking/lead-tracking-response.model';
+import { LeadTrackingService } from '@service/lead-tracking.service';
+import { StaffService } from '@service/staff.service';
 import { ToastService } from '@service/toast.service';
+import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
+import { LeadTrackingTableColumns } from '../../config/lead-tracking.config';
+import { LeadTrackingDataService } from '../../service/lead-tracking-data.service';
 
 @Component({
   selector: 'app-lead-tracking',
@@ -58,17 +58,23 @@ export class LeadTrackingComponent implements OnInit {
         this.leadTrackingDataService.setLeadScores(dropdownData);
         this.leadTrackingDataService.setIndustries(dropdownData);
         this.leadTrackingDataService.setCountries(dropdownData);
+        this.leadTrackingDataService.setLeadSourcesMKT(dropdownData);
+        this.leadTrackingDataService.setLeadSourcesSale(dropdownData);
+        this.leadTrackingDataService.setCurrencies(dropdownData);
         this.addColumnFilterData();
       }
     });
 
-    this.staffService.getSaleAM().subscribe({
-      next: (res: any) => {
-        if (res.succeeded) {
-          this.leadTrackingDataService.setSaleAMs(res.data);
-          this.columns[9].filterData = this.toDropdownFilterItemModel(this.leadTrackingDataService.saleAMs);
-        }
-      },
+    this.staffService.getSaleAM().subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.leadTrackingDataService.setSaleAMs(res.data);
+        this.columns[9].filterData = this.toDropdownFilterItemModel(this.leadTrackingDataService.saleAMs);
+      }
+    });
+    this.staffService.getSales().subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.leadTrackingDataService.setSales(res.data);
+      }
     });
   }
 

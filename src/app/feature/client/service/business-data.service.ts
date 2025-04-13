@@ -3,14 +3,14 @@ import { OptionModel } from '@model/base/option.model';
 
 @Injectable()
 export class BusinessDataService {
-  countries: OptionModel[] = [];
-  leadSourceTypes: OptionModel[] = [];
-  accountSizes: OptionModel[] = [];
-  accountStages: OptionModel[] = [];
-  status: OptionModel[] = [];
-  currencies: OptionModel[] = [];
-  entities: OptionModel[] = [];
-  industries: OptionModel[] = [];
+  testimonial: OptionModel[] = [];
+
+  serviceTypes: OptionModel[] = [];
+  services: OptionModel[] = [];
+  expertises: OptionModel[] = [];
+  languages: OptionModel[] = [];
+  units: OptionModel[] = [];
+  priceStatus: OptionModel[] = [];
 
   toOptionModels(data: any[]) {
     return (data || []).map((item) => ({
@@ -19,30 +19,31 @@ export class BusinessDataService {
     }));
   }
 
-  setCountries(data: any) {
-    this.countries = this.toOptionModels(data.currencies);
+  setTestimonial(data: any) {
+    this.testimonial = this.toOptionModels(data.testimonial);
   }
 
-  setLeadSourceTypes(data: any) {
-    this.leadSourceTypes = this.toOptionModels(data.leadSourceTypes);
+  setServiceTypes(data: any) {
+    this.serviceTypes = this.toOptionModels(data.serviceTypes);
   }
 
-  setAccountSizes(data: any) {
-    this.accountSizes = this.toOptionModels(data.accountSizes);
+  setServices(data: any) {
+    this.services = this.toOptionModels(data.services);
   }
-  setAccountStages(data: any) {
-    this.accountStages = this.toOptionModels(data.accountStages);
+
+  setExpertises(data: any) {
+    this.expertises = this.toOptionModels(data.expertises);
   }
-  setStatus(data: any) {
-    this.status = this.toOptionModels(data.status);
+
+  setLanguages(data: any) {
+    this.languages = this.toOptionModels(data.languages);
   }
-  setCurrencies(data: any) {
-    this.currencies = this.toOptionModels(data.currencies);
+
+  setUnits(data: any) {
+    this.units = this.toOptionModels(data.units);
   }
-  setEntities(data: any) {
-    this.entities = this.toOptionModels(data.entities);
-  }
-  setIndustries(data: any) {
-    this.industries = this.toOptionModels(data.industries);
+
+  setPriceStatus(data: any) {
+    this.priceStatus = this.toOptionModels(data.priceStatus);
   }
 }

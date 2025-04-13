@@ -2,3 +2,10 @@
   max-height: 300px;
   overflow: auto;
 }
+.filter-bottom {
+  &::ng-deep {
+    .app-button {
+      width: 120px !important;
+    }
+  }
+}

@@ -12,6 +12,10 @@ export class LeadTrackingDataService {
   industries: OptionModel[] = [];
   countries: OptionModel[] = [];
   saleAMs: OptionModel[] = [];
+  leadSourcesMKT: OptionModel[] = [];
+  leadSourcesSale: OptionModel[] = [];
+  sales: OptionModel[] = [];
+  currencies: OptionModel[] = [];
 
   toOptionModel(data: any[]): OptionModel[] {
     return (data || []).map((item) => ({
@@ -60,6 +64,22 @@ export class LeadTrackingDataService {
   }
 
   setSaleAMs(data: any): void {
-    this.saleAMs = this.staffToOptionModel(data.saleAMs);
+    this.saleAMs = this.staffToOptionModel(data);
+  }
+
+  setLeadSourcesMKT(data: any): void {
+    this.leadSourcesMKT = this.toOptionModel(data.leadSourcesMKT);
+  }
+
+  setLeadSourcesSale(data: any): void {
+    this.leadSourcesSale = this.toOptionModel(data.leadSourcesSale);
+  }
+
+  setSales(data: any): void {
+    this.sales = this.staffToOptionModel(data);
+  }
+
+  setCurrencies(data: any): void {
+    this.currencies = this.toOptionModel(data.currencies);
   }
 }

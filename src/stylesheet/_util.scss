@@ -5,13 +5,16 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+
         .label {
           color: red;
         }
+
         .message {
           display: block;
         }
       }
+
       .p-inputtext {
         border: 1px solid red;
       }
@@ -31,12 +34,15 @@
         }
       }
     }
+
     .top {
       margin-bottom: $space-sm-p;
+
       .label {
         color: $gray-700;
         font-weight: $medium;
       }
+
       .require {
         &::after {
           content: ' *';
@@ -48,6 +54,7 @@
         color: red;
         display: none;
         font-size: $text-sm;
+
         &::before {
           content: '* ';
         }
@@ -61,4 +68,12 @@
     content: ' *';
     color: $brand-600;
   }
+}
+
+.bold {
+  font-weight: $bold !important;
+}
+
+.semibold {
+  font-weight: $semibold !important;
 }

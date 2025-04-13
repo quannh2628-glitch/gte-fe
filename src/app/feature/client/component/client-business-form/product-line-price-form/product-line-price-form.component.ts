@@ -1,32 +1,116 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { BusinessCatDiscountRateModel } from '@model/client/business-cat-discount-rate.model';
-import { SharedModule } from '../../../../../shared/shared.module';
+import { Component, Input } from '@angular/core';
+import { FormBuilder, FormControl, Validators } from '@angular/forms';
+import { BusinessEndClientPriceModel } from '@model/client/business-end-client-price.model';
+import { ClientTableModel } from '@model/client/client.model';
+import { ClientBpProductLineService } from '@service/client/client-bp-product-line.service';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
+import { ToastService } from '@service/toast.service';
+import { IFormLayoutComponent } from '../../../../../shared/component/iform-layout.component';
+import { DatetimeHelper } from '../../../../../shared/helper/datetime.helper';
+import { BusinessDataService } from '../../../service/business-data.service';
 
 @Component({
   selector: 'app-product-line-price-form',
   templateUrl: './product-line-price-form.component.html',
   styleUrl: './product-line-price-form.component.scss',
 })
-export class ProductLinePriceFormComponent {
-  @Input() visible = false;
-  @Input() item?: BusinessCatDiscountRateModel;
-  @Output() visibleChange = new EventEmitter<boolean>();
-  @Output() reload = new EventEmitter();
-  mForm: FormGroup;
-  constructor(private fb: FormBuilder) {
-    this.mForm = fb.group({
-      name: ['', [Validators.required]],
-      url: ['', [Validators.required]],
-      username: ['', [Validators.required]],
-      password: ['', [Validators.required]],
+export class ProductLinePriceFormComponent extends IFormLayoutComponent<BusinessEndClientPriceModel> {
+  createdMessage = 'New record is created.';
+  updatedMessage = 'Record is updated!';
+  needDetail = true;
+  needReload = true;
+
+  @Input() client!: ClientTableModel;
+
+  constructor(
+    private clientBpProductLineService: ClientBpProductLineService,
+    public businessDataService: BusinessDataService,
+    fb: FormBuilder,
+    toastService: ToastService,
+    confirmService: ConfirmDialogService,
+  ) {
+    super(clientBpProductLineService, fb, toastService, confirmService);
+  }
+
+  initForm(): void {
+    this.mForm = this.fb.group({
+      productLine: [''],
+      serviceTypeId: [''],
+      serviceId: [''],
+      expertiseId: [''],
+      sourceLanguage: [null, [Validators.required]],
+      targetLanguage: ['', [Validators.required]],
+      unit: [''],
+      unitPrice: [''],
+      priceStatus: [''],
+      effectiveDate: [''],
       note: [''],
     });
   }
 
-  onClose() {
-    this.visibleChange.emit(false);
+  onSave() {
+    this.submitted = true;
+    if (this.mForm.invalid) {
+      return;
+    }
+    const body = {
+      clientId: this.client.id,
+      ...this.mForm.value,
+      effectiveDate: DatetimeHelper.dateToDateStr(this.effectiveDate.value),
+    };
+    this.item ? this.update(body) : this.create(body);
   }
 
-  onSave() {}
+  identify(): string | number {
+    return this.item.id;
+  }
+
+  onGetDetailSuccess(data: any): void {
+    console.log(this.detail);
+    this.mForm.reset();
+    this.mForm.patchValue({
+      ...this.detail,
+    });
+    this.sourceLanguage.setValue(this.detail.sourceLanguage);
+    this.targetLanguage.setValue(this.detail.targetLanguage);
+    this.unit.setValue(this.detail.unit);
+  }
+
+  toModel(data: any): BusinessEndClientPriceModel {
+    return data as BusinessEndClientPriceModel;
+  }
+
+  get productLine() {
+    return this.mForm.get('productLine') as FormControl;
+  }
+  get serviceTypeId() {
+    return this.mForm.get('serviceTypeId') as FormControl;
+  }
+  get serviceId() {
+    return this.mForm.get('serviceId') as FormControl;
+  }
+  get expertiseId() {
+    return this.mForm.get('expertiseId') as FormControl;
+  }
+  get sourceLanguage() {
+    return this.mForm.get('sourceLanguage') as FormControl;
+  }
+  get targetLanguage() {
+    return this.mForm.get('targetLanguage') as FormControl;
+  }
+  get unit() {
+    return this.mForm.get('unit') as FormControl;
+  }
+  get unitPrice() {
+    return this.mForm.get('unitPrice') as FormControl;
+  }
+  get priceStatus() {
+    return this.mForm.get('priceStatus') as FormControl;
+  }
+  get effectiveDate() {
+    return this.mForm.get('effectiveDate') as FormControl;
+  }
+  get note() {
+    return this.mForm.get('note') as FormControl;
+  }
 }

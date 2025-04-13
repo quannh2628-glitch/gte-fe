@@ -4,3 +4,11 @@
     padding-left: 32px;
   }
 }
+
+.filter-bottom {
+  &::ng-deep {
+    .app-button {
+      width: 120px !important;
+    }
+  }
+}
