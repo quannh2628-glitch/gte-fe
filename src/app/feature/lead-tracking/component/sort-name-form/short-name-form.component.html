@@ -9,10 +9,11 @@
   <ng-template appTemplate="content">
     <div class="form p-4" [formGroup]="mForm">
       <div class="section">
-        <p class="mb-4 text-sm">
+        <p class="mb-4">
           The lead will have a short name <strong>{{ suggestedShortName }}</strong
-          >. Press OK to create a test project. OR type the new short name here to change & press OK.
+          >. Press <strong>OK</strong> to create a test project.
         </p>
+        <p class="mb-4">OR <strong>type the new short name</strong> here to change & press <strong>OK</strong>.</p>
 
         <div class="field flex flex-col mb-4">
           <input pInputText class="w-full" [formControl]="shortName" placeholder="Enter short name" />

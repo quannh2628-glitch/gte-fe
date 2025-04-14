@@ -189,9 +189,7 @@ export class LeadTrackingComponent implements OnInit {
   }
 
   onEdit() {
-    if (this.selectedRow) {
-      this.showLeadTrackingForm = true;
-    }
+    this.showLeadTrackingForm = true;
   }
 
   onCreateQuote() {

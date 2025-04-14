@@ -180,18 +180,18 @@
         <!-- Row 5: Contact Person, Email, Title, Phone -->
         <div *ngFor="let item of contact.controls; let i = index" class="mb-4" [formGroupName]="i">
           <div class="grid grid-cols-4 gap-8">
-            <div class="field flex flex-col" [class.error]="submitted && item.get('contactPerson')?.errors?.['required']">
-              <input pInputText class="w-full" formControlName="contactPerson" placeholder="Person Name" />
+            <div class="field flex flex-col" [class.error]="submitted && item.get('name')?.errors?.['required']">
+              <input pInputText class="w-full" formControlName="name" placeholder="Person Name" />
             </div>
-            <div class="field flex flex-col" [class.error]="submitted && item.get('contactEmail')?.errors?.['required']">
-              <input pInputText class="w-full" formControlName="contactEmail" placeholder="Email Address" />
+            <div class="field flex flex-col" [class.error]="submitted && item.get('email')?.errors?.['required']">
+              <input pInputText class="w-full" formControlName="email" placeholder="Email Address" />
             </div>
-            <div class="field flex flex-col" [class.error]="submitted && item.get('contactTitle')?.errors?.['required']">
-              <input pInputText class="w-full" formControlName="contactTitle" placeholder="Title" />
+            <div class="field flex flex-col" [class.error]="submitted && item.get('title')?.errors?.['required']">
+              <input pInputText class="w-full" formControlName="title" placeholder="Title" />
             </div>
-            <div class="field flex flex-col" [class.error]="submitted && item.get('contactPhone')?.errors?.['required']">
+            <div class="field flex flex-col" [class.error]="submitted && item.get('phone')?.errors?.['required']">
               <div class="flex items-center gap-4">
-                <input pInputText class="w-full" formControlName="contactPhone" placeholder="Phone number" />
+                <input pInputText class="w-full" formControlName="phone" placeholder="Phone number" />
                 <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="addContactGroup()"></app-button>
                 <app-button icon="red-minus" [type]="buttonType.Danger" (click)="removeContactGroup(i)"></app-button>
               </div>

@@ -4,7 +4,8 @@ import { ButtonType } from '@enum/button.type';
 import { ActBtnApprove, ActBtnCancel, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { UserModel } from '@model/base/user.model';
-import { HandlerModel, SalesModel } from '@model/lead-tracking/handler.model';
+import { SalesModel } from '@model/lead-tracking/handler.model';
+import { LeadTrackingModel } from '@model/lead-tracking/lead-tracking.model';
 import { LeadTrackingService } from '@service/lead-tracking.service';
 import { LocalStorageService } from '@service/local-storage.service';
 import { StaffService } from '@service/staff.service';
@@ -25,13 +26,11 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() reload = new EventEmitter<void>();
   @ViewChild('fileInput') fileInput!: ElementRef;
-
   isApproved: boolean = false;
-
   form: FormGroup;
   submitted = false;
+  detail?: LeadTrackingModel;
   currentUser?: UserModel;
-  contacts: any[] = [];
   proofFile: File | null = null;
   sales: SalesModel[] = [];
   hasProofFile: boolean = false;
@@ -45,11 +44,12 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     const { item } = changes;
     if (item && item.currentValue) {
       this.loadLeadDetail(this.item.id);
+    } else {
+      this.addContactGroup();
     }
   }
 
   ngOnInit(): void {
-    this.addContactGroup();
     this.loadSalesData();
     this.currentUser = this.localStorageService.getUser();
 
@@ -134,88 +134,70 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
 
     this.leadTrackingService.get(id).subscribe((response: ApiResponseModel) => {
       if (response.succeeded) {
-        const leadData = response.data;
-        console.log(leadData);
-        if (leadData) {
-          if (!leadData.leadId) {
-            leadData.leadId = id;
-          }
-          this.fillFormData(leadData);
-          this.loadContacts(id);
-          this.checkProof(leadData);
-          this.updateActionList();
-        }
+        this.detail = response.data as LeadTrackingModel;
+        this.fillFormData();
+        this.checkProof();
+        this.updateActionList();
       } else {
         this.toastService.error(response.message);
       }
     });
   }
 
-  fillFormData(leadData: any) {
-    if (!leadData) return;
-
-    this.isApproved = leadData.isApproved;
+  fillFormData() {
+    this.isApproved = this.detail!.isApproved;
     this.form.patchValue({
-      leadId: leadData.code || leadData.id || '',
-      companyName: leadData.companyName || '',
-      createdBy: leadData.createdBy || '',
-      leadCategory: leadData.leadCategory || null,
-      onboardingDate: leadData.onboardingDate ? new Date(leadData.onboardingDate) : new Date(),
-      handledById: leadData.handledById || '',
-      country: leadData.country || null,
-      city: leadData.city || '',
-      website: leadData.website || '',
-      emailDomain: leadData.emailDomain || '',
-      industryId: leadData.industryId || null,
-      companySizeId: leadData.companySizeId || null,
-      entityId: leadData.entityId || null,
-      currencyId: leadData.currencyId || null,
-      leadStageId: leadData.leadStageId || null,
-      leadScore: leadData.leadScore || null,
-      leadSourceType: leadData.leadSourceType || null,
-      leadSourceId: leadData.leadSourceId || null,
-      leadSourceNote: leadData.leadSourceNote || '',
-      leadSourceOeId: leadData.leadSourceOeId || '',
-      note: leadData.note || '',
-      shortName: leadData.shortName || '',
-      // Contact Person
-      contactPerson: leadData.contactPerson || '',
-      contactEmail: leadData.contactEmail || '',
-      contactTitle: leadData.contactTitle || '',
-      contactPhone: leadData.contactPhone || '',
+      leadId: this.detail!.code || this.detail!.id || '',
+      companyName: this.detail!.companyName || '',
+      createdBy: this.detail!.createdBy || '',
+      leadCategory: this.detail!.leadCategory || null,
+      onboardingDate: this.detail!.onboardingDate ? new Date(this.detail!.onboardingDate) : new Date(),
+      handledById: this.detail!.handledById || '',
+      country: this.detail!.country || null,
+      city: this.detail!.city || '',
+      website: this.detail!.website || '',
+      emailDomain: this.detail!.emailDomain || '',
+      industryId: this.detail!.industryId || null,
+      companySizeId: this.detail!.companySizeId || null,
+      entityId: this.detail!.entityId || null,
+      currencyId: this.detail!.currencyId || null,
+      leadStageId: this.detail!.leadStageId || null,
+      leadScore: this.detail!.leadScore || null,
+      leadSourceType: this.detail!.leadSourceType || null,
+      leadSourceId: this.detail!.leadSourceId || null,
+      leadSourceNote: this.detail!.leadSourceNote || '',
+      leadSourceOeId: this.detail!.leadSourceOeId || '',
+      note: this.detail!.note || '',
+      shortName: this.detail!.shortName || '',
     });
 
-    if (leadData.contacts && leadData.contacts.length > 0) {
-      this.contacts = leadData.contacts.map((contact: any) => ({
-        ...contact,
-        mailboxDate: contact.mailboxDate ? new Date(contact.mailboxDate) : null,
-        syncDate: contact.syncDate ? new Date(contact.syncDate) : null,
-      }));
-
-      const mainContact = leadData.contacts[0];
-      if (mainContact) {
-        this.form.patchValue({
-          contactPerson: mainContact.name || leadData.contactPerson || '',
-          contactEmail: mainContact.email || leadData.contactEmail || '',
-          contactTitle: mainContact.title || leadData.contactTitle || '',
-          contactPhone: mainContact.phone || leadData.contactPhone || '',
-        });
-      }
+    this.contact.reset();
+    if (this.detail!.leadContacts && this.detail!.leadContacts.length > 0) {
+      this.detail!.leadContacts.forEach((contact: any) => {
+        this.contact.push(
+          this.fb.group({
+            id: contact.id,
+            name: [contact.name, [Validators.required]],
+            email: [contact.email],
+            title: [contact.title],
+            phone: [contact.phoneNumber],
+          }),
+        );
+      });
+    } else {
+      this.addContactGroup();
     }
 
-    this.mktChecked = leadData.leadSourceType === 1;
-    this.salesChecked = leadData.leadSourceType === 2;
-    this.compChecked = leadData.leadSourceType === 3;
+    this.mktChecked = this.detail!.leadSourceType === 1;
+    this.salesChecked = this.detail!.leadSourceType === 2;
+    this.compChecked = this.detail!.leadSourceType === 3;
   }
 
-  loadContacts(leadId: string) {}
+  checkProof() {
+    if (!this.detail! || !this.detail!.leadProof) return;
 
-  checkProof(leadData: any) {
-    if (!leadData || !leadData.leadProof) return;
-
-    const proofData = leadData.leadProof;
+    const proofData = this.detail!.leadProof;
     this.hasProofFile = true;
-
     this.proofFile = new File([], proofData.name, {
       type: 'application/octet-stream',
       lastModified: new Date().getTime(),
@@ -282,10 +264,10 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
 
   addContactGroup(): void {
     const newGroup = this.fb.group({
-      contactPerson: ['', Validators.required],
-      contactEmail: [''],
-      contactTitle: [''],
-      contactPhone: [''],
+      name: ['', Validators.required],
+      email: [''],
+      title: [''],
+      phone: [''],
     });
     this.contact.push(newGroup);
   }
@@ -319,6 +301,16 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
 
       if (this.proofFile) {
         formData.append('proof', this.proofFile);
+      }
+      if (this.contact.length > 0) {
+        const contacts = this.contact.value.map((contact: any) => ({
+          Id: contact.id,
+          Name: contact.name,
+          Email: contact.email,
+          Title: contact.title,
+          PhoneNumber: contact.phone,
+        }));
+        formData.append('LeadContactsJson', JSON.stringify(contacts));
       }
       const service =
         this.item && this.item.id ? this.leadTrackingService.update(this.item.id, formData) : this.leadTrackingService.create(formData);
