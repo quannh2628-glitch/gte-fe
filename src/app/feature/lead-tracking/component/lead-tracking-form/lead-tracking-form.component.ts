@@ -11,6 +11,7 @@ import { LocalStorageService } from '@service/local-storage.service';
 import { StaffService } from '@service/staff.service';
 import { ToastService } from '@service/toast.service';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
+import { DownloadHelper } from '../../../../shared/helper/download.helper';
 import { LeadTrackingDataService } from '../../service/lead-tracking-data.service';
 
 @Component({
@@ -475,5 +476,14 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
 
   get note() {
     return this.form.get('note') as FormControl;
+  }
+
+  onDownloadProof() {
+    if(!this.detail?.leadProof) {
+      return;
+    }
+    this.leadTrackingService.downloadProof(this.detail.leadProof.id).subscribe((blob: Blob) => {
+      DownloadHelper.downloadFile(blob, this.detail!.leadProof.name);
+    });
   }
 }

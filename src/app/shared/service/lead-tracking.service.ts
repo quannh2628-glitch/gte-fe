@@ -52,4 +52,9 @@ export class LeadTrackingService {
     const params = new HttpParams().set('isApprove', isApprove.toString());
     return this.http.put(`lead-tracking/approval/${id}`, null, { params });
   }
+  downloadProof(id: string) {
+    return this.http.get(`files/download/${id}`, {
+      responseType: 'blob',
+    });
+  }
 }
