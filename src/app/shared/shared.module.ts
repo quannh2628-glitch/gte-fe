@@ -15,6 +15,7 @@ import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { InputTextModule } from 'primeng/inputtext';
+import { ListboxModule } from 'primeng/listbox';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { PopoverModule } from 'primeng/popover';
@@ -28,6 +29,7 @@ import { FilterDropdownComponent } from './component/filter-dropdown/filter-drop
 import { FilterFromToComponent } from './component/filter-from-to/filter-from-to.component';
 import { IconComponent } from './component/icon/icon.component';
 import { LoadingSpinnerComponent } from './component/loading-spinner/loading-spinner.component';
+import { SearchInputComponent } from './component/search-input/search-input.component';
 import { TableComponent } from './component/table/table.component';
 import { TagInputComponent } from './component/tag-input/tag-input.component';
 import { AppTemplate } from './directive/app-template';
@@ -54,6 +56,7 @@ const components = [
   TagInputComponent,
   IconComponent,
   ButtonComponent,
+  SearchInputComponent,
 ];
 
 const primengModules = [
@@ -75,6 +78,7 @@ const primengModules = [
   RatingModule,
   AutoCompleteModule,
   MultiSelectModule,
+  ListboxModule,
 ];
 
 @NgModule({

@@ -49,7 +49,7 @@
       <div class="grid grid-cols-3 gap-8 mb-4">
         <div class="field col-span-1">
           <div class="top">
-            <label class="label">Expertise</label>
+            <label class="label">Domain</label>
           </div>
           <p-dropdown
             [options]="businessDataService.expertises"
@@ -128,7 +128,7 @@
           <div class="top">
             <label class="label">Effective date</label>
           </div>
-          <p-datepicker styleClass="w-full" showIcon appendTo="body" [formControl]="effectiveDate"></p-datepicker>
+          <p-datepicker styleClass="w-full" showIcon appendTo="body" [formControl]="effectiveDate" [dateFormat]="dateFormat"></p-datepicker>
         </div>
       </div>
       <div class="field">

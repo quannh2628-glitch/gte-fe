@@ -24,6 +24,14 @@ export const ActBtnCancel: ActionButtonModel = {
   command: () => {},
 };
 
+export const ActBtnDelete: ActionButtonModel = {
+  icon: '',
+  label: 'Delete',
+  class: 'p-button-info p-button-outlined',
+  type: ButtonType.Danger,
+  command: () => {},
+};
+
 export const ActBtnApprove: ActionButtonModel = {
   icon: '',
   label: 'Approve',

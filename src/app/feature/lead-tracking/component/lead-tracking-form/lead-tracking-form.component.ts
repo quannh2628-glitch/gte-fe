@@ -1,6 +1,7 @@
 import { Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
+import { DialogSize } from '@enum/dialog.size';
 import { ActBtnApprove, ActBtnCancel, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { UserModel } from '@model/base/user.model';
@@ -40,7 +41,8 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   mktChecked = false;
   salesChecked = false;
   compChecked = false;
-
+  dialogSize = DialogSize;
+  pDateFormat = DatetimeHelper.P_DATE_FORMAT;
   ngOnChanges(changes: SimpleChanges): void {
     const { item } = changes;
     if (item && item.currentValue) {
@@ -479,7 +481,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   }
 
   onDownloadProof() {
-    if(!this.detail?.leadProof) {
+    if (!this.detail?.leadProof) {
       return;
     }
     this.leadTrackingService.downloadProof(this.detail.leadProof.id).subscribe((blob: Blob) => {

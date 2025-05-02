@@ -1,1 +1,16 @@
-<p>deal-activity works!</p>
+<app-form-layout
+  [visible]="visible"
+  pageTitle="Update Deal"
+  (visibleChange)="visibleChange.emit($event)"
+  [layoutWidth]="dialogSize.MD"
+  (close)="onClose()"
+  (save)="onSave()"
+>
+  <ng-template appTemplate="content">
+    <div>
+      <ng-container *ngFor="let message of messageList">
+        <app-activity-message [message]="message" [tagableUser]="tagableUser" (reload)="getData()"></app-activity-message>
+      </ng-container>
+    </div>
+  </ng-template>
+</app-form-layout>

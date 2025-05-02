@@ -1,8 +1,14 @@
-.login-form {
-  @apply flex flex-col gap-4;
-  &::ng-deep {
-    .p-button {
-      @apply bg-primary;
+@import 'variables';
+:host {
+  .login-form {
+    display: flex;
+    flex-direction: column;
+    gap: $space-lg;
+
+    &::ng-deep {
+      .app-button {
+        width: 100%;
+      }
     }
   }
 }

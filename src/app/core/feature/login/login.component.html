@@ -2,7 +2,7 @@
   <div class="w-[60%]">
     <div class="login-form form" [formGroup]="mForm">
       <div>
-        <img src="assets/image/logo.png" alt="logo" class="h-[120px]" />
+        <img src="assets/image/logo.svg" alt="logo" class="h-[120px]" />
       </div>
       <p-icon-field class="field">
         <p-inputicon styleClass="pi pi-user"></p-inputicon>
@@ -17,12 +17,7 @@
         <label>Remember me</label>
       </div>
       <div *ngIf="message" class="text-red-500">{{ message }}</div>
-      <p-button
-        label="Login"
-        styleClass="w-full bg-primary"
-        [disabled]="password.invalid || username.invalid"
-        (onClick)="onLogin()"
-      ></p-button>
+      <app-button label="Login" [disabled]="password.invalid || username.invalid" (click)="onLogin()" class="login-btn"></app-button>
     </div>
   </div>
 </app-auth-layout>

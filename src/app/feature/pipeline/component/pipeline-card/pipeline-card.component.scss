@@ -1,13 +1,49 @@
 @import 'variables';
+
 .deal-card {
+  background: white;
+  padding: $space-sm-p;
+  border-radius: $border-md;
+  border: 1px solid $gray-200;
+  cursor: pointer;
+
   .card-top {
+    color: black;
+    font-weight: $semibold;
+    border-bottom: 1px dashed $gray-400;
+    padding-bottom: $space-md;
+
+    .email {
+      color: $gray-500;
+      font-weight: normal;
+      font-size: $text-sm;
+    }
+
+    .status {
+      width: 24px;
+      height: 12px;
+      border-radius: $border-md;
+      &.Low {
+        background: $gray-500;
+      }
+      &.Medium {
+        background: $warning-500;
+      }
+      &.High {
+        background: $error-500;
+      }
+    }
   }
+
   .card-bottom {
+    padding-top: $space-md;
     font-size: $text-sm;
+    line-height: $line-height-sm;
+
     .line {
-      display: flex;
-      justify-content: space-between;
-      gap: $space-lg;
+      color: $black;
+      font-weight: $medium;
+      margin-top: $space-sm;
     }
   }
 }

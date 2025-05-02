@@ -1,0 +1,60 @@
+@import 'variables';
+
+.chat-box {
+  margin-top: $space-md;
+
+  .top {
+    display: flex;
+    gap: $space-lg;
+  }
+}
+
+.chat-wrapper {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  gap: $space-md;
+
+  .chat-input {
+    width: 100%;
+    border: 1px solid $gray-300;
+    min-height: 36px;
+    border-radius: $border-md;
+    outline: none;
+    padding: $space-md;
+
+    &:focus-visible {
+      border-color: $brand-500;
+    }
+  }
+}
+
+:host::ng-deep {
+  .mention-list {
+    .mention-item {
+      cursor: pointer;
+    }
+  }
+
+  .chat-wrapper {
+    .chat-input {
+      .mention {
+        color: $brand-500;
+      }
+    }
+
+    .remove {
+      border: 1px solid $error-500;
+      border-radius: $border-lg;
+    }
+  }
+
+  .app-icon {
+    &.green-outline {
+      svg {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+}

@@ -1,11 +1,11 @@
 import { DealColumnModel } from '@model/pipeline/deal-column.model';
 
 export const PipelineColumnConfig: DealColumnModel[] = [
-  { key: 'new', label: 'New', data: [] },
-  { key: 'discussing', label: 'Discussing', data: [] },
-  { key: 'reminding', label: 'Reminding', data: [] },
-  { key: 'undefined_demand', label: 'Undefined Demand', data: [] },
-  { key: 'finalizing', label: 'Finalizing', data: [] },
-  { key: 'close_won', label: 'Close-Won', data: [] },
-  { key: 'close_lost', label: 'Close-Lost', data: [] },
+  { key: 'new', field: 'newDealList', label: 'New', data: [], percent: 0.1, order: 0 },
+  { key: 'undefined_demand', field: 'undefinedDemandList', label: 'Undefined Demand', data: [], percent: 0.05, order: 1 },
+  { key: 'discussing', field: 'discussingList', label: 'Discussing', data: [], percent: 0.4, order: 2 },
+  { key: 'reminding', field: 'remindingList', label: 'Reminding', data: [], percent: 0.05, order: 3 },
+  { key: 'finalizing', field: 'finalizingList', label: 'Finalizing', data: [], percent: 0.7, order: 4 },
+  { key: 'close_won', field: 'wonList', label: 'Close-Won', data: [], percent: 1, order: 5 },
+  { key: 'close_lost', field: 'failedList', label: 'Close-Lost', data: [], percent: 0, order: 6 },
 ];

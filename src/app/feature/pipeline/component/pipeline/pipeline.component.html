@@ -1,34 +1,71 @@
 <div class="pipeline">
   <div class="pipeline-header">
     <div class="left">
-      <input pInputText />
-      <p-dropdown></p-dropdown>
-      <p-datePicker></p-datePicker>
-      <p-datePicker></p-datePicker>
+      <app-search-input (onSearch)="onSearch($event)" />
+      <p-dropdown
+        [options]="staffUnderList"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Select Staff"
+        [ngModel]="selectedStaff"
+      ></p-dropdown>
+      <div class="month-select">
+        <app-icon className="calendar-icon" svgIcon="calendar" [size]="sizeEnum.MD"></app-icon>
+        <p-dropdown
+          [options]="monthOptions"
+          [ngModel]="selectedMonth"
+          styleClass="month-picker w-full"
+          optionLabel="label"
+          optionValue="value"
+        ></p-dropdown>
+      </div>
+      <div class="year-select"></div>
+      <p-dropdown
+        [options]="yearOptions"
+        [ngModel]="selectedYear"
+        styleClass="year-picker"
+        optionLabel="label"
+        optionValue="value"
+      ></p-dropdown>
     </div>
     <div class="right">
-      <div class="money"></div>
+      <div class="money">
+        <div class="label">{{ totalWeighted }}</div>
+        <div class="percent-wrap">
+          <div class="percent"></div>
+        </div>
+      </div>
       <app-button icon="plus" label="Add New Deal" (click)="onAddDeal()" />
     </div>
   </div>
   <div class="pipeline-content">
-    <div
-      *ngFor="let column of pipelineColumns"
-      class="pipeline-col"
-      cdkDropList
-      [cdkDropListData]="column.data"
-      [cdkDropListConnectedTo]="connectedDropListIds"
-      [id]="column.key"
-      (cdkDropListDropped)="onDrop($event)"
-    >
+    <div *ngFor="let column of pipelineColumns" class="pipeline-col">
       <div class="column-header">{{ column.label }}({{ column.data.length }})</div>
-      <div class="column-content">
+      <div
+        class="column-content"
+        cdkDropList
+        [cdkDropListData]="column.data"
+        [cdkDropListConnectedTo]="connectedDropListIds"
+        [id]="column.key"
+        (cdkDropListDropped)="onDrop($event)"
+      >
         <ng-container *ngFor="let card of column.data">
           <div cdkDrag class="column-card">
-            <app-pipeline-card [card]="card"></app-pipeline-card>
+            <app-pipeline-card [card]="card" (click)="onEditDeal(card)"></app-pipeline-card>
           </div>
         </ng-container>
+      </div>
+      <div class="summary">
+        <div class="flex justify-between">
+          <span>Total</span>
+          <span class="font-medium">{{ column.total }} USD</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Weighted</span>
+          <span class="font-medium">{{ column.weighted }} USD</span>
+        </div>
       </div>
     </div>
   </div>
 </div>
+<app-deal-form *ngIf="showForm" [(visible)]="showForm" [item]="selectedItem" (reload)="getData()"></app-deal-form>

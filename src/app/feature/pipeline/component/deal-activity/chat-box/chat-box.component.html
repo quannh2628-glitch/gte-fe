@@ -1,0 +1,22 @@
+<div class="chat-box">
+  <div class="top" *ngIf="message">
+    <div class="font-bold">{{ message.createdBy }}</div>
+    <div>{{ message.timeStamp }}</div>
+  </div>
+  <div class="chat-wrapper">
+    <div class="chat-input" contenteditable="true" (input)="onInput($event)" (keydown)="onKeyDown($event)" #chatInput></div>
+
+    <app-icon *ngIf="!isContentUpdating" className="green" svgIcon="save-green" (click)="onSaveChat()"></app-icon>
+    <app-icon *ngIf="isContentUpdating" className="green-outline" svgIcon="save-green-outline" (click)="onSaveChat()"></app-icon>
+    <app-icon svgIcon="red-minus" className="remove" (click)="onRemoveChat()"></app-icon>
+  </div>
+</div>
+<p-popover #op>
+  <div>
+    <ul class="mention-list">
+      <li class="cursor-pointer" *ngFor="let user of filteredUsers" (click)="onSelectStaff(user, chatInput)">
+        {{ user.label }}
+      </li>
+    </ul>
+  </div>
+</p-popover>

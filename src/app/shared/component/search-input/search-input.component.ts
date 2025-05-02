@@ -1,0 +1,24 @@
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { BehaviorSubject, debounceTime } from 'rxjs';
+
+@Component({
+  selector: 'app-search-input',
+  templateUrl: './search-input.component.html',
+  styleUrl: './search-input.component.scss',
+})
+export class SearchInputComponent implements OnInit {
+  @Input() enterToSearch = true;
+  @Output() onSearch = new EventEmitter();
+  keyword = '';
+  debounceDelay$ = new BehaviorSubject<string>('');
+
+  onKeywordChange() {
+    this.debounceDelay$.next(this.keyword);
+  }
+
+  ngOnInit(): void {
+    this.debounceDelay$.pipe(debounceTime(1000)).subscribe((keyword) => {
+      this.onSearch.emit(keyword);
+    });
+  }
+}

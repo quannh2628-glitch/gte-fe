@@ -8,7 +8,7 @@ export const BusinessEndClientPriceTableColumns: TableColumModel[] = [
   { field: 'service', label: 'Service', type: ColumnType.Text },
   { field: 'sourceLanguage', label: 'S.Lang', type: ColumnType.Text },
   { field: 'targetLanguage', label: 'T.Lang', type: ColumnType.Text },
-  { field: 'expertise', label: 'Expertise', type: ColumnType.Text },
+  { field: 'expertise', label: 'Domain', type: ColumnType.Text },
   { field: 'unit', label: 'Unit', type: ColumnType.Text },
   { field: 'unitPrice', label: 'Unit Price', type: ColumnType.Text },
   { field: 'priceStatus', label: 'Price Status', type: ColumnType.Text },

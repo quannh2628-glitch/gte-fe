@@ -1,8 +1,266 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { DialogSize } from '@enum/dialog.size';
+import { ActBtnCancel, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
+import { ApiResponseModel } from '@model/base/api-response.model';
+import { ClientLeadModel } from '@model/pipeline/client-lead.model';
+import { DealCardModel } from '@model/pipeline/deal-card.model';
+import { DealModel } from '@model/pipeline/deal.model';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
+import { PipelineService } from '@service/pipeline.service';
+import { ToastService } from '@service/toast.service';
+import { AutoCompleteCompleteEvent } from 'primeng/autocomplete';
+import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
+import { PipelineDataService } from '../../service/pipeline-data.service';
 
 @Component({
   selector: 'app-deal-form',
   templateUrl: './deal-form.component.html',
   styleUrl: './deal-form.component.scss',
 })
-export class DealFormComponent {}
+export class DealFormComponent implements OnChanges {
+  @Input() visible = false;
+  @Input() item?: DealCardModel;
+  @Output() visibleChange = new EventEmitter<boolean>();
+  @Output() reload = new EventEmitter<boolean>();
+  dialogSize = DialogSize;
+  mForm: FormGroup;
+  submitted = false;
+  detail?: DealModel;
+  selectedLeadClient?: ClientLeadModel | string;
+  leadClientList: ClientLeadModel[] = [];
+  actionList: ActionButtonModel[] = [];
+  showActivity = false;
+  pDateFormat = DatetimeHelper.P_DATE_FORMAT;
+
+  constructor(
+    private fb: FormBuilder,
+    private pipelineService: PipelineService,
+    private toastService: ToastService,
+    public pipelineDataService: PipelineDataService,
+    private dialogService: ConfirmDialogService,
+  ) {
+    this.mForm = this.fb.group({
+      clientOrLeadId: [{ value: '', disabled: true }],
+      clientOrLeadName: [''],
+      clientOrLeadCode: [''],
+      leadScore: [{ value: null, disabled: true }],
+      createdDate: [{ value: new Date(), disabled: true }],
+      contact: [null, [Validators.required]],
+      email: ['', [Validators.required]],
+      phone: ['', [Validators.required]],
+      dealName: ['', [Validators.required]],
+      ownerId: ['', [Validators.required]],
+      priority: ['', [Validators.required]],
+      amount: ['', [Validators.required]],
+      currencyId: ['', [Validators.required]],
+      type: ['', [Validators.required]],
+      closeDate: [new Date(), [Validators.required]],
+      lastActivity: [''],
+      nextStep: [''],
+    });
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    const { item } = changes;
+    if (item && item.currentValue) {
+      this.pipelineService.getDetail(this.item!.id).subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          this.detail = res.data as DealModel;
+          this.fillToForm();
+          this.actionList = [
+            { ...ActBtnSave, command: () => this.onSave() },
+            { ...ActBtnSave, command: () => this.onDelete() },
+            { ...ActBtnCancel, command: () => this.onClose() },
+          ];
+          return;
+        }
+        this.toastService.error(res.message);
+      });
+    }
+  }
+
+  onSearchLeadClientChange() {
+    if (typeof this.selectedLeadClient == 'string') {
+      return;
+    }
+    this.bindDealClientData();
+  }
+
+  private fillToForm() {
+    this.selectedLeadClient = {
+      label: this.detail!.clientOrLeadName,
+    } as any;
+    this.clientOrLeadId.setValue(this.detail?.clientOrLeadId);
+    this.clientOrLeadName.setValue(this.detail?.clientOrLeadName);
+    this.clientOrLeadCode.setValue(this.detail?.clientOrLeadCode);
+    this.leadScore.setValue(this.detail?.leadScore);
+    this.createdDate.setValue(DatetimeHelper.dateStrToDate(this.detail!.createdDate));
+    this.contact.setValue(this.detail?.contact);
+    this.email.setValue(this.detail?.email);
+    this.phone.setValue(this.detail?.phone);
+    this.dealName.setValue(this.detail?.dealName);
+    this.ownerId.setValue(this.detail?.ownerId);
+    this.priority.setValue(this.detail?.priority);
+    this.amount.setValue(this.detail?.amount);
+    this.currencyId.setValue(this.detail?.currencyId);
+    this.type.setValue(this.detail?.type);
+    this.closeDate.setValue(DatetimeHelper.dateStrToDate(this.detail!.closeDate));
+    this.lastActivity.setValue(this.detail?.lastActivity);
+    this.nextStep.setValue(this.detail?.nextStep);
+  }
+
+  private bindDealClientData() {
+    this.clientOrLeadId.setValue((this.selectedLeadClient! as ClientLeadModel).clientOrLeadId);
+    this.clientOrLeadName.setValue((this.selectedLeadClient! as ClientLeadModel).fullName);
+    this.clientOrLeadCode.setValue((this.selectedLeadClient! as ClientLeadModel).code);
+    this.leadScore.setValue((this.selectedLeadClient! as ClientLeadModel).leadScore);
+    this.contact.setValue((this.selectedLeadClient! as ClientLeadModel).contact);
+    this.email.setValue((this.selectedLeadClient! as ClientLeadModel).email);
+    this.phone.setValue((this.selectedLeadClient! as ClientLeadModel).phone);
+  }
+
+  onSearchLeadClient(event: AutoCompleteCompleteEvent) {
+    if (!event.query) {
+      return;
+    }
+    this.pipelineService.getClientOrLeadInfo(event.query).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.leadClientList = res.data.map((item: any) => {
+          return {
+            ...item,
+            label: item.fullName,
+          };
+        }) as ClientLeadModel[];
+        return;
+      }
+      this.toastService.error(res.message);
+    });
+  }
+
+  onClose() {
+    this.visibleChange.emit(false);
+  }
+
+  onSave() {
+    this.submitted = true;
+    if (this.mForm.invalid) {
+      return;
+    }
+    const body = {
+      ...this.mForm.getRawValue(),
+      closeDate: DatetimeHelper.dateToDateStr(this.closeDate.value),
+    };
+    if (this.detail) {
+      this.pipelineService.update(this.detail.id, body).subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          this.toastService.success('Deal is updated.');
+          this.visibleChange.emit(false);
+          this.reload.emit();
+          return;
+        }
+        this.toastService.error(res.message);
+      });
+      return;
+    }
+    this.pipelineService.create(body).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.toastService.success('Deal is created.');
+        this.visibleChange.emit(false);
+        this.reload.emit();
+        return;
+      }
+      this.toastService.error(res.message);
+    });
+  }
+
+  onDelete() {
+    this.dialogService.confirm(
+      'Are you sure to delete this Deal?',
+      () => {
+        this.pipelineService.delete(this.item!.id).subscribe((res: ApiResponseModel) => {
+          if (res.succeeded) {
+            this.toastService.success('Deal is deleted.');
+            this.visibleChange.emit(false);
+            this.reload.emit();
+            return;
+          }
+          this.toastService.error(res.message);
+        });
+      },
+      () => {},
+    );
+  }
+
+  onShowActivity() {
+    this.showActivity = true;
+  }
+
+  get clientOrLeadId() {
+    return this.mForm.get('clientOrLeadId') as FormControl;
+  }
+
+  get clientOrLeadName() {
+    return this.mForm.get('clientOrLeadName') as FormControl;
+  }
+
+  get clientOrLeadCode() {
+    return this.mForm.get('clientOrLeadCode') as FormControl;
+  }
+
+  get leadScore() {
+    return this.mForm.get('leadScore') as FormControl;
+  }
+
+  get createdDate() {
+    return this.mForm.get('createdDate') as FormControl;
+  }
+
+  get contact() {
+    return this.mForm.get('contact') as FormControl;
+  }
+
+  get email() {
+    return this.mForm.get('email') as FormControl;
+  }
+
+  get phone() {
+    return this.mForm.get('phone') as FormControl;
+  }
+
+  get dealName() {
+    return this.mForm.get('dealName') as FormControl;
+  }
+
+  get ownerId() {
+    return this.mForm.get('ownerId') as FormControl;
+  }
+
+  get priority() {
+    return this.mForm.get('priority') as FormControl;
+  }
+
+  get amount() {
+    return this.mForm.get('amount') as FormControl;
+  }
+
+  get currencyId() {
+    return this.mForm.get('currencyId') as FormControl;
+  }
+
+  get type() {
+    return this.mForm.get('type') as FormControl;
+  }
+
+  get closeDate() {
+    return this.mForm.get('closeDate') as FormControl;
+  }
+
+  get lastActivity() {
+    return this.mForm.get('lastActivity') as FormControl;
+  }
+
+  get nextStep() {
+    return this.mForm.get('nextStep') as FormControl;
+  }
+}

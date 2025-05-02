@@ -1,0 +1,21 @@
+<div class="activity-message">
+  <div class="top">
+    <div class="font-bold">{{ message.createdBy }}</div>
+    <div>{{ message.timeStamp }}</div>
+  </div>
+  <div class="bottom" (click)="onReply()">
+    <div class="content" [innerHTML]="message.content"></div>
+  </div>
+  <div class="section-chat">
+    <ng-container *ngIf="message.children?.length !== 0">
+      <ng-container *ngFor="let subMessage of message.children">
+        <div class="line-chat">
+          <app-chat-box [parent]="message" [message]="subMessage" [tagableUser]="tagableUser" (reload)="onReload()" />
+        </div>
+      </ng-container>
+    </ng-container>
+    <div class="line-chat line-chat-typing" [class.show]="showReply">
+      <app-chat-box [parent]="message" [tagableUser]="tagableUser" (reload)="onReload()" />
+    </div>
+  </div>
+</div>

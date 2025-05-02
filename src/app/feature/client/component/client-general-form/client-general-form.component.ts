@@ -25,6 +25,7 @@ export class ClientGeneralFormComponent implements OnChanges {
   mForm: FormGroup;
   submitted = false;
   detail?: ClientModel;
+  pDateFormat = DatetimeHelper.P_DATE_FORMAT;
 
   constructor(
     public clientDataService: ClientDataService,

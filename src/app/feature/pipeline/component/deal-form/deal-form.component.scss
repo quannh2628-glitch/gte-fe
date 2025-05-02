@@ -1,0 +1,13 @@
+@import 'variables';
+
+:host::ng-deep {
+  .deal {
+    .p-autocomplete {
+      width: 100%;
+      .p-autocomplete-input {
+        width: 100%;
+        border: 1px solid $gray-300;
+      }
+    }
+  }
+}

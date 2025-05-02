@@ -1,0 +1,28 @@
+@import 'variables';
+
+:host {
+  width: 100%;
+
+  .search-wrapper {
+    width: 100%;
+    position: relative;
+
+    &::ng-deep {
+      .search-icon {
+        position: absolute;
+        left: $space-md;
+        top: $space-md;
+
+        svg {
+          path {
+            stroke: $gray-500;
+          }
+        }
+      }
+
+      input {
+        padding-left: 32px;
+      }
+    }
+  }
+}

@@ -1,1 +1,164 @@
-<p>deal-form works!</p>
+<app-form-layout
+  [visible]="visible"
+  pageTitle="Add new Deal"
+  (visibleChange)="visibleChange.emit($event)"
+  [layoutWidth]="dialogSize.LG"
+  (close)="onClose()"
+  (save)="onSave()"
+>
+  <ng-template appTemplate="content">
+    <div class="form deal" [formGroup]="mForm">
+      <div class="grid grid-cols-3 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Client/Lead</label>
+            <p class="message">This field is required.</p>
+          </div>
+          <p-autoComplete
+            [(ngModel)]="selectedLeadClient"
+            (ngModelChange)="onSearchLeadClientChange()"
+            [suggestions]="leadClientList"
+            (completeMethod)="onSearchLeadClient($event)"
+            [ngModelOptions]="{ standalone: true }"
+            optionLabel="label"
+          ></p-autoComplete>
+        </div>
+        <div class="col-span-1 grid grid-cols-2 gap-4">
+          <div class="field col-span-1">
+            <div class="top">
+              <label class="label">&nbsp;</label>
+            </div>
+            <input pInputText class="w-full" [formControl]="clientOrLeadId" />
+          </div>
+          <div class="field col-span-1">
+            <div class="top">
+              <label class="label">Lead score</label>
+            </div>
+            <input pInputText class="w-full" [formControl]="leadScore" />
+          </div>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Created Date</label>
+          </div>
+          <p-datePicker styleClass="w-full" [formControl]="createdDate" [dateFormat]="pDateFormat" [showIcon]="true"></p-datePicker>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Contact</label>
+            <p class="message">This field is required.</p>
+          </div>
+          <input pInputText class="w-full" [formControl]="contact" />
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Email</label>
+          </div>
+          <input pInputText class="w-full" [formControl]="email" />
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Phone</label>
+          </div>
+          <input pInputText class="w-full" [formControl]="phone" />
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Deal Name</label>
+          </div>
+          <input pInputText class="w-full" [formControl]="dealName" />
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Deal Owner</label>
+            <p class="message">This field is required.</p>
+          </div>
+          <p-dropdown
+            styleClass="w-full"
+            [options]="pipelineDataService.dealOwners"
+            [formControl]="ownerId"
+            optionLabel="label"
+            optionValue="value"
+          ></p-dropdown>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Priority</label>
+            <p class="message">This field is required.</p>
+          </div>
+          <p-dropdown
+            styleClass="w-full"
+            [options]="pipelineDataService.priorities"
+            [formControl]="priority"
+            optionValue="value"
+            optionLabel="label"
+          ></p-dropdown>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-8 mb-4">
+        <div class="col-span-1 grid grid-cols-5 gap-4">
+          <div class="field col-span-3">
+            <div class="top">
+              <label class="label require">Deal Value</label>
+              <p class="message">This field is required.</p>
+            </div>
+            <p-inputNumber styleClass="w-full" [formControl]="amount"></p-inputNumber>
+          </div>
+          <div class="field col-span-2">
+            <div class="top">
+              <label class="label">&nbsp;</label>
+            </div>
+            <p-dropdown
+              styleClass="w-full"
+              [options]="pipelineDataService.currencies"
+              [formControl]="currencyId"
+              optionLabel="label"
+              optionValue="value"
+            ></p-dropdown>
+          </div>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Deal Stage</label>
+            <p class="message">This field is required.</p>
+          </div>
+          <p-dropdown
+            styleClass="w-full"
+            [options]="pipelineDataService.dealStages"
+            [formControl]="type"
+            optionLabel="label"
+            optionValue="value"
+          />
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Close Date</label>
+            <p class="message">This field is required.</p>
+          </div>
+          <p-datePicker styleClass="w-full" [formControl]="closeDate"></p-datePicker>
+        </div>
+      </div>
+      <div class="field mb-4">
+        <div class="top">
+          <label class="label require">Latest Updates</label>
+          <p class="message">This field is required.</p>
+        </div>
+        <textarea pTextarea class="w-full" rows="3" [formControl]="lastActivity"></textarea>
+      </div>
+      <div class="field mb-4">
+        <div class="top">
+          <label class="label">Next Step & Timeline</label>
+        </div>
+        <textarea pTextarea class="w-full" rows="3" [formControl]="nextStep"></textarea>
+      </div>
+      <div class="flex justify-end">
+        <app-button icon="message-chat-square" label="Activity" (click)="onShowActivity()" />
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>
+<app-deal-activity *ngIf="showActivity" [(visible)]="showActivity" [item]="item" />

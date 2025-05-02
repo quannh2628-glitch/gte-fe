@@ -8,6 +8,7 @@
 @import 'overlay';
 @import 'tab';
 @import 'checkbox';
+
 * {
   padding: 0;
   margin: 0;
@@ -18,6 +19,8 @@ body {
   font-family: 'Inter', sans-serif;
   width: 100vw;
   height: 100vh;
+  font-size: $text-md;
+  line-height: $line-height-md;
 }
 
 ::-webkit-scrollbar {
