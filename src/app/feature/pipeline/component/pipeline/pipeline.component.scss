@@ -84,7 +84,7 @@
 
     .pipeline-col {
       grid-column: span 1 / span 7;
-      height: 100%;
+      height: calc(100% - 16px);
       display: flex;
       flex-direction: column;
       border-top-left-radius: $border-lg;

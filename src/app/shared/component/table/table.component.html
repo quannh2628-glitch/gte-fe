@@ -194,7 +194,7 @@
         </ng-template>
       </ng-template>
       <td *ngIf="action" alignFrozen="right" pFrozenColumn class="action w-[20px]">
-        <app-icon [size]="sizeEnum.SM" svgIcon="dots-vertical" (click)="op.toggle($event)"></app-icon>
+        <app-icon [size]="sizeEnum.SM" svgIcon="dots-horizontal" (click)="op.toggle($event)"></app-icon>
       </td>
       <p-popover #op appendTo="body" class="table-action-wrapper" styleClass="table-action-wrapper">
         <ng-container *ngIf="actionTemplate">

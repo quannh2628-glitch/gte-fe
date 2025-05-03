@@ -6,12 +6,27 @@
       .p-tablist-content {
         .p-tablist-tab-list {
           background: $gray-100;
-          border-bottom: 2px solid $gray-300;
+          border-bottom: 1px solid $gray-300;
+
           .p-tab {
             background: $gray-100;
             font-weight: $semibold;
+            border: unset;
+
             &.p-tab-active {
-              border-color: $brand-500;
+              &:after {
+                content: '';
+                display: block;
+                position: absolute;
+                left: $space-md;
+                top: $space-md;
+                right: $space-md;
+                bottom: $space-md;
+                background: $brand-50;
+                opacity: 0.2;
+                border: $border-md;
+              }
+
               color: $brand-500;
             }
           }
