@@ -25,21 +25,21 @@
     </div>
     <div class="field mb-4 field-1" [class.error]="submitted && overview.errors?.['required']">
       <div class="top">
-        <label class="label require bold">Overview</label>
+        <label class="label require bold" [class.selected]="selectedField == 1">Overview</label>
         <p class="message">This field is required</p>
       </div>
       <textarea pTextarea [rows]="5" class="w-full" [formControl]="overview"></textarea>
     </div>
     <div class="field mb-4 field-2" [class.error]="submitted && businessIntelligence.errors?.['required']">
       <div class="top">
-        <label class="label require bold">Business Intelligence</label>
+        <label class="label require bold" [class.selected]="selectedField == 2">Business Intelligence</label>
         <p class="message">This field is required</p>
       </div>
       <textarea pTextarea [rows]="5" class="w-full" [formControl]="businessIntelligence"></textarea>
     </div>
     <div class="field mb-4 field-3" [class.error]="submitted && clientDomain.errors?.['required']">
       <div class="top">
-        <label class="field require bold">Client Email Domain(s)</label>
+        <label class="label require bold" [class.selected]="selectedField == 3">Client Email Domain(s)</label>
         <p class="message">This field is required</p>
       </div>
       <div class="flex gap-4">
@@ -50,42 +50,42 @@
     </div>
     <div class="field mb-4 field-4" [class.error]="submitted && communicationNote.errors?.['required']">
       <div class="top">
-        <label class="label required bold">Communication Notes</label>
+        <label class="label required bold" [class.selected]="selectedField == 4">Communication Notes</label>
         <p class="message">This field is required</p>
       </div>
       <textarea pTextarea [rows]="5" class="w-full" [formControl]="communicationNote"></textarea>
     </div>
-    <div class="mb-4 dialog-table field-5">
+    <div class="mb-4 dialog-table field-5" [class.selected]="selectedField == 5">
       <app-business-portal-system [client]="client"></app-business-portal-system>
     </div>
-    <div class="mb-4 dialog-table field-6">
+    <div class="mb-4 dialog-table field-6" [class.selected]="selectedField == 6">
       <app-business-cat-discount-rate [client]="client"></app-business-cat-discount-rate>
     </div>
-    <div class="mb-4 dialog-table field-7">
+    <div class="mb-4 dialog-table field-7" [class.selected]="selectedField == 7">
       <app-business-end-client-price [client]="client"></app-business-end-client-price>
     </div>
     <div class="field mb-4 field-8" [class.error]="submitted && scopeOfWork.errors?.['required']">
       <div class="top">
-        <label class="label require bold">Scope of Work</label>
+        <label class="label require bold" [class.selected]="selectedField == 8">Scope of Work</label>
         <p class="message">This field is required</p>
       </div>
       <textarea pTextarea [rows]="5" class="w-full" [formControl]="scopeOfWork"></textarea>
     </div>
     <div class="field mb-4 field-9" [class.error]="submitted && handOffProcess.errors?.['required']">
       <div class="top">
-        <label class="label require bold">Client's Hand-off Process</label>
+        <label class="label require bold" [class.selected]="selectedField == 9">Client's Hand-off Process</label>
         <p class="message">This field is required</p>
       </div>
       <textarea pTextarea [rows]="5" class="w-full" [formControl]="handOffProcess"></textarea>
     </div>
     <div class="field mb-4 field-10" [class.error]="submitted && handBackProcess.errors?.['required']">
       <div class="top">
-        <label class="label require bold">Client's Hand-back Process</label>
+        <label class="label require bold" [class.selected]="selectedField == 10">Client's Hand-back Process</label>
         <p class="message">This field is required</p>
       </div>
       <textarea pTextarea [rows]="5" class="w-full" [formControl]="handBackProcess"></textarea>
     </div>
-    <div class="bold mb-4 field-11">Testimonial</div>
+    <div class="label bold mb-4 field-11" [class.selected]="selectedField == 11">Testimonial</div>
     <div class="mt-2" formArrayName="testimonial">
       <div *ngFor="let exchange of testimonial.controls; index as idx" [formGroupName]="idx">
         <div class="grid grid-cols-10 gap-4 mt-3">

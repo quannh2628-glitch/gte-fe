@@ -23,41 +23,41 @@
       </div>
     </div>
     <div class="grid grid-cols-1 mb-4 field-1">
-      <label class="require col-span-1 font-bold mb-2">Overview</label>
+      <label class="label require col-span-1 font-bold mb-2" [class.selected]="selectedField == 1">Overview</label>
       <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="overview"></textarea>
     </div>
     <div class="grid grid-cols-1 mb-4 field-2">
-      <label class="require col-span-1 font-bold mb-2">Scope of Work</label>
+      <label class="label require col-span-1 font-bold mb-2" [class.selected]="selectedField == 2">Scope of Work</label>
       <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="scopeOfWork"></textarea>
     </div>
-    <div class="mb-4 dialog-table field-3">
+    <div class="mb-4 dialog-table field-3" [class.selected]="selectedField == 3">
       <app-production-portal-system [item]="item!"></app-production-portal-system>
     </div>
     <div class="grid grid-cols-1 mb-4 field-4">
-      <label class="require col-span-1 font-bold mb-2">Client's Hand-off Process</label>
+      <label class="label require col-span-1 font-bold mb-2" [class.selected]="selectedField == 4">Client's Hand-off Process</label>
       <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="handOffProcess"></textarea>
     </div>
     <div class="grid grid-cols-1 mb-4 field-5">
-      <label class="require col-span-1 font-bold mb-2">Client's Hand-back Process</label>
+      <label class="label require col-span-1 font-bold mb-2" [class.selected]="selectedField == 5">Client's Hand-back Process</label>
       <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="handBackProcess"></textarea>
     </div>
     <div class="grid grid-cols-1 mb-4 field-6">
-      <label class="require col-span-1 font-bold mb-2">Reference/Linguistic Materials</label>
+      <label class="label require col-span-1 font-bold mb-2" [class.selected]="selectedField == 6">Reference/Linguistic Materials</label>
       <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="referenceMaterials"></textarea>
     </div>
     <div class="grid grid-cols-1 mb-4 field-7">
-      <label class="require col-span-1 font-bold mb-2">Linguistic Query Management</label>
+      <label class="label require col-span-1 font-bold mb-2" [class.selected]="selectedField == 7">Linguistic Query Management</label>
       <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="linguisticQueryManagement"></textarea>
     </div>
     <div class="grid grid-cols-1 mb-4 field-8">
-      <label class="require col-span-1 font-bold mb-2">Technical Support</label>
+      <label class="label require col-span-1 font-bold mb-2" [class.selected]="selectedField == 8">Technical Support</label>
       <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="technicalSupport"></textarea>
     </div>
-    <div class="mb-4 dialog-table field-9">
+    <div class="mb-4 dialog-table field-9" [class.selected]="selectedField == 9">
       <app-production-resource></app-production-resource>
     </div>
     <div class="grid grid-cols-1 mb-4 field-10">
-      <label class="col-span-1 font-bold mb-2">Other Notes</label>
+      <label class="label col-span-1 font-bold mb-2" [class.selected]="selectedField == 10">Other Notes</label>
       <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="note"></textarea>
     </div>
   </div>

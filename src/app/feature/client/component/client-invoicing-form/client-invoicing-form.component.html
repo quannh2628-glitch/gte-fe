@@ -20,21 +20,21 @@
     </div>
     <div class="mt-4 field-1">
       <div class="flex justify-start items-center gap-4">
-        <span class="font-bold">Credit Rating:</span>
+        <span class="label font-bold" [class.selected]="selectedField == 1">Credit Rating:</span>
         <p-rating [stars]="3" [ngModel]="detail?.creditRating"></p-rating>
         <app-button icon="" label="Rating history" [type]="buttonType.Primary" (click)="onShowRatingHistory()" />
       </div>
     </div>
-    <div class="mt-4 dialog-table field-2">
+    <div class="mt-4 dialog-table field-2" [class.selected]="selectedField == 2">
       <app-invoicing-legal-info [client]="item"></app-invoicing-legal-info>
     </div>
     <div class="grid grid-cols-1 mt-4 field-3">
-      <label class="require col-span-1 font-bold">Payment Procedure</label>
+      <label class="label require col-span-1 font-bold" [class.selected]="selectedField == 3">Payment Procedure</label>
       <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="paymentProcedure"></textarea>
     </div>
     <div class="grid grid-cols-12 gap-4 mt-4 field-4">
       <div class="col-span-6">
-        <div class="require font-bold">Payment Terms</div>
+        <div class="label require font-bold" [class.selected]="selectedField == 4">Payment Terms</div>
         <div class="grid grid-cols-6 gap-4 mt-2">
           <div class="col-span-2"><input pInputText class="w-full" [formControl]="paymentTerm" /></div>
           <div class="col-span-4">
@@ -43,17 +43,17 @@
         </div>
       </div>
       <div class="col-span-6 grid grid-cols-1 field-5">
-        <div class="require font-bold">Preferred Payment Method</div>
+        <div class="label require font-bold" [class.selected]="selectedField == 5">Preferred Payment Method</div>
         <div class="col-span-1 mt-2">
           <p-dropdown class="w-full" [options]="invoicingDataService.paymentMethods" [formControl]="paymentMethodId" />
         </div>
       </div>
     </div>
-    <div class="mt-4 dialog-table field-6">
+    <div class="mt-4 dialog-table field-6" [class.selected]="selectedField == 6">
       <app-invoicing-portal-system [client]="item"></app-invoicing-portal-system>
     </div>
     <div class="grid grid-cols-1 mt-4 field-7">
-      <label class="col-span-1 font-bold">Other Notes</label>
+      <label class="label col-span-1 font-bold" [class.selected]="selectedField == 7">Other Notes</label>
       <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="note"></textarea>
     </div>
   </div>
