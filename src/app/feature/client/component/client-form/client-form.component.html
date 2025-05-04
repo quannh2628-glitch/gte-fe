@@ -1,0 +1,33 @@
+<app-form-layout
+  [visible]="visible"
+  [actionList]="[]"
+  [layoutWidth]="dialogSize.XL"
+  pageTitle="Client Info"
+  className="client"
+  (visibleChange)="visibleChange.emit($event)"
+>
+  <ng-template appTemplate="content">
+    <p-tabs [(value)]="selectedTab" class="tab-{{ selectedTab }}">
+      <p-tablist>
+        <p-tab [value]="1">General Info</p-tab>
+        <p-tab [value]="2">BusinessProfile</p-tab>
+        <p-tab [value]="3">Production Profile</p-tab>
+        <p-tab [value]="4">Invoicing Profile</p-tab>
+      </p-tablist>
+      <p-tabpanels>
+        <p-tabpanel [value]="1" *ngIf="selectedTab == 1">
+          <app-client-general-form [item]="item" (visibleChange)="visibleChange.emit($event)" />
+        </p-tabpanel>
+        <p-tabpanel [value]="2" *ngIf="selectedTab == 2">
+          <app-client-business-form [client]="item!" />
+        </p-tabpanel>
+        <p-tabpanel [value]="3" *ngIf="selectedTab == 3">
+          <app-client-production-form [item]="item" />
+        </p-tabpanel>
+        <p-tabpanel [value]="4" *ngIf="selectedTab == 4">
+          <app-client-invoicing-form [item]="item!" />
+        </p-tabpanel>
+      </p-tabpanels>
+    </p-tabs>
+  </ng-template>
+</app-form-layout>

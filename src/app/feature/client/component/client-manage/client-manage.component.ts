@@ -1,9 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ButtonType } from '@enum/button.type';
-import { FormType } from '@enum/layout.type';
-import { PermissionEnum } from '@enum/permission.enum';
-import { SizeEnum } from '@enum/size.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { DropdownFilterModel } from '@model/base/filter.model';
 import { OptionModel } from '@model/base/option.model';
@@ -32,16 +29,11 @@ export class ClientManageComponent implements OnInit {
   pageSize = 10;
   totalRecords = 0;
   selectedRow?: ClientTableModel;
+  showClientForm = false;
   showClientGeneralForm: boolean = false;
-  showBusinessForm: boolean = false;
-  showProductionForm: boolean = false;
-  showInvoicingForm: boolean = false;
   leadId?: string;
-  generalFormType: FormType = FormType.Update;
   buttonType = ButtonType;
-  sizeEnum = SizeEnum;
   selectedQuickClient?: QuickClientModel | string;
-  permissionEnum = PermissionEnum;
   quickClientList: QuickClientModel[] = [];
 
   constructor(
@@ -74,7 +66,6 @@ export class ClientManageComponent implements OnInit {
     });
     if (this.leadId) {
       this.showClientGeneralForm = true;
-      this.generalFormType = FormType.Create;
     }
     this.getData();
   }
@@ -150,25 +141,9 @@ export class ClientManageComponent implements OnInit {
     });
   }
 
-  onViewGeneralInfo() {
+  onViewClientInfo() {
     this.leadId = undefined;
-    this.generalFormType = FormType.Update;
-    this.showClientGeneralForm = true;
-  }
-
-  onViewBusinessInfo() {
-    this.generalFormType = FormType.Update;
-    this.showBusinessForm = true;
-  }
-
-  onViewProductionInfo() {
-    this.generalFormType = FormType.Update;
-    this.showProductionForm = true;
-  }
-
-  onViewInvoicingInfo() {
-    this.generalFormType = FormType.Update;
-    this.showInvoicingForm = true;
+    this.showClientForm = true;
   }
 
   onSearchClient(event: AutoCompleteCompleteEvent) {

@@ -61,6 +61,14 @@
       }
     }
   }
+
+  .footer {
+    display: flex;
+    justify-content: end;
+    gap: $space-lg;
+    padding-top: $space-lg;
+    border-top: 1px solid $gray-200;
+  }
 }
 
 .require {
@@ -76,4 +84,20 @@
 
 .semibold {
   font-weight: $semibold !important;
+}
+
+.text-sm {
+  font-size: $text-sm !important;
+}
+
+.text-md {
+  font-size: $text-md !important;
+}
+
+.text-lg {
+  font-size: $text-lg !important;
+}
+
+.text-xl {
+  font-size: $text-xl !important;
 }

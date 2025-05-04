@@ -1,62 +1,69 @@
-<app-form-layout
-  [visible]="visible"
-  pageTitle="Client Production Profile"
-  [full]="true"
-  (visibleChange)="visibleChange.emit($event)"
-  (close)="onClose()"
-  (save)="onSave()"
->
-  <ng-template appTemplate="content">
-    <div class="form" [formGroup]="mForm">
-      <div class="flex justify-between items-center mb-4">
-        <div class="bold">
-          <label>Company Name:</label>
-          &nbsp;
-          <span>{{ item?.clientName }}</span>
-        </div>
-        <div>
-          <app-button icon="" label="History" [type]="buttonType.Primary" (click)="onShowHistory()" />
-        </div>
+<div class="form grid grid-cols-6 gap-4" [formGroup]="mForm">
+  <div class="menu col-span-1 flex flex-col gap-3">
+    <div class="item require label-1" [class.selected]="selectedField == 1" (click)="onScrollToField(1)">Overview</div>
+    <div class="item require label-2" [class.selected]="selectedField == 2" (click)="onScrollToField(2)">Scope of Work</div>
+    <div class="item require label-3" [class.selected]="selectedField == 3" (click)="onScrollToField(3)">Portals & Systems</div>
+    <div class="item require label-4" [class.selected]="selectedField == 4" (click)="onScrollToField(4)">Client's Hand-off Process</div>
+    <div class="item require label-5" [class.selected]="selectedField == 5" (click)="onScrollToField(5)">Client's Hand-back Process</div>
+    <div class="item require label-6" [class.selected]="selectedField == 6" (click)="onScrollToField(6)">
+      Reference/Linguistic Materials
+    </div>
+    <div class="item require label-7" [class.selected]="selectedField == 7" (click)="onScrollToField(7)">Linguistic Query Management</div>
+    <div class="item require label-8" [class.selected]="selectedField == 8" (click)="onScrollToField(8)">Technical Support</div>
+    <div class="item require label-9" [class.selected]="selectedField == 9" (click)="onScrollToField(9)">Resource</div>
+    <div class="item require label-10" [class.selected]="selectedField == 10" (click)="onScrollToField(10)">Other Notes</div>
+  </div>
+  <div class="content col-span-5 pr-4">
+    <div class="flex justify-between items-center mb-4">
+      <div class="bold">
+        <span class="font-semibold text-xl">{{ item?.clientName }}</span>
       </div>
-      <div class="grid grid-cols-1 mb-4">
-        <label class="require col-span-1 font-bold mb-2">Overview</label>
-        <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="overview"></textarea>
-      </div>
-      <div class="grid grid-cols-1 mb-4">
-        <label class="require col-span-1 font-bold mb-2">Scope of Work</label>
-        <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="scopeOfWork"></textarea>
-      </div>
-      <div class="mb-4 dialog-table">
-        <app-production-portal-system [item]="item!"></app-production-portal-system>
-      </div>
-      <div class="grid grid-cols-1 mb-4">
-        <label class="require col-span-1 font-bold mb-2">Client's Hand-off Process</label>
-        <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="handOffProcess"></textarea>
-      </div>
-      <div class="grid grid-cols-1 mb-4">
-        <label class="require col-span-1 font-bold mb-2">Client's Hand-back Process</label>
-        <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="handBackProcess"></textarea>
-      </div>
-      <div class="grid grid-cols-1 mb-4">
-        <label class="require col-span-1 font-bold mb-2">Reference/Linguistic Materials</label>
-        <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="referenceMaterials"></textarea>
-      </div>
-      <div class="grid grid-cols-1 mb-4">
-        <label class="require col-span-1 font-bold mb-2">Linguistic Query Management</label>
-        <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="linguisticQueryManagement"></textarea>
-      </div>
-      <div class="grid grid-cols-1 mb-4">
-        <label class="require col-span-1 font-bold mb-2">Technical Support</label>
-        <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="technicalSupport"></textarea>
-      </div>
-      <div class="mb-4 dialog-table">
-        <app-production-resource></app-production-resource>
-      </div>
-      <div class="grid grid-cols-1 mb-4">
-        <label class="col-span-1 font-bold mb-2">Other Notes</label>
-        <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="note"></textarea>
+      <div>
+        <app-button icon="" label="History" [type]="buttonType.Primary" (click)="onShowHistory()" />
       </div>
     </div>
-  </ng-template>
-</app-form-layout>
+    <div class="grid grid-cols-1 mb-4 field-1">
+      <label class="require col-span-1 font-bold mb-2">Overview</label>
+      <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="overview"></textarea>
+    </div>
+    <div class="grid grid-cols-1 mb-4 field-2">
+      <label class="require col-span-1 font-bold mb-2">Scope of Work</label>
+      <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="scopeOfWork"></textarea>
+    </div>
+    <div class="mb-4 dialog-table field-3">
+      <app-production-portal-system [item]="item!"></app-production-portal-system>
+    </div>
+    <div class="grid grid-cols-1 mb-4 field-4">
+      <label class="require col-span-1 font-bold mb-2">Client's Hand-off Process</label>
+      <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="handOffProcess"></textarea>
+    </div>
+    <div class="grid grid-cols-1 mb-4 field-5">
+      <label class="require col-span-1 font-bold mb-2">Client's Hand-back Process</label>
+      <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="handBackProcess"></textarea>
+    </div>
+    <div class="grid grid-cols-1 mb-4 field-6">
+      <label class="require col-span-1 font-bold mb-2">Reference/Linguistic Materials</label>
+      <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="referenceMaterials"></textarea>
+    </div>
+    <div class="grid grid-cols-1 mb-4 field-7">
+      <label class="require col-span-1 font-bold mb-2">Linguistic Query Management</label>
+      <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="linguisticQueryManagement"></textarea>
+    </div>
+    <div class="grid grid-cols-1 mb-4 field-8">
+      <label class="require col-span-1 font-bold mb-2">Technical Support</label>
+      <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="technicalSupport"></textarea>
+    </div>
+    <div class="mb-4 dialog-table field-9">
+      <app-production-resource></app-production-resource>
+    </div>
+    <div class="grid grid-cols-1 mb-4 field-10">
+      <label class="col-span-1 font-bold mb-2">Other Notes</label>
+      <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="note"></textarea>
+    </div>
+  </div>
+  <div class="footer col-span-6">
+    <app-button label="Save" (click)="onSave()" />
+    <app-button label="Cancel" [type]="buttonType.Secondary" (click)="onClose()" />
+  </div>
+</div>
 <app-production-history *ngIf="showHistory" [(visible)]="showHistory" [item]="item" />

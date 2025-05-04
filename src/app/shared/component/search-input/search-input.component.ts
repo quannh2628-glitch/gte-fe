@@ -21,4 +21,9 @@ export class SearchInputComponent implements OnInit {
       this.onSearch.emit(keyword);
     });
   }
+
+  onClear() {
+    this.keyword = '';
+    this.onSearch.emit(this.keyword);
+  }
 }

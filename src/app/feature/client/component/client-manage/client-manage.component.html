@@ -43,17 +43,8 @@
     >
       <ng-template appTemplate="action" let-row>
         <div class="w-[150px] table-action">
-          <div class="line flex items-center gap-3" (click)="onViewGeneralInfo()">
-            <span class="label">Client General info</span>
-          </div>
-          <div class="line flex items-center gap-3" (click)="onViewBusinessInfo()">
-            <span class="label">Client Business info</span>
-          </div>
-          <div class="line flex items-center gap-3" (click)="onViewProductionInfo()">
-            <span class="label">Client Production info</span>
-          </div>
-          <div class="line flex items-center gap-3" (click)="onViewInvoicingInfo()">
-            <span class="label">Client Invoicing info</span>
+          <div class="line flex items-center gap-3" (click)="onViewClientInfo()">
+            <span class="label">Client info</span>
           </div>
           <div class="line flex items-center gap-3" (click)="onDeleteClient()">
             <span class="label">Delete</span>
@@ -63,14 +54,11 @@
     </app-table>
   </ng-template>
 </app-table-layout>
-<app-client-general-form
+<app-client-form *ngIf="showClientForm" [(visible)]="showClientForm" [item]="selectedRow" />
+<app-client-general-dialog
   *ngIf="showClientGeneralForm"
   [(visible)]="showClientGeneralForm"
   [leadId]="leadId"
   [item]="selectedRow"
-  [formType]="generalFormType"
   (reload)="getData()"
 />
-<app-client-business-form *ngIf="showBusinessForm" [(visible)]="showBusinessForm" [client]="selectedRow!" />
-<app-client-production-form *ngIf="showProductionForm" [(visible)]="showProductionForm" [item]="selectedRow" />
-<app-client-invoicing-form *ngIf="showInvoicingForm" [(visible)]="showInvoicingForm" [item]="selectedRow!" />

@@ -1,65 +1,67 @@
-<app-form-layout
-  [visible]="visible"
-  pageTitle="Client Invoicing Profile"
-  [full]="true"
-  (visibleChange)="visibleChange.emit($event)"
-  (close)="onClose()"
-  (save)="onSave()"
->
-  <ng-template appTemplate="content">
-    <div class="form">
-      <div class="grid grid-cols-6">
-        <div class="col-span-3">
-          <label class="font-bold">Company Name:</label>
-          &nbsp;
-          <span class="font-bold">{{ detail?.companyName }}</span>
-        </div>
-        <div class="col-span-3 flex justify-end gap-4">
-          <app-button icon="" label="Create Rating" [type]="buttonType.Primary" (click)="onAddRating()" />
-          <app-button icon="" label="Show log" [type]="buttonType.Primary" (click)="onShowHistory()" />
-        </div>
+<div class="form grid grid-cols-6 gap-4">
+  <div class="menu col-span-1 flex flex-col gap-3">
+    <div class="item require label-1" [class.selected]="selectedField == 1" (click)="onScrollToField(1)">Credit Rating</div>
+    <div class="item require label-2" [class.selected]="selectedField == 2" (click)="onScrollToField(2)">Legal Info</div>
+    <div class="item require label-3" [class.selected]="selectedField == 3" (click)="onScrollToField(3)">Payment Procedure</div>
+    <div class="item require label-4" [class.selected]="selectedField == 4" (click)="onScrollToField(4)">Payment Terms</div>
+    <div class="item require label-5" [class.selected]="selectedField == 5" (click)="onScrollToField(5)">Preferred Payment Method</div>
+    <div class="item require label-6" [class.selected]="selectedField == 6" (click)="onScrollToField(6)">Portals & Systems</div>
+    <div class="item require label-7" [class.selected]="selectedField == 7" (click)="onScrollToField(7)">Other Notes</div>
+  </div>
+  <div class="content col-span-5 pr-4">
+    <div class="grid grid-cols-6">
+      <div class="col-span-3">
+        <span class="font-semibold text-xl">{{ detail?.companyName }}</span>
       </div>
-      <div class="mt-4">
-        <div class="flex justify-start items-center gap-4">
-          <span class="font-bold">Credit Rating:</span>
-          <p-rating [stars]="3" [ngModel]="detail?.creditRating"></p-rating>
-          <app-button icon="" label="Rating history" [type]="buttonType.Primary" (click)="onShowRatingHistory()" />
-        </div>
-      </div>
-      <div class="mt-4 dialog-table">
-        <app-invoicing-legal-info [client]="item"></app-invoicing-legal-info>
-      </div>
-      <div class="grid grid-cols-1 mt-4">
-        <label class="require col-span-1 font-bold">Payment Procedure</label>
-        <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="paymentProcedure"></textarea>
-      </div>
-      <div class="grid grid-cols-12 gap-4 mt-4">
-        <div class="col-span-6">
-          <div class="require font-bold">Payment Terms</div>
-          <div class="grid grid-cols-6 gap-4 mt-2">
-            <div class="col-span-2"><input pInputText class="w-full" [formControl]="paymentTerm" /></div>
-            <div class="col-span-4">
-              <p-dropdown class="w-full" [options]="invoicingDataService.paymentTermDayTypes" [formControl]="dayType" />
-            </div>
-          </div>
-        </div>
-        <div class="col-span-6 grid grid-cols-1">
-          <div class="require font-bold">Preferred Payment Method</div>
-          <div class="col-span-1 mt-2">
-            <p-dropdown class="w-full" [options]="invoicingDataService.paymentMethods" [formControl]="paymentMethodId" />
-          </div>
-        </div>
-      </div>
-      <div class="mt-4 dialog-table">
-        <app-invoicing-portal-system [client]="item"></app-invoicing-portal-system>
-      </div>
-      <div class="grid grid-cols-1 mt-4">
-        <label class="col-span-1 font-bold">Other Notes</label>
-        <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="note"></textarea>
+      <div class="col-span-3 flex justify-end gap-4">
+        <app-button icon="" label="Create Rating" [type]="buttonType.Primary" (click)="onAddRating()" />
+        <app-button icon="" label="Show log" [type]="buttonType.Primary" (click)="onShowHistory()" />
       </div>
     </div>
-    <app-invoicing-rating-form *ngIf="showRatingForm" [(visible)]="showRatingForm" [client]="item"></app-invoicing-rating-form>
-    <app-invoicing-log *ngIf="showRatingHistory" [(visible)]="showRatingHistory" [client]="item"></app-invoicing-log>
-    <app-invoicing-history *ngIf="showHistory" [(visible)]="showHistory" [client]="item"></app-invoicing-history>
-  </ng-template>
-</app-form-layout>
+    <div class="mt-4 field-1">
+      <div class="flex justify-start items-center gap-4">
+        <span class="font-bold">Credit Rating:</span>
+        <p-rating [stars]="3" [ngModel]="detail?.creditRating"></p-rating>
+        <app-button icon="" label="Rating history" [type]="buttonType.Primary" (click)="onShowRatingHistory()" />
+      </div>
+    </div>
+    <div class="mt-4 dialog-table field-2">
+      <app-invoicing-legal-info [client]="item"></app-invoicing-legal-info>
+    </div>
+    <div class="grid grid-cols-1 mt-4 field-3">
+      <label class="require col-span-1 font-bold">Payment Procedure</label>
+      <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="paymentProcedure"></textarea>
+    </div>
+    <div class="grid grid-cols-12 gap-4 mt-4 field-4">
+      <div class="col-span-6">
+        <div class="require font-bold">Payment Terms</div>
+        <div class="grid grid-cols-6 gap-4 mt-2">
+          <div class="col-span-2"><input pInputText class="w-full" [formControl]="paymentTerm" /></div>
+          <div class="col-span-4">
+            <p-dropdown class="w-full" [options]="invoicingDataService.paymentTermDayTypes" [formControl]="dayType" />
+          </div>
+        </div>
+      </div>
+      <div class="col-span-6 grid grid-cols-1 field-5">
+        <div class="require font-bold">Preferred Payment Method</div>
+        <div class="col-span-1 mt-2">
+          <p-dropdown class="w-full" [options]="invoicingDataService.paymentMethods" [formControl]="paymentMethodId" />
+        </div>
+      </div>
+    </div>
+    <div class="mt-4 dialog-table field-6">
+      <app-invoicing-portal-system [client]="item"></app-invoicing-portal-system>
+    </div>
+    <div class="grid grid-cols-1 mt-4 field-7">
+      <label class="col-span-1 font-bold">Other Notes</label>
+      <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="note"></textarea>
+    </div>
+  </div>
+  <div class="footer col-span-6">
+    <app-button label="Save" (click)="onSave()" />
+    <app-button label="Cancel" [type]="buttonType.Secondary" (click)="onClose()" />
+  </div>
+</div>
+<app-invoicing-rating-form *ngIf="showRatingForm" [(visible)]="showRatingForm" [client]="item"></app-invoicing-rating-form>
+<app-invoicing-log *ngIf="showRatingHistory" [(visible)]="showRatingHistory" [client]="item"></app-invoicing-log>
+<app-invoicing-history *ngIf="showHistory" [(visible)]="showHistory" [client]="item"></app-invoicing-history>

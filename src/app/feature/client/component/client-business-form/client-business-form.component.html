@@ -1,113 +1,119 @@
-<app-form-layout
-  [visible]="visible"
-  pageTitle="Client Business Profile"
-  [full]="true"
-  (visibleChange)="visibleChange.emit($event)"
-  (close)="onClose()"
-  (save)="onSave()"
->
-  <ng-template appTemplate="content">
-    <div class="form" [formGroup]="mForm">
-      <div class="grid grid-cols-6 mb-4">
-        <div class="col-span-3 txt-gray-700">
-          <label class="font-bold">Company Name:</label>
-          &nbsp;
-          <span class="font-bold">{{ client.clientName }}</span>
-        </div>
-        <div class="col-span-3 flex justify-end gap-4">
-          <app-button label="Show report" [type]="buttonType.Primary" (click)="onShowBusinessReport()" />
-          <app-button label="Show KPI" [type]="buttonType.Primary" (click)="onShowBusinessKPI()" />
-          <app-button label="Show log" [type]="buttonType.Primary" (click)="onShowBusinessLog()" />
-        </div>
+<div class="form grid grid-cols-6 gap-4" [formGroup]="mForm">
+  <div class="menu col-span-1 flex flex-col gap-3">
+    <div class="item require label-1" [class.selected]="selectedField == 1" (click)="onScrollToField(1)">Overview</div>
+    <div class="item require label-2" [class.selected]="selectedField == 2" (click)="onScrollToField(2)">Business Intelligence</div>
+    <div class="item require label-3" [class.selected]="selectedField == 3" (click)="onScrollToField(3)">Client Email Domain(s)</div>
+    <div class="item label-4" [class.selected]="selectedField == 4" (click)="onScrollToField(4)">Communication Notes</div>
+    <div class="item label-5" [class.selected]="selectedField == 5" (click)="onScrollToField(5)">Portals & Systems</div>
+    <div class="item label-6" [class.selected]="selectedField == 6" (click)="onScrollToField(6)">CAT Discount Rate</div>
+    <div class="item label-7" [class.selected]="selectedField == 7" (click)="onScrollToField(7)">List of End-clients & Price</div>
+    <div class="item require label-8" [class.selected]="selectedField == 8" (click)="onScrollToField(8)">Scope of Work</div>
+    <div class="item require label-9" [class.selected]="selectedField == 9" (click)="onScrollToField(9)">Client's Hand-off Process</div>
+    <div class="item require label-10" [class.selected]="selectedField == 10" (click)="onScrollToField(10)">Client's Hand-back Process</div>
+    <div class="item label-11" [class.selected]="selectedField == 11" (click)="onScrollToField(11)">Testimonial</div>
+  </div>
+  <div class="content col-span-5 pr-4">
+    <div class="grid grid-cols-6 mb-4">
+      <div class="col-span-3 txt-gray-700">
+        <span class="font-semibold text-xl">{{ client.clientName }}</span>
       </div>
-      <div class="field mb-4" [class.error]="submitted && overview.errors?.['required']">
-        <div class="top">
-          <label class="label require bold">Overview</label>
-          <p class="message">This field is required</p>
-        </div>
-        <textarea pTextarea [rows]="5" class="w-full" [formControl]="overview"></textarea>
+      <div class="col-span-3 flex justify-end gap-4">
+        <app-button label="Show report" [type]="buttonType.Primary" (click)="onShowBusinessReport()" />
+        <app-button label="Show KPI" [type]="buttonType.Primary" (click)="onShowBusinessKPI()" />
+        <app-button label="Show log" [type]="buttonType.Primary" (click)="onShowBusinessLog()" />
       </div>
-      <div class="field mb-4" [class.error]="submitted && businessIntelligence.errors?.['required']">
-        <div class="top">
-          <label class="label require bold">Business Intelligence</label>
-          <p class="message">This field is required</p>
-        </div>
-        <textarea pTextarea [rows]="5" class="w-full" [formControl]="businessIntelligence"></textarea>
+    </div>
+    <div class="field mb-4 field-1" [class.error]="submitted && overview.errors?.['required']">
+      <div class="top">
+        <label class="label require bold">Overview</label>
+        <p class="message">This field is required</p>
       </div>
-      <div class="field mb-4" [class.error]="submitted && clientDomain.errors?.['required']">
-        <div class="top">
-          <label class="field require bold">Client Email Domain(s)</label>
-          <p class="message">This field is required</p>
-        </div>
-        <div class="flex gap-4">
-          <input pInputText class="flex-1" [formControl]="clientDomain" />
-          <app-button icon="repeat-04" [type]="buttonType.Primary" />
-          <app-button icon="user-square" [type]="buttonType.Primary" (click)="onShowBusinessContactList()" />
-        </div>
+      <textarea pTextarea [rows]="5" class="w-full" [formControl]="overview"></textarea>
+    </div>
+    <div class="field mb-4 field-2" [class.error]="submitted && businessIntelligence.errors?.['required']">
+      <div class="top">
+        <label class="label require bold">Business Intelligence</label>
+        <p class="message">This field is required</p>
       </div>
-      <div class="field mb-4" [class.error]="submitted && communicationNote.errors?.['required']">
-        <div class="top">
-          <label class="label required bold">Communication Notes</label>
-          <p class="message">This field is required</p>
-        </div>
-        <textarea pTextarea [rows]="5" class="w-full" [formControl]="communicationNote"></textarea>
+      <textarea pTextarea [rows]="5" class="w-full" [formControl]="businessIntelligence"></textarea>
+    </div>
+    <div class="field mb-4 field-3" [class.error]="submitted && clientDomain.errors?.['required']">
+      <div class="top">
+        <label class="field require bold">Client Email Domain(s)</label>
+        <p class="message">This field is required</p>
       </div>
-      <div class="mb-4 dialog-table">
-        <app-business-portal-system [client]="client"></app-business-portal-system>
+      <div class="flex gap-4">
+        <input pInputText class="flex-1" [formControl]="clientDomain" />
+        <app-button icon="repeat-04" [type]="buttonType.Primary" />
+        <app-button icon="user-square" [type]="buttonType.Primary" (click)="onShowBusinessContactList()" />
       </div>
-      <div class="mb-4 dialog-table">
-        <app-business-cat-discount-rate [client]="client"></app-business-cat-discount-rate>
+    </div>
+    <div class="field mb-4 field-4" [class.error]="submitted && communicationNote.errors?.['required']">
+      <div class="top">
+        <label class="label required bold">Communication Notes</label>
+        <p class="message">This field is required</p>
       </div>
-      <div class="mb-4 dialog-table">
-        <app-business-end-client-price [client]="client"></app-business-end-client-price>
+      <textarea pTextarea [rows]="5" class="w-full" [formControl]="communicationNote"></textarea>
+    </div>
+    <div class="mb-4 dialog-table field-5">
+      <app-business-portal-system [client]="client"></app-business-portal-system>
+    </div>
+    <div class="mb-4 dialog-table field-6">
+      <app-business-cat-discount-rate [client]="client"></app-business-cat-discount-rate>
+    </div>
+    <div class="mb-4 dialog-table field-7">
+      <app-business-end-client-price [client]="client"></app-business-end-client-price>
+    </div>
+    <div class="field mb-4 field-8" [class.error]="submitted && scopeOfWork.errors?.['required']">
+      <div class="top">
+        <label class="label require bold">Scope of Work</label>
+        <p class="message">This field is required</p>
       </div>
-      <div class="field mb-4" [class.error]="submitted && scopeOfWork.errors?.['required']">
-        <div class="top">
-          <label class="label require bold">Scope of Work</label>
-          <p class="message">This field is required</p>
-        </div>
-        <textarea pTextarea [rows]="5" class="w-full" [formControl]="scopeOfWork"></textarea>
+      <textarea pTextarea [rows]="5" class="w-full" [formControl]="scopeOfWork"></textarea>
+    </div>
+    <div class="field mb-4 field-9" [class.error]="submitted && handOffProcess.errors?.['required']">
+      <div class="top">
+        <label class="label require bold">Client's Hand-off Process</label>
+        <p class="message">This field is required</p>
       </div>
-      <div class="field mb-4" [class.error]="submitted && handOffProcess.errors?.['required']">
-        <div class="top">
-          <label class="label require bold">Client's Hand-off Process</label>
-          <p class="message">This field is required</p>
-        </div>
-        <textarea pTextarea [rows]="5" class="w-full" [formControl]="handOffProcess"></textarea>
+      <textarea pTextarea [rows]="5" class="w-full" [formControl]="handOffProcess"></textarea>
+    </div>
+    <div class="field mb-4 field-10" [class.error]="submitted && handBackProcess.errors?.['required']">
+      <div class="top">
+        <label class="label require bold">Client's Hand-back Process</label>
+        <p class="message">This field is required</p>
       </div>
-      <div class="field mb-4" [class.error]="submitted && handBackProcess.errors?.['required']">
-        <div class="top">
-          <label class="label require bold">Client's Hand-back Process</label>
-          <p class="message">This field is required</p>
-        </div>
-        <textarea pTextarea [rows]="5" class="w-full" [formControl]="handBackProcess"></textarea>
-      </div>
-      <div class="bold mb-4">Testimonial</div>
-      <div class="mt-2" formArrayName="testimonial">
-        <div *ngFor="let exchange of testimonial.controls; index as idx" [formGroupName]="idx">
-          <div class="grid grid-cols-10 gap-4 mt-3">
-            <div class="col-span-4">
-              <p-dropdown [options]="businessDataService.testimonial" class="w-full" formControlName="platform"></p-dropdown>
-            </div>
-            <div class="col-span-4">
-              <input pInputText class="w-full" formControlName="link" />
-            </div>
-            <div class="col-span-2 flex justify-end gap-4">
-              <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="addTestimonial()"></app-button>
-              <app-button
-                *ngIf="idx !== 0 || testimonial.controls!.length > 1"
-                icon="red-minus"
-                [type]="buttonType.Danger"
-                (click)="onRemoveTestimonial(idx)"
-              ></app-button>
-            </div>
+      <textarea pTextarea [rows]="5" class="w-full" [formControl]="handBackProcess"></textarea>
+    </div>
+    <div class="bold mb-4 field-11">Testimonial</div>
+    <div class="mt-2" formArrayName="testimonial">
+      <div *ngFor="let exchange of testimonial.controls; index as idx" [formGroupName]="idx">
+        <div class="grid grid-cols-10 gap-4 mt-3">
+          <div class="col-span-4">
+            <p-dropdown [options]="businessDataService.testimonial" class="w-full" formControlName="platform"></p-dropdown>
+          </div>
+          <div class="col-span-4">
+            <input pInputText class="w-full" formControlName="link" />
+          </div>
+          <div class="col-span-2 flex justify-end gap-4">
+            <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="addTestimonial()"></app-button>
+            <app-button
+              *ngIf="idx !== 0 || testimonial.controls!.length > 1"
+              icon="red-minus"
+              [type]="buttonType.Danger"
+              (click)="onRemoveTestimonial(idx)"
+            ></app-button>
           </div>
         </div>
       </div>
     </div>
-    <app-business-report *ngIf="showBusinessReport" [(visible)]="showBusinessReport" [item]="client"></app-business-report>
-    <app-business-kpi *ngIf="showBusinessKPI" [(visible)]="showBusinessKPI" [item]="client"></app-business-kpi>
-    <app-business-log *ngIf="showBusinessLog" [(visible)]="showBusinessLog" [client]="client"></app-business-log>
-    <app-business-contact-list *ngIf="showContactList" [(visible)]="showContactList" [item]="client"></app-business-contact-list>
-  </ng-template>
-</app-form-layout>
+  </div>
+  <div class="footer col-span-6">
+    <app-button label="Save" (click)="onSave()" />
+    <app-button label="Cancel" [type]="buttonType.Secondary" (click)="onClose()" />
+  </div>
+</div>
+<app-business-report *ngIf="showBusinessReport" [(visible)]="showBusinessReport" [item]="client"></app-business-report>
+<app-business-kpi *ngIf="showBusinessKPI" [(visible)]="showBusinessKPI" [item]="client"></app-business-kpi>
+<app-business-log *ngIf="showBusinessLog" [(visible)]="showBusinessLog" [client]="client"></app-business-log>
+<app-business-contact-list *ngIf="showContactList" [(visible)]="showContactList" [item]="client"></app-business-contact-list>

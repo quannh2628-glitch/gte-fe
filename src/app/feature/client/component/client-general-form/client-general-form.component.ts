@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { FormType } from '@enum/layout.type';
+import { ButtonType } from '@enum/button.type';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ClientModel, ClientTableModel } from '@model/client/client.model';
 import { LeadTrackingModel } from '@model/lead-tracking/lead-tracking.model';
@@ -18,7 +18,6 @@ export class ClientGeneralFormComponent implements OnChanges {
   @Input() visible = false;
   @Input() item?: ClientTableModel;
   @Input() leadId?: string;
-  @Input() formType = FormType.Create;
   @Output() reload = new EventEmitter();
   @Output() visibleChange = new EventEmitter();
 
@@ -26,6 +25,7 @@ export class ClientGeneralFormComponent implements OnChanges {
   submitted = false;
   detail?: ClientModel;
   pDateFormat = DatetimeHelper.P_DATE_FORMAT;
+  buttonType = ButtonType;
 
   constructor(
     public clientDataService: ClientDataService,
@@ -131,25 +131,6 @@ export class ClientGeneralFormComponent implements OnChanges {
     if (this.mForm.invalid) {
       return;
     }
-    if (this.formType === FormType.Create) {
-      this.clientService
-        .create({
-          leadId: this.leadId,
-          ...this.mForm.value,
-          onboardingDate: DatetimeHelper.dateToDateStr(this.onboardingDate.value),
-          pMs: this.pms.value ? this.pms.value : [],
-        })
-        .subscribe((res: ApiResponseModel) => {
-          if (res.succeeded) {
-            this.toastService.success('Client created successfully');
-            this.reload.emit();
-            this.onClose();
-            return;
-          }
-          this.toastService.error(res.message);
-        });
-      return;
-    }
     this.clientService
       .update(this.detail!.id, {
         ...this.mForm.value,
@@ -158,7 +139,7 @@ export class ClientGeneralFormComponent implements OnChanges {
       })
       .subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
-          this.toastService.success('Client updated successfully');
+          this.toastService.success('Client is updated!');
           this.reload.emit();
           this.onClose();
           return;

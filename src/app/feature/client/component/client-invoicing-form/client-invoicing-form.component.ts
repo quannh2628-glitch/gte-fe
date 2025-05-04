@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
 import { FormType } from '@enum/layout.type';
@@ -29,9 +29,11 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
   showHistory = false;
   buttonType = ButtonType;
   detail?: ClientInvoicingModel;
+  selectedField = -1;
 
   constructor(
     private fb: FormBuilder,
+    private elRef: ElementRef,
     private clientService: ClientService,
     private toastService: ToastService,
     public invoicingDataService: InvoicingDataService,
@@ -133,5 +135,25 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
 
   get note() {
     return this.mForm.get('note') as FormControl;
+  }
+
+  onScrollToField(number: number) {
+    this.selectedField = number;
+    if (!this.elRef) {
+      return;
+    }
+    const elRef = this.elRef.nativeElement;
+    const content = elRef.querySelector('.content');
+    if (!content) {
+      return;
+    }
+    const field = elRef.querySelector(`.field-${number}`);
+    if (!field) {
+      return;
+    }
+    content.scrollTo({
+      top: field.offsetTop - 64,
+      behavior: 'smooth',
+    });
   }
 }

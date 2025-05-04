@@ -1,3 +1,10 @@
+:host {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
 .dialog-table {
   &::ng-deep {
     table {

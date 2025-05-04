@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
 import { FormType } from '@enum/layout.type';
@@ -26,11 +26,12 @@ export class ClientProductionFormComponent implements OnChanges {
   buttonType = ButtonType;
   showHistory = false;
   detail: ClientProductionModel | null = null;
-
+  selectedField = -1;
   constructor(
     private fb: FormBuilder,
     private clientService: ClientService,
     private toastService: ToastService,
+    private elRef: ElementRef,
   ) {
     this.mForm = fb.group({
       overview: ['', [Validators.required]],
@@ -130,5 +131,25 @@ export class ClientProductionFormComponent implements OnChanges {
 
   get note() {
     return this.mForm.get('note') as FormControl;
+  }
+
+  onScrollToField(number: number) {
+    this.selectedField = number;
+    if (!this.elRef) {
+      return;
+    }
+    const elRef = this.elRef.nativeElement;
+    const content = elRef.querySelector('.content');
+    if (!content) {
+      return;
+    }
+    const field = elRef.querySelector(`.field-${number}`);
+    if (!field) {
+      return;
+    }
+    content.scrollTo({
+      top: field.offsetTop - 64,
+      behavior: 'smooth',
+    });
   }
 }

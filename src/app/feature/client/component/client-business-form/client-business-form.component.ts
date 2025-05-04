@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
 import { ApiResponseModel } from '@model/base/api-response.model';
@@ -28,9 +28,10 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
   showBusinessReport = false;
   showContactList = false;
   buttonType = ButtonType;
-
+  selectedField = -1;
   constructor(
     private fb: FormBuilder,
+    private elRef: ElementRef,
     private clientService: ClientService,
     private toastService: ToastService,
     protected businessDataService: BusinessDataService,
@@ -128,7 +129,7 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
     };
     this.clientService.saveClientBP(body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
-        this.toastService.success(res.message);
+        this.toastService.success('Business Profile is Updated!');
         this.reload.emit();
         this.onClose();
         return;
@@ -196,5 +197,25 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
 
   onRemoveTestimonial(idx: number) {
     this.testimonial.removeAt(idx);
+  }
+
+  onScrollToField(number: number) {
+    this.selectedField = number;
+    if (!this.elRef) {
+      return;
+    }
+    const elRef = this.elRef.nativeElement;
+    const content = elRef.querySelector('.content');
+    if (!content) {
+      return;
+    }
+    const field = elRef.querySelector(`.field-${number}`);
+    if (!field) {
+      return;
+    }
+    content.scrollTo({
+      top: field.offsetTop - 64,
+      behavior: 'smooth',
+    });
   }
 }
