@@ -16,7 +16,10 @@
       (onLoad)="getByPage($event)"
     >
       <ng-template appTemplate="action" let-row>
-        <div class="w-[100px] table-action">
+        <div class="w-[120px] table-action">
+          <div class="line flex items-center gap-3" (click)="onOpenConversionTable()">
+            <span class="label">Conversion Table</span>
+          </div>
           <div class="line flex items-center gap-3" (click)="onEdit()">
             <span class="label">Edit</span>
           </div>
@@ -36,3 +39,4 @@
   (reload)="getByPage()"
 >
 </app-task-type-form>
+<app-task-conversion *ngIf="showConversionTable" [(visible)]="showConversionTable" [item]="selectedItem" />

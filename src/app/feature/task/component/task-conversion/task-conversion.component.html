@@ -1,0 +1,19 @@
+<app-form-layout
+  [visible]="visible"
+  pageTitle="Conversion Table for Service {{ item?.name }}"
+  (visibleChange)="visibleChange.emit($event)"
+  (close)="onClose()"
+  (save)="onSave()"
+  [layoutWidth]="dialogSize.LG"
+  className="dialog-table-only"
+>
+  <ng-template appTemplate="content">
+    <app-table [columns]="columns" [data]="data" [paging]="false" [action]="false"></app-table>
+  </ng-template>
+</app-form-layout>
+<ng-template #rate let-row>
+  <p-inputNumber [(ngModel)]="row.conversionRate" mode="decimal" [minFractionDigits]="0" [maxFractionDigits]="3" />
+</ng-template>
+<ng-template #description let-row>
+  <input pInputText class="description" [(ngModel)]="row.description" />
+</ng-template>

@@ -13,4 +13,11 @@
   </div>
 </div>
 <p-toast />
-<p-confirmDialog header="Warning" />
+<p-confirmDialog header="Warning">
+  <ng-template pTemplate="footer">
+    <div class="min-w-[300px] flex justify-end gap-4">
+      <app-button label="OK" (click)="accept()"></app-button>
+      <app-button label="Cancel" (click)="reject()" [type]="buttonType.Secondary"></app-button>
+    </div>
+  </ng-template>
+</p-confirmDialog>

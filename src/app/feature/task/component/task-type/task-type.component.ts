@@ -19,8 +19,8 @@ export class TaskTypeComponent extends ITableLayoutComponent<TaskTypeModel> impl
   columns = [...TaskTypeTableColumns];
   deleteConfirmMessage = 'Are you sure to delete this item?';
   deleteSuccessMessage = 'Item is deleted!';
-
   showTaskTypeForm: boolean = false;
+  showConversionTable = false;
   priceUnitList: OptionModel[] = [];
 
   constructor(
@@ -63,5 +63,9 @@ export class TaskTypeComponent extends ITableLayoutComponent<TaskTypeModel> impl
 
   toTableModel(item: any): TaskTypeModel {
     return item as TaskTypeModel;
+  }
+
+  onOpenConversionTable() {
+    this.showConversionTable = true;
   }
 }

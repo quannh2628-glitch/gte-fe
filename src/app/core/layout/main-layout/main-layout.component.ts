@@ -1,11 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, RouterOutlet } from '@angular/router';
+import { ButtonType } from '@enum/button.type';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { PermissionModel } from '@model/permission/permission.model';
 import { ProfileModel } from '@model/profile.model';
 import { LoadingService } from '@service/loading.service';
 import { LocalStorageService } from '@service/local-storage.service';
 import { UserService } from '@service/user.service';
+import { ConfirmationService } from 'primeng/api';
 import { ConfirmDialog } from 'primeng/confirmdialog';
 import { Toast } from 'primeng/toast';
 import { Observable } from 'rxjs';
@@ -21,11 +23,15 @@ import { SharedModule } from '../../../shared/shared.module';
 export class MainLayoutComponent implements OnInit {
   loading$: Observable<boolean>;
   toggleMenu = false;
+  buttonType = ButtonType;
+  @ViewChild(ConfirmDialog) confirmDialog?: ConfirmDialog;
+
   constructor(
     private userService: UserService,
     private loadingService: LoadingService,
     private activatedRoute: ActivatedRoute,
     private localStorageService: LocalStorageService,
+    private confirmationService: ConfirmationService,
   ) {
     this.loading$ = this.loadingService.loading$;
   }
@@ -53,5 +59,13 @@ export class MainLayoutComponent implements OnInit {
 
   onToggle() {
     this.toggleMenu = !this.toggleMenu;
+  }
+
+  accept() {
+    this.confirmDialog?.onAccept();
+  }
+
+  reject() {
+    this.confirmDialog?.onReject();
   }
 }
