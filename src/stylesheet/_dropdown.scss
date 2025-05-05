@@ -1,9 +1,27 @@
 .p-component {
   &.p-dropdown {
+    &.p-select:not(.p-disabled) {
+      &:hover {
+        border-color: $brand-500;
+        box-shadow: none;
+      }
+    }
     .p-select-label {
       padding-top: $space-md;
       padding-bottom: $space-md;
       height: $input-h;
+    }
+  }
+  &.p-select-overlay {
+    .p-select-option {
+      &.p-select-option-selected {
+        color: $brand-500;
+        background: $brand-50;
+        &.p-focus {
+          color: $brand-500;
+          background: $brand-50;
+        }
+      }
     }
   }
 }

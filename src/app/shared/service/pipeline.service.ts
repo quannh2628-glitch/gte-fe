@@ -25,7 +25,7 @@ export class PipelineService {
   }
 
   getDealList(staff: string, closedMonth: number, closedYear: number, searchText: string) {
-    return this.http.get(`pipeline?staff=${staff}&closed=${closedMonth}&closedYear=${closedYear}&searchText=${searchText}`);
+    return this.http.get(`pipeline?staff=${staff}&closedMonth=${closedMonth}&closedYear=${closedYear}&searchText=${searchText}`);
   }
 
   getDetail(id: string) {

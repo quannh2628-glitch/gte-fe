@@ -24,7 +24,7 @@ export class LeadTrackingComponent implements OnInit {
   data: LeadTrackingItemModel[] = [];
   selectedRow?: LeadTrackingItemModel;
   first = 0;
-  searchValue = '';
+  searchText = '';
   showLeadTrackingForm = false;
   showShortNameForm = false;
   pageSize = 10;
@@ -43,7 +43,6 @@ export class LeadTrackingComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadDropdownData();
-    this.loadData();
   }
 
   loadDropdownData() {
@@ -83,6 +82,7 @@ export class LeadTrackingComponent implements OnInit {
   }
 
   loadData(event?: PTableLoadModel) {
+    console.trace('1');
     let pageNumber = 1;
     if (event) {
       this.pageSize = event.rows;
@@ -118,6 +118,7 @@ export class LeadTrackingComponent implements OnInit {
     const body = {
       pageNumber,
       pageSize: this.pageSize,
+      searchText: this.searchText,
       filter,
     };
     this.leadTrackingService.getList(body).subscribe((res: ApiResponseModel) => {
@@ -178,7 +179,7 @@ export class LeadTrackingComponent implements OnInit {
   }
 
   clearSearch() {
-    this.searchValue = '';
+    this.searchText = '';
     this.pageNumber = 1;
     this.loadData();
   }
@@ -237,15 +238,10 @@ export class LeadTrackingComponent implements OnInit {
     this.router.navigate([`/client/${this.selectedRow!.id}`]);
   }
 
-  private randomUppercaseLetters(length: number = 3): string {
-    const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    let result = '';
-    for (let i = 0; i < length; i++) {
-      const randomIndex = Math.floor(Math.random() * letters.length);
-      result += letters[randomIndex];
-    }
-    return result;
-  }
-
   onExport() {}
+
+  onSearch(searchText: string) {
+    this.searchText = searchText;
+    this.loadData();
+  }
 }

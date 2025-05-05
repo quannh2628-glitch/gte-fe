@@ -8,10 +8,10 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
     isOpen: false,
     role: [],
     items: [
-      { label: 'Performance', icon: '', link: NavigationRouter.CompanyData, role: [] },
+      // { label: 'Performance', icon: '', link: NavigationRouter.CompanyData, role: [] },
       { label: 'Clients', icon: '', link: NavigationRouter.Client, role: [] },
       { label: 'Lead Tracking', icon: '', link: NavigationRouter.LeadTracking, role: [] },
-      { label: 'Portfolio', icon: '', link: NavigationRouter.Task, role: [] },
+      // { label: 'Portfolio', icon: '', link: NavigationRouter.Task, role: [] },
       { label: 'Pipeline', icon: '', link: NavigationRouter.Pipeline, role: [] },
     ],
   },
@@ -21,10 +21,10 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
     isOpen: false,
     role: [],
     items: [
-      { label: 'Find Supplier', icon: '', link: NavigationRouter.CompanyData, role: [] },
-      { label: 'Add Supplier', icon: '', link: NavigationRouter.Category, role: [] },
-      { label: 'Send Email', icon: '', link: NavigationRouter.Currency, role: [] },
-      { label: 'Resource Request', icon: '', link: NavigationRouter.Task, role: [] },
+      // { label: 'Find Supplier', icon: '', link: NavigationRouter.CompanyData, role: [] },
+      // { label: 'Add Supplier', icon: '', link: NavigationRouter.Category, role: [] },
+      // { label: 'Send Email', icon: '', link: NavigationRouter.Currency, role: [] },
+      // { label: 'Resource Request', icon: '', link: NavigationRouter.Task, role: [] },
     ],
   },
   {
@@ -33,9 +33,9 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
     isOpen: false,
     role: [],
     items: [
-      { label: 'Dashboard', icon: '', link: NavigationRouter.CompanyData, role: [] },
-      { label: 'Job List', icon: '', link: NavigationRouter.Category, role: [] },
-      { label: 'Report', icon: '', link: NavigationRouter.Currency, role: [] },
+      // { label: 'Dashboard', icon: '', link: NavigationRouter.CompanyData, role: [] },
+      // { label: 'Job List', icon: '', link: NavigationRouter.Category, role: [] },
+      // { label: 'Report', icon: '', link: NavigationRouter.Currency, role: [] },
     ],
   },
   {
@@ -44,9 +44,9 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
     isOpen: false,
     role: [],
     items: [
-      { label: 'Project List', icon: '', link: NavigationRouter.CompanyData, role: [] },
-      { label: 'New Project', icon: '', link: NavigationRouter.Category, role: [] },
-      { label: 'Job List', icon: '', link: NavigationRouter.Category, role: [] },
+      // { label: 'Project List', icon: '', link: NavigationRouter.CompanyData, role: [] },
+      // { label: 'New Project', icon: '', link: NavigationRouter.Category, role: [] },
+      // { label: 'Job List', icon: '', link: NavigationRouter.Category, role: [] },
     ],
   },
   {
@@ -55,8 +55,8 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
     isOpen: false,
     role: [],
     items: [
-      { label: 'Quote List', icon: '', link: NavigationRouter.CompanyData, role: [] },
-      { label: 'Add Quote', icon: '', link: NavigationRouter.Category, role: [] },
+      // { label: 'Quote List', icon: '', link: NavigationRouter.CompanyData, role: [] },
+      // { label: 'Add Quote', icon: '', link: NavigationRouter.Category, role: [] },
     ],
   },
   {
@@ -65,9 +65,9 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
     isOpen: false,
     role: [],
     items: [
-      { label: 'Accounting Receivable', icon: '', link: NavigationRouter.CompanyData, role: [] },
-      { label: 'Accounting Payable', icon: '', link: NavigationRouter.Category, role: [] },
-      { label: 'Translator Invoice', icon: '', link: NavigationRouter.Category, role: [] },
+      // { label: 'Accounting Receivable', icon: '', link: NavigationRouter.CompanyData, role: [] },
+      // { label: 'Accounting Payable', icon: '', link: NavigationRouter.Category, role: [] },
+      // { label: 'Translator Invoice', icon: '', link: NavigationRouter.Category, role: [] },
     ],
   },
   {
@@ -76,10 +76,10 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
     isOpen: false,
     role: [],
     items: [
-      { label: 'MKT', icon: '', link: NavigationRouter.CompanyData, role: [] },
-      { label: 'Client', icon: '', link: NavigationRouter.Category, role: [] },
-      { label: 'Project', icon: '', link: NavigationRouter.Category, role: [] },
-      { label: 'Vendor Management', icon: '', link: NavigationRouter.Category, role: [] },
+      // { label: 'MKT', icon: '', link: NavigationRouter.CompanyData, role: [] },
+      // { label: 'Client', icon: '', link: NavigationRouter.Category, role: [] },
+      // { label: 'Project', icon: '', link: NavigationRouter.Category, role: [] },
+      // { label: 'Vendor Management', icon: '', link: NavigationRouter.Category, role: [] },
     ],
   },
 
@@ -94,7 +94,7 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
       { label: 'Currency Management', icon: '', link: NavigationRouter.Currency, role: [] },
       { label: 'Task Management', icon: '', link: NavigationRouter.Task, role: [] },
       { label: 'VP Notifications', icon: '', link: NavigationRouter.VPAnnouncement, role: [] },
-      { label: 'Log Management', icon: '', link: 'holiday-management', role: [] },
+      // { label: 'Log Management', icon: '', link: 'holiday-management', role: [] },
     ],
   },
 ];

@@ -15,7 +15,6 @@ export class FilterDropdownComponent implements OnChanges, OnInit {
   displayList: any[] = [];
 
   ngOnChanges(changes: SimpleChanges): void {
-    console.log(changes);
     const { col } = changes;
     if (col && col.currentValue) {
       this.displayList = this.col.filterData;
@@ -33,7 +32,7 @@ export class FilterDropdownComponent implements OnChanges, OnInit {
 
   onSearch(txt: string) {
     this.textSearch = txt;
-    this.displayList = this.col.filterData.filter((item: any) => item.key.toLowerCase().includes(this.textSearch.toLowerCase()));
+    this.displayList = this.col.filterData.filter((item: any) => (item.label || '').toLowerCase().includes(this.textSearch.toLowerCase()));
   }
 
   onClear() {

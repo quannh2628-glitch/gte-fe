@@ -63,8 +63,8 @@ export class TaskConversionComponent implements OnChanges, AfterContentInit {
         priceUnitId: item.priceUnitId,
         conversionRate: item.conversionRate,
         description: item.description,
-      }))
-    }
+      })),
+    };
     this.taskTypeService.saveExchangeRate(body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
         this.toastService.success('Conversion Table is updated!');
@@ -72,6 +72,6 @@ export class TaskConversionComponent implements OnChanges, AfterContentInit {
         return;
       }
       this.toastService.error(res.message);
-    })
+    });
   }
 }

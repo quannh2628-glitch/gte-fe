@@ -183,4 +183,8 @@ export class PipelineComponent implements OnInit {
     this.searchText = keyword;
     this.getData();
   }
+
+  onChangeDropdownValue() {
+    this.getData();
+  }
 }

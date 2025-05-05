@@ -1,7 +1,7 @@
 <app-table-layout tableName="Lead Tracking Management">
   <ng-template appTemplate="header_left">
-    <div class="flex items-center gap-3">
-      <p-autoComplete styleClass="any-search"></p-autoComplete>
+    <div class="w-[300px] flex items-center gap-3">
+      <app-search-input (onSearch)="onSearch($event)" />
     </div>
   </ng-template>
   <ng-template appTemplate="header_right">

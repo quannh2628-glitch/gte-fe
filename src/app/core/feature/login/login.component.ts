@@ -41,7 +41,6 @@ export class LoginComponent {
   onLogin() {
     this.logging = true;
     this.authService.login(this.username.value, this.password.value).subscribe((res: ApiResponseModel) => {
-      this.logging = false;
       if (res.succeeded) {
         this.localStorage.setUser(res.data);
         this.userService.getProfile().subscribe((res: ApiResponseModel) => {
@@ -53,6 +52,7 @@ export class LoginComponent {
         });
         return;
       }
+      this.logging = false;
       this.message = res.message;
     });
   }

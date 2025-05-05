@@ -1,11 +1,11 @@
 <div class="table-filter">
-  <div class="filter-header flex justify-content-start align-items-center gap-2">
+  <div class="filter-header flex justify-start items-center gap-2">
     <p-checkbox [ngModel]="checkAll" (ngModelChange)="onCheckAll($event)" [binary]="true"></p-checkbox>
     <input pInputText [ngModel]="textSearch" placeholder="Search" (ngModelChange)="onSearch($event)" />
   </div>
   <div class="filter-selection mt-3">
     <ng-container *ngFor="let item of displayList">
-      <div class="flex justify-content-start align-items-center gap-2 mt-1">
+      <div class="flex justify-start items-center gap-2 mt-1">
         <p-checkbox [(ngModel)]="item.checked" [binary]="true"></p-checkbox>
         <span>{{ item.label }}</span>
       </div>

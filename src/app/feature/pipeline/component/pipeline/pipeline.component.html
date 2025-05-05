@@ -4,29 +4,34 @@
       <app-search-input (onSearch)="onSearch($event)" />
       <p-dropdown
         [options]="staffUnderList"
+        [showClear]="true"
         optionLabel="label"
         optionValue="value"
         placeholder="Select Staff"
-        [ngModel]="selectedStaff"
+        [(ngModel)]="selectedStaff"
+        (ngModelChange)="onChangeDropdownValue()"
       ></p-dropdown>
       <div class="month-select">
         <app-icon className="calendar-icon" svgIcon="calendar" [size]="sizeEnum.MD"></app-icon>
         <p-dropdown
           [options]="monthOptions"
-          [ngModel]="selectedMonth"
+          [(ngModel)]="selectedMonth"
           styleClass="month-picker w-full"
           optionLabel="label"
           optionValue="value"
+          (ngModelChange)="onChangeDropdownValue()"
         ></p-dropdown>
       </div>
-      <div class="year-select"></div>
-      <p-dropdown
-        [options]="yearOptions"
-        [ngModel]="selectedYear"
-        styleClass="year-picker"
-        optionLabel="label"
-        optionValue="value"
-      ></p-dropdown>
+      <div class="year-select">
+        <p-dropdown
+          [options]="yearOptions"
+          [(ngModel)]="selectedYear"
+          styleClass="year-picker"
+          optionLabel="label"
+          optionValue="value"
+          (ngModelChange)="onChangeDropdownValue()"
+        ></p-dropdown>
+      </div>
     </div>
     <div class="right">
       <div class="money">
