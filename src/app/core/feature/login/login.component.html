@@ -17,7 +17,7 @@
         <label>Remember me</label>
       </div>
       <div *ngIf="message" class="text-red-500">{{ message }}</div>
-      <app-button label="Login" [disabled]="password.invalid || username.invalid" (click)="onLogin()" class="login-btn"></app-button>
+      <app-button [label]="logging ? 'Logging ...' : 'Login'" [disabled]="password.invalid || username.invalid || logging" (click)="onLogin()" class="login-btn"></app-button>
     </div>
   </div>
 </app-auth-layout>

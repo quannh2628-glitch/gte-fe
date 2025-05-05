@@ -15,6 +15,7 @@ import { UserService } from '@service/user.service';
 export class LoginComponent {
   mForm: FormGroup;
   message = '';
+  logging = false;
 
   get username() {
     return this.mForm.get('username') as FormControl;
@@ -38,7 +39,9 @@ export class LoginComponent {
   }
 
   onLogin() {
+    this.logging = true;
     this.authService.login(this.username.value, this.password.value).subscribe((res: ApiResponseModel) => {
+      this.logging = false;
       if (res.succeeded) {
         this.localStorage.setUser(res.data);
         this.userService.getProfile().subscribe((res: ApiResponseModel) => {
@@ -46,7 +49,7 @@ export class LoginComponent {
             const userProfile = res.data as ProfileModel;
             this.localStorage.setPermissions((userProfile.permissions || []).map((item) => item.code));
           }
-          this.router.navigate(['/category']);
+          this.router.navigate(['/lead-tracking']);
         });
         return;
       }

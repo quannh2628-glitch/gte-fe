@@ -52,9 +52,26 @@ export class TaskConversionComponent implements OnChanges, AfterContentInit {
     }
   }
 
-  onClose() {}
+  onClose() {
+    this.visibleChange.emit(false);
+  }
 
   onSave() {
-    console.log(this.data);
+    const body = {
+      taskTypeId: this.item.id,
+      units: this.data.map((item: TaskConversionModel) => ({
+        priceUnitId: item.priceUnitId,
+        conversionRate: item.conversionRate,
+        description: item.description,
+      }))
+    }
+    this.taskTypeService.saveExchangeRate(body).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.toastService.success('Conversion Table is updated!');
+        this.visibleChange.emit(false);
+        return;
+      }
+      this.toastService.error(res.message);
+    })
   }
 }

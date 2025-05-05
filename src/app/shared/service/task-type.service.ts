@@ -60,4 +60,8 @@ export class TaskTypeService implements CrudService {
   getExchangeRateList(id: string) {
     return this.http.get(`task-type/exchange-rate/${id}`);
   }
+
+  saveExchangeRate(body: any) {
+    return this.http.post(`task-type/exchange-rate`, body);
+  }
 }

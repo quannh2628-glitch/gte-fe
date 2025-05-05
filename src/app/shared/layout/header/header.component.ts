@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { UserModel } from '@model/base/user.model';
 import { LocalStorageService } from '@service/local-storage.service';
 import { environment } from '../../../../environments/environment';
@@ -11,7 +12,11 @@ import { environment } from '../../../../environments/environment';
 export class HeaderComponent {
   user?: UserModel;
   showProfile = false;
-  constructor(private localStorageService: LocalStorageService) {
+
+  constructor(
+    private localStorageService: LocalStorageService,
+    private router: Router,
+  ) {
     this.user = this.localStorageService.getUser();
   }
 
@@ -19,7 +24,10 @@ export class HeaderComponent {
     this.showProfile = true;
   }
 
-  onLogout() {}
+  onLogout() {
+    this.localStorageService.removeUser();
+    this.router.navigate(['/auth/login']);
+  }
 
   get serverUrl() {
     return environment.server;

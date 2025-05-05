@@ -40,25 +40,19 @@ export class TaskTypeFormComponent extends IFormLayoutComponent<TaskTypeModel> i
 
   initForm(): void {
     this.mForm = this.fb.group({
-      index: ['', [Validators.required]],
       code: ['', [Validators.required]],
       name: ['', [Validators.required]],
-      unitPerHour: ['', [Validators.required]],
-      unitPerTranslationWord: ['', [Validators.required]],
       description: [''],
       qualityCriteria: [[]],
       serviceCriteria: [[]],
-      unitId: ['', [Validators.required]],
     });
   }
 
   onGetDetailSuccess(): void {
-    const matchedUnit = this.priceUnitList.find((unit) => unit.label === this.detail!.unit);
     this.mForm.patchValue({
       ...this.detail,
       qualityCriteria: this.detail!.qualityCriteria || [],
       serviceCriteria: this.detail!.serviceCriteria || [],
-      unitId: matchedUnit ? matchedUnit.value : null,
     });
   }
 
@@ -70,18 +64,10 @@ export class TaskTypeFormComponent extends IFormLayoutComponent<TaskTypeModel> i
 
     const body = {
       ...this.mForm.value,
-      index: Number(this.mForm.value.index),
-      unitId: Number(this.mForm.value.unitId),
-      unitPerHour: Number(this.mForm.value.unitPerHour),
-      unitPerTransactionWord: Number(this.mForm.value.unitPerTransactionWord),
       qualityCriteria: this.mForm.value.qualityCriteria || [],
       serviceCriteria: this.mForm.value.serviceCriteria || [],
     };
     this.item ? this.update(body) : this.create(body);
-  }
-
-  get index() {
-    return this.mForm.get('index') as FormControl;
   }
 
   get name() {
@@ -94,18 +80,6 @@ export class TaskTypeFormComponent extends IFormLayoutComponent<TaskTypeModel> i
 
   get description() {
     return this.mForm.get('description') as FormControl;
-  }
-
-  get unitId() {
-    return this.mForm.get('unitId') as FormControl;
-  }
-
-  get unitPerHour() {
-    return this.mForm.get('unitPerHour') as FormControl;
-  }
-
-  get unitPerTranslationWord() {
-    return this.mForm.get('unitPerTranslationWord') as FormControl;
   }
 
   get qualityCriteria() {

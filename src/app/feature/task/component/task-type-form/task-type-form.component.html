@@ -8,14 +8,7 @@
 >
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
-      <div class="grid grid-cols-3 gap-8 mb-4">
-        <div class="field col-span-1" [class.error]="submitted && index.errors?.['required']">
-          <div class="top">
-            <label class="label require">Index</label>
-            <p class="message">This field is required</p>
-          </div>
-          <input pInputText class="w-full" [formControl]="index" />
-        </div>
+      <div class="grid grid-cols-2 gap-8 mb-4">
         <div class="field col-span-1" [class.error]="submitted && code.errors?.['required']">
           <div class="top">
             <label class="label require">Code</label>
@@ -31,37 +24,6 @@
           <input pInputText class="w-full" [formControl]="name" />
         </div>
       </div>
-      <div class="grid grid-cols-3 gap-8 mb-4">
-        <div class="field col-span-1" [class.error]="submitted && unitId.errors?.['required']">
-          <div class="top">
-            <label class="label require">Unit</label>
-            <p class="message">This field is required</p>
-          </div>
-          <p-dropdown
-            [options]="priceUnitList"
-            optionLabel="label"
-            optionValue="value"
-            styleClass="w-full"
-            appendTo="body"
-            formControlName="unitId"
-          ></p-dropdown>
-        </div>
-        <div class="field col-span-1" [class.error]="submitted && unitPerHour.errors?.['required']">
-          <div class="top">
-            <label class="label require">Unit Per Hour</label>
-            <p class="message">This field is required</p>
-          </div>
-          <p-inputNumber class="w-full" [formControl]="unitPerHour"></p-inputNumber>
-        </div>
-        <div class="field col-span-1" [class.error]="submitted && unitPerTranslationWord.errors?.['required']">
-          <div class="top">
-            <label class="label require">Unit Per Trans Word</label>
-            <p class="message">This field is required</p>
-          </div>
-          <p-inputNumber class="w-full" [formControl]="unitPerTranslationWord"></p-inputNumber>
-        </div>
-      </div>
-
       <div class="field mb-4">
         <label class="label">Description</label>
         <input pInputText class="w-full" [formControl]="description" />
