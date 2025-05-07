@@ -88,51 +88,7 @@ export class ClientManageComponent implements OnInit {
   }
 
   getData(event?: PTableLoadModel) {
-    let pageNumber = 1;
-    if (event) {
-      this.pageSize = event.rows;
-      this.first = event.first;
-      pageNumber = Math.round(event.first / event.rows + 1);
-    } else {
-      pageNumber = Math.round(this.first / this.pageSize + 1);
-    }
-    let id = null;
-    if (this.selectedQuickClient && typeof this.selectedQuickClient !== 'string') {
-      id = (this.selectedQuickClient as QuickClientModel).id;
-    }
-
-    const filter: any = {
-      clientName: this.columns[2].filterData,
-      shortName: this.columns[3].filterData,
-      entities: this.getCheckedItems(this.columns[4].filterData),
-      clientStages: this.getCheckedItems(this.columns[5].filterData),
-      clientSizes: this.getCheckedItems(this.columns[6].filterData),
-      clientStatus: this.getCheckedItems(this.columns[8].filterData),
-      cF1s: this.getCheckedItems(this.columns[9].filterData),
-      cF2s: this.getCheckedItems(this.columns[10].filterData),
-      pMs: this.getCheckedItems(this.columns[11].filterData),
-      industries: this.getCheckedItems(this.columns[12].filterData),
-      leadSourceTypes: this.getCheckedItems(this.columns[13].filterData),
-      countries: this.getCheckedItems(this.columns[21].filterData),
-    };
-
-    const obDateFilter = this.columns[14].filterData;
-    if (obDateFilter && obDateFilter?.length !== 0) {
-      filter['onboardingDateFrom'] = DatetimeHelper.dateToDateStr(obDateFilter[0], DatetimeHelper.DATE_FORMAT);
-      filter['onboardingDateTo'] = DatetimeHelper.dateToDateStr(obDateFilter[1], DatetimeHelper.DATE_FORMAT);
-    }
-    const lastAssignedDateFilter = this.columns[15].filterData;
-    if (lastAssignedDateFilter && lastAssignedDateFilter?.length !== 0) {
-      filter['lastAssignedDateFrom'] = DatetimeHelper.dateToDateStr(lastAssignedDateFilter[0], DatetimeHelper.DATE_FORMAT);
-      filter['lastAssignedDateTo'] = DatetimeHelper.dateToDateStr(lastAssignedDateFilter[1], DatetimeHelper.DATE_FORMAT);
-    }
-
-    const body = {
-      pageNumber,
-      pageSize: this.pageSize,
-      id,
-      filter,
-    };
+    const body = this.getBody(event);
     this.clientService.list(body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
         this.data = res.data as ClientTableModel[];
@@ -160,11 +116,7 @@ export class ClientManageComponent implements OnInit {
   }
 
   onExport() {
-    const pageNumber = Math.round(this.first / this.pageSize + 1);
-    const body = {
-      pageNumber,
-      pageSize: this.pageSize,
-    };
+    const body = this.getBody();
     this.clientService.export(body).subscribe((blob: Blob) => {
       const date = DatetimeHelper.dateToDateStr(new Date(), DatetimeHelper.DATE_FILE_FORMAT);
       DownloadHelper.downloadFile(blob, `GO_ListClient_${date}.xlsx`);
@@ -172,10 +124,14 @@ export class ClientManageComponent implements OnInit {
   }
 
   onQuickSearchChange() {
-    console.log(this.selectedQuickClient);
     if (typeof this.selectedQuickClient == 'string') {
       return;
     }
+    this.getData();
+  }
+
+  onRefreshQuickSearch() {
+    this.selectedQuickClient = undefined;
     this.getData();
   }
 
@@ -234,8 +190,51 @@ export class ClientManageComponent implements OnInit {
     return list.filter((item: any) => item.checked).map((item: any) => item.value);
   }
 
-  onRefreshQuickSearch() {
-    this.selectedQuickClient = undefined;
-    this.getData();
+  private getBody(event?: PTableLoadModel) {
+    let pageNumber = 1;
+    if (event) {
+      this.pageSize = event.rows;
+      this.first = event.first;
+      pageNumber = Math.round(event.first / event.rows + 1);
+    } else {
+      pageNumber = Math.round(this.first / this.pageSize + 1);
+    }
+    let id = null;
+    if (this.selectedQuickClient && typeof this.selectedQuickClient !== 'string') {
+      id = (this.selectedQuickClient as QuickClientModel).id;
+    }
+
+    const filter: any = {
+      clientName: this.columns[2].filterData,
+      shortName: this.columns[3].filterData,
+      entities: this.getCheckedItems(this.columns[4].filterData),
+      clientStages: this.getCheckedItems(this.columns[5].filterData),
+      clientSizes: this.getCheckedItems(this.columns[6].filterData),
+      clientStatus: this.getCheckedItems(this.columns[8].filterData),
+      cF1s: this.getCheckedItems(this.columns[9].filterData),
+      cF2s: this.getCheckedItems(this.columns[10].filterData),
+      pMs: this.getCheckedItems(this.columns[11].filterData),
+      industries: this.getCheckedItems(this.columns[12].filterData),
+      leadSourceTypes: this.getCheckedItems(this.columns[13].filterData),
+      countries: this.getCheckedItems(this.columns[21].filterData),
+    };
+
+    const obDateFilter = this.columns[14].filterData;
+    if (obDateFilter && obDateFilter?.length !== 0) {
+      filter['onboardingDateFrom'] = DatetimeHelper.dateToDateStr(obDateFilter[0], DatetimeHelper.DATE_FORMAT);
+      filter['onboardingDateTo'] = DatetimeHelper.dateToDateStr(obDateFilter[1], DatetimeHelper.DATE_FORMAT);
+    }
+    const lastAssignedDateFilter = this.columns[15].filterData;
+    if (lastAssignedDateFilter && lastAssignedDateFilter?.length !== 0) {
+      filter['lastAssignedDateFrom'] = DatetimeHelper.dateToDateStr(lastAssignedDateFilter[0], DatetimeHelper.DATE_FORMAT);
+      filter['lastAssignedDateTo'] = DatetimeHelper.dateToDateStr(lastAssignedDateFilter[1], DatetimeHelper.DATE_FORMAT);
+    }
+
+    return {
+      pageNumber,
+      pageSize: this.pageSize,
+      id,
+      filter,
+    };
   }
 }

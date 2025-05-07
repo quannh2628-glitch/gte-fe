@@ -10,6 +10,7 @@ import { LeadTrackingService } from '@service/lead-tracking.service';
 import { StaffService } from '@service/staff.service';
 import { ToastService } from '@service/toast.service';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
+import { DownloadHelper } from '../../../../shared/helper/download.helper';
 import { LeadTrackingTableColumns } from '../../config/lead-tracking.config';
 import { LeadTrackingDataService } from '../../service/lead-tracking-data.service';
 
@@ -82,45 +83,8 @@ export class LeadTrackingComponent implements OnInit {
   }
 
   loadData(event?: PTableLoadModel) {
-    console.trace('1');
-    let pageNumber = 1;
-    if (event) {
-      this.pageSize = event.rows;
-      this.first = event.first;
-      pageNumber = Math.round(event.first / event.rows + 1);
-    } else {
-      pageNumber = Math.round(this.first / this.pageSize + 1);
-    }
 
-    const filter: any = {
-      code: this.columns[1].filterData,
-      companyName: this.columns[2].filterData,
-      companySizes: this.getCheckedItems(this.columns[3].filterData),
-      entities: this.getCheckedItems(this.columns[4].filterData),
-      leadCategories: this.getCheckedItems(this.columns[5].filterData),
-      leadSourceTypes: this.getCheckedItems(this.columns[6].filterData),
-      leadStages: this.getCheckedItems(this.columns[7].filterData),
-      leadScores: this.getCheckedItems(this.columns[8].filterData),
-      handledBy: this.getCheckedItems(this.columns[9].filterData),
-      industries: this.getCheckedItems(this.columns[10].filterData),
-      contactPerson: this.columns[11].filterData,
-      email: this.columns[12].filterData,
-      countries: this.getCheckedItems(this.columns[13].filterData),
-      clientId: this.columns[16].filterData,
-    };
-
-    const obDateFilter = this.columns[14].filterData;
-    if (obDateFilter && obDateFilter?.length !== 0) {
-      filter['onboardingDateFrom'] = DatetimeHelper.dateToDateStr(obDateFilter[0], DatetimeHelper.DATE_FORMAT);
-      filter['onboardingDateTo'] = DatetimeHelper.dateToDateStr(obDateFilter[1], DatetimeHelper.DATE_FORMAT);
-    }
-
-    const body = {
-      pageNumber,
-      pageSize: this.pageSize,
-      searchText: this.searchText,
-      filter,
-    };
+    const body = this._getBody(event);
     this.leadTrackingService.getList(body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
         this.data = res.data as LeadTrackingItemModel[];
@@ -238,10 +202,56 @@ export class LeadTrackingComponent implements OnInit {
     this.router.navigate([`/client/${this.selectedRow!.id}`]);
   }
 
-  onExport() {}
+  onExport() {
+    const body = this._getBody();
+    this.leadTrackingService.export(body).subscribe((blob: Blob) => {
+      const date = DatetimeHelper.dateToDateStr(new Date(), DatetimeHelper.DATE_FILE_FORMAT);
+      DownloadHelper.downloadFile(blob, `GO_ListLeadTracking_${date}.xlsx`);
+    })
+  }
 
   onSearch(searchText: string) {
     this.searchText = searchText;
     this.loadData();
+  }
+  private _getBody(event?: PTableLoadModel) {
+    let pageNumber = 1;
+    if (event) {
+      this.pageSize = event.rows;
+      this.first = event.first;
+      pageNumber = Math.round(event.first / event.rows + 1);
+    } else {
+      pageNumber = Math.round(this.first / this.pageSize + 1);
+    }
+
+    const filter: any = {
+      code: this.columns[1].filterData,
+      companyName: this.columns[2].filterData,
+      companySizes: this.getCheckedItems(this.columns[3].filterData),
+      entities: this.getCheckedItems(this.columns[4].filterData),
+      leadCategories: this.getCheckedItems(this.columns[5].filterData),
+      leadSourceTypes: this.getCheckedItems(this.columns[6].filterData),
+      leadStages: this.getCheckedItems(this.columns[7].filterData),
+      leadScores: this.getCheckedItems(this.columns[8].filterData),
+      handledBy: this.getCheckedItems(this.columns[9].filterData),
+      industries: this.getCheckedItems(this.columns[10].filterData),
+      contactPerson: this.columns[11].filterData,
+      email: this.columns[12].filterData,
+      countries: this.getCheckedItems(this.columns[13].filterData),
+      clientId: this.columns[16].filterData,
+    };
+
+    const obDateFilter = this.columns[14].filterData;
+    if (obDateFilter && obDateFilter?.length !== 0) {
+      filter['onboardingDateFrom'] = DatetimeHelper.dateToDateStr(obDateFilter[0], DatetimeHelper.DATE_FORMAT);
+      filter['onboardingDateTo'] = DatetimeHelper.dateToDateStr(obDateFilter[1], DatetimeHelper.DATE_FORMAT);
+    }
+
+    return {
+      pageNumber,
+      pageSize: this.pageSize,
+      searchText: this.searchText,
+      filter,
+    };
   }
 }

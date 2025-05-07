@@ -57,4 +57,8 @@ export class LeadTrackingService {
       responseType: 'blob',
     });
   }
+
+  export(body: any) {
+    return this.http.post(`lead-tracking/export-data`, body, { responseType: 'blob' });
+  }
 }
