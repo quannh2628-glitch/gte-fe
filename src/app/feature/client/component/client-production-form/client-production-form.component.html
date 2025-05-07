@@ -2,16 +2,14 @@
   <div class="menu col-span-1 flex flex-col gap-3">
     <div class="item require label-1" [class.selected]="selectedField == 1" (click)="onScrollToField(1)">Overview</div>
     <div class="item require label-2" [class.selected]="selectedField == 2" (click)="onScrollToField(2)">Scope of Work</div>
-    <div class="item require label-3" [class.selected]="selectedField == 3" (click)="onScrollToField(3)">Portals & Systems</div>
+    <div class="item label-3" [class.selected]="selectedField == 3" (click)="onScrollToField(3)">Portals & Systems</div>
     <div class="item require label-4" [class.selected]="selectedField == 4" (click)="onScrollToField(4)">Client's Hand-off Process</div>
     <div class="item require label-5" [class.selected]="selectedField == 5" (click)="onScrollToField(5)">Client's Hand-back Process</div>
-    <div class="item require label-6" [class.selected]="selectedField == 6" (click)="onScrollToField(6)">
-      Reference/Linguistic Materials
-    </div>
-    <div class="item require label-7" [class.selected]="selectedField == 7" (click)="onScrollToField(7)">Linguistic Query Management</div>
-    <div class="item require label-8" [class.selected]="selectedField == 8" (click)="onScrollToField(8)">Technical Support</div>
-    <div class="item require label-9" [class.selected]="selectedField == 9" (click)="onScrollToField(9)">Resource</div>
-    <div class="item require label-10" [class.selected]="selectedField == 10" (click)="onScrollToField(10)">Other Notes</div>
+    <div class="item label-6" [class.selected]="selectedField == 6" (click)="onScrollToField(6)">Reference/Linguistic Materials</div>
+    <div class="item label-7" [class.selected]="selectedField == 7" (click)="onScrollToField(7)">Linguistic Query Management</div>
+    <div class="item label-8" [class.selected]="selectedField == 8" (click)="onScrollToField(8)">Technical Support</div>
+    <div class="item label-9" [class.selected]="selectedField == 9" (click)="onScrollToField(9)">Resource</div>
+    <div class="item label-10" [class.selected]="selectedField == 10" (click)="onScrollToField(10)">Other Notes</div>
   </div>
   <div class="content col-span-5 pr-4">
     <div class="flex justify-between items-center mb-4">
@@ -22,43 +20,63 @@
         <app-button icon="" label="History" [type]="buttonType.Primary" (click)="onShowHistory()" />
       </div>
     </div>
-    <div class="grid grid-cols-1 mb-4 field-1">
-      <label class="label require col-span-1 font-bold mb-2" [class.selected]="selectedField == 1">Overview</label>
-      <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="overview"></textarea>
+    <div class="field mb-4 field-1" [class.error]="submitted && overview.errors?.['required']">
+      <div class="top">
+        <label class="label require font-bold" [class.selected]="selectedField == 1">Overview</label>
+        <p class="message">This field is required</p>
+      </div>
+      <textarea pTextarea [rows]="5" class="w-full" [formControl]="overview"></textarea>
     </div>
-    <div class="grid grid-cols-1 mb-4 field-2">
-      <label class="label require col-span-1 font-bold mb-2" [class.selected]="selectedField == 2">Scope of Work</label>
-      <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="scopeOfWork"></textarea>
+    <div class="field mb-4 field-2" [class.error]="submitted && scopeOfWork.errors?.['required']">
+      <div class="top">
+        <label class="label require font-bold" [class.selected]="selectedField == 2">Scope of Work</label>
+        <p class="message">This field is required</p>
+      </div>
+      <textarea pTextarea [rows]="5" class="w-full" [formControl]="scopeOfWork"></textarea>
     </div>
     <div class="mb-4 dialog-table field-3" [class.selected]="selectedField == 3">
       <app-production-portal-system [item]="item!"></app-production-portal-system>
     </div>
-    <div class="grid grid-cols-1 mb-4 field-4">
-      <label class="label require col-span-1 font-bold mb-2" [class.selected]="selectedField == 4">Client's Hand-off Process</label>
-      <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="handOffProcess"></textarea>
+    <div class="field mb-4 field-4" [class.error]="submitted && handOffProcess.errors?.['required']">
+      <div class="top">
+        <label class="label require font-bold" [class.selected]="selectedField == 4">Client's Hand-off Process</label>
+        <p class="message">This field is required</p>
+      </div>
+      <textarea pTextarea [rows]="5" class="w-full" [formControl]="handOffProcess"></textarea>
     </div>
-    <div class="grid grid-cols-1 mb-4 field-5">
-      <label class="label require col-span-1 font-bold mb-2" [class.selected]="selectedField == 5">Client's Hand-back Process</label>
-      <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="handBackProcess"></textarea>
+    <div class="field mb-4 field-5" [class.error]="submitted && handBackProcess.errors?.['required']">
+      <div class="top">
+        <label class="label require font-bold" [class.selected]="selectedField == 5">Client's Hand-back Process</label>
+        <p class="message">This field is required</p>
+      </div>
+      <textarea pTextarea [rows]="5" class="w-full" [formControl]="handBackProcess"></textarea>
     </div>
-    <div class="grid grid-cols-1 mb-4 field-6">
-      <label class="label require col-span-1 font-bold mb-2" [class.selected]="selectedField == 6">Reference/Linguistic Materials</label>
-      <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="referenceMaterials"></textarea>
+    <div class="field mb-4 field-6">
+      <div class="top">
+        <label class="label font-bold" [class.selected]="selectedField == 6">Reference/Linguistic Materials</label>
+      </div>
+      <textarea pTextarea [rows]="5" class="w-full" [formControl]="referenceMaterials"></textarea>
     </div>
-    <div class="grid grid-cols-1 mb-4 field-7">
-      <label class="label require col-span-1 font-bold mb-2" [class.selected]="selectedField == 7">Linguistic Query Management</label>
-      <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="linguisticQueryManagement"></textarea>
+    <div class="field mb-4 field-7">
+      <div class="top">
+        <label class="label font-bold" [class.selected]="selectedField == 7">Linguistic Query Management</label>
+      </div>
+      <textarea pTextarea [rows]="5" class="w-full" [formControl]="linguisticQueryManagement"></textarea>
     </div>
-    <div class="grid grid-cols-1 mb-4 field-8">
-      <label class="label require col-span-1 font-bold mb-2" [class.selected]="selectedField == 8">Technical Support</label>
-      <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="technicalSupport"></textarea>
+    <div class="field mb-4 field-8">
+      <div class="top">
+        <label class="label font-bold" [class.selected]="selectedField == 8">Technical Support</label>
+      </div>
+      <textarea pTextarea [rows]="5" class="w-full" [formControl]="technicalSupport"></textarea>
     </div>
     <div class="mb-4 dialog-table field-9" [class.selected]="selectedField == 9">
       <app-production-resource></app-production-resource>
     </div>
-    <div class="grid grid-cols-1 mb-4 field-10">
-      <label class="label col-span-1 font-bold mb-2" [class.selected]="selectedField == 10">Other Notes</label>
-      <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="note"></textarea>
+    <div class="field mb-4 field-10">
+      <div class="top">
+        <label class="label font-bold" [class.selected]="selectedField == 10">Other Notes</label>
+      </div>
+      <textarea pTextarea [rows]="5" class="w-full" [formControl]="note"></textarea>
     </div>
   </div>
   <div class="footer col-span-6">

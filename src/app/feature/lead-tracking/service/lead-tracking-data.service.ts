@@ -56,7 +56,12 @@ export class LeadTrackingDataService {
   }
 
   setIndustries(data: any): void {
-    this.industries = this.toOptionModel(data.industries);
+    this.industries = this.toOptionModel(
+      data.industries.map((item: any) => ({
+        ...item,
+        value: item.value + '',
+      })),
+    );
   }
 
   setCountries(data: any): void {

@@ -37,7 +37,7 @@ export class LegalInfoFormComponent implements OnChanges {
       taxNumber: ['', [Validators.required]],
       contactName: ['', [Validators.required]],
       invoicingEmail: ['', [Validators.required]],
-      cutOffDateType: ['', [Validators.required]],
+      cutOffDateType: [null, [Validators.required]],
       cutOffDate: [0],
     });
   }

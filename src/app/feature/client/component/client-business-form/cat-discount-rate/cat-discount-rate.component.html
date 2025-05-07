@@ -29,8 +29,16 @@
           <label class="label require">Discount Rate</label>
           <p class="message pr-8">This field is required</p>
         </div>
-        <div class="col-span-5 flex gap-4">
-          <input pInputText class="flex-1" [formControl]="discountRate" />
+        <div class="flex gap-4">
+          <div class="flex-1">
+            <p-inputNumber
+              class="w-full"
+              [formControl]="discountRate"
+              mode="decimal"
+              [minFractionDigits]="0"
+              [maxFractionDigits]="2"
+            ></p-inputNumber>
+          </div>
           <label class="flex items-center">%</label>
         </div>
       </div>

@@ -72,7 +72,7 @@
     &.client {
       position: relative;
 
-      .p-dialog-content {
+      > .p-dialog-content {
         padding: 0;
         position: relative;
         height: 100%;
@@ -87,7 +87,7 @@
         }
       }
 
-      .p-dialog-footer {
+      > .p-dialog-footer {
         display: none;
       }
     }

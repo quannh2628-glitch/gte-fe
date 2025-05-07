@@ -1,12 +1,12 @@
 <div class="form grid grid-cols-6 gap-4">
   <div class="menu col-span-1 flex flex-col gap-3">
-    <div class="item require label-1" [class.selected]="selectedField == 1" (click)="onScrollToField(1)">Credit Rating</div>
-    <div class="item require label-2" [class.selected]="selectedField == 2" (click)="onScrollToField(2)">Legal Info</div>
+    <div class="item label-1" [class.selected]="selectedField == 1" (click)="onScrollToField(1)">Credit Rating</div>
+    <div class="item label-2" [class.selected]="selectedField == 2" (click)="onScrollToField(2)">Legal Info</div>
     <div class="item require label-3" [class.selected]="selectedField == 3" (click)="onScrollToField(3)">Payment Procedure</div>
     <div class="item require label-4" [class.selected]="selectedField == 4" (click)="onScrollToField(4)">Payment Terms</div>
     <div class="item require label-5" [class.selected]="selectedField == 5" (click)="onScrollToField(5)">Preferred Payment Method</div>
-    <div class="item require label-6" [class.selected]="selectedField == 6" (click)="onScrollToField(6)">Portals & Systems</div>
-    <div class="item require label-7" [class.selected]="selectedField == 7" (click)="onScrollToField(7)">Other Notes</div>
+    <div class="item label-6" [class.selected]="selectedField == 6" (click)="onScrollToField(6)">Portals & Systems</div>
+    <div class="item label-7" [class.selected]="selectedField == 7" (click)="onScrollToField(7)">Other Notes</div>
   </div>
   <div class="content col-span-5 pr-4">
     <div class="grid grid-cols-6">
@@ -20,7 +20,7 @@
     </div>
     <div class="mt-4 field-1">
       <div class="flex justify-start items-center gap-4">
-        <span class="label font-bold" [class.selected]="selectedField == 1">Credit Rating:</span>
+        <span class="label semibold" [class.selected]="selectedField == 1">Credit Rating:</span>
         <p-rating [stars]="3" [ngModel]="detail?.creditRating"></p-rating>
         <app-button icon="" label="Rating history" [type]="buttonType.Primary" (click)="onShowRatingHistory()" />
       </div>
@@ -28,13 +28,19 @@
     <div class="mt-4 dialog-table field-2" [class.selected]="selectedField == 2">
       <app-invoicing-legal-info [client]="item"></app-invoicing-legal-info>
     </div>
-    <div class="grid grid-cols-1 mt-4 field-3">
-      <label class="label require col-span-1 font-bold" [class.selected]="selectedField == 3">Payment Procedure</label>
-      <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="paymentProcedure"></textarea>
+    <div class="field mt-4 field-3" [class.error]="submitted && paymentProcedure.errors?.['required']">
+      <div class="top">
+        <label class="label require semibold" [class.selected]="selectedField == 3">Payment Procedure</label>
+        <p class="message">This field is required</p>
+      </div>
+      <textarea pTextarea [rows]="5" class="w-full" [formControl]="paymentProcedure"></textarea>
     </div>
-    <div class="grid grid-cols-12 gap-4 mt-4 field-4">
-      <div class="col-span-6">
-        <div class="label require font-bold" [class.selected]="selectedField == 4">Payment Terms</div>
+    <div class="grid grid-cols-12 gap-8 mt-4 field-4">
+      <div class="field col-span-6" [class.error]="submitted && paymentTerm.errors?.['required']">
+        <div class="top">
+          <div class="label require semibold" [class.selected]="selectedField == 4">Payment Terms</div>
+          <p class="message">This field is required</p>
+        </div>
         <div class="grid grid-cols-6 gap-4 mt-2">
           <div class="col-span-2"><input pInputText class="w-full" [formControl]="paymentTerm" /></div>
           <div class="col-span-4">
@@ -42,9 +48,12 @@
           </div>
         </div>
       </div>
-      <div class="col-span-6 grid grid-cols-1 field-5">
-        <div class="label require font-bold" [class.selected]="selectedField == 5">Preferred Payment Method</div>
-        <div class="col-span-1 mt-2">
+      <div class="field col-span-6 grid grid-cols-1 field-5" [class.error]="submitted && paymentMethodId.errors?.['required']">
+        <div class="top">
+          <div class="label require semibold" [class.selected]="selectedField == 5">Preferred Payment Method</div>
+          <p class="message">This field is required</p>
+        </div>
+        <div class="col-span-1">
           <p-dropdown class="w-full" [options]="invoicingDataService.paymentMethods" [formControl]="paymentMethodId" />
         </div>
       </div>
@@ -52,9 +61,11 @@
     <div class="mt-4 dialog-table field-6" [class.selected]="selectedField == 6">
       <app-invoicing-portal-system [client]="item"></app-invoicing-portal-system>
     </div>
-    <div class="grid grid-cols-1 mt-4 field-7">
-      <label class="label col-span-1 font-bold" [class.selected]="selectedField == 7">Other Notes</label>
-      <textarea pTextarea [rows]="5" class="col-span-1" [formControl]="note"></textarea>
+    <div class="field mt-4 field-7">
+      <div class="top">
+        <label class="label font-bold" [class.selected]="selectedField == 7">Other Notes</label>
+      </div>
+      <textarea pTextarea [rows]="5" class="w-full" [formControl]="note"></textarea>
     </div>
   </div>
   <div class="footer col-span-6">

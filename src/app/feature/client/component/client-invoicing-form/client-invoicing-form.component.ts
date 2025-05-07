@@ -42,7 +42,7 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
       paymentProcedure: ['', [Validators.required]],
       paymentTerm: ['', [Validators.required]],
       dayType: [''],
-      paymentMethodId: [''],
+      paymentMethodId: ['', [Validators.required]],
       note: [''],
     });
   }
@@ -108,7 +108,7 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
       })
       .subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
-          this.toastService.success('Update client invoicing successfully!');
+          this.toastService.success('Client invoicing is updated!');
           this.reload.emit();
           this.visibleChange.emit(false);
           return;

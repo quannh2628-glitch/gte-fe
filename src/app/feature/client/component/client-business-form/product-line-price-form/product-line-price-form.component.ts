@@ -70,6 +70,7 @@ export class ProductLinePriceFormComponent extends IFormLayoutComponent<Business
     this.mForm.reset();
     this.mForm.patchValue({
       ...this.detail,
+      effectiveDate: DatetimeHelper.dateStrToDate(this.detail.effectiveDate),
     });
     this.sourceLanguage.setValue(this.detail.sourceLanguage);
     this.targetLanguage.setValue(this.detail.targetLanguage);

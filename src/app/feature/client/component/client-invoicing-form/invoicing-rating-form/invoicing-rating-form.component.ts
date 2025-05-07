@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { DialogSize } from '@enum/dialog.size';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ClientTableModel } from '@model/client/client.model';
 import { ClientService } from '@service/client.service';
@@ -17,6 +18,7 @@ export class InvoicingRatingFormComponent {
   @Output() reload = new EventEmitter();
   mForm: FormGroup;
   submitted = false;
+  dialogSize = DialogSize;
 
   constructor(
     private fb: FormBuilder,
@@ -24,8 +26,8 @@ export class InvoicingRatingFormComponent {
     private toastService: ToastService,
   ) {
     this.mForm = this.fb.group({
-      rate: [0],
-      note: [''],
+      rate: [0, [Validators.required]],
+      note: ['', [Validators.required]],
     });
   }
 

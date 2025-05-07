@@ -14,7 +14,7 @@
             <label class="label require">Code</label>
             <p class="message">This field is required</p>
           </div>
-          <input pInputText class="w-full" [formControl]="code" />
+          <input pInputText class="w-full" [formControl]="code" maxlength="10" />
         </div>
         <div class="field col-span-2" [class.error]="submitted && name.errors?.['required']">
           <div class="top">

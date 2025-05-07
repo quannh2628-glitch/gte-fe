@@ -9,30 +9,42 @@
     &:hover {
       border: 1px solid $brand-500;
     }
+
     &:enabled {
       &:hover {
         border-color: $brand-500;
       }
+
       &:focus {
         border: 1px solid $brand-500;
         box-shadow: unset;
       }
     }
   }
+
   &.p-autocomplete {
     .p-inputtext {
       border: 1px solid transparent;
       border-radius: $border-md;
       padding-top: $space-md;
       padding-bottom: $space-md;
+
       &:hover {
         border: 1px solid $brand-500;
       }
+
       &:enabled {
         &:focus {
           border: 1px solid $brand-500;
           box-shadow: unset;
         }
+      }
+    }
+  }
+  .p-textarea {
+    &:enabled {
+      &:focus {
+        border-color: $brand-500;
       }
     }
   }
