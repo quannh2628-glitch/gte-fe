@@ -4,7 +4,7 @@
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
   (save)="onSave()"
-  layoutWidth="1056px"
+  [layoutWidth]="dialogSize.LG"
 >
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
@@ -14,14 +14,14 @@
             <label class="label require">Legal Name</label>
             <p class="message">This field is required</p>
           </div>
-          <input pInputText class="w-full" [formControl]="legalName" />
+          <input pInputText class="w-full" [formControl]="legalName" placeholder="Type legal name" />
         </div>
         <div class="field col-span-1" [class.error]="submitted && taxNumber.errors?.['required']">
           <div class="top">
             <label class="label require">Tax Number</label>
             <p class="message">This field is required</p>
           </div>
-          <input pInputText class="w-full" [formControl]="taxNumber" />
+          <input pInputText class="w-full" [formControl]="taxNumber" placeholder="Type tax number" />
         </div>
       </div>
       <div class="field mb-4" [class.error]="submitted && clientAddress.errors?.['required']">
@@ -29,7 +29,7 @@
           <label class="label require">Client's Address</label>
           <p class="message">This field is required</p>
         </div>
-        <input pInputText class="w-full" [formControl]="clientAddress" />
+        <input pInputText class="w-full" [formControl]="clientAddress" placeholder="Type address" />
       </div>
       <div class="grid grid-cols-2 gap-8 mb-4">
         <div class="field col-span-1" [class.error]="submitted && contactName.errors?.['required']">
@@ -37,14 +37,14 @@
             <label class="label require">Contact Name</label>
             <p class="message">This field is required</p>
           </div>
-          <input pInputText class="w-full" [formControl]="contactName" />
+          <input pInputText class="w-full" [formControl]="contactName" placeholder="Type contact name" />
         </div>
         <div class="field col-span-1" [class.error]="submitted && invoicingEmail.errors?.['required']">
           <div class="top">
             <label class="label col-span-2 require">Invoicing Email</label>
             <p class="message">This field is required</p>
           </div>
-          <input pInputText class="w-full" [formControl]="invoicingEmail" />
+          <input pInputText class="w-full" [formControl]="invoicingEmail" placeholder="Type email" />
         </div>
       </div>
       <div class="field mb-4" [class.error]="submitted && cutOffDateType.errors?.['required']">

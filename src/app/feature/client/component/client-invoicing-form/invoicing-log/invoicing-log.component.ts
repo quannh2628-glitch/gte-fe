@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { DialogSize } from '@enum/dialog.size';
 import { ActBtnCancel, ActionButtonModel } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { PTableLoadModel } from '@model/base/p-table-load.model';
@@ -25,6 +26,7 @@ export class InvoicingLogComponent implements OnChanges {
   first = 0;
   pageSize = 10;
   totalRecords = 0;
+  dialogSize = DialogSize;
 
   constructor(
     private clientService: ClientService,

@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { DialogSize } from '@enum/dialog.size';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ClientTableModel } from '@model/client/client.model';
 import { InvoicingLegalInfoModel, InvoicingLegalInfoTableModel } from '@model/client/invoicing-legal-info.model';
@@ -25,7 +26,7 @@ export class LegalInfoFormComponent implements OnChanges {
   mForm: FormGroup;
   submitted = false;
   dateInMonthOptions = DatetimeHelper.dateInMonthOptions();
-
+  dialogSize = DialogSize;
   constructor(
     private fb: FormBuilder,
     private clientIpLegalInfoService: ClientIpLegalInfoService,

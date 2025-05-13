@@ -5,7 +5,7 @@
   (close)="onClose()"
   (save)="onSave()"
   className="dialog-table-only"
-  layoutWidth="900px"
+  [layoutWidth]="dialogSize.LG"
 >
   <ng-template appTemplate="content">
     <app-table

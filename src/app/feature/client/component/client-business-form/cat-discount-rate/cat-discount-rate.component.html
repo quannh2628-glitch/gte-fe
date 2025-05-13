@@ -4,7 +4,7 @@
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
   (save)="onSave()"
-  layoutWidth="600px"
+  [layoutWidth]="dialogSize.MD"
 >
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
@@ -14,14 +14,14 @@
             <label class="label require">Task Unit</label>
             <p class="message">This field is required</p>
           </div>
-          <input pInputText class="w-full" [formControl]="taskUnit" />
+          <input pInputText class="w-full" [formControl]="taskUnit" placeholder="Type task unit" />
         </div>
         <div class="field col-span-1" [class.error]="submitted && task.errors?.['required']">
           <div class="top">
             <label class="label require">Task</label>
             <p class="message">This field is required</p>
           </div>
-          <input pInputText class="w-full" [formControl]="task" />
+          <input pInputText class="w-full" [formControl]="task" placeholder="Type task" />
         </div>
       </div>
       <div class="field mb-4" [class.error]="submitted && discountRate.errors?.['required']">
@@ -46,7 +46,7 @@
         <div class="top">
           <label class="label">Note</label>
         </div>
-        <input pInputText class="w-full" [formControl]="note" />
+        <input pInputText class="w-full" [formControl]="note" placeholder="Type note" />
       </div>
     </div>
   </ng-template>

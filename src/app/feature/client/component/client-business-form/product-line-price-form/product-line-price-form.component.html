@@ -13,7 +13,7 @@
           <div class="top">
             <label class="label">Product Line</label>
           </div>
-          <input pInputText class="w-full" [formControl]="productLine" />
+          <input pInputText class="w-full" [formControl]="productLine" placeholder="Type product line" />
         </div>
         <div class="field col-span-1">
           <div class="top">
@@ -27,6 +27,7 @@
               optionValue="value"
               appendTo="body"
               [formControl]="serviceTypeId"
+              placeholder="Select type"
             ></p-dropdown>
           </div>
         </div>
@@ -42,6 +43,7 @@
               optionValue="value"
               appendTo="body"
               [formControl]="serviceId"
+              placeholder="Select service"
             ></p-dropdown>
           </div>
         </div>
@@ -58,6 +60,7 @@
             optionValue="value"
             appendTo="body"
             [formControl]="expertiseId"
+            placeholder="Select domain"
           ></p-dropdown>
         </div>
         <div class="field col-span-1" [class.error]="submitted && sourceLanguage.errors?.['required']">
@@ -72,6 +75,7 @@
             optionValue="value"
             appendTo="body"
             [formControl]="sourceLanguage"
+            placeholder="Select language"
           ></p-dropdown>
         </div>
         <div class="field col-span-1" [class.error]="submitted && targetLanguage.errors?.['required']">
@@ -86,6 +90,7 @@
             optionValue="value"
             appendTo="body"
             [formControl]="targetLanguage"
+            placeholder="Select language"
           ></p-dropdown>
         </div>
       </div>
@@ -101,13 +106,14 @@
             optionValue="value"
             appendTo="body"
             [formControl]="unit"
+            placeholder="Select unit"
           ></p-dropdown>
         </div>
         <div class="field col-span-1">
           <div class="top">
             <label class="label">Unit Price</label>
           </div>
-          <input pInputText class="w-full" [formControl]="unitPrice" />
+          <input pInputText class="w-full" [formControl]="unitPrice" placeholder="Type unit price" />
         </div>
       </div>
       <div class="grid grid-cols-3 gap-8 mb-4">
@@ -122,20 +128,28 @@
             optionValue="value"
             appendTo="body"
             [formControl]="priceStatus"
+            placeholder="Select status"
           ></p-dropdown>
         </div>
         <div class="field col-span-1">
           <div class="top">
             <label class="label">Effective date</label>
           </div>
-          <p-datepicker styleClass="w-full" showIcon appendTo="body" [formControl]="effectiveDate" [dateFormat]="dateFormat"></p-datepicker>
+          <p-datepicker
+            styleClass="w-full"
+            showIcon
+            appendTo="body"
+            [formControl]="effectiveDate"
+            [dateFormat]="dateFormat"
+            placeholder="Select date"
+          ></p-datepicker>
         </div>
       </div>
       <div class="field">
         <div class="top">
           <label class="label">Note</label>
         </div>
-        <textarea pTextarea rows="5" class="w-full" [formControl]="note"></textarea>
+        <textarea pTextarea rows="5" class="w-full" [formControl]="note" placeholder="Type note"></textarea>
       </div>
     </div>
   </ng-template>

@@ -13,14 +13,14 @@
           <label class="label require">Name</label>
           <p class="message">This field is required</p>
         </div>
-        <input pInputText class="w-full" [formControl]="name" />
+        <input pInputText class="w-full" [formControl]="name" placeholder="Type name" />
       </div>
       <div class="field mb-4" [class.error]="submitted && url.errors?.['required']">
         <div class="top">
           <label class="label require">URL</label>
           <p class="message">This field is required</p>
         </div>
-        <input pInputText class="w-full" [formControl]="url" />
+        <input pInputText class="w-full" [formControl]="url" placeholder="Type url" />
       </div>
       <div class="grid grid-cols-2 gap-8 mb-4">
         <div class="field col-span-1" [class.error]="submitted && userName.errors?.['required']">
@@ -28,21 +28,21 @@
             <label class="label require">Username</label>
             <p class="message">This field is required</p>
           </div>
-          <input pInputText class="w-full" [formControl]="userName" />
+          <input pInputText class="w-full" [formControl]="userName" placeholder="Type username" />
         </div>
         <div class="field col-span-1" [class.error]="submitted && password.errors?.['required']">
           <div class="top">
             <label class="label require">Password</label>
             <p class="message">This field is required</p>
           </div>
-          <input pInputText class="w-full" [formControl]="password" />
+          <input pInputText class="w-full" [formControl]="password" placeholder="Type password" />
         </div>
       </div>
       <div class="field">
         <div class="top">
           <label class="label">Note</label>
         </div>
-        <input pInputText class="w-full" [formControl]="note" />
+        <input pInputText class="w-full" [formControl]="note" placeholder="Type note" />
       </div>
     </div>
   </ng-template>

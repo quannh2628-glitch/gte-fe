@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { DialogSize } from '@enum/dialog.size';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { PTableLoadModel } from '@model/base/p-table-load.model';
 import { TableColumModel } from '@model/base/table-colum.model';
@@ -26,7 +27,7 @@ export class InvoicingHistoryComponent implements OnChanges {
   first = 0;
   pageSize = 10;
   totalRecords = 0;
-
+  dialogSize = DialogSize;
   constructor(
     private clientService: ClientService,
     private toastService: ToastService,
