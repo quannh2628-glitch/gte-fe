@@ -9,7 +9,7 @@
   <ng-template appTemplate="content">
     <div class="form deal" [formGroup]="mForm">
       <div class="grid grid-cols-3 gap-8 mb-4">
-        <div class="field col-span-1">
+        <div class="field col-span-1" [class.error]="submitted && !selectedLeadClient">
           <div class="top">
             <label class="label require">Client/Lead</label>
             <p class="message">This field is required.</p>
@@ -21,7 +21,15 @@
             (completeMethod)="onSearchLeadClient($event)"
             [ngModelOptions]="{ standalone: true }"
             optionLabel="label"
-          ></p-autoComplete>
+            placeholder="Type Client/Lead Name"
+          >
+            <ng-template let-client #item>
+              <div>
+                <div>{{ client.code }} - {{ client.shortName }}</div>
+                <div>{{ client.fullName }}</div>
+              </div>
+            </ng-template>
+          </p-autoComplete>
         </div>
         <div class="col-span-1 grid grid-cols-2 gap-4">
           <div class="field col-span-1">
@@ -45,24 +53,25 @@
         </div>
       </div>
       <div class="grid grid-cols-3 gap-8 mb-4">
-        <div class="field col-span-1">
+        <div class="field col-span-1" [class.error]="submitted && contact.errors?.['required']">
           <div class="top">
             <label class="label require">Contact</label>
             <p class="message">This field is required.</p>
           </div>
-          <input pInputText class="w-full" [formControl]="contact" />
+          <input pInputText class="w-full" [formControl]="contact" placeholder="Contact name" />
         </div>
-        <div class="field col-span-1">
+        <div class="field col-span-1" [class.error]="submitted && email.errors?.['required']">
           <div class="top">
-            <label class="label">Email</label>
+            <label class="label require">Email</label>
+            <p class="message">This field is required.</p>
           </div>
-          <input pInputText class="w-full" [formControl]="email" />
+          <input pInputText class="w-full" [formControl]="email" placeholder="Email address" />
         </div>
         <div class="field col-span-1">
           <div class="top">
             <label class="label">Phone</label>
           </div>
-          <input pInputText class="w-full" [formControl]="phone" />
+          <input pInputText class="w-full" [formControl]="phone" placeholder="Phone number" />
         </div>
       </div>
       <div class="grid grid-cols-3 gap-8 mb-4">
@@ -70,9 +79,9 @@
           <div class="top">
             <label class="label">Deal Name</label>
           </div>
-          <input pInputText class="w-full" [formControl]="dealName" />
+          <input pInputText class="w-full" [formControl]="dealName" placeholder="Type deal name" />
         </div>
-        <div class="field col-span-1">
+        <div class="field col-span-1" [class.error]="submitted && ownerId.errors?.['required']">
           <div class="top">
             <label class="label require">Deal Owner</label>
             <p class="message">This field is required.</p>
@@ -83,9 +92,10 @@
             [formControl]="ownerId"
             optionLabel="label"
             optionValue="value"
+            placeholder="Select owner"
           ></p-dropdown>
         </div>
-        <div class="field col-span-1">
+        <div class="field col-span-1" [class.error]="submitted && priority.errors?.['required']">
           <div class="top">
             <label class="label require">Priority</label>
             <p class="message">This field is required.</p>
@@ -96,22 +106,22 @@
             [formControl]="priority"
             optionValue="value"
             optionLabel="label"
+            placeholder="Select priority"
           ></p-dropdown>
         </div>
       </div>
       <div class="grid grid-cols-3 gap-8 mb-4">
-        <div class="col-span-1 grid grid-cols-5 gap-4">
-          <div class="field col-span-3">
+        <div class="col-span-1 grid grid-cols-5">
+          <div class="field col-span-5" [class.error]="submitted && (amount.errors?.['required'] || currencyId.errors?.['required'])">
             <div class="top">
               <label class="label require">Deal Value</label>
               <p class="message">This field is required.</p>
             </div>
+          </div>
+          <div class="field col-span-3" [class.error]="submitted && amount.errors?.['required']">
             <p-inputNumber styleClass="w-full" [formControl]="amount"></p-inputNumber>
           </div>
-          <div class="field col-span-2">
-            <div class="top">
-              <label class="label">&nbsp;</label>
-            </div>
+          <div class="field col-span-2" [class.error]="submitted && currencyId.errors?.['required']">
             <p-dropdown
               styleClass="w-full"
               [options]="pipelineDataService.currencies"
@@ -121,7 +131,7 @@
             ></p-dropdown>
           </div>
         </div>
-        <div class="field col-span-1">
+        <div class="field col-span-1" [class.error]="submitted && type.errors?.['required']">
           <div class="top">
             <label class="label require">Deal Stage</label>
             <p class="message">This field is required.</p>
@@ -132,30 +142,37 @@
             [formControl]="type"
             optionLabel="label"
             optionValue="value"
+            placeholder="Select deal stage"
           />
         </div>
-        <div class="field col-span-1">
+        <div class="field col-span-1" [class.error]="submitted && closeDate.errors?.['required']">
           <div class="top">
             <label class="label require">Close Date</label>
             <p class="message">This field is required.</p>
           </div>
-          <p-datePicker styleClass="w-full" [formControl]="closeDate"></p-datePicker>
+          <p-datePicker styleClass="w-full" [formControl]="closeDate" placeholder="Select date"></p-datePicker>
         </div>
       </div>
-      <div class="field mb-4">
+      <div class="field mb-4" [class.error]="submitted && lastActivity.errors?.['required']">
         <div class="top">
           <label class="label require">Latest Updates</label>
           <p class="message">This field is required.</p>
         </div>
-        <textarea pTextarea class="w-full" rows="3" [formControl]="lastActivity"></textarea>
+        <textarea pTextarea class="w-full" rows="3" [formControl]="lastActivity" placeholder="Type latest updates"></textarea>
       </div>
       <div class="field mb-4">
         <div class="top">
           <label class="label">Next Step & Timeline</label>
         </div>
-        <textarea pTextarea class="w-full" rows="3" [formControl]="nextStep"></textarea>
+        <textarea
+          pTextarea
+          class="w-full"
+          rows="3"
+          [formControl]="nextStep"
+          placeholder="Type next step & timeline to perform it"
+        ></textarea>
       </div>
-      <div class="flex justify-end">
+      <div class="flex justify-end" *ngIf="detail">
         <app-button icon="message-chat-square" label="Activity" (click)="onShowActivity()" />
       </div>
     </div>

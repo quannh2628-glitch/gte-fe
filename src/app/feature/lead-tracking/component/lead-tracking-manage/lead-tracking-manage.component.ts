@@ -83,7 +83,6 @@ export class LeadTrackingComponent implements OnInit {
   }
 
   loadData(event?: PTableLoadModel) {
-
     const body = this._getBody(event);
     this.leadTrackingService.getList(body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
@@ -207,7 +206,7 @@ export class LeadTrackingComponent implements OnInit {
     this.leadTrackingService.export(body).subscribe((blob: Blob) => {
       const date = DatetimeHelper.dateToDateStr(new Date(), DatetimeHelper.DATE_FILE_FORMAT);
       DownloadHelper.downloadFile(blob, `GO_ListLeadTracking_${date}.xlsx`);
-    })
+    });
   }
 
   onSearch(searchText: string) {

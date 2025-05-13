@@ -1,0 +1,14 @@
+@import 'variables';
+
+.manage-filter {
+  height: 100%;
+  padding: $space-lg;
+  position: relative;
+  .bottom {
+    position: absolute;
+    right: $space-lg;
+    bottom: $space-lg;
+    display: flex;
+    gap: $space-lg;
+  }
+}

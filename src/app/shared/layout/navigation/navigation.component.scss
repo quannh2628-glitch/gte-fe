@@ -6,13 +6,12 @@
   flex-direction: column;
   background: $gray-100;
   border-right: 1px solid $gray-300;
-  padding-left: $space-lg;
   padding-top: $space-lg;
 
   .logo-wrapper {
     height: $header-h;
     margin-left: $space-md;
-
+    padding-left: $space-lg;
     &.full {
       margin-left: unset;
     }
@@ -20,6 +19,10 @@
   .menu-wrapper {
     flex: 1;
     overflow-y: auto;
+    padding-left: $space-d-sm;
+    &.full {
+      padding-left: unset;
+    }
   }
 
   .menu {

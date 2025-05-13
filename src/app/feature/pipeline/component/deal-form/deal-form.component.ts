@@ -56,7 +56,7 @@ export class DealFormComponent implements OnChanges {
       currencyId: ['', [Validators.required]],
       type: ['', [Validators.required]],
       closeDate: [new Date(), [Validators.required]],
-      lastActivity: [''],
+      lastActivity: ['', [Validators.required]],
       nextStep: [''],
     });
   }

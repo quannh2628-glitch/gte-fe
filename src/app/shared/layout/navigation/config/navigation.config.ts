@@ -21,8 +21,8 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
     isOpen: false,
     role: [],
     items: [
-      // { label: 'Find Supplier', icon: '', link: NavigationRouter.CompanyData, role: [] },
-      // { label: 'Add Supplier', icon: '', link: NavigationRouter.Category, role: [] },
+      { label: 'Supplier', icon: '', link: NavigationRouter.Supplier, role: [] },
+      { label: 'Resource Request', icon: '', link: NavigationRouter.ResourceRequest, role: [] },
       // { label: 'Send Email', icon: '', link: NavigationRouter.Currency, role: [] },
       // { label: 'Resource Request', icon: '', link: NavigationRouter.Task, role: [] },
     ],

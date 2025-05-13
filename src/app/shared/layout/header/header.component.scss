@@ -4,4 +4,11 @@
   height: $header-h;
   background: $gray-100;
   border-bottom: 1px solid $gray-300;
+
+  .page-title {
+    font-size: $text-d-xs;
+    line-height: $line-height-d-xs;
+    font-weight: $semibold;
+    color: $gray-700;
+  }
 }

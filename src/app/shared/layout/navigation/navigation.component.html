@@ -3,7 +3,7 @@
     <img *ngIf="showFull" src="assets/image/header_logo.svg" alt="logo" class="w-auto cursor-pointer" (click)="onToggle()" />
     <img *ngIf="!showFull" src="assets/image/logo-mark.svg" alt="logo" class="w-auto cursor-pointer" (click)="onToggle()" />
   </div>
-  <div class="menu-wrapper">
+  <div class="menu-wrapper" [class.full]="showFull">
     <ng-container *ngFor="let menu of navigationList">
       <div class="menu">
         <div class="item-list">

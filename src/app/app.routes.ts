@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { NavigationRouter } from '@enum/navigation.enum';
 import { MainLayoutComponent } from './core/layout/main-layout/main-layout.component';
-import { VpAnnouncementModule } from './feature/vp-announcement/vp-announcement.module';
 
 export const routes: Routes = [
   {
@@ -9,23 +9,23 @@ export const routes: Routes = [
     component: MainLayoutComponent,
     children: [
       {
-        path: 'company-data',
+        path: NavigationRouter.CompanyData,
         loadChildren: () => import('./feature/company-data/company-data.module').then((m) => m.CompanyDataModule),
       },
       {
-        path: 'category',
+        path: NavigationRouter.Category,
         loadChildren: () => import('./feature/category/category.module').then((m) => m.CategoryModule),
       },
       {
-        path: 'currency',
+        path: NavigationRouter.Currency,
         loadChildren: () => import('./feature/currency/currency.module').then((m) => m.CurrencyModule),
       },
       {
-        path: 'task',
+        path: NavigationRouter.Task,
         loadChildren: () => import('./feature/task/task.module').then((m) => m.TaskModule),
       },
       {
-        path: 'vp-announcement',
+        path: NavigationRouter.VPAnnouncement,
         loadChildren: () => import('./feature/vp-announcement/vp-announcement.module').then((m) => m.VpAnnouncementModule),
       },
       {
@@ -33,16 +33,24 @@ export const routes: Routes = [
         loadChildren: () => import('./feature/client/client.module').then((m) => m.ClientModule),
       },
       {
-        path: 'client',
+        path: NavigationRouter.Client,
         loadChildren: () => import('./feature/client/client.module').then((m) => m.ClientModule),
       },
       {
-        path: 'lead-tracking',
+        path: NavigationRouter.LeadTracking,
         loadChildren: () => import('./feature/lead-tracking/lead-tracking.module').then((m) => m.LeadTrackingModule),
       },
       {
-        path: 'pipeline',
+        path: NavigationRouter.Pipeline,
         loadChildren: () => import('./feature/pipeline/pipeline.module').then((m) => m.PipelineModule),
+      },
+      {
+        path: NavigationRouter.Supplier,
+        loadChildren: () => import('./feature/supplier/supplier.module').then((m) => m.SupplierModule),
+      },
+      {
+        path: NavigationRouter.ResourceRequest,
+        loadChildren: () => import('./feature/resource-request/resource-request.module').then((m) => m.ResourceRequestModule),
       },
       { path: '', redirectTo: 'client', pathMatch: 'full' },
     ],

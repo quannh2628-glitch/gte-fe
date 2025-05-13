@@ -20,25 +20,3 @@
     }
   }
 }
-
-.dialog-table {
-  &::ng-deep {
-    table {
-      tr {
-        background: white;
-
-        th {
-          background: white !important;
-        }
-
-        td {
-          background: white !important;
-        }
-      }
-    }
-
-    .p-paginator {
-      background: white !important;
-    }
-  }
-}
