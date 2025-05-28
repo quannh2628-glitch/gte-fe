@@ -6,7 +6,6 @@ import { EntityBankInfoFormComponent } from './component/entity-bank-info-form/e
 import { PermissionInfoFormComponent } from './component/permission-info-form/permission-info-form.component';
 import { EntityFormComponent } from './component/entity-form/entity-form.component';
 import { EntityComponent } from './component/entity/entity.component';
-import { GroupPermissionComponent } from './component/group-permission/group-permission.component';
 import { LeadConversionComponent } from './component/lead-conversion/lead-conversion.component';
 import { RevenueTargetComponent } from './component/revenue-target/revenue-target.component';
 import { StaffManagementComponent } from './component/staff-management/staff-management.component';
@@ -17,7 +16,6 @@ import { DepartmentComponent } from './component/department/department.component
   declarations: [
     CompanyDataComponent,
     StaffManagementComponent,
-    GroupPermissionComponent,
     EntityComponent,
     EntityFormComponent,
     EntityBankInfoFormComponent,

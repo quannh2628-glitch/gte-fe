@@ -23,6 +23,7 @@ import { RatingModule } from 'primeng/rating';
 import { TableModule } from 'primeng/table';
 import { TabsModule } from 'primeng/tabs';
 import { TextareaModule } from 'primeng/textarea';
+import { TooltipModule } from 'primeng/tooltip';
 import { ButtonComponent } from './component/button/button.component';
 import { FilterContainsComponent } from './component/filter-contains/filter-contains.component';
 import { FilterDropdownComponent } from './component/filter-dropdown/filter-dropdown.component';
@@ -79,6 +80,7 @@ const primengModules = [
   AutoCompleteModule,
   MultiSelectModule,
   ListboxModule,
+  TooltipModule,
 ];
 
 @NgModule({

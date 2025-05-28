@@ -86,7 +86,7 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
   {
     label: 'System Data',
     icon: 'nav-sys',
-    isOpen: true,
+    isOpen: false,
     role: [],
     items: [
       { label: 'Company Data', icon: '', link: NavigationRouter.CompanyData, role: [] },

@@ -12,6 +12,7 @@ export class NavigationComponent implements OnInit {
   navigationList: MenuItemModel[] = [...NAVIGATION_MENU];
   @Output() toggleMenu: EventEmitter<any> = new EventEmitter();
   showFull = true;
+
   constructor(private router: Router) {}
 
   ngOnInit(): void {
@@ -26,14 +27,29 @@ export class NavigationComponent implements OnInit {
 
   highlightMenu(url: string) {
     this.navigationList.forEach((item) => {
+      let selecting = false;
       (item.items || []).forEach((subItem) => {
         subItem.isSelect = `/${subItem.link}` === url;
+        if (subItem.isSelect) {
+          selecting = true;
+          item.isOpen = true;
+        }
       });
+      item.isSelect = selecting;
     });
   }
 
   onToggle() {
     this.showFull = !this.showFull;
     this.toggleMenu.emit();
+  }
+
+  onOpenMenu(menu: MenuItemModel) {
+    menu.isOpen = !menu.isOpen;
+    this.navigationList.forEach((item) => {
+      if (item.label !== menu.label) {
+        item.isOpen = false;
+      }
+    });
   }
 }

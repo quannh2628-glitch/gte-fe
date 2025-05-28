@@ -1,7 +1,6 @@
 <p-tabs [(value)]="selectedTab">
   <p-tablist>
     <p-tab [value]="0">Staff Management</p-tab>
-    <p-tab [value]="1">Group Permission</p-tab>
     <p-tab [value]="2">Entity</p-tab>
     <p-tab [value]="3">Revenue Target</p-tab>
     <p-tab [value]="4">Lead Conversion</p-tab>
@@ -11,9 +10,6 @@
   <p-tabpanels>
     <p-tabpanel [value]="0" *ngIf="selectedTab === 0">
       <app-staff-management></app-staff-management>
-    </p-tabpanel>
-    <p-tabpanel [value]="1">
-      <app-group-permission></app-group-permission>
     </p-tabpanel>
     <p-tabpanel [value]="2" *ngIf="selectedTab === 2">
       <app-entity></app-entity>

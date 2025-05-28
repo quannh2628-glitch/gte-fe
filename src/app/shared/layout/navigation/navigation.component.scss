@@ -19,9 +19,9 @@
   .menu-wrapper {
     flex: 1;
     overflow-y: auto;
-    padding-left: $space-d-sm;
+    padding-left: $space-lg;
     &.full {
-      padding-left: unset;
+      padding-left: $space-sm;
     }
   }
 
@@ -34,16 +34,29 @@
         gap: $space-sm;
         padding: $space-md $space-md-p;
         font-size: $text-md;
-        font-weight: $medium;
+        font-weight: $semibold;
         line-height: $line-height-md;
         color: $gray-700;
         cursor: pointer;
+        &.selecting {
+          color: $brand-500;
+          ::ng-deep {
+            .app-icon {
+              svg {
+                path {
+                  stroke: $brand-500;
+                }
+              }
+            }
+          }
+        }
       }
 
       &::ng-deep {
         .arrow {
           transition: all 0.3s;
-
+          width: 16px;
+          height: 16px;
           &.rotate {
             transform: rotate(180deg);
           }
@@ -52,10 +65,12 @@
     }
 
     .sub-list {
+      display: flex;
+      flex-direction: column;
       .sub-item {
         padding-left: 42px;
         font-size: $text-md;
-        font-weight: $medium;
+        font-weight: $semibold;
         line-height: $line-height-md;
         color: $gray-700;
         cursor: pointer;
@@ -68,5 +83,13 @@
         }
       }
     }
+  }
+  .help {
+    display: flex;
+    gap: $space-md;
+    padding-left: $space-lg;
+    padding-bottom: $space-md;
+    padding-top: $space-md;
+    font-size: $text-lg;
   }
 }

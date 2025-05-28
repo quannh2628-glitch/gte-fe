@@ -1,21 +1,33 @@
 <div class="app-header flex items-center justify-between px-4">
   <div class="page-title">{{ pageTitle }}</div>
-  <div *ngIf="user" class="flex items-center gap-4">
-    <span class="text-xl">{{ user.userName }}</span>
-    <div class="cursor-pointer flex items-center">
-      <img
-        [src]="user.avatarUrl ? serverUrl + user.avatarUrl : 'assets/image/default_avt.png'"
-        alt="avatar"
-        class="avatar w-[40px] h-[40px] rounded-3xl border border-neutral-300"
-        (click)="op.toggle($event)"
-      />
+  <div *ngIf="user" class="flex items-center gap-6">
+    <div class="notification">
+      <app-icon svgIcon="ringtone-04" />
+    </div>
+    <div class="line"></div>
+    <div class="flex items-center gap-3">
+      <span class="text-xl">{{ user.userName }}</span>
+      <div class="cursor-pointer flex items-center">
+        <img
+          [src]="user.avatarUrl ? serverUrl + user.avatarUrl : 'assets/image/default_avt.png'"
+          alt="avatar"
+          class="avatar w-[40px] h-[40px] rounded-3xl border border-neutral-300"
+          (click)="op.toggle($event)"
+        />
+      </div>
     </div>
   </div>
 </div>
 <p-popover #op>
-  <div class="flex flex-col gap-2">
-    <div class="cursor-pointer" (click)="onOpenProfile()">Profile</div>
-    <div class="cursor-pointer" (click)="onLogout()">Logout</div>
+  <div class="flex flex-col">
+    <div class="flex gap-3 cursor-pointer hover:bg-[#FAFAFA] p-3" (click)="onOpenProfile()">
+      <app-icon svgIcon="user-01" />
+      View Profile
+    </div>
+    <div class="flex gap-3 cursor-pointer hover:bg-[#FAFAFA] p-3" (click)="onLogout()">
+      <app-icon svgIcon="log-out-01" />
+      Sign out
+    </div>
   </div>
 </p-popover>
 <app-profile *ngIf="showProfile" [(visible)]="showProfile"></app-profile>

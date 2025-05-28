@@ -21,6 +21,7 @@ body {
   height: 100vh;
   font-size: $text-md;
   line-height: $line-height-md;
+  color: $black;
 }
 
 ::-webkit-scrollbar {
@@ -40,12 +41,6 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: $gray-500;
-}
-
-@layer base {
-  html {
-    font-size: 14px;
-  }
 }
 
 :root {
