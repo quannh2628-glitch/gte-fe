@@ -50,9 +50,8 @@ export class RevenueTargetComponent implements OnInit, AfterContentInit {
   }
 
   loadData() {
-    this.revenueTargetService.list().subscribe((res: ApiResponseModel) => {
+    this.revenueTargetService.list(this.selectedYear).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
-        console.log(res.data);
         this.originData = _.cloneDeep(res.data);
         const target = {
           ...this.originData.find((item: any) => item.type === 4),
@@ -193,5 +192,9 @@ export class RevenueTargetComponent implements OnInit, AfterContentInit {
 
   getTarget() {
     return this.data.find((item: any) => item.type === 4);
+  }
+
+  onChangeYear() {
+    this.loadData();
   }
 }

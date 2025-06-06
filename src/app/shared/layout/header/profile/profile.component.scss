@@ -1,10 +1,12 @@
+@import 'variables';
+
 .avatar {
   @apply w-[150px] h-[150px] mt-3 border;
   position: relative;
   .upload {
     @apply bg-white;
     position: absolute;
-    left: 0;
-    bottom: 0;
+    left: $space-md;
+    bottom: $space-sm;
   }
 }

@@ -10,10 +10,12 @@ import {
   QueryList,
   SimpleChanges,
   TemplateRef,
+  ViewChildren,
 } from '@angular/core';
 import { ColumnType, FilterTypeEnum } from '@enum/column.type';
 import { SizeEnum } from '@enum/size.enum';
 import { TableColumModel } from '@model/base/table-colum.model';
+import { ColumnFilter } from 'primeng/table';
 import { AppTemplate } from '../../directive/app-template';
 
 @Component({
@@ -41,9 +43,12 @@ export class TableComponent implements OnChanges, OnInit, AfterContentInit {
   frozenColumns: TableColumModel[] = [];
 
   @ContentChildren(AppTemplate) templates?: QueryList<AppTemplate>;
+  @ViewChildren(ColumnFilter) columnFilterList!: QueryList<ColumnFilter>;
+
   actionTemplate?: TemplateRef<any>;
 
   sizeEnum = SizeEnum;
+
   constructor() {}
 
   ngOnInit(): void {}
@@ -53,6 +58,7 @@ export class TableComponent implements OnChanges, OnInit, AfterContentInit {
   }
 
   ngAfterContentInit(): void {
+    console.log(this.templates);
     this.templates?.forEach((item: AppTemplate) => {
       switch (item.getType()) {
         case 'action':
@@ -82,6 +88,10 @@ export class TableComponent implements OnChanges, OnInit, AfterContentInit {
   }
 
   onFilter(field: any, $event: any) {
+    const filterInstance = this.columnFilterList.find((cf) => cf.field === field);
+    if (filterInstance) {
+      filterInstance.hide();
+    }
     this.filter.emit();
   }
 }

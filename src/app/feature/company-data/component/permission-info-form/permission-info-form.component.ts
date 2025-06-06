@@ -95,7 +95,7 @@ export class PermissionInfoFormComponent implements OnInit {
 
   private handleSuccess() {
     this.visibleChange.emit(false);
-    this.toastService.success('Updated successfully');
+    this.toastService.success('Permission is updated!');
   }
 
   onClose() {

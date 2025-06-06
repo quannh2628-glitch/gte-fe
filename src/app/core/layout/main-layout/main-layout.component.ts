@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, effect, inject, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, RouterOutlet } from '@angular/router';
 import { ButtonType } from '@enum/button.type';
 import { ApiResponseModel } from '@model/base/api-response.model';
@@ -12,6 +12,7 @@ import { ConfirmDialog } from 'primeng/confirmdialog';
 import { Toast } from 'primeng/toast';
 import { Observable } from 'rxjs';
 import { SharedModule } from '../../../shared/shared.module';
+import { AppState } from '../../../shared/state/app.state';
 
 @Component({
   selector: 'app-main-layout',
@@ -21,8 +22,9 @@ import { SharedModule } from '../../../shared/shared.module';
   styleUrl: './main-layout.component.scss',
 })
 export class MainLayoutComponent implements OnInit {
+  appState = inject(AppState);
   loading$: Observable<boolean>;
-  toggleMenu = false;
+  openNav = false;
   buttonType = ButtonType;
   @ViewChild(ConfirmDialog) confirmDialog?: ConfirmDialog;
 
@@ -34,6 +36,9 @@ export class MainLayoutComponent implements OnInit {
     private confirmationService: ConfirmationService,
   ) {
     this.loading$ = this.loadingService.loading$;
+    effect(() => {
+      this.openNav = this.appState.openNav();
+    });
   }
 
   ngOnInit(): void {
@@ -55,10 +60,6 @@ export class MainLayoutComponent implements OnInit {
         });
       }
     });
-  }
-
-  onToggle() {
-    this.toggleMenu = !this.toggleMenu;
   }
 
   accept() {

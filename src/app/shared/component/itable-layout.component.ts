@@ -35,7 +35,7 @@ export abstract class ITableLayoutComponent<T> {
 
   abstract getByPage$(param: any): Observable<any>;
 
-  abstract toTableModel(item: any): T;
+  abstract toTableModel(item: any, index?: number): T;
 
   protected constructor(
     protected service: CrudService,
@@ -57,7 +57,7 @@ export abstract class ITableLayoutComponent<T> {
     };
     this.getByPage$(params).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
-        this.data = res.data.map((item: any) => this.toTableModel(item));
+        this.data = res.data.map((item: any, index: number) => this.toTableModel(item, index));
         this.totalRecords = res.total!;
         return;
       }

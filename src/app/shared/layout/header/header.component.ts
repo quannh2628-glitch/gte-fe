@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { Title } from '@angular/platform-browser';
+import { NavigationEnd, Router } from '@angular/router';
 import { PageTitle } from '@enum/navigation.enum';
 import { UserModel } from '@model/base/user.model';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { LocalStorageService } from '@service/local-storage.service';
 import { filter } from 'rxjs';
 import { environment } from '../../../../environments/environment';
@@ -18,8 +20,9 @@ export class HeaderComponent implements OnInit {
 
   constructor(
     private localStorageService: LocalStorageService,
-    private activatedRouter: ActivatedRoute,
+    private dialogService: ConfirmDialogService,
     private router: Router,
+    private titleService: Title,
   ) {
     this.user = this.localStorageService.getUser();
   }
@@ -29,6 +32,7 @@ export class HeaderComponent implements OnInit {
     PageTitle.forEach((item: any) => {
       if (`/${item.router}` === url) {
         this.pageTitle = item.title;
+        this.titleService.setTitle(`${this.pageTitle}`);
       }
     });
     this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((event) => {
@@ -36,6 +40,7 @@ export class HeaderComponent implements OnInit {
       PageTitle.forEach((item: any) => {
         if (`/${item.router}` === url) {
           this.pageTitle = item.title;
+          this.titleService.setTitle(`${this.pageTitle}`);
         }
       });
     });
@@ -46,8 +51,14 @@ export class HeaderComponent implements OnInit {
   }
 
   onLogout() {
-    this.localStorageService.removeUser();
-    this.router.navigate(['/auth/login']);
+    this.dialogService.confirm(
+      'Are you sure to you want to logout?',
+      () => {
+        this.localStorageService.removeUser();
+        this.router.navigate(['/auth/login']);
+      },
+      () => {},
+    );
   }
 
   get serverUrl() {

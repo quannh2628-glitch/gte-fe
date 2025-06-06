@@ -40,4 +40,12 @@ export class LocalStorageService {
     const user = this.getUser();
     return user ? user.permissions : [];
   }
+
+  setEngName(engName: string) {
+    const user = this.getUser();
+    if (user) {
+      user.engName = engName;
+      this.setUser(user);
+    }
+  }
 }

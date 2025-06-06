@@ -53,6 +53,7 @@ export class AppService {
         return;
       }
       const userProfile = res.data as ProfileModel;
+      this.localstorageService.setEngName(userProfile.engName);
       this.localstorageService.setPermissions((userProfile.permissions || []).map((item) => item.code));
     });
   }

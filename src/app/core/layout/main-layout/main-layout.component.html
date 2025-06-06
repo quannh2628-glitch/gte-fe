@@ -1,12 +1,12 @@
 <div class="app">
-  <div class="navigation" [class.short]="this.toggleMenu">
-    <app-navigation (toggleMenu)="onToggle()" />
+  <div class="navigation" [class.short]="!openNav">
+    <app-navigation />
   </div>
   <div class="content">
     <div class="header">
       <app-header />
     </div>
-    <div class="main" [class.long]="this.toggleMenu">
+    <div class="main" [class.long]="!openNav">
       <app-loading-spinner *ngIf="loading$ | async"></app-loading-spinner>
       <router-outlet></router-outlet>
     </div>

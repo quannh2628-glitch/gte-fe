@@ -9,8 +9,10 @@
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
       <div class="grid grid-cols-5">
-        <div class="col-span-1">
-          <div>User Avatar</div>
+        <div class="field">
+          <div class="top">
+            <div class="label">User Avatar</div>
+          </div>
           <div class="avatar w-[150px] h-[150px] mt-3 border">
             <ng-container *ngIf="!imagePreview">
               <img [src]="avatarUrl ? serverUrl + avatarUrl : 'assets/image/default_avt.png'" alt="avatar" class="w-full h-full" />
@@ -19,52 +21,73 @@
               <img [src]="imagePreview" alt="avatar" class="w-full h-full" />
             </ng-container>
             <div class="upload">
-              <label for="upload-file"><i class="pi pi-pencil"></i> </label>
+              <label for="upload-file"><i class="pi pi-pencil"></i></label>
               <input class="hidden" id="upload-file" type="file" (change)="onChangeImage($event)" />
             </div>
           </div>
         </div>
         <div class="col-span-4">
-          <div class="grid grid-cols-5">
-            <label class="col-span-1">Eng name</label>
-            <input pInputText class="col-span-4" formControlName="engName" />
+          <div class="field mb-4">
+            <div class="top">
+              <label class="label">Eng name</label>
+            </div>
+            <input pInputText class="w-full" formControlName="engName" />
           </div>
-          <div class="grid grid-cols-5 mt-3">
-            <label class="col-span-1">Short name</label>
-            <div class="col-span-4 grid grid-cols-7">
-              <input pInputText class="col-span-3" formControlName="shortName" />
-              <label class="col-span-1 pl-3">ID</label>
-              <input pInputText class="col-span-3" formControlName="code" />
+          <div class="grid grid-cols-2 gap-8 mb-4">
+            <div class="field col-span-1">
+              <div class="top">
+                <label class="label">Short name</label>
+              </div>
+              <input pInputText class="w-full" formControlName="shortName" />
+            </div>
+            <div class="field col-span-1">
+              <div class="top">
+                <label class="label">ID</label>
+              </div>
+              <input pInputText class="w-full" formControlName="code" />
             </div>
           </div>
-          <div class="grid grid-cols-5 mt-3">
-            <label class="col-span-1">Phone</label>
-            <div class="col-span-4 grid grid-cols-7">
-              <input pInputText class="col-span-3" formControlName="phoneNumber" />
-              <label class="col-span-1 pl-3">Email</label>
-              <input pInputText class="col-span-3" formControlName="email" />
+          <div class="grid grid-cols-2 gap-8 mb-4">
+            <div class="field col-span-1">
+              <div class="top">
+                <label class="label">Phone</label>
+              </div>
+              <input pInputText class="w-full" formControlName="phoneNumber" />
+            </div>
+            <div class="field col-span-1">
+              <div class="top">
+                <label class="label">Email</label>
+              </div>
+              <input pInputText class="w-full" formControlName="email" />
             </div>
           </div>
-          <div class="grid grid-cols-5 mt-3">
-            <label class="col-span-1">Email App Password</label>
-            <input pInputText class="col-span-4" type="password" formControlName="emailPassword" />
+          <div class="field mb-4">
+            <div class="top">
+              <label class="label">Email App Password</label>
+            </div>
+            <input pInputText class="w-full" type="password" formControlName="emailPassword" />
           </div>
-          <div class="grid grid-cols-5 mt-3">
-            <label class="col-span-1">Department</label>
-            <input pInputText class="col-span-4" formControlName="department" />
+          <div class="field mb-4">
+            <div class="top">
+              <label class="label">Department</label>
+            </div>
+            <input pInputText class="w-full" formControlName="department" />
           </div>
-          <div class="grid grid-cols-5 mt-3">
-            <label class="col-span-1">Title</label>
-            <input pInputText class="col-span-4" formControlName="title" />
+          <div class="field mb-4">
+            <div class="top">
+              <label class="label">Title</label>
+            </div>
+            <input pInputText class="w-full" formControlName="title" />
           </div>
         </div>
       </div>
-      <div class="grid grid-cols-5 mt-3">
-        <div class="col-span-1">
-          <label>Setup Signature</label>
-        </div>
-        <div class="col-span-4">
-          <p-editor class="w-full" [style]="{ height: '320px' }" [formControl]="signature" />
+      <div class="grid grid-cols-5">
+        <div class="col-span-1"></div>
+        <div class="field col-span-4">
+          <div class="top">
+            <label class="label">Setup Signature</label>
+          </div>
+          <p-editor class="w-full" [style]="{ height: '320px' }" [formControl]="signature" (onInit)="onEditorInit($event)" />
         </div>
       </div>
     </div>

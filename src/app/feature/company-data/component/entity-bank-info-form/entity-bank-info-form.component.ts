@@ -112,9 +112,11 @@ export class EntityBankInfoFormComponent implements OnInit, OnChanges {
       })
       .subscribe((res) => {
         if (res.succeeded) {
-          this.toastService.success('Save successfully');
+          this.toastService.success('Bank Info is updated!');
           this.onClose();
+          return;
         }
+        this.toastService.error((res.errors || []).join('\n'));
       });
   }
 

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { AfterContentInit, Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { StaffModel } from '@model/company-data/staff.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
@@ -15,13 +15,14 @@ import { StaffManagementTableColumns } from '../../config/staff-management.confi
   templateUrl: './staff-management.component.html',
   styleUrl: './staff-management.component.scss',
 })
-export class StaffManagementComponent extends ITableLayoutComponent<StaffModel> implements OnInit {
+export class StaffManagementComponent extends ITableLayoutComponent<StaffModel> implements OnInit, AfterContentInit {
   deleteConfirmMessage = 'Are you sure to delete this item?';
   deleteSuccessMessage = 'Item is deleted!';
   columns = [...StaffManagementTableColumns];
   selectedRow?: StaffModel;
   itemType = PermissionType;
   showPermissionInfo = false;
+  @ViewChild('status', { static: true }) statusRef!: TemplateRef<any>;
 
   getByPage$(param: any): Observable<any> {
     const body = {
@@ -30,7 +31,7 @@ export class StaffManagementComponent extends ITableLayoutComponent<StaffModel> 
       filter: {
         code: this.columns[1].filterData,
         engName: this.columns[2].filterData,
-        account: this.columns[3].filterData,
+        userName: this.columns[3].filterData,
         roleIds: (this.columns[6].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
         status: (this.columns[7].filterData || []).filter((item: any) => item.checked).map((item: any) => item.value),
       },
@@ -42,8 +43,11 @@ export class StaffManagementComponent extends ITableLayoutComponent<StaffModel> 
     return this.selectedItem?.id;
   }
 
-  toTableModel(item: any): StaffModel {
-    return item as StaffModel;
+  toTableModel(item: any, index: number): StaffModel {
+    return {
+      ...item,
+      index: this.first + index + 1,
+    };
   }
 
   constructor(
@@ -75,6 +79,14 @@ export class StaffManagementComponent extends ITableLayoutComponent<StaffModel> 
           label: role.name,
           value: role.id,
         }));
+      }
+    });
+  }
+
+  ngAfterContentInit(): void {
+    this.columns.forEach((column) => {
+      if (column.field === 'status') {
+        column.template = this.statusRef;
       }
     });
   }

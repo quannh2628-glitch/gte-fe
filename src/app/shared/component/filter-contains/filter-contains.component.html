@@ -1,6 +1,6 @@
 <div class="table-filter">
   <div class="filter-header flex justify-content-start align-items-center gap-2 relative">
-    <input pInputText [(ngModel)]="col.filterData" placeholder="Enter character" />
+    <input pInputText [(ngModel)]="col.filterData" placeholder="Enter character" (keydown.enter)="onFilter()" />
     <div class="absolute top-2 left-2">
       <app-icon svgIcon="search-lg" />
     </div>

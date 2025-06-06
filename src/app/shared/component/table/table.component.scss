@@ -17,15 +17,38 @@
                 padding: $space-lg $space-md;
                 color: $gray-500;
                 border-color: $gray-300;
-
+                &.filterable {
+                  padding-top: 0;
+                  padding-bottom: 0;
+                  .filtering {
+                    .p-datatable-filter {
+                      .p-button-icon-only {
+                        .p-iconwrapper {
+                          svg {
+                            background-color: $brand-500;
+                            path {
+                              fill: $brand-500;
+                              stroke: $brand-500;
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
                 .p-datatable-filter {
                   .p-button-icon-only {
                     padding-left: 0;
 
                     .p-iconwrapper {
                       svg {
-                        width: 12px;
-                        height: 12px;
+                        width: 16px;
+                        height: 16px;
+                        mask: url('/assets/icon/filter.svg') no-repeat center;
+                        mask-size: cover;
+                        background-color: currentColor;
+                        background-image: none !important;
+                        transform: translateY(2px) translateX(2px);
                       }
                     }
                   }
@@ -36,18 +59,6 @@
             .frozen-column {
               position: sticky;
               z-index: 1;
-
-              &.left {
-                &.last-item {
-                  border-right: 1px solid $gray-300;
-                }
-              }
-
-              &.right {
-                &.first-item {
-                  border-left: 1px solid $gray-300;
-                }
-              }
             }
           }
 
@@ -97,10 +108,6 @@
                   padding: unset;
                   padding-left: $space-md;
                 }
-
-                &.action {
-                  border-left: 1px solid $gray-200;
-                }
               }
             }
 
@@ -108,18 +115,6 @@
               position: sticky;
               z-index: 1;
               background: $gray-100;
-
-              &.left {
-                &.last-item {
-                  border-right: 1px solid $gray-300;
-                }
-              }
-
-              &.right {
-                &.first-item {
-                  border-left: 1px solid $gray-300;
-                }
-              }
             }
 
             &::ng-deep {

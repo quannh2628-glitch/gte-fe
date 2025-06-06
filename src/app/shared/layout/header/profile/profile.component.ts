@@ -2,7 +2,9 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ProfileModel } from '@model/profile.model';
+import { ToastService } from '@service/toast.service';
 import { UserService } from '@service/user.service';
+import { EditorInitEvent } from 'primeng/editor';
 import { environment } from '../../../../../environments/environment';
 
 @Component({
@@ -17,7 +19,7 @@ export class ProfileComponent implements OnInit {
   avatarUrl = '';
   image?: any;
   imagePreview: any;
-
+  quillEditor: any;
   get emailPassword() {
     return this.mForm.get('emailPassword') as FormControl;
   }
@@ -28,6 +30,7 @@ export class ProfileComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private userService: UserService,
+    private toastService: ToastService,
   ) {
     this.mForm = this.fb.group({
       id: [{ value: '', disabled: true }],
@@ -66,6 +69,7 @@ export class ProfileComponent implements OnInit {
     formData.append('Avatar', this.image);
     this.userService.updateProfile(formData).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
+        this.toastService.success('User profile is updated!');
         this.onClose();
         return;
       }
@@ -86,5 +90,18 @@ export class ProfileComponent implements OnInit {
 
   get serverUrl() {
     return environment.server;
+  }
+
+  onEditorInit(event: EditorInitEvent) {
+    this.quillEditor = event.editor;
+
+    this.quillEditor.root.addEventListener('paste', (e: ClipboardEvent) => {
+      e.preventDefault();
+      const html = (e.clipboardData || (window as any).clipboardData).getData('text/html');
+      console.log(html);
+      if (html) {
+        this.quillEditor.clipboard.dangerouslyPasteHTML(this.quillEditor.getSelection().index, html);
+      }
+    });
   }
 }

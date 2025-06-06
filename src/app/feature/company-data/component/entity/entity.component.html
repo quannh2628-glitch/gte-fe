@@ -8,13 +8,6 @@
         [type]="buttonType.Primary"
         (click)="onAdd()"
       ></app-button>
-      <app-button
-        icon="bank"
-        label="Bank Info"
-        [type]="buttonType.Secondary"
-        [disabled]="!selectedItem"
-        (click)="onShowBankInfo()"
-      ></app-button>
     </div>
   </ng-template>
   <ng-template appTemplate="content">
@@ -32,6 +25,9 @@
         <div class="w-[100px] table-action">
           <div class="line flex items-center gap-3" (click)="onEdit()">
             <span class="label">Edit</span>
+          </div>
+          <div class="line flex items-center gap-3" (click)="onShowBankInfo()">
+            <span class="label">Bank Info</span>
           </div>
         </div>
       </ng-template>

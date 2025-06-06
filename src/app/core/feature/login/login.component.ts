@@ -16,7 +16,7 @@ export class LoginComponent {
   mForm: FormGroup;
   message = '';
   logging = false;
-
+  showPassword = false;
   get username() {
     return this.mForm.get('username') as FormControl;
   }
@@ -46,6 +46,7 @@ export class LoginComponent {
         this.userService.getProfile().subscribe((res: ApiResponseModel) => {
           if (res.succeeded) {
             const userProfile = res.data as ProfileModel;
+            this.localStorage.setEngName(userProfile.engName);
             this.localStorage.setPermissions((userProfile.permissions || []).map((item) => item.code));
           }
           this.router.navigate(['/lead-tracking']);
@@ -55,5 +56,9 @@ export class LoginComponent {
       this.logging = false;
       this.message = res.message;
     });
+  }
+
+  onChangePasswordType() {
+    this.showPassword = !this.showPassword;
   }
 }

@@ -34,7 +34,10 @@
         <ng-container *ngIf="menu.items?.length != 0 && showFull">
           <div class="sub-list" *ngIf="menu.isOpen">
             <ng-container *ngFor="let sub of menu.items">
-              <a class="sub-item" [class.highlight]="sub.isSelect" [routerLink]="sub.link">{{ sub.label }}</a>
+              <a class="sub-item" [class.highlight]="sub.isSelect" [routerLink]="sub.link">
+                <span class="mr-1">&#x2022;</span>
+                {{ sub.label }}
+              </a>
             </ng-container>
           </div>
         </ng-container>

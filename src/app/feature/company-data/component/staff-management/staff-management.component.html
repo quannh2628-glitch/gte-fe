@@ -25,6 +25,10 @@
     ></app-table>
   </ng-template>
 </app-table-layout>
+<ng-template #status let-row>
+  <span *ngIf="row.status === 'Active'" class="text-primary">{{ row.status }}</span>
+  <span *ngIf="row.status !== 'Active'">{{ row.status }}</span>
+</ng-template>
 <app-permission-info-form
   *ngIf="showPermissionInfo"
   [(visible)]="showPermissionInfo"

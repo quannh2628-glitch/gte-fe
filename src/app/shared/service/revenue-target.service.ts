@@ -7,8 +7,8 @@ import { HttpService } from '@service/http.service';
 export class RevenueTargetService {
   constructor(private http: HttpService) {}
 
-  list() {
-    return this.http.get('target/revenue-target?Year=2025');
+  list(year: number) {
+    return this.http.get(`target/revenue-target?Year=${year}`);
   }
 
   save(body: any) {

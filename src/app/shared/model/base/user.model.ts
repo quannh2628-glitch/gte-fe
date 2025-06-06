@@ -3,5 +3,6 @@ export interface UserModel {
   avatarUrl: string;
   jwToken: string;
   refreshToken: string;
+  engName?: string;
   permissions: string[];
 }

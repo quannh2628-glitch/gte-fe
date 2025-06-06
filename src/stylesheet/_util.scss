@@ -104,3 +104,20 @@
 .text-xl {
   font-size: $text-xl !important;
 }
+
+.p-editor {
+  .p-editor-container {
+    .p-editor-content {
+      .ql-editor {
+        * {
+          all: unset !important;
+          all: revert !important;
+          font-family: inherit;
+          font-size: inherit;
+          color: inherit;
+          line-height: inherit;
+        }
+      }
+    }
+  }
+}

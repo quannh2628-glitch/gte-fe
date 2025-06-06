@@ -6,16 +6,20 @@
       </div>
       <p-icon-field class="field">
         <p-inputicon styleClass="pi pi-user"></p-inputicon>
-        <input pInputText type="text" class="w-full" placeholder="Username" [formControl]="username" />
+        <input pInputText type="text" class="w-full text-sm" placeholder="Username" [formControl]="username" />
       </p-icon-field>
       <p-icon-field class="field">
         <p-inputicon styleClass="pi pi-lock"></p-inputicon>
-        <input pInputText type="password" class="w-full" placeholder="Password" [formControl]="password" />
+        <input
+          pInputText
+          [type]="showPassword ? 'text' : 'password'"
+          class="w-full text-sm"
+          placeholder="Password"
+          [formControl]="password"
+          (keydown.enter)="onLogin()"
+        />
+        <p-inputicon class="cursor-pointer" styleClass="pi pi-eye" (click)="onChangePasswordType()"></p-inputicon>
       </p-icon-field>
-      <div class="flex gap-3">
-        <p-check-box></p-check-box>
-        <label>Remember me</label>
-      </div>
       <div *ngIf="message" class="text-red-500">{{ message }}</div>
       <app-button
         [label]="logging ? 'Logging ...' : 'Login'"

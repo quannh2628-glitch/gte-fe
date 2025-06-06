@@ -12,12 +12,12 @@ export const StaffManagementTableColumns: TableColumModel[] = [
   {
     field: 'status',
     label: 'Status',
-    type: ColumnType.Text,
+    type: ColumnType.Template,
     filterable: true,
     filterType: FilterTypeEnum.Dropdown,
     filterData: [
-      { checked: false, label: 'Active', value: 0 },
-      { checked: false, label: 'In-Active', value: 1 },
+      { checked: false, label: 'Active', value: 1 },
+      { checked: false, label: 'In-Active', value: 0 },
     ],
   },
 ];
