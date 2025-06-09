@@ -4,6 +4,7 @@ import { LEFT_PARENTHESIS } from '../constant/constant';
 
 export class DatetimeHelper {
   static DATE_FORMAT = 'MMM DD, YYYY';
+  static PRIME_DATE_FORMAT = 'M dd, yy';
   static P_DATE_FORMAT = 'M dd, yy';
   static DATETIME_FORMAT = 'MMM DD, YYYY HH:mm';
   static DATE_FILE_FORMAT = 'DD_MM_YYYY';

@@ -1,7 +1,7 @@
 export interface ApiResponseModel {
   succeeded: boolean;
   message: string;
-  errors: string;
+  errors: string[];
   data: any;
   pageNumber?: number;
   pageSize?: number;

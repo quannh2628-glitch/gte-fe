@@ -1,0 +1,19 @@
+@import 'variables';
+
+.summary {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  td {
+    background: $gray-100;
+    padding-left: $space-md;
+    font-weight: $bold;
+    border-top: 1px solid $gray-200;
+  }
+}
+
+:host::ng-deep {
+  .table-layout {
+    padding-bottom: $space-lg;
+  }
+}

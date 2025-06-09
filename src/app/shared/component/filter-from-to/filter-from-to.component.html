@@ -1,6 +1,6 @@
 <div class="filter-from-to">
   <div>
-    <p-datepicker [(ngModel)]="dateRange" selectionMode="range" [numberOfMonths]="2"></p-datepicker>
+    <p-datepicker [(ngModel)]="dateRange" selectionMode="range" [numberOfMonths]="2" [dateFormat]="dateFormat"></p-datepicker>
   </div>
   <div class="filter-bottom flex justify-end gap-4 pt-4">
     <app-button label="Filter" icon="" [type]="buttonType.Primary" (click)="onFilter()"></app-button>

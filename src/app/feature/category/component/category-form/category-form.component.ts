@@ -57,6 +57,7 @@ export class CategoryFormComponent extends IFormLayoutComponent<CategoryModel> i
     if (this.item) {
       this.categoryService.update(this.item.id, this.mForm.value).subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
+          this.toastService.success(this.updatedMessage);
           this.visibleChange.emit(false);
           this.reload.emit();
           return;
@@ -67,6 +68,7 @@ export class CategoryFormComponent extends IFormLayoutComponent<CategoryModel> i
     }
     this.categoryService.create(this.typeId!, this.mForm.value).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
+        this.toastService.success(this.createdMessage);
         this.visibleChange.emit(false);
         this.reload.emit();
         return;

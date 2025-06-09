@@ -1,0 +1,7 @@
+@import 'variables';
+
+:host::ng-deep {
+  .table-layout {
+    padding-bottom: $space-lg;
+  }
+}

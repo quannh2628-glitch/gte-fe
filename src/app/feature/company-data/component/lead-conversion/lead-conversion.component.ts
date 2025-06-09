@@ -19,7 +19,7 @@ export class LeadConversionComponent implements OnInit, AfterContentInit {
   fieldList = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
   columns = LeadConversionTableColumns;
   data: LeadConversionModel[] = [];
-  @ViewChild('locked', { static: true }) lockedTemplate?: TemplateRef<any>;
+
   @ViewChild('jan', { static: true }) janTemplate?: TemplateRef<any>;
   @ViewChild('feb', { static: true }) febTemplate?: TemplateRef<any>;
   @ViewChild('mar', { static: true }) marTemplate?: TemplateRef<any>;
@@ -63,7 +63,7 @@ export class LeadConversionComponent implements OnInit, AfterContentInit {
     };
     this.leadConversionService.save(body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
-        this.toastService.success('Save successfully');
+        this.toastService.success('Lead Conversion Target is updated!');
         this.loadData();
         return;
       }
@@ -87,9 +87,6 @@ export class LeadConversionComponent implements OnInit, AfterContentInit {
 
   ngAfterContentInit(): void {
     this.columns.forEach((column) => {
-      if (column.field === 'locked') {
-        column.template = this.lockedTemplate;
-      }
       if (column.field === 'jan') {
         column.template = this.janTemplate;
       }

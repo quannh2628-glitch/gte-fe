@@ -14,4 +14,33 @@
       }
     }
   }
+
+  .lead-score {
+    width: 8px;
+    height: 8px;
+
+    &.white {
+      svg {
+        circle {
+          fill: white;
+        }
+      }
+    }
+
+    &.orange {
+      svg {
+        circle {
+          fill: $brand-500;
+        }
+      }
+    }
+
+    &.red {
+      svg {
+        circle {
+          fill: $error-500;
+        }
+      }
+    }
+  }
 }

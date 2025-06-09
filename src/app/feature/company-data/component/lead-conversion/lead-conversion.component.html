@@ -1,6 +1,6 @@
 <app-table-layout>
   <ng-template appTemplate="header_left">
-    <p-dropdown [options]="years" [(ngModel)]="selectedYear" optionLabel="label" optionValue="value" />
+    <p-dropdown [options]="years" [(ngModel)]="selectedYear" optionLabel="label" optionValue="value" (ngModelChange)="loadData()" />
   </ng-template>
   <ng-template appTemplate="header_right">
     <app-button label="Save target" icon="save-01" [type]="buttonType.Primary" (click)="onSave()" />
@@ -10,133 +10,73 @@
   </ng-template>
 </app-table-layout>
 <ng-template #jan let-row>
-  <ng-container *ngIf="row.locked; else editable">
-    <div class="w-full flex">{{ row.jan | number }}</div>
-  </ng-container>
-  <ng-template #editable>
-    <div class="w-[100px] flex">
-      <p-inputNumber [ngModel]="row.jan" styleClass="w-full"></p-inputNumber>
-    </div>
-  </ng-template>
+  <div class="w-[100px] flex">
+    <p-inputNumber [(ngModel)]="row.jan" styleClass="w-full" [min]="0"></p-inputNumber>
+  </div>
 </ng-template>
 
 <ng-template #feb let-row>
-  <ng-container *ngIf="row.locked; else editable">
-    <div class="w-full flex">{{ row.feb | number }}</div>
-  </ng-container>
-  <ng-template #editable>
-    <div class="w-[100px] flex">
-      <p-inputNumber [(ngModel)]="row.feb" styleClass="w-full"></p-inputNumber>
-    </div>
-  </ng-template>
+  <div class="w-[100px] flex">
+    <p-inputNumber [(ngModel)]="row.feb" styleClass="w-full" [min]="0"></p-inputNumber>
+  </div>
 </ng-template>
 
 <ng-template #mar let-row>
-  <ng-container *ngIf="row.locked; else editable">
-    <div class="w-full flex">{{ row.mar | number }}</div>
-  </ng-container>
-  <ng-template #editable>
-    <div class="w-[100px] flex">
-      <p-inputNumber [(ngModel)]="row.mar" styleClass="w-full"></p-inputNumber>
-    </div>
-  </ng-template>
+  <div class="w-[100px] flex">
+    <p-inputNumber [(ngModel)]="row.mar" styleClass="w-full" [min]="0"></p-inputNumber>
+  </div>
 </ng-template>
 
 <ng-template #apr let-row>
-  <ng-container *ngIf="row.locked; else editable">
-    <div class="w-full flex">{{ row.apr | number }}</div>
-  </ng-container>
-  <ng-template #editable>
-    <div class="w-[100px] flex">
-      <p-inputNumber [(ngModel)]="row.apr" styleClass="w-full"></p-inputNumber>
-    </div>
-  </ng-template>
+  <div class="w-[100px] flex">
+    <p-inputNumber [(ngModel)]="row.apr" styleClass="w-full" [min]="0"></p-inputNumber>
+  </div>
 </ng-template>
 
 <ng-template #may let-row>
-  <ng-container *ngIf="row.locked; else editable">
-    <div class="w-full flex">{{ row.may | number }}</div>
-  </ng-container>
-  <ng-template #editable>
-    <div class="w-[100px] flex">
-      <p-inputNumber [(ngModel)]="row.may" styleClass="w-full"></p-inputNumber>
-    </div>
-  </ng-template>
+  <div class="w-[100px] flex">
+    <p-inputNumber [(ngModel)]="row.may" styleClass="w-full" [min]="0"></p-inputNumber>
+  </div>
 </ng-template>
 
 <ng-template #jun let-row>
-  <ng-container *ngIf="row.locked; else editable">
-    <div class="w-full flex">{{ row.jun | number }}</div>
-  </ng-container>
-  <ng-template #editable>
-    <div class="w-[100px] flex">
-      <p-inputNumber [(ngModel)]="row.jun" styleClass="w-full"></p-inputNumber>
-    </div>
-  </ng-template>
+  <div class="w-[100px] flex">
+    <p-inputNumber [(ngModel)]="row.jun" styleClass="w-full" [min]="0"></p-inputNumber>
+  </div>
 </ng-template>
 
 <ng-template #jul let-row>
-  <ng-container *ngIf="row.locked; else editable">
-    <div class="w-full flex">{{ row.jul | number }}</div>
-  </ng-container>
-  <ng-template #editable>
-    <div class="w-[100px] flex">
-      <p-inputNumber [(ngModel)]="row.jul" styleClass="w-full"></p-inputNumber>
-    </div>
-  </ng-template>
+  <div class="w-[100px] flex">
+    <p-inputNumber [(ngModel)]="row.jul" styleClass="w-full" [min]="0"></p-inputNumber>
+  </div>
 </ng-template>
 
 <ng-template #aug let-row>
-  <ng-container *ngIf="row.locked; else editable">
-    <div class="w-full flex">{{ row.aug | number }}</div>
-  </ng-container>
-  <ng-template #editable>
-    <div class="w-[100px] flex">
-      <p-inputNumber [(ngModel)]="row.aug" styleClass="w-full"></p-inputNumber>
-    </div>
-  </ng-template>
+  <div class="w-[100px] flex">
+    <p-inputNumber [(ngModel)]="row.aug" styleClass="w-full" [min]="0"></p-inputNumber>
+  </div>
 </ng-template>
 
 <ng-template #sep let-row>
-  <ng-container *ngIf="row.locked; else editable">
-    <div class="w-full flex">{{ row.sep | number }}</div>
-  </ng-container>
-  <ng-template #editable>
-    <div class="w-[100px] flex">
-      <p-inputNumber [(ngModel)]="row['sep']" styleClass="w-full"></p-inputNumber>
-    </div>
-  </ng-template>
+  <div class="w-[100px] flex">
+    <p-inputNumber [(ngModel)]="row['sep']" styleClass="w-full" [min]="0"></p-inputNumber>
+  </div>
 </ng-template>
 
 <ng-template #oct let-row>
-  <ng-container *ngIf="row.locked; else editable">
-    <div class="w-full flex">{{ row.oct | number }}</div>
-  </ng-container>
-  <ng-template #editable>
-    <div class="w-[100px] flex">
-      <p-inputNumber [(ngModel)]="row.oct" styleClass="w-full"></p-inputNumber>
-    </div>
-  </ng-template>
+  <div class="w-[100px] flex">
+    <p-inputNumber [(ngModel)]="row.oct" styleClass="w-full" [min]="0"></p-inputNumber>
+  </div>
 </ng-template>
 
 <ng-template #nov let-row>
-  <ng-container *ngIf="row.locked; else editable">
-    <div class="w-full flex">{{ row.nov | number }}</div>
-  </ng-container>
-  <ng-template #editable>
-    <div class="w-[100px] flex">
-      <p-inputNumber [(ngModel)]="row.nov" styleClass="w-full"></p-inputNumber>
-    </div>
-  </ng-template>
+  <div class="w-[100px] flex">
+    <p-inputNumber [(ngModel)]="row.nov" styleClass="w-full" [min]="0"></p-inputNumber>
+  </div>
 </ng-template>
 
 <ng-template #dec let-row>
-  <ng-container *ngIf="row.locked; else editable">
-    <div class="w-full flex">{{ row.dec | number }}</div>
-  </ng-container>
-  <ng-template #editable>
-    <div class="w-[100px] flex">
-      <p-inputNumber [(ngModel)]="row.dec" styleClass="w-full"></p-inputNumber>
-    </div>
-  </ng-template>
+  <div class="w-[100px] flex">
+    <p-inputNumber [(ngModel)]="row.dec" styleClass="w-full" [min]="0"></p-inputNumber>
+  </div>
 </ng-template>

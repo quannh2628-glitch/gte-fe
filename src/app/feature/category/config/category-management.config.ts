@@ -9,7 +9,7 @@ export const CategoryTypeList: OptionModel[] = [
 ];
 
 export const CategoryTableColumns: TableColumModel[] = [
-  { field: 'index', label: 'index', type: ColumnType.Text, width: '50px' },
+  { field: 'index', label: 'Index', type: ColumnType.Text, width: '50px' },
   { field: 'name', label: 'Name', type: ColumnType.Text, width: '200px' },
   { field: 'description', label: 'Description', type: ColumnType.Text },
 ];

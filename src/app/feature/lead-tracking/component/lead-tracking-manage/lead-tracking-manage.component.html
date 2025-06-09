@@ -1,7 +1,7 @@
 <app-table-layout tableName="Lead Tracking Management">
   <ng-template appTemplate="header_left">
-    <div class="w-[300px] flex items-center gap-3">
-      <app-search-input (onSearch)="onSearch($event)" />
+    <div class="w-[600px] flex items-center gap-3">
+      <app-search-input placeholder="Enter ID, Lead name, Contact person, Email address, or Phone number" (onSearch)="onSearch($event)" />
     </div>
   </ng-template>
   <ng-template appTemplate="header_right">
@@ -54,3 +54,9 @@
   [suggestedShortName]="suggestedShortName"
   (reload)="loadData()"
 ></app-short-name-form>
+<ng-template #leadName let-row>
+  <div class="flex gap-3">
+    <app-icon svgIcon="dot" class="lead-score {{ getLeadScoreColor(row) }}">&#x2022;</app-icon>
+    <span>{{ row.companyName }}</span>
+  </div>
+</ng-template>

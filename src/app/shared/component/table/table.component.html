@@ -43,6 +43,7 @@
                 [showApplyButton]="false"
                 [showClearButton]="false"
                 class="column-filter-{{ col.field }}"
+                [class.filtering]="isDropdownFilterChecking(col)"
               >
                 <ng-template pTemplate="filter">
                   <app-filter-dropdown [col]="col" (filter)="onFilter(col.field, $event)" />
@@ -88,6 +89,7 @@
                   [showApplyButton]="false"
                   [showClearButton]="false"
                   class="column-filter-{{ col.field }}"
+                  [class.filtering]="isDropdownFilterChecking(col)"
                 >
                   <ng-template pTemplate="filter">
                     <app-filter-dropdown [col]="col" (filter)="onFilter(col.field, $event)" />
@@ -223,5 +225,10 @@
         {{ 'info.loading' }}
       </td>
     </tr>
+  </ng-template>
+  <ng-template pTemplate="footer">
+    <ng-container *ngIf="footerTemplate">
+      <ng-container *ngTemplateOutlet="footerTemplate"></ng-container>
+    </ng-container>
   </ng-template>
 </p-table>

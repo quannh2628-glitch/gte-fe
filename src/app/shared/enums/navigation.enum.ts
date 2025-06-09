@@ -4,7 +4,7 @@ export enum NavigationRouter {
   Category = 'category',
   Currency = 'currency',
   Task = 'task',
-  VPAnnouncement = 'vp-announcement',
+  VPAnnouncement = 'vp-notification',
   LeadTracking = 'lead-tracking',
   Pipeline = 'pipeline',
   Supplier = 'supplier',
@@ -34,7 +34,7 @@ export const PageTitle = [
   },
   {
     router: NavigationRouter.VPAnnouncement,
-    title: 'VP Announcement',
+    title: 'VP Notification',
   },
   {
     router: NavigationRouter.LeadTracking,

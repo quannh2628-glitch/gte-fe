@@ -6,7 +6,31 @@
     <app-button label="Save target" icon="save-01" [type]="buttonType.Primary" (click)="onSave()" />
   </ng-template>
   <ng-template appTemplate="content">
-    <app-table [columns]="columns" [data]="data" [selection]="false" [action]="false" [paging]="false"></app-table>
+    <app-table [columns]="columns" [data]="data" [selection]="false" [action]="false" [paging]="false">
+      <ng-template appTemplate="footer">
+        <tr class="summary">
+          <td colspan="4" class="sticky left-[0px]">
+            <div class="flex gap-4">
+              <span class="font-bold">Total</span>
+              <app-icon svgIcon="refresh-cw-05" (click)="loadData()" />
+            </div>
+          </td>
+          <td>{{ totalByMonth?.jan | number }}</td>
+          <td>{{ totalByMonth?.feb | number }}</td>
+          <td>{{ totalByMonth?.mar | number }}</td>
+          <td>{{ totalByMonth?.apr | number }}</td>
+          <td>{{ totalByMonth?.may | number }}</td>
+          <td>{{ totalByMonth?.jun | number }}</td>
+          <td>{{ totalByMonth?.jul | number }}</td>
+          <td>{{ totalByMonth?.aug | number }}</td>
+          <td>{{ totalByMonth?.sep | number }}</td>
+          <td>{{ totalByMonth?.oct | number }}</td>
+          <td>{{ totalByMonth?.nov | number }}</td>
+          <td>{{ totalByMonth?.dec | number }}</td>
+          <td>&nbsp;</td>
+        </tr>
+      </ng-template>
+    </app-table>
   </ng-template>
 </app-table-layout>
 
@@ -149,4 +173,8 @@
       <p-inputNumber [(ngModel)]="row.dec" styleClass="w-full" (onBlur)="onEditable(row, 'dec', $event)"></p-inputNumber>
     </div>
   </ng-template>
+</ng-template>
+
+<ng-template #total let-row>
+  <div class="font-bold">{{ row.total | number }}</div>
 </ng-template>

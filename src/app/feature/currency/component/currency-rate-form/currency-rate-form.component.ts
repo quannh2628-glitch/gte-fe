@@ -1,6 +1,7 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { AbstractControl, FormArray, FormBuilder, Validators } from '@angular/forms';
 import { FormType } from '@enum/layout.type';
+import { ActBtnCancel, ActionButtonModel } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { CurrencyRateModel } from '@model/currency/currency-rate.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
@@ -19,10 +20,10 @@ export class CurrencyRateFormComponent extends IFormLayoutComponent<CurrencyRate
   @Input() mode = FormType.Create;
 
   createdMessage = 'Exchange rate is added!';
-  updatedMessage = 'Exchange rate is added!';
+  updatedMessage = 'Exchange rate is updated!';
   needDetail = true;
   needReload = true;
-
+  actionList: ActionButtonModel[] = [{ ...ActBtnCancel, command: () => this.onClose() }];
   identify(): string | number {
     return this.item.id;
   }
@@ -124,7 +125,7 @@ export class CurrencyRateFormComponent extends IFormLayoutComponent<CurrencyRate
       })
       .subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
-          this.toastService.success('Update successfully');
+          this.toastService.success('Exchange rate is updated!');
           return;
         }
         this.toastService.error(res.message);

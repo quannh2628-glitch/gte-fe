@@ -34,6 +34,7 @@ export class RevenueTargetComponent implements OnInit, AfterContentInit {
   @ViewChild('oct', { static: true }) octTemplate?: TemplateRef<any>;
   @ViewChild('nov', { static: true }) novTemplate?: TemplateRef<any>;
   @ViewChild('dec', { static: true }) decTemplate?: TemplateRef<any>;
+  @ViewChild('total', { static: true }) totalTemplate?: TemplateRef<any>;
   buttonType = ButtonType;
   constructor(
     private revenueTargetService: RevenueTargetService,
@@ -104,6 +105,9 @@ export class RevenueTargetComponent implements OnInit, AfterContentInit {
       if (column.field === 'dec') {
         column.template = this.decTemplate;
       }
+      if (column.field === 'total') {
+        column.template = this.totalTemplate;
+      }
     });
   }
 
@@ -131,7 +135,7 @@ export class RevenueTargetComponent implements OnInit, AfterContentInit {
     };
     this.revenueTargetService.save(body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
-        this.toastService.success('Save successfully');
+        this.toastService.success('Revenue Target is updated!');
         this.loadData();
         return;
       }
@@ -146,7 +150,7 @@ export class RevenueTargetComponent implements OnInit, AfterContentInit {
     const unLock = this.data.filter((item: RevenueTargetModel) => !item.locked);
     if (unLock.length > 2) {
       setTimeout(() => (row.locked = true), 0);
-      this.toastService.error('Maximum unlocked row are 2');
+      this.toastService.error('Unlock MAXIMUM 2 rows for automatic calculation!');
     }
   }
 
@@ -196,5 +200,25 @@ export class RevenueTargetComponent implements OnInit, AfterContentInit {
 
   onChangeYear() {
     this.loadData();
+  }
+  get totalByMonth() {
+    const result: any = {};
+    this.data
+      .filter((item: RevenueTargetModel) => item.type !== 4)
+      .forEach((item: any) => {
+        result['jan'] = (result['jan'] || 0) + item.jan;
+        result['feb'] = (result['feb'] || 0) + item.feb;
+        result['mar'] = (result['mar'] || 0) + item.mar;
+        result['apr'] = (result['apr'] || 0) + item.apr;
+        result['may'] = (result['may'] || 0) + item.may;
+        result['jun'] = (result['jun'] || 0) + item.jun;
+        result['jul'] = (result['jul'] || 0) + item.jul;
+        result['aug'] = (result['aug'] || 0) + item.aug;
+        result['sep'] = (result['sep'] || 0) + item.sep;
+        result['oct'] = (result['oct'] || 0) + item.oct;
+        result['nov'] = (result['nov'] || 0) + item.nov;
+        result['dec'] = (result['dec'] || 0) + item.dec;
+      });
+    return result;
   }
 }

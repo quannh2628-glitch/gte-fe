@@ -9,6 +9,7 @@ import { BehaviorSubject, debounceTime, skip } from 'rxjs';
 export class SearchInputComponent implements OnInit {
   @Input() enterToSearch = true;
   @Output() onSearch = new EventEmitter();
+  @Input() placeholder = 'Keyword';
   keyword = '';
   debounceDelay$ = new BehaviorSubject<string>('');
 

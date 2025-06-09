@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { ButtonType } from '@enum/button.type';
 import { ApiResponseModel } from '@model/base/api-response.model';
@@ -20,7 +20,7 @@ import { LeadTrackingDataService } from '../../service/lead-tracking-data.servic
   styleUrl: './lead-tracking-manage.component.scss',
   providers: [LeadTrackingDataService],
 })
-export class LeadTrackingComponent implements OnInit {
+export class LeadTrackingComponent implements OnInit, AfterViewInit {
   columns: TableColumModel[] = LeadTrackingTableColumns;
   data: LeadTrackingItemModel[] = [];
   selectedRow?: LeadTrackingItemModel;
@@ -33,6 +33,7 @@ export class LeadTrackingComponent implements OnInit {
   totalRecords = 0;
   buttonType = ButtonType;
   suggestedShortName: string = '';
+  @ViewChild('leadName', { static: true }) leadName!: ElementRef;
 
   constructor(
     public leadTrackingDataService: LeadTrackingDataService,
@@ -41,6 +42,14 @@ export class LeadTrackingComponent implements OnInit {
     private router: Router,
     private toastService: ToastService,
   ) {}
+
+  ngAfterViewInit(): void {
+    this.columns.forEach((column: TableColumModel) => {
+      if (column.field === 'companyName') {
+        column.template = this.leadName;
+      }
+    });
+  }
 
   ngOnInit(): void {
     this.loadDropdownData();
@@ -213,6 +222,7 @@ export class LeadTrackingComponent implements OnInit {
     this.searchText = searchText;
     this.loadData();
   }
+
   private _getBody(event?: PTableLoadModel) {
     let pageNumber = 1;
     if (event) {
@@ -240,7 +250,7 @@ export class LeadTrackingComponent implements OnInit {
       clientId: this.columns[16].filterData,
     };
 
-    const obDateFilter = this.columns[14].filterData;
+    const obDateFilter = this.columns[15].filterData;
     if (obDateFilter && obDateFilter?.length !== 0) {
       filter['onboardingDateFrom'] = DatetimeHelper.dateToDateStr(obDateFilter[0], DatetimeHelper.DATE_FORMAT);
       filter['onboardingDateTo'] = DatetimeHelper.dateToDateStr(obDateFilter[1], DatetimeHelper.DATE_FORMAT);
@@ -252,5 +262,18 @@ export class LeadTrackingComponent implements OnInit {
       searchText: this.searchText,
       filter,
     };
+  }
+
+  getLeadScoreColor(row: LeadTrackingItemModel) {
+    if (!row.leadScore) {
+      return 'white';
+    }
+    if (row.leadScore < 3) {
+      return 'white';
+    }
+    if (row.leadScore === 3) {
+      return 'orange';
+    }
+    return 'red';
   }
 }

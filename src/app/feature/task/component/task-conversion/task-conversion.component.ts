@@ -57,6 +57,10 @@ export class TaskConversionComponent implements OnChanges, AfterContentInit {
   }
 
   onSave() {
+    if (this.data.find((item: TaskConversionModel) => isNaN(item.conversionRate) || item.conversionRate == 0 || item.conversionRate < 0)) {
+      this.toastService.error('Input data must be greater than 0!');
+      return;
+    }
     const body = {
       taskTypeId: this.item.id,
       units: this.data.map((item: TaskConversionModel) => ({

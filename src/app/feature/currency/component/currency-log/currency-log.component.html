@@ -4,7 +4,7 @@
   pageTitle="Add Exchange Logs - {{ item?.name }}"
   [layoutWidth]="dialogSize.LG"
   className="dialog-table-only"
-  [isAction]="false"
+  [actionList]="actionList"
 >
   <ng-template appTemplate="content">
     <app-table [columns]="columns" [data]="data" [action]="false" [paging]="false"></app-table>

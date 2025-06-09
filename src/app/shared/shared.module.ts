@@ -2,6 +2,7 @@ import { CommonModule, NgTemplateOutlet } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { CKEditorModule } from 'ckeditor4-angular';
 import { AutoCompleteModule } from 'primeng/autocomplete';
 import { ButtonModule } from 'primeng/button';
 import { CalendarModule } from 'primeng/calendar';
@@ -94,6 +95,7 @@ const primengModules = [
     ReactiveFormsModule,
     DragDropModule,
     ...primengModules,
+    CKEditorModule,
   ],
   providers: [],
   bootstrap: [],

@@ -87,7 +87,7 @@
           <div class="top">
             <label class="label">Setup Signature</label>
           </div>
-          <p-editor class="w-full" [style]="{ height: '320px' }" [formControl]="signature" (onInit)="onEditorInit($event)" />
+          <ckeditor [formControl]="signature"></ckeditor>
         </div>
       </div>
     </div>

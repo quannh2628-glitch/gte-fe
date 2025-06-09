@@ -55,7 +55,7 @@ export const RevenueTargetTableColumns: TableColumModel[] = [
   {
     field: 'total',
     label: 'Total',
-    type: ColumnType.Number,
+    type: ColumnType.Template,
     width: '100px',
     frozen: true,
     right: '0',

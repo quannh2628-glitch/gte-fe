@@ -46,7 +46,7 @@ export class TableComponent implements OnChanges, OnInit, AfterContentInit {
   @ViewChildren(ColumnFilter) columnFilterList!: QueryList<ColumnFilter>;
 
   actionTemplate?: TemplateRef<any>;
-
+  footerTemplate?: TemplateRef<any>;
   sizeEnum = SizeEnum;
 
   constructor() {}
@@ -63,6 +63,9 @@ export class TableComponent implements OnChanges, OnInit, AfterContentInit {
       switch (item.getType()) {
         case 'action':
           this.actionTemplate = item.template;
+          break;
+        case 'footer':
+          this.footerTemplate = item.template;
           break;
       }
     });
@@ -93,5 +96,12 @@ export class TableComponent implements OnChanges, OnInit, AfterContentInit {
       filterInstance.hide();
     }
     this.filter.emit();
+  }
+
+  isDropdownFilterChecking(col: TableColumModel) {
+    if (!col?.filterData) {
+      return false;
+    }
+    return (col?.filterData || []).filter((item: any) => item.checked).map((item: any) => item.value).length !== 0;
   }
 }

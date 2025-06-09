@@ -1,5 +1,6 @@
 import { AfterContentInit, Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, TemplateRef, ViewChild } from '@angular/core';
 import { DialogSize } from '@enum/dialog.size';
+import { ActBtnCancel, ActionButtonModel } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { CurrencyLogModel } from '@model/currency/currency-log.model';
 import { CurrencyModel } from '@model/currency/currency.model';
@@ -20,7 +21,7 @@ export class CurrencyLogComponent implements OnChanges, AfterContentInit {
   columns = CurrencyLogTableColumns;
   data: CurrencyLogModel[] = [];
   dialogSize = DialogSize;
-
+  actionList: ActionButtonModel[] = [{ ...ActBtnCancel, command: () => this.onClose() }];
   @ViewChild('logTemplate', { static: true }) logTemplate?: TemplateRef<any>;
 
   constructor(
@@ -51,4 +52,9 @@ export class CurrencyLogComponent implements OnChanges, AfterContentInit {
       }
     });
   }
+
+  onClose() {
+    this.visibleChange.emit(false);
+  }
+  protected readonly DialogSize = DialogSize;
 }

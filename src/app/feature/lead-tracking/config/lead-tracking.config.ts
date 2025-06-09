@@ -25,7 +25,7 @@ export const LeadTrackingTableColumns: TableColumModel[] = [
   {
     field: 'companyName',
     label: 'Lead Name',
-    type: ColumnType.Text,
+    type: ColumnType.Template,
     frozen: true,
     frozenAlign: 'left',
     left: '175px',
@@ -62,7 +62,7 @@ export const LeadTrackingTableColumns: TableColumModel[] = [
     filterData: [],
   },
   {
-    field: 'leadSourceTypes',
+    field: 'leadSourceType',
     label: 'Lead Source',
     type: ColumnType.Text,
     width: '150px',
@@ -108,7 +108,7 @@ export const LeadTrackingTableColumns: TableColumModel[] = [
   },
   {
     field: 'contactPersons',
-    label: 'Contact Persons',
+    label: 'Contact Person',
     type: ColumnType.Text,
     width: '180px',
     filterable: true,
@@ -116,7 +116,7 @@ export const LeadTrackingTableColumns: TableColumModel[] = [
   },
   {
     field: 'emails',
-    label: 'Emails',
+    label: 'Email',
     type: ColumnType.Text,
     width: '180px',
     filterable: true,
