@@ -68,7 +68,7 @@ export class ClientGeneralDialogComponent implements OnChanges {
           this.processLeadData(lead);
           return;
         }
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
       });
     }
     if (item && item.currentValue) {
@@ -78,7 +78,7 @@ export class ClientGeneralDialogComponent implements OnChanges {
           this.processClientData();
           return;
         }
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
       });
     }
   }
@@ -144,7 +144,7 @@ export class ClientGeneralDialogComponent implements OnChanges {
           this.toastService.success('Client is created!');
           return;
         }
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
       });
     return;
   }

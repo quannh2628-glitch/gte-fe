@@ -52,7 +52,7 @@ export class ClientProductionFormComponent implements OnChanges {
     }
     this.clientService.getClientProductionProfile(this.item!.id).subscribe((res: ApiResponseModel) => {
       if (!res.succeeded) {
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
         return;
       }
       this.detail = res.data ? (res.data as ClientProductionModel) : null;
@@ -81,7 +81,7 @@ export class ClientProductionFormComponent implements OnChanges {
         this.reload.emit();
         this.onClose();
       } else {
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
       }
     });
   }

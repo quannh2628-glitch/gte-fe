@@ -76,11 +76,11 @@ export class ClientManageComponent implements OnInit {
       () => {
         this.clientService.delete(this.selectedRow?.id!).subscribe((res: ApiResponseModel) => {
           if (res.succeeded) {
-            this.toastService.success('Delete successfully');
+            this.toastService.success('Client is deleted!');
             this.getData();
             return;
           }
-          this.toastService.error(res.message);
+          this.toastService.responseError(res);
         });
       },
       () => {},
@@ -111,7 +111,7 @@ export class ClientManageComponent implements OnInit {
         this.quickClientList = res.data as QuickClientModel[];
         return;
       }
-      this.toastService.error(res.message);
+      this.toastService.responseError(res);
     });
   }
 

@@ -88,7 +88,7 @@ export class LegalInfoFormComponent implements OnChanges {
           this.reload.emit();
           return;
         }
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
       });
       return;
     }
@@ -99,7 +99,7 @@ export class LegalInfoFormComponent implements OnChanges {
         this.reload.emit();
         return;
       }
-      this.toastService.error(res.message);
+      this.toastService.responseError(res);
     });
   }
 

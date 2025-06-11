@@ -53,7 +53,7 @@ export class InvoicingLegalInfoComponent implements OnChanges {
     }
     this.clientService.getClientIPLegalInfoList(this.client!.id, pageNumber, this.pageSize).subscribe((res: ApiResponseModel) => {
       if (!res.succeeded) {
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
         return;
       }
       this.data = res.data as InvoicingLegalInfoTableModel[];
@@ -75,7 +75,7 @@ export class InvoicingLegalInfoComponent implements OnChanges {
             this.getData();
             return;
           }
-          this.toastService.error(res.message);
+          this.toastService.responseError(res);
         });
       },
       () => {},

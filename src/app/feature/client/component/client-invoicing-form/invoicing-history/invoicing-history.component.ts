@@ -54,7 +54,7 @@ export class InvoicingHistoryComponent implements OnChanges {
     }
     this.clientService.getClientIPHistoryList(this.client!.id, pageNumber, this.pageSize).subscribe((res: ApiResponseModel) => {
       if (!res.succeeded) {
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
         return;
       }
       this.data = res.data as ProductionHistoryModel[];

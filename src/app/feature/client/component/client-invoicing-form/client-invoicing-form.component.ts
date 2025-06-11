@@ -68,7 +68,7 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
         this.invoicingDataService.setPaymentMethods(res.data);
         return;
       }
-      this.toastService.error(res.message);
+      this.toastService.responseError(res);
     });
   }
 
@@ -113,7 +113,7 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
           this.visibleChange.emit(false);
           return;
         }
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
       });
   }
 

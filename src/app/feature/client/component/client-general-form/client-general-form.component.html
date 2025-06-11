@@ -1,4 +1,4 @@
-<div class="form" [formGroup]="mForm">
+<div class="form relative" [formGroup]="mForm">
   <div class="grid grid-cols-3 gap-8 mb-4">
     <div class="field col-span-1" [class.error]="submitted && clientName.errors?.['required']">
       <div class="top">
@@ -220,8 +220,8 @@
       <input pInputText class="w-full" [formControl]="email" />
     </div>
   </div>
-  <div class="footer">
-    <app-button label="Save" (click)="onSave()" />
-    <app-button label="Cancel" [type]="buttonType.Secondary" (click)="onClose()" />
-  </div>
+</div>
+<div class="footer">
+  <app-button label="Save" (click)="onSave()" />
+  <app-button label="Cancel" [type]="buttonType.Secondary" (click)="onClose()" />
 </div>

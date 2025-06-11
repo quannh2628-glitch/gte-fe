@@ -1,5 +1,27 @@
 @import 'variables';
 
+:host::ng-deep {
+  .lead-tracking {
+    &.p-component {
+      &.p-dialog {
+        .p-dialog-content {
+          padding: 0;
+
+          .p-tabs {
+            .p-tablist .p-tablist-content .p-tablist-tab-list {
+              background: white;
+            }
+
+            .p-tabpanels {
+              background: white;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
 .lead-tracking {
   .header {
     font-size: $text-xl;
@@ -7,6 +29,7 @@
     margin-bottom: $space-lg;
   }
 }
+
 .file-input-hidden {
   display: none;
 }

@@ -128,7 +128,7 @@ export class CurrencyRateFormComponent extends IFormLayoutComponent<CurrencyRate
           this.toastService.success('Exchange rate is updated!');
           return;
         }
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
       });
   }
 }

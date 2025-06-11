@@ -40,7 +40,7 @@ export class CurrencyLogComponent implements OnChanges, AfterContentInit {
           }));
           return;
         }
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
       });
     }
   }

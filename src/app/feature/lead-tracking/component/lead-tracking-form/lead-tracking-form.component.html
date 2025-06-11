@@ -1,370 +1,407 @@
 <app-form-layout
   [visible]="visible"
-  pageTitle="Add new Lead"
+  pageTitle="{{ item ? 'Update Lead' : 'Add new Lead' }}"
   (visibleChange)="visibleChange.emit($event)"
   [actionList]="customActionList"
   [layoutWidth]="dialogSize.XL"
+  className="lead-tracking"
 >
   <ng-template appTemplate="content">
-    <div class="lead-tracking form" [formGroup]="form">
-      <div class="header">Lead General Info</div>
-      <!-- Row 1: Lead ID, Create By, Create Date, Short Name -->
-      <div class="grid grid-cols-4 gap-8 mb-4">
-        <div class="field flex flex-col">
-          <div class="top">
-            <label class="label mb-2">Lead ID</label>
-          </div>
-          <input pInputText class="w-full" [formControl]="leadId" />
-        </div>
-        <div class="field flex flex-col">
-          <div class="top">
-            <label class="label">Create By</label>
-          </div>
-          <input pInputText class="w-full" [formControl]="createdBy" />
-        </div>
-        <div class="field flex flex-col">
-          <div class="top">
-            <label class="label">Create Date</label>
-          </div>
-          <p-datePicker styleClass="w-full" [showIcon]="true" [formControl]="createDate" [dateFormat]="pDateFormat"></p-datePicker>
-        </div>
-        <div class="field flex flex-col">
-          <div class="top">
-            <label class="label">Short Name</label>
-          </div>
-          <input pInputText class="w-full" [formControl]="shortName" />
-        </div>
-      </div>
-
-      <!-- Row 2: Lead Name, Lead Category, Lead OB Date, Handled by -->
-      <div class="grid grid-cols-4 gap-8 mb-4">
-        <div class="field flex flex-col" [class.error]="submitted && companyName.errors?.['required']">
-          <div class="top">
-            <label class="label require">Lead Name</label>
-            <p class="message">This field is required.</p>
-          </div>
-          <input pInputText class="w-full" [formControl]="companyName" placeholder="Type Lead Name" />
-        </div>
-        <div class="field flex flex-col" [class.error]="submitted && leadCategory.errors?.['required']">
-          <div class="top">
-            <label class="label require">Lead Category</label>
-            <p class="message">This field is required.</p>
-          </div>
-          <p-dropdown
-            [options]="leadTrackingDataService.leadCategories"
-            [formControl]="leadCategory"
-            optionLabel="label"
-            optionValue="value"
-            placeholder="Select Lead Category"
-            styleClass="w-full"
-            appendTo="body"
-          >
-          </p-dropdown>
-        </div>
-        <div class="field flex flex-col" [class.error]="submitted && onboardingDate.errors?.['required']">
-          <div class="top">
-            <label class="label require">Lead OB Date</label>
-            <p class="message">This field is required.</p>
-          </div>
-          <p-calendar
-            [formControl]="onboardingDate"
-            [showIcon]="true"
-            [dateFormat]="pDateFormat"
-            styleClass="w-full"
-            [showOnFocus]="false"
-            appendTo="body"
-            placeholder="30/01/2025"
-          >
-          </p-calendar>
-        </div>
-        <div class="field flex flex-col" [class.error]="submitted && handledById.errors?.['required']">
-          <div class="top">
-            <label class="label require">Handled by</label>
-            <p class="message">This field is required.</p>
-          </div>
-          <p-dropdown
-            [options]="leadTrackingDataService.saleAMs"
-            [formControl]="handledById"
-            optionLabel="label"
-            optionValue="value"
-            placeholder="Select Handled by"
-            styleClass="w-full"
-            appendTo="body"
-          >
-          </p-dropdown>
-        </div>
-      </div>
-
-      <!-- Row 3: Lead Country, State/City, Website, Email Domain -->
-      <div class="grid grid-cols-4 gap-8 mb-4">
-        <div class="field flex flex-col" [class.error]="submitted && country.errors?.['required']">
-          <div class="top">
-            <label class="label require">Lead Country</label>
-            <p class="message">This field is required.</p>
-          </div>
-          <p-dropdown
-            [options]="leadTrackingDataService.countries"
-            [formControl]="country"
-            optionLabel="label"
-            optionValue="value"
-            placeholder="Select Country"
-            styleClass="w-full"
-            appendTo="body"
-          >
-          </p-dropdown>
-        </div>
-        <div class="field flex flex-col" [class.error]="submitted && stageCity.errors?.['required']">
-          <div class="top">
-            <label class="label">State/City</label>
-            <p class="message">This field is required.</p>
-          </div>
-          <input pInputText class="w-full" [formControl]="stageCity" placeholder="Type State/City" />
-        </div>
-        <div class="field flex flex-col" [class.error]="submitted && website.errors?.['required']">
-          <div class="top">
-            <label class="label require">Website</label>
-            <p class="message">This field is required.</p>
-          </div>
-          <input pInputText class="w-full" [formControl]="website" placeholder="Type Website" />
-        </div>
-        <div class="field flex flex-col" [class.error]="submitted && emailDomain.errors?.['required']">
-          <div class="top">
-            <label class="label require">Email Domain</label>
-            <p class="message">This field is required.</p>
-          </div>
-          <input pInputText class="w-full" [formControl]="emailDomain" placeholder="domain1.com, domain2.com..." />
-        </div>
-      </div>
-
-      <!-- Row 4: Industry, Company Size -->
-      <div class="grid grid-cols-4 gap-8 mb-4">
-        <div class="field flex flex-col" [class.error]="submitted && industryId.errors?.['required']">
-          <div class="top">
-            <label class="label require">Industry</label>
-            <p class="message">This field is required.</p>
-          </div>
-          <p-dropdown
-            [options]="leadTrackingDataService.industries"
-            [formControl]="industryId"
-            optionLabel="label"
-            optionValue="value"
-            placeholder="Select Industry"
-            styleClass="w-full"
-            appendTo="body"
-          >
-          </p-dropdown>
-        </div>
-        <div class="field flex flex-col" [class.error]="submitted && companySizeId.errors?.['required']">
-          <div class="top">
-            <label class="label require">Company Size</label>
-            <p class="message">This field is required.</p>
-          </div>
-          <p-dropdown
-            [options]="leadTrackingDataService.companySizes"
-            [formControl]="companySizeId"
-            optionLabel="label"
-            optionValue="value"
-            styleClass="w-full"
-            appendTo="body"
-            placeholder="Select Company Size"
-          >
-          </p-dropdown>
-        </div>
-        <div class="col-span-2"></div>
-      </div>
-
-      <div formArrayName="contact">
-        <div class="flex justify-between items-center mb-2">
-          <label class="label require">Contact Person</label>
-        </div>
-        <!-- Row 5: Contact Person, Email, Title, Phone -->
-        <div *ngFor="let item of contact.controls; let i = index" class="mb-4" [formGroupName]="i">
-          <div class="grid grid-cols-4 gap-8">
-            <div class="field flex flex-col" [class.error]="submitted && item.get('name')?.errors?.['required']">
-              <input pInputText class="w-full" formControlName="name" placeholder="Person Name" />
-            </div>
-            <div class="field flex flex-col" [class.error]="submitted && item.get('email')?.errors?.['required']">
-              <input pInputText class="w-full" formControlName="email" placeholder="Email Address" />
-            </div>
-            <div class="field flex flex-col" [class.error]="submitted && item.get('title')?.errors?.['required']">
-              <input pInputText class="w-full" formControlName="title" placeholder="Title" />
-            </div>
-            <div class="field flex flex-col" [class.error]="submitted && item.get('phone')?.errors?.['required']">
-              <div class="flex items-center gap-4">
-                <input pInputText class="w-full" formControlName="phone" placeholder="Phone number" />
-                <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="addContactGroup()"></app-button>
-                <app-button icon="red-minus" [type]="buttonType.Danger" (click)="removeContactGroup(i)"></app-button>
+    <p-tabs [(value)]="selectedTab">
+      <p-tablist>
+        <p-tab [value]="0">Lead General Info</p-tab>
+        <p-tab [value]="1" *ngIf="item">Contact List</p-tab>
+      </p-tablist>
+      <p-tabpanels>
+        <p-tabpanel [value]="0" *ngIf="selectedTab == 0">
+          <div class="lead-tracking form" [formGroup]="form">
+            <!-- Row 1: Lead ID, Create By, Create Date, Short Name -->
+            <div class="grid grid-cols-4 gap-8 mb-4">
+              <div class="field flex flex-col">
+                <div class="top">
+                  <label class="label mb-2">Lead ID</label>
+                </div>
+                <input pInputText class="w-full" [formControl]="leadId" />
+              </div>
+              <div class="field flex flex-col">
+                <div class="top">
+                  <label class="label">Create By</label>
+                </div>
+                <input pInputText class="w-full" [formControl]="createdBy" />
+              </div>
+              <div class="field flex flex-col">
+                <div class="top">
+                  <label class="label">Create Date</label>
+                </div>
+                <p-datePicker styleClass="w-full" [showIcon]="true" [formControl]="createDate" [dateFormat]="pDateFormat"></p-datePicker>
+              </div>
+              <div class="field flex flex-col">
+                <div class="top">
+                  <label class="label">Short Name</label>
+                </div>
+                <input pInputText class="w-full" [formControl]="shortName" />
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-      <!-- Row 6: Lead Stage, Lead Score, Entity, Currency -->
-      <div class="grid grid-cols-4 gap-8 mb-4">
-        <div class="field flex flex-col" [class.error]="submitted && leadStageId.errors?.['required']">
-          <div class="top">
-            <label class="label require">Lead Stage</label>
-            <p class="message">This field is required.</p>
-          </div>
-          <p-dropdown
-            [options]="leadTrackingDataService.leadStages"
-            [formControl]="leadStageId"
-            optionLabel="label"
-            optionValue="value"
-            placeholder="Select Lead Stage"
-            styleClass="w-full"
-            appendTo="body"
-          >
-          </p-dropdown>
-        </div>
-        <div class="field flex flex-col" [class.error]="submitted && leadScore.errors?.['required']">
-          <div class="top">
-            <label class="label require">Lead Score</label>
-            <p class="message">This field is required.</p>
-          </div>
-          <p-dropdown
-            [options]="leadTrackingDataService.leadScores"
-            [formControl]="leadScore"
-            optionLabel="label"
-            optionValue="value"
-            placeholder="Select Lead Score"
-            styleClass="w-full"
-            appendTo="body"
-          >
-          </p-dropdown>
-        </div>
-        <div class="field flex flex-col" [class.error]="submitted && entityId.errors?.['required']">
-          <div class="top">
-            <label class="label require">Entity</label>
-            <p class="message">This field is required.</p>
-          </div>
-          <p-dropdown
-            [options]="leadTrackingDataService.entities"
-            [formControl]="entityId"
-            optionLabel="label"
-            optionValue="value"
-            placeholder="Select Entity"
-            styleClass="w-full"
-            appendTo="body"
-          >
-          </p-dropdown>
-        </div>
-        <div class="field flex flex-col" [class.error]="submitted && currencyId.errors?.['required']">
-          <div class="top">
-            <label class="label require">Currency</label>
-            <p class="message">This field is required.</p>
-          </div>
-          <p-dropdown
-            [options]="leadTrackingDataService.currencies"
-            [formControl]="currencyId"
-            optionLabel="label"
-            optionValue="value"
-            placeholder="Select Currency"
-            styleClass="w-full"
-            appendTo="body"
-          >
-          </p-dropdown>
-        </div>
-      </div>
 
-      <!-- Lead Source Section -->
-      <div class="mt-8">
-        <!-- MKT Row -->
-        <div class="grid grid-cols-12 gap-8">
-          <div class="col-span-6 grid grid-cols-6">
-            <label class="label require col-span-1 mt-2">Lead Source</label>
-            <div class="col-span-5">
-              <div class="grid grid-cols-7 h-[36px] gap-8">
-                <div class="col-span-1 flex items-center gap-3">
-                  <p-checkbox
-                    [(ngModel)]="mktChecked"
-                    (onChange)="onLeadSourceTypeChange(1, $event)"
-                    [binary]="true"
-                    [ngModelOptions]="{ standalone: true }"
-                  ></p-checkbox>
-                  <label>MKT</label>
+            <!-- Row 2: Lead Name, Lead Category, Lead OB Date, Handled by -->
+            <div class="grid grid-cols-4 gap-8 mb-4">
+              <div class="field flex flex-col" [class.error]="submitted && companyName.errors?.['required']">
+                <div class="top">
+                  <label class="label require">Lead Name</label>
+                  <p class="message">This field is required.</p>
                 </div>
-                <div class="col-span-2">
-                  <p-dropdown
-                    *ngIf="isMKT()"
-                    [options]="leadTrackingDataService.leadSourcesMKT"
-                    [formControl]="leadSourceId"
-                    optionLabel="label"
-                    optionValue="value"
-                    placeholder="Select channel"
-                    styleClass="w-full"
-                    appendTo="body"
-                  ></p-dropdown>
+                <input pInputText class="w-full" [formControl]="companyName" placeholder="Type Lead Name" />
+              </div>
+              <div class="field flex flex-col" [class.error]="submitted && leadCategory.errors?.['required']">
+                <div class="top">
+                  <label class="label require">Lead Category</label>
+                  <p class="message">This field is required.</p>
                 </div>
-                <div class="col-span-4">
-                  <input *ngIf="isMKT()" pInputText class="w-full" [formControl]="leadSourceNote" placeholder="Company Referral Notes" />
+                <p-dropdown
+                  [options]="leadTrackingDataService.leadCategories"
+                  [formControl]="leadCategory"
+                  optionLabel="label"
+                  optionValue="value"
+                  placeholder="Select Lead Category"
+                  styleClass="w-full"
+                  appendTo="body"
+                >
+                </p-dropdown>
+              </div>
+              <div class="field flex flex-col" [class.error]="submitted && onboardingDate.errors?.['required']">
+                <div class="top">
+                  <label class="label require">Lead OB Date</label>
+                  <p class="message">This field is required.</p>
+                </div>
+                <p-calendar
+                  [formControl]="onboardingDate"
+                  [showIcon]="true"
+                  [dateFormat]="pDateFormat"
+                  styleClass="w-full"
+                  [showOnFocus]="false"
+                  appendTo="body"
+                  placeholder="30/01/2025"
+                >
+                </p-calendar>
+              </div>
+              <div class="field flex flex-col" [class.error]="submitted && handledById.errors?.['required']">
+                <div class="top">
+                  <label class="label require">Handled by</label>
+                  <p class="message">This field is required.</p>
+                </div>
+                <p-dropdown
+                  [options]="leadTrackingDataService.saleAMs"
+                  [formControl]="handledById"
+                  optionLabel="label"
+                  optionValue="value"
+                  placeholder="Select Handled by"
+                  styleClass="w-full"
+                  appendTo="body"
+                >
+                </p-dropdown>
+              </div>
+            </div>
+
+            <!-- Row 3: Lead Country, State/City, Website, Email Domain -->
+            <div class="grid grid-cols-4 gap-8 mb-4">
+              <div class="field flex flex-col" [class.error]="submitted && country.errors?.['required']">
+                <div class="top">
+                  <label class="label require">Lead Country</label>
+                  <p class="message">This field is required.</p>
+                </div>
+                <p-dropdown
+                  [options]="leadTrackingDataService.countries"
+                  [formControl]="country"
+                  optionLabel="label"
+                  optionValue="value"
+                  placeholder="Select Country"
+                  styleClass="w-full"
+                  appendTo="body"
+                >
+                </p-dropdown>
+              </div>
+              <div class="field flex flex-col" [class.error]="submitted && stageCity.errors?.['required']">
+                <div class="top">
+                  <label class="label">State/City</label>
+                  <p class="message">This field is required.</p>
+                </div>
+                <input pInputText class="w-full" [formControl]="stageCity" placeholder="Type State/City" />
+              </div>
+              <div class="field flex flex-col" [class.error]="submitted && website.errors?.['required']">
+                <div class="top">
+                  <label class="label require">Website</label>
+                  <p class="message">This field is required.</p>
+                </div>
+                <input pInputText class="w-full" [formControl]="website" placeholder="Type Website" />
+              </div>
+              <div class="field flex flex-col" [class.error]="submitted && emailDomain.errors?.['required']">
+                <div class="top">
+                  <label class="label require">Email Domain</label>
+                  <p class="message">This field is required.</p>
+                </div>
+                <input pInputText class="w-full" [formControl]="emailDomain" placeholder="domain1.com, domain2.com..." />
+              </div>
+            </div>
+
+            <!-- Row 4: Industry, Company Size -->
+            <div class="grid grid-cols-4 gap-8 mb-4">
+              <div class="field flex flex-col" [class.error]="submitted && industryId.errors?.['required']">
+                <div class="top">
+                  <label class="label require">Industry</label>
+                  <p class="message">This field is required.</p>
+                </div>
+                <p-dropdown
+                  [options]="leadTrackingDataService.industries"
+                  [formControl]="industryId"
+                  optionLabel="label"
+                  optionValue="value"
+                  placeholder="Select Industry"
+                  styleClass="w-full"
+                  appendTo="body"
+                >
+                </p-dropdown>
+              </div>
+              <div class="field flex flex-col" [class.error]="submitted && companySizeId.errors?.['required']">
+                <div class="top">
+                  <label class="label require">Company Size</label>
+                  <p class="message">This field is required.</p>
+                </div>
+                <p-dropdown
+                  [options]="leadTrackingDataService.companySizes"
+                  [formControl]="companySizeId"
+                  optionLabel="label"
+                  optionValue="value"
+                  styleClass="w-full"
+                  appendTo="body"
+                  placeholder="Select Company Size"
+                >
+                </p-dropdown>
+              </div>
+              <div class="col-span-2"></div>
+            </div>
+
+            <div formArrayName="contact">
+              <div class="flex justify-between items-center mb-2">
+                <label class="label require">Contact Person</label>
+              </div>
+              <!-- Row 5: Contact Person, Email, Title, Phone -->
+              <div *ngFor="let item of contact.controls; let i = index" class="mb-4" [formGroupName]="i">
+                <div class="grid grid-cols-4 gap-8">
+                  <div class="field flex flex-col" [class.error]="submitted && item.get('name')?.errors?.['required']">
+                    <div class="top">&nbsp;<span class="message">This field is required.</span></div>
+                    <input pInputText class="w-full" formControlName="name" placeholder="Person Name" />
+                  </div>
+                  <div class="field flex flex-col" [class.error]="submitted && item.get('email')?.errors?.['required']">
+                    <div class="top">&nbsp;<span class="message">This field is required.</span></div>
+                    <input pInputText class="w-full" formControlName="email" placeholder="Email Address" />
+                  </div>
+                  <div class="field flex flex-col" [class.error]="submitted && item.get('title')?.errors?.['required']">
+                    <div class="top">&nbsp;</div>
+                    <input pInputText class="w-full" formControlName="title" placeholder="Title" />
+                  </div>
+                  <div class="field flex flex-col" [class.error]="submitted && item.get('phone')?.errors?.['required']">
+                    <div class="top">&nbsp;</div>
+                    <div class="flex items-center gap-4">
+                      <input pInputText class="w-full" formControlName="phone" placeholder="Phone number" />
+                      <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="addContactGroup()"></app-button>
+                      <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger" (click)="removeContactGroup(i)"></app-button>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <div class="grid grid-cols-7 h-[36px] gap-8">
-                <div class="col-span-1 flex items-center gap-4">
-                  <p-checkbox
-                    [(ngModel)]="salesChecked"
-                    (onChange)="onLeadSourceTypeChange(2, $event)"
-                    [binary]="true"
-                    [ngModelOptions]="{ standalone: true }"
-                  ></p-checkbox>
-                  <label>Sales</label>
+            </div>
+            <!-- Row 6: Lead Stage, Lead Score, Entity, Currency -->
+            <div class="grid grid-cols-4 gap-8 mb-4">
+              <div class="field flex flex-col" [class.error]="submitted && leadStageId.errors?.['required']">
+                <div class="top">
+                  <label class="label require">Lead Stage</label>
+                  <p class="message">This field is required.</p>
                 </div>
-                <div class="col-span-2">
-                  <p-dropdown
-                    *ngIf="isSales()"
-                    [options]="leadTrackingDataService.leadSourcesSale"
-                    [formControl]="leadSourceId"
-                    optionLabel="label"
-                    optionValue="value"
-                    placeholder="Select channel"
-                    styleClass="w-full"
-                    appendTo="body"
-                  ></p-dropdown>
-                </div>
-                <div class="col-span-4">
-                  <p-dropdown
-                    *ngIf="isSales()"
-                    [options]="leadTrackingDataService.sales"
-                    [formControl]="leadSourceOeId"
-                    optionLabel="label"
-                    optionValue="value"
-                    placeholder="Select OE"
-                    styleClass="w-full"
-                    appendTo="body"
-                  ></p-dropdown>
-                </div>
+                <p-dropdown
+                  [options]="leadTrackingDataService.leadStages"
+                  [formControl]="leadStageId"
+                  optionLabel="label"
+                  optionValue="value"
+                  placeholder="Select Lead Stage"
+                  styleClass="w-full"
+                  appendTo="body"
+                >
+                </p-dropdown>
               </div>
-              <div class="grid grid-cols-7 h-[36px] gap-4">
-                <div class="col-span-1 flex items-center gap-4">
-                  <p-checkbox
-                    [(ngModel)]="compChecked"
-                    (onChange)="onLeadSourceTypeChange(3, $event)"
-                    [binary]="true"
-                    [ngModelOptions]="{ standalone: true }"
-                  ></p-checkbox>
-                  <label>Comp</label>
+              <div class="field flex flex-col" [class.error]="submitted && leadScore.errors?.['required']">
+                <div class="top">
+                  <label class="label require">Lead Score</label>
+                  <p class="message">This field is required.</p>
+                </div>
+                <p-dropdown
+                  [options]="leadTrackingDataService.leadScores"
+                  [formControl]="leadScore"
+                  optionLabel="label"
+                  optionValue="value"
+                  placeholder="Select Lead Score"
+                  styleClass="w-full"
+                  appendTo="body"
+                >
+                </p-dropdown>
+              </div>
+              <div class="field flex flex-col" [class.error]="submitted && entityId.errors?.['required']">
+                <div class="top">
+                  <label class="label require">Entity</label>
+                  <p class="message">This field is required.</p>
+                </div>
+                <p-dropdown
+                  [options]="leadTrackingDataService.entities"
+                  [formControl]="entityId"
+                  optionLabel="label"
+                  optionValue="value"
+                  placeholder="Select Entity"
+                  styleClass="w-full"
+                  appendTo="body"
+                >
+                </p-dropdown>
+              </div>
+              <div class="field flex flex-col" [class.error]="submitted && currencyId.errors?.['required']">
+                <div class="top">
+                  <label class="label require">Currency</label>
+                  <p class="message">This field is required.</p>
+                </div>
+                <p-dropdown
+                  [options]="leadTrackingDataService.currencies"
+                  [formControl]="currencyId"
+                  optionLabel="label"
+                  optionValue="value"
+                  placeholder="Select Currency"
+                  styleClass="w-full"
+                  appendTo="body"
+                >
+                </p-dropdown>
+              </div>
+            </div>
+
+            <!-- Lead Source Section -->
+            <div class="mt-8 mb-4">
+              <!-- MKT Row -->
+              <div class="grid grid-cols-12 gap-8">
+                <div class="col-span-6">
+                  <div class="w-full flex justify-between items-center mb-3">
+                    <label class="label require" [class.error]="submitted && !isLeadSourceValid()">Lead Source</label>
+                    <p class="message error" *ngIf="submitted && !isLeadSourceValid()">* This field is required.</p>
+                  </div>
+                  <div>
+                    <div class="grid grid-cols-7 h-[36px] gap-8">
+                      <div class="col-span-1 flex items-center gap-3">
+                        <p-checkbox
+                          [(ngModel)]="mktChecked"
+                          (onChange)="onLeadSourceTypeChange(1, $event)"
+                          [binary]="true"
+                          [ngModelOptions]="{ standalone: true }"
+                        ></p-checkbox>
+                        <label>MKT</label>
+                      </div>
+                      <div class="col-span-2">
+                        <p-dropdown
+                          *ngIf="isMKT()"
+                          [options]="leadTrackingDataService.leadSourcesMKT"
+                          [formControl]="leadSourceId"
+                          optionLabel="label"
+                          optionValue="value"
+                          placeholder="Select channel"
+                          styleClass="w-full"
+                          appendTo="body"
+                        ></p-dropdown>
+                      </div>
+                      <div class="col-span-4">
+                        <input
+                          *ngIf="isMKT()"
+                          pInputText
+                          class="w-full"
+                          [formControl]="leadSourceNote"
+                          placeholder="Company Referral Notes"
+                        />
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-7 h-[36px] gap-8">
+                      <div class="col-span-1 flex items-center gap-4">
+                        <p-checkbox
+                          [(ngModel)]="salesChecked"
+                          (onChange)="onLeadSourceTypeChange(2, $event)"
+                          [binary]="true"
+                          [ngModelOptions]="{ standalone: true }"
+                        ></p-checkbox>
+                        <label>Sales</label>
+                      </div>
+                      <div class="col-span-2">
+                        <p-dropdown
+                          *ngIf="isSales()"
+                          [options]="leadTrackingDataService.leadSourcesSale"
+                          [formControl]="leadSourceId"
+                          optionLabel="label"
+                          optionValue="value"
+                          placeholder="Select channel"
+                          styleClass="w-full"
+                          appendTo="body"
+                        ></p-dropdown>
+                      </div>
+                      <div class="col-span-4">
+                        <p-dropdown
+                          *ngIf="isSales()"
+                          [options]="leadTrackingDataService.sales"
+                          [formControl]="leadSourceOeId"
+                          optionLabel="label"
+                          optionValue="value"
+                          placeholder="Select OE"
+                          styleClass="w-full"
+                          appendTo="body"
+                        ></p-dropdown>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-7 h-[36px] gap-4">
+                      <div class="col-span-1 flex items-center gap-4">
+                        <p-checkbox
+                          [(ngModel)]="compChecked"
+                          (onChange)="onLeadSourceTypeChange(3, $event)"
+                          [binary]="true"
+                          [ngModelOptions]="{ standalone: true }"
+                        ></p-checkbox>
+                        <label>Comp</label>
+                      </div>
+                      <div class="col-span-6">
+                        <input
+                          *ngIf="isComp()"
+                          pInputText
+                          class="w-full"
+                          [formControl]="leadSourceNote"
+                          placeholder="Company Referral Notes"
+                        />
+                      </div>
+                    </div>
+                  </div>
                 </div>
                 <div class="col-span-6">
-                  <input *ngIf="isComp()" pInputText class="w-full" [formControl]="leadSourceNote" placeholder="Company Referral Notes" />
+                  <div class="field" [class.error]="submitted && !hasProofFile">
+                    <div class="w-full flex justify-between items-center mb-3">
+                      <label class="label require">Lead Proof</label>
+                      <p *ngIf="submitted && !hasProofFile" class="message error">* This field is required.</p>
+                    </div>
+                    <div class="flex gap-4">
+                      <app-icon svgIcon="share-01" (click)="onProofSelect($event)"></app-icon>
+                      <p *ngIf="hasProofFile" class="cursor-pointer text-primary" (click)="onDownloadProof()">{{ proofFile?.name }}</p>
+                      <input type="file" #fileInput class="file-input-hidden" (change)="onFileSelected($event)" />
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-          <div class="col-span-6">
-            <div class="field mt-2" [class.error]="submitted && !hasProofFile">
-              <div class="flex gap-4">
-                <label class="label require">Lead Proof</label>
-                <app-icon svgIcon="share-01" (click)="onProofSelect($event)"></app-icon>
+            <div class="field">
+              <div class="top">
+                <label class="label">Notes</label>
               </div>
-              <p *ngIf="hasProofFile" class="cursor-pointer" (click)="onDownloadProof()">{{ proofFile?.name }}</p>
-              <p *ngIf="submitted && !hasProofFile" class="message">This field is required.</p>
-              <input type="file" #fileInput class="file-input-hidden" (change)="onFileSelected($event)" />
+              <input pInputText [formControl]="note" class="w-full" placeholder="Notes..." />
             </div>
           </div>
-        </div>
-      </div>
-      <div class="mt-4"></div>
-    </div>
+        </p-tabpanel>
+        <p-tabpanel [value]="1" *ngIf="item && selectedTab == 1"> </p-tabpanel>
+      </p-tabpanels>
+    </p-tabs>
   </ng-template>
 </app-form-layout>

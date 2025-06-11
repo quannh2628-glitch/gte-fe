@@ -65,7 +65,7 @@ export class PortalSystemFormComponent implements OnChanges {
             this.reload.emit();
             return;
           }
-          this.toastService.error(res.message);
+          this.toastService.responseError(res);
         });
     } else {
       this.service
@@ -80,7 +80,7 @@ export class PortalSystemFormComponent implements OnChanges {
             this.reload.emit();
             return;
           }
-          this.toastService.error(res.message);
+          this.toastService.responseError(res);
         });
     }
   }

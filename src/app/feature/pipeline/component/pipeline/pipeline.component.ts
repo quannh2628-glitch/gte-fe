@@ -81,7 +81,7 @@ export class PipelineComponent implements OnInit {
         });
         return;
       }
-      this.toastService.error(res.message);
+      this.toastService.responseError(res);
     });
   }
 
@@ -164,7 +164,7 @@ export class PipelineComponent implements OnInit {
           });
           return;
         }
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
       });
     this.pipelineService
       .getDealRevenue(this.selectedStaff || '', this.selectedMonth, this.selectedYear, this.searchText)
@@ -175,7 +175,7 @@ export class PipelineComponent implements OnInit {
           this.percentage = data.totalWeighted;
           return;
         }
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
       });
   }
 

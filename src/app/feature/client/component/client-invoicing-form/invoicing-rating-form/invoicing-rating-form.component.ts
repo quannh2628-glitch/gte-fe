@@ -51,7 +51,7 @@ export class InvoicingRatingFormComponent {
           this.visibleChange.emit(false);
           return;
         }
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
       });
   }
 

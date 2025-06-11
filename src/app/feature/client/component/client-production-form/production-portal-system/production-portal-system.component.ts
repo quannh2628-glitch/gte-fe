@@ -53,7 +53,7 @@ export class ProductionPortalSystemComponent implements OnChanges {
     }
     this.clientService.getClientPPPortalSystemList(this.item.id, pageNumber, this.pageSize).subscribe((res: ApiResponseModel) => {
       if (!res.succeeded) {
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
         return;
       }
       this.data = res.data as ProductionPortalSystemModel[];
@@ -77,7 +77,7 @@ export class ProductionPortalSystemComponent implements OnChanges {
             this.getData();
             return;
           }
-          this.toastService.error(res.message);
+          this.toastService.responseError(res);
         });
       },
       () => {},

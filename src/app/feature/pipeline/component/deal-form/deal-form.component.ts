@@ -75,7 +75,7 @@ export class DealFormComponent implements OnChanges {
           ];
           return;
         }
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
       });
     }
   }
@@ -134,7 +134,7 @@ export class DealFormComponent implements OnChanges {
         }) as ClientLeadModel[];
         return;
       }
-      this.toastService.error(res.message);
+      this.toastService.responseError(res);
     });
   }
 
@@ -159,7 +159,7 @@ export class DealFormComponent implements OnChanges {
           this.reload.emit();
           return;
         }
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
       });
       return;
     }
@@ -170,7 +170,7 @@ export class DealFormComponent implements OnChanges {
         this.reload.emit();
         return;
       }
-      this.toastService.error(res.message);
+      this.toastService.responseError(res);
     });
   }
 
@@ -185,7 +185,7 @@ export class DealFormComponent implements OnChanges {
             this.reload.emit();
             return;
           }
-          this.toastService.error(res.message);
+          this.toastService.responseError(res);
         });
       },
       () => {},

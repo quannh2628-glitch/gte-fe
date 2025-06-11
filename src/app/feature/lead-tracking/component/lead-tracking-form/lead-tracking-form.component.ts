@@ -2,8 +2,9 @@ import { Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, 
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
 import { DialogSize } from '@enum/dialog.size';
-import { ActBtnApprove, ActBtnCancel, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
+import { ActBtnApprove, ActBtnCancel, ActBtnCreateLeadQuote, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
+import { OptionModel } from '@model/base/option.model';
 import { UserModel } from '@model/base/user.model';
 import { SalesModel } from '@model/lead-tracking/handler.model';
 import { LeadTrackingModel } from '@model/lead-tracking/lead-tracking.model';
@@ -43,6 +44,8 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   compChecked = false;
   dialogSize = DialogSize;
   pDateFormat = DatetimeHelper.P_DATE_FORMAT;
+  selectedTab = 0;
+
   ngOnChanges(changes: SimpleChanges): void {
     const { item } = changes;
     if (item && item.currentValue) {
@@ -99,21 +102,21 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       createDate: [{ value: new Date(), disabled: true }],
       shortName: [{ value: '', disabled: true }],
       companyName: ['', Validators.required],
-      leadCategory: [null, Validators.required],
+      leadCategory: [this._defaultValue(this.leadTrackingDataService.leadCategories), Validators.required],
       onboardingDate: [new Date(), Validators.required],
-      handledById: ['', Validators.required],
-      country: [null, Validators.required],
+      handledById: [this._defaultValue(this.leadTrackingDataService.saleAMs), Validators.required],
+      country: [this._defaultValue(this.leadTrackingDataService.countries), Validators.required],
       city: [''],
       website: ['', Validators.required],
       emailDomain: ['', Validators.required],
-      industryId: [null, Validators.required],
-      companySizeId: [null, Validators.required],
-      entityId: [null, Validators.required],
-      currencyId: [null, Validators.required],
-      leadStageId: [null, Validators.required],
-      leadScore: [null, Validators.required],
+      industryId: [this._defaultValue(this.leadTrackingDataService.industries), Validators.required],
+      companySizeId: [this._defaultValue(this.leadTrackingDataService.companySizes), Validators.required],
+      entityId: [this._defaultValue(this.leadTrackingDataService.entities), Validators.required],
+      currencyId: [this._defaultValue(this.leadTrackingDataService.currencies), Validators.required],
+      leadStageId: [this._defaultValue(this.leadTrackingDataService.leadStages), Validators.required],
+      leadScore: [this._defaultValue(this.leadTrackingDataService.leadScores), Validators.required],
       leadSourceType: [null],
-      leadSourceId: [null],
+      leadSourceId: [null, Validators.required],
       leadSourceNote: [''],
       leadSourceOeId: [''],
       note: [''],
@@ -142,7 +145,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
         this.checkProof();
         this.updateActionList();
       } else {
-        this.toastService.error(response.message);
+        this.toastService.responseError(response);
       }
     });
   }
@@ -151,27 +154,27 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     this.isApproved = this.detail!.isApproved;
     this.form.patchValue({
       leadId: this.detail!.code || this.detail!.id || '',
-      companyName: this.detail!.companyName || '',
-      createdBy: this.detail!.createdBy || '',
-      leadCategory: this.detail!.leadCategory || null,
+      companyName: this.detail!.companyName,
+      createdBy: this.detail!.createdBy,
+      leadCategory: this.detail!.leadCategory,
       onboardingDate: this.detail!.onboardingDate ? new Date(this.detail!.onboardingDate) : new Date(),
-      handledById: this.detail!.handledById || '',
-      country: this.detail!.country || null,
-      city: this.detail!.city || '',
-      website: this.detail!.website || '',
-      emailDomain: this.detail!.emailDomain || '',
-      industryId: this.detail!.industryId || null,
-      companySizeId: this.detail!.companySizeId || null,
-      entityId: this.detail!.entityId || null,
-      currencyId: this.detail!.currencyId || null,
-      leadStageId: this.detail!.leadStageId || null,
-      leadScore: this.detail!.leadScore || null,
-      leadSourceType: this.detail!.leadSourceType || null,
-      leadSourceId: this.detail!.leadSourceId || null,
-      leadSourceNote: this.detail!.leadSourceNote || '',
-      leadSourceOeId: this.detail!.leadSourceOeId || '',
-      note: this.detail!.note || '',
-      shortName: this.detail!.shortName || '',
+      handledById: this.detail!.handledById,
+      country: this.detail!.country,
+      city: this.detail!.city,
+      website: this.detail!.website,
+      emailDomain: this.detail!.emailDomain,
+      industryId: this.detail!.industryId,
+      companySizeId: this.detail!.companySizeId,
+      entityId: this.detail!.entityId,
+      currencyId: this.detail!.currencyId,
+      leadStageId: this.detail!.leadStageId,
+      leadScore: this.detail!.leadScore,
+      leadSourceType: this.detail!.leadSourceType,
+      leadSourceId: this.detail!.leadSourceId,
+      leadSourceNote: this.detail!.leadSourceNote,
+      leadSourceOeId: this.detail!.leadSourceOeId,
+      note: this.detail!.note,
+      shortName: this.detail!.shortName,
     });
 
     this.contact.reset();
@@ -260,7 +263,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
           }
         }
       } else {
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
       }
     });
   }
@@ -268,7 +271,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   addContactGroup(): void {
     const newGroup = this.fb.group({
       name: ['', Validators.required],
-      email: [''],
+      email: ['', [Validators.required]],
       title: [''],
       phone: [''],
     });
@@ -321,11 +324,20 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       service.subscribe({
         next: (response) => {
           if (response && response.succeeded) {
-            this.toastService.success(this.item ? 'Updated successfully' : 'Created successfully');
-            this.onClose();
+            if (this.item) {
+              this.toastService.success('Lead is updated!');
+              this.onClose();
+              this.reload.emit();
+              return;
+            }
+            this.toastService.success('Lead is created!');
+            this.customActionList.unshift({
+              ...ActBtnCreateLeadQuote,
+              command: () => this.onApprove(this.isApproved),
+            });
             this.reload.emit();
           } else {
-            this.toastService.error(response.messages);
+            this.toastService.responseError(response);
           }
         },
       });
@@ -363,7 +375,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
         this.toastService.success(!isApproved ? 'Approve successfully' : 'Unapprove successfully');
         this.reload.emit();
       } else {
-        this.toastService.error(response.message);
+        this.toastService.responseError(response);
       }
     });
   }
@@ -432,22 +444,6 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     return this.form.get('entityId') as FormControl;
   }
 
-  get contactPerson() {
-    return this.form.get('contactPerson') as FormControl;
-  }
-
-  get contactEmail() {
-    return this.form.get('contactEmail') as FormControl;
-  }
-
-  get contactTitle() {
-    return this.form.get('contactTitle') as FormControl;
-  }
-
-  get contactPhone() {
-    return this.form.get('contactPhone') as FormControl;
-  }
-
   get currencyId() {
     return this.form.get('currencyId') as FormControl;
   }
@@ -487,5 +483,16 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     this.leadTrackingService.downloadProof(this.detail.leadProof.id).subscribe((blob: Blob) => {
       DownloadHelper.downloadFile(blob, this.detail!.leadProof.name);
     });
+  }
+
+  isLeadSourceValid() {
+    return (this.isMKT() || this.isComp() || this.isSales()) && this.leadSourceId.valid;
+  }
+
+  private _defaultValue(list: OptionModel[]) {
+    if (list?.length > 0) {
+      return list[0].value;
+    }
+    return null;
   }
 }

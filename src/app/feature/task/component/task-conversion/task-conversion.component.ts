@@ -47,7 +47,7 @@ export class TaskConversionComponent implements OnChanges, AfterContentInit {
           this.data = res.data;
           return;
         }
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
       });
     }
   }
@@ -75,7 +75,7 @@ export class TaskConversionComponent implements OnChanges, AfterContentInit {
         this.visibleChange.emit(false);
         return;
       }
-      this.toastService.error(res.message);
+      this.toastService.responseError(res);
     });
   }
 }

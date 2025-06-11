@@ -68,7 +68,7 @@ export class ClientGeneralFormComponent implements OnChanges {
           this.processLeadData(lead);
           return;
         }
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
       });
     }
     if (item && item.currentValue) {
@@ -78,7 +78,7 @@ export class ClientGeneralFormComponent implements OnChanges {
           this.processClientData();
           return;
         }
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
       });
     }
   }
@@ -144,7 +144,7 @@ export class ClientGeneralFormComponent implements OnChanges {
           this.onClose();
           return;
         }
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
       });
   }
 

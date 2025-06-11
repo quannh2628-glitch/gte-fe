@@ -88,7 +88,7 @@ export class DealActivityComponent implements OnChanges, OnInit {
         this.messageList = this.toMessage(res.data);
         return;
       }
-      this.toastService.error(res.message);
+      this.toastService.responseError(res);
     });
     this.pipelineService.getTagableStaff(this.item!.id).subscribe((res: ApiResponseModel) => {
       this.tagableUser = res.data.map((item: any) => ({

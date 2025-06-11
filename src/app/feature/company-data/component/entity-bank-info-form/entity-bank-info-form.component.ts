@@ -116,7 +116,7 @@ export class EntityBankInfoFormComponent implements OnInit, OnChanges {
           this.onClose();
           return;
         }
-        this.toastService.error((res.errors || []).join('\n'));
+        this.toastService.responseError(res);
       });
   }
 

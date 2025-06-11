@@ -20,6 +20,10 @@
         box-shadow: unset;
       }
     }
+
+    &::placeholder {
+      font-size: $text-md;
+    }
   }
 
   &.p-autocomplete {

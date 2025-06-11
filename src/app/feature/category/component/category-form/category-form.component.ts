@@ -62,7 +62,7 @@ export class CategoryFormComponent extends IFormLayoutComponent<CategoryModel> i
           this.reload.emit();
           return;
         }
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
       });
       return;
     }
@@ -73,7 +73,7 @@ export class CategoryFormComponent extends IFormLayoutComponent<CategoryModel> i
         this.reload.emit();
         return;
       }
-      this.toastService.error(res.message);
+      this.toastService.responseError(res);
     });
   }
 

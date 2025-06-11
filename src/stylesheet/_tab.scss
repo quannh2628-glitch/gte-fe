@@ -2,6 +2,8 @@
 
 .p-component {
   &.p-tabs {
+    flex: 1;
+    overflow: hidden;
     .p-tablist {
       .p-tablist-content {
         .p-tablist-tab-list {
@@ -38,8 +40,16 @@
 
     .p-tabpanels {
       background: $gray-100;
-
+      flex: 1;
+      overflow: hidden;
+      padding: $space-lg;
+      display: flex;
+      flex-direction: column;
       .p-tabpanel {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
       }
     }
   }

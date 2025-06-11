@@ -61,7 +61,7 @@ export abstract class ITableLayoutComponent<T> {
         this.totalRecords = res.total!;
         return;
       }
-      this.toastService.error(res.message);
+      this.toastService.responseError(res);
     });
   }
 
@@ -81,7 +81,7 @@ export abstract class ITableLayoutComponent<T> {
         this.getByPage();
         return;
       }
-      this.toastService.error(res.message);
+      this.toastService.responseError(res);
     });
   }
 

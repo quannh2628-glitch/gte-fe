@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { ApiResponseModel } from '@model/base/api-response.model';
 import { MessageService } from 'primeng/api';
 
 @Injectable({
@@ -21,5 +22,13 @@ export class ToastService {
       summary: 'Error',
       detail: message,
     });
+  }
+
+  responseError(response: ApiResponseModel) {
+    if (response.errors?.length > 0) {
+      this.error(response.errors.join('\n'));
+    } else {
+      this.error(response.message);
+    }
   }
 }

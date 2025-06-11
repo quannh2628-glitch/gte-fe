@@ -44,7 +44,7 @@ export class PermissionInfoFormComponent implements OnInit {
             : this.getSelectedPermissions(this.itemId, false);
         }
       } else {
-        this.toastService.error(response.message);
+        this.toastService.responseError(response);
       }
     });
   }
@@ -58,7 +58,7 @@ export class PermissionInfoFormComponent implements OnInit {
       if (response.succeeded) {
         this.setSelectedPermissions(response.data);
       } else {
-        this.toastService.error(response.message);
+        this.toastService.responseError(response);
       }
     });
   }
@@ -89,7 +89,7 @@ export class PermissionInfoFormComponent implements OnInit {
         : this.permissionService.updateStaff(this.itemId as string, payload);
 
     saveObservable.subscribe((response: ApiResponseModel) => {
-      response.succeeded ? this.handleSuccess() : this.toastService.error(response.message);
+      response.succeeded ? this.handleSuccess() : this.toastService.responseError(response);
     });
   }
 

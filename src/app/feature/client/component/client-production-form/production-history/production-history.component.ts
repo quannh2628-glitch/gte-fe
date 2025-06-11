@@ -43,7 +43,7 @@ export class ProductionHistoryComponent implements OnChanges {
   getData() {
     this.clientService.getClientPPHistoryList(this.item!.id).subscribe((res: ApiResponseModel) => {
       if (!res.succeeded) {
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
         return;
       }
       this.data = res.data as ProductionHistoryModel[];

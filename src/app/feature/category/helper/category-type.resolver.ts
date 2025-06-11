@@ -20,7 +20,7 @@ export class CategoryTypeResolver implements Resolve<any> {
         if (res.succeeded) {
           return res.data.map((item: any) => ({ label: item.name, value: item.id }));
         }
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
         return [];
       }),
     );

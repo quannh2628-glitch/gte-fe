@@ -49,7 +49,7 @@ export class ShortNameFormComponent implements OnChanges {
         if (res.succeeded && res.data === true) {
           this.navigateToCreateClient(this.id);
         } else {
-          this.toastService.error(res.message);
+          this.toastService.responseError(res);
         }
         this.onClose();
       },

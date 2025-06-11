@@ -47,7 +47,7 @@ export class InvoicingPortalSystemComponent implements OnChanges {
     }
     this.clientService.getClientIPPortalSystemList(this.client.id, pageNumber, this.pageSize).subscribe((res: ApiResponseModel) => {
       if (!res.succeeded) {
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
         return;
       }
       this.data = res.data as InvoicingPortalSystemModel[];
@@ -74,7 +74,7 @@ export class InvoicingPortalSystemComponent implements OnChanges {
             this.getData();
             return;
           }
-          this.toastService.error(res.message);
+          this.toastService.responseError(res);
         });
       },
       () => {},

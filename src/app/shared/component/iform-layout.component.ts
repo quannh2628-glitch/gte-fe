@@ -66,7 +66,7 @@ export abstract class IFormLayoutComponent<T> implements OnChanges {
         this.onGetDetailSuccess(res.data);
         return;
       }
-      this.toastService.error(res.message);
+      this.toastService.responseError(res);
     });
   }
 
@@ -86,7 +86,7 @@ export abstract class IFormLayoutComponent<T> implements OnChanges {
         }
         return;
       }
-      this.toastService.error(res.message);
+      this.toastService.responseError(res);
     });
   }
 
@@ -98,7 +98,7 @@ export abstract class IFormLayoutComponent<T> implements OnChanges {
         this.visibleChange.emit(false);
         return;
       }
-      this.toastService.error(res.message);
+      this.toastService.responseError(res);
     });
   }
 }

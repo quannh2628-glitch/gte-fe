@@ -1,0 +1,19 @@
+@import 'variables';
+
+:host {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.form {
+  overflow: auto;
+  padding-right: $space-lg;
+}
+.footer {
+  display: flex;
+  justify-content: end;
+  gap: $space-lg;
+  padding: $space-lg $space-lg 0 $space-lg;
+  border-top: 1px solid $gray-200;
+}

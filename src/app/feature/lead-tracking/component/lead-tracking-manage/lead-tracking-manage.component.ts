@@ -182,7 +182,7 @@ export class LeadTrackingComponent implements OnInit, AfterViewInit {
             this.showShortNameForm = true;
           }
         } else {
-          this.toastService.error(res.message);
+          this.toastService.responseError(res);
         }
       });
     }
@@ -200,7 +200,7 @@ export class LeadTrackingComponent implements OnInit, AfterViewInit {
             this.showShortNameForm = true;
           }
         } else {
-          this.toastService.error(res.message);
+          this.toastService.responseError(res);
         }
       });
     }

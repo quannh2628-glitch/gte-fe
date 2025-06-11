@@ -61,7 +61,7 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
         this.processData();
         return;
       }
-      this.toastService.error(res.message);
+      this.toastService.responseError(res);
     });
   }
 
@@ -71,7 +71,7 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
         this.businessDataService.setTestimonial(res.data);
         return;
       }
-      this.toastService.error(res.message);
+      this.toastService.responseError(res);
     });
     this.clientBpProductLineService.getDropdownItems().subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
@@ -83,7 +83,7 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
         this.businessDataService.setPriceStatus(res.data);
         return;
       }
-      this.toastService.error(res.message);
+      this.toastService.responseError(res);
     });
   }
 
@@ -134,7 +134,7 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
         this.onClose();
         return;
       }
-      this.toastService.error(res.message);
+      this.toastService.responseError(res);
     });
   }
 

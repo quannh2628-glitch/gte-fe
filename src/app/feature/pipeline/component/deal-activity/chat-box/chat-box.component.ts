@@ -132,7 +132,7 @@ export class ChatBoxComponent implements OnChanges, AfterViewInit {
             this.isContentUpdating = false;
             return;
           }
-          this.toastService.error(res.message);
+          this.toastService.responseError(res);
         });
       return;
     }
@@ -148,7 +148,7 @@ export class ChatBoxComponent implements OnChanges, AfterViewInit {
           this.reload.emit();
           return;
         }
-        this.toastService.error(res.message);
+        this.toastService.responseError(res);
       });
   }
 
@@ -162,7 +162,7 @@ export class ChatBoxComponent implements OnChanges, AfterViewInit {
             this.reload.emit();
             return;
           }
-          this.toastService.error(res.message);
+          this.toastService.responseError(res);
         });
       },
       () => {},

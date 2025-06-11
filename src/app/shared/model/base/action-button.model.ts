@@ -39,3 +39,11 @@ export const ActBtnApprove: ActionButtonModel = {
   type: ButtonType.Danger,
   command: () => {},
 };
+
+export const ActBtnCreateLeadQuote: ActionButtonModel = {
+  icon: '',
+  label: 'Create Lead Quote',
+  class: 'p-button-info',
+  type: ButtonType.Primary,
+  command: () => {},
+};

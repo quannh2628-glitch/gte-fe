@@ -139,7 +139,7 @@ export class RevenueTargetComponent implements OnInit, AfterContentInit {
         this.loadData();
         return;
       }
-      this.toastService.error(res.message);
+      this.toastService.responseError(res);
     });
   }
 
