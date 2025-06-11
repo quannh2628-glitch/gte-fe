@@ -214,7 +214,7 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
       return;
     }
     content.scrollTo({
-      top: field.offsetTop - 64,
+      top: field.offsetTop - 64 - 68,
       behavior: 'smooth',
     });
   }

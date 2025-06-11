@@ -1,0 +1,25 @@
+@import 'variables';
+
+.discount-rate {
+  background: white;
+  padding: $space-lg $space-lg 0 $space-lg;
+  border-radius: $border-md;
+
+  ::ng-deep {
+    .p-component.p-datatable-scrollable .p-datatable-table-container .p-datatable-table .p-datatable-thead tr th {
+      background: white;
+    }
+
+    .p-component.p-datatable-scrollable .p-datatable-table-container .p-datatable-table .p-datatable-tbody tr {
+      background: white;
+    }
+
+    .p-component.p-datatable-scrollable .p-datatable-table-container .p-datatable-table .p-datatable-tbody tr td.action {
+      background: white;
+    }
+
+    .p-paginator {
+      background: white;
+    }
+  }
+}

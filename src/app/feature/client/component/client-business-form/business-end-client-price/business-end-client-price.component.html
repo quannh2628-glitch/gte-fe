@@ -1,7 +1,7 @@
-<div>
-  <div class="flex items-center gap-4">
-    <span class="label font-bold">List of End-clients & Price in USD</span>
-    <app-button icon="plus" (click)="onAdd()" />
+<div class="client-end-price">
+  <div class="flex justify-between items-center gap-4">
+    <span class="label font-bold" [class.selected]="selected">List of End-clients & Price in USD</span>
+    <app-button icon="plus" [type]="buttonType.OutlineSuccess" (click)="onAdd()" />
   </div>
   <div class="mt-4">
     <app-table

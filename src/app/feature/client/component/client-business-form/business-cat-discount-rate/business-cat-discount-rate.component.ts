@@ -20,6 +20,7 @@ export class BusinessCatDiscountRateComponent extends ITableLayoutComponent<Busi
   deleteSuccessMessage = 'Delete successfully';
 
   @Input() client!: ClientTableModel;
+  @Input() selected: boolean = false;
   columns: TableColumModel[] = [...BusinessCatDiscountRateTableColumns];
 
   constructor(

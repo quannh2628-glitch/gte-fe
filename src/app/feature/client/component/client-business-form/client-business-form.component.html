@@ -1,3 +1,13 @@
+<div class="grid grid-cols-6 mb-4">
+  <div class="col-span-3 txt-gray-700">
+    <span class="font-semibold text-xl">{{ client.clientName }}</span>
+  </div>
+  <div class="col-span-3 flex justify-end gap-4">
+    <app-button icon="list" label="Show report" [type]="buttonType.OutlinePrimary" (click)="onShowBusinessReport()" />
+    <app-button icon="clipboard-check" label="Show KPI" [type]="buttonType.OutlinePrimary" (click)="onShowBusinessKPI()" />
+    <app-button icon="file-02" label="Show log" [type]="buttonType.OutlinePrimary" (click)="onShowBusinessLog()" />
+  </div>
+</div>
 <div class="form grid grid-cols-6 gap-4" [formGroup]="mForm">
   <div class="menu col-span-1 flex flex-col gap-3">
     <div class="item require label-1" [class.selected]="selectedField == 1" (click)="onScrollToField(1)">Overview</div>
@@ -13,39 +23,33 @@
     <div class="item label-11" [class.selected]="selectedField == 11" (click)="onScrollToField(11)">Testimonial</div>
   </div>
   <div class="content col-span-5 pr-4">
-    <div class="grid grid-cols-6 mb-4">
-      <div class="col-span-3 txt-gray-700">
-        <span class="font-semibold text-xl">{{ client.clientName }}</span>
-      </div>
-      <div class="col-span-3 flex justify-end gap-4">
-        <app-button label="Show report" [type]="buttonType.Primary" (click)="onShowBusinessReport()" />
-        <app-button label="Show KPI" [type]="buttonType.Primary" (click)="onShowBusinessKPI()" />
-        <app-button label="Show log" [type]="buttonType.Primary" (click)="onShowBusinessLog()" />
-      </div>
-    </div>
     <div class="field mb-4 field-1" [class.error]="submitted && overview.errors?.['required']">
       <div class="top">
         <label class="label require bold" [class.selected]="selectedField == 1">Overview</label>
         <p class="message">This field is required</p>
       </div>
-      <textarea pTextarea [rows]="5" class="w-full" [formControl]="overview"></textarea>
+      <p-editor class="w-full" [formControl]="overview"></p-editor>
     </div>
     <div class="field mb-4 field-2" [class.error]="submitted && businessIntelligence.errors?.['required']">
       <div class="top">
         <label class="label require bold" [class.selected]="selectedField == 2">Business Intelligence</label>
         <p class="message">This field is required</p>
       </div>
-      <textarea pTextarea [rows]="5" class="w-full" [formControl]="businessIntelligence"></textarea>
+      <p-editor class="w-full" [formControl]="businessIntelligence"></p-editor>
     </div>
     <div class="field mb-4 field-3" [class.error]="submitted && clientDomain.errors?.['required']">
-      <div class="top">
-        <label class="label require bold" [class.selected]="selectedField == 3">Client Email Domain(s)</label>
-        <p class="message">This field is required</p>
+      <div class="top flex justify-between">
+        <div class="flex flex-1 justify-between">
+          <label class="label require bold" [class.selected]="selectedField == 3">Client Email Domain(s)</label>
+          <p class="message">This field is required</p>
+        </div>
+        <div class="flex gap-3 items-center">
+          <app-icon svgIcon="reload-brand" pTooltip="Sync contact manually" tooltipPosition="top" />
+          <app-icon svgIcon="contact-blue" pTooltip="Contact list" tooltipPosition="top" (click)="onShowBusinessContactList()" />
+        </div>
       </div>
       <div class="flex gap-4">
         <input pInputText class="flex-1" [formControl]="clientDomain" />
-        <app-button icon="repeat-04" [type]="buttonType.Primary" />
-        <app-button icon="user-square" [type]="buttonType.Primary" (click)="onShowBusinessContactList()" />
       </div>
     </div>
     <div class="field mb-4 field-4" [class.error]="submitted && communicationNote.errors?.['required']">
@@ -53,37 +57,37 @@
         <label class="label required bold" [class.selected]="selectedField == 4">Communication Notes</label>
         <p class="message">This field is required</p>
       </div>
-      <textarea pTextarea [rows]="5" class="w-full" [formControl]="communicationNote"></textarea>
+      <p-editor class="w-full" [formControl]="communicationNote"></p-editor>
     </div>
-    <div class="mb-4 dialog-table field-5" [class.selected]="selectedField == 5">
-      <app-business-portal-system [client]="client"></app-business-portal-system>
+    <div class="mb-4 dialog-table field-5">
+      <app-business-portal-system [client]="client" [selected]="selectedField == 5"></app-business-portal-system>
     </div>
-    <div class="mb-4 dialog-table field-6" [class.selected]="selectedField == 6">
-      <app-business-cat-discount-rate [client]="client"></app-business-cat-discount-rate>
+    <div class="mb-4 dialog-table field-6">
+      <app-business-cat-discount-rate [client]="client" [selected]="selectedField == 6"></app-business-cat-discount-rate>
     </div>
-    <div class="mb-4 dialog-table field-7" [class.selected]="selectedField == 7">
-      <app-business-end-client-price [client]="client"></app-business-end-client-price>
+    <div class="mb-4 dialog-table field-7">
+      <app-business-end-client-price [client]="client" [selected]="selectedField == 7"></app-business-end-client-price>
     </div>
     <div class="field mb-4 field-8" [class.error]="submitted && scopeOfWork.errors?.['required']">
       <div class="top">
         <label class="label require bold" [class.selected]="selectedField == 8">Scope of Work</label>
         <p class="message">This field is required</p>
       </div>
-      <textarea pTextarea [rows]="5" class="w-full" [formControl]="scopeOfWork"></textarea>
+      <p-editor class="w-full" [formControl]="scopeOfWork"></p-editor>
     </div>
     <div class="field mb-4 field-9" [class.error]="submitted && handOffProcess.errors?.['required']">
       <div class="top">
         <label class="label require bold" [class.selected]="selectedField == 9">Client's Hand-off Process</label>
         <p class="message">This field is required</p>
       </div>
-      <textarea pTextarea [rows]="5" class="w-full" [formControl]="handOffProcess"></textarea>
+      <p-editor class="w-full" [formControl]="handOffProcess"></p-editor>
     </div>
     <div class="field mb-4 field-10" [class.error]="submitted && handBackProcess.errors?.['required']">
       <div class="top">
         <label class="label require bold" [class.selected]="selectedField == 10">Client's Hand-back Process</label>
         <p class="message">This field is required</p>
       </div>
-      <textarea pTextarea [rows]="5" class="w-full" [formControl]="handBackProcess"></textarea>
+      <p-editor class="w-full" [formControl]="handBackProcess"></p-editor>
     </div>
     <div class="label bold mb-4 field-11" [class.selected]="selectedField == 11">Testimonial</div>
     <div class="mt-2" formArrayName="testimonial">
