@@ -26,6 +26,8 @@ import { TabsModule } from 'primeng/tabs';
 import { TextareaModule } from 'primeng/textarea';
 import { TooltipModule } from 'primeng/tooltip';
 import { ButtonComponent } from './component/button/button.component';
+import { ConfirmDeleteComponent } from './component/confirm-delete/confirm-delete.component';
+import { ConfirmDialogComponent } from './component/confirm-dialog/confirm-dialog.component';
 import { FilterContainsComponent } from './component/filter-contains/filter-contains.component';
 import { FilterDropdownComponent } from './component/filter-dropdown/filter-dropdown.component';
 import { FilterFromToComponent } from './component/filter-from-to/filter-from-to.component';
@@ -59,6 +61,8 @@ const components = [
   IconComponent,
   ButtonComponent,
   SearchInputComponent,
+  ConfirmDeleteComponent,
+  ConfirmDialogComponent,
 ];
 
 const primengModules = [

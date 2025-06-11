@@ -4,7 +4,7 @@ import { ApiResponseModel } from '@model/base/api-response.model';
 import { PTableLoadModel } from '@model/base/p-table-load.model';
 import { TableColumModel } from '@model/base/table-colum.model';
 import { ClientTableModel } from '@model/client/client.model';
-import { InvoicingLegalInfoModel, InvoicingLegalInfoTableModel } from '@model/client/invoicing-legal-info.model';
+import { InvoicingLegalInfoTableModel } from '@model/client/invoicing-legal-info.model';
 import { ClientService } from '@service/client.service';
 import { ClientIpLegalInfoService } from '@service/client/client-ip-legal-info.service';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
@@ -26,6 +26,7 @@ export class InvoicingLegalInfoComponent implements OnChanges {
   totalRecords = 0;
   selectedRow?: InvoicingLegalInfoTableModel;
   buttonType = ButtonType;
+
   constructor(
     private clientService: ClientService,
     private clientIpLegalInfoService: ClientIpLegalInfoService,
@@ -68,19 +69,17 @@ export class InvoicingLegalInfoComponent implements OnChanges {
   }
 
   onDelete() {
-    this.confirmService.confirm(
-      'Are you sure you want to delete this item?',
-      () => {
+    this.confirmService.confirmDelete()?.subscribe((confirmed: boolean) => {
+      if (confirmed) {
         this.clientIpLegalInfoService.delete(this.selectedRow?.id!).subscribe((res: ApiResponseModel) => {
           if (res.succeeded) {
-            this.toastService.success('Delete legal info successfully');
+            this.toastService.success('Legal Info is deleted!');
             this.getData();
             return;
           }
           this.toastService.responseError(res);
         });
-      },
-      () => {},
-    );
+      }
+    });
   }
 }

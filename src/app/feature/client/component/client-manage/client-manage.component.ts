@@ -71,9 +71,8 @@ export class ClientManageComponent implements OnInit {
   }
 
   onDeleteClient() {
-    this.confirmService.confirm(
-      'Are you sure you want to delete this item?',
-      () => {
+    this.confirmService.confirmDelete()?.subscribe((confirmed) => {
+      if (confirmed) {
         this.clientService.delete(this.selectedRow?.id!).subscribe((res: ApiResponseModel) => {
           if (res.succeeded) {
             this.toastService.success('Client is deleted!');
@@ -82,9 +81,8 @@ export class ClientManageComponent implements OnInit {
           }
           this.toastService.responseError(res);
         });
-      },
-      () => {},
-    );
+      }
+    });
   }
 
   getData(event?: PTableLoadModel) {

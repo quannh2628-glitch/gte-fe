@@ -15,7 +15,7 @@
                 font-weight: $medium;
                 line-height: $line-height-md;
                 padding: $space-lg $space-md;
-                color: $gray-500;
+                color: $black;
                 border-color: $gray-300;
                 &.filterable {
                   padding-top: 0;
@@ -51,6 +51,11 @@
                         transform: translateY(2px) translateX(2px);
                       }
                     }
+                  }
+                }
+                &:not(.filterable) {
+                  div {
+                    transform: translateY(2px);
                   }
                 }
               }

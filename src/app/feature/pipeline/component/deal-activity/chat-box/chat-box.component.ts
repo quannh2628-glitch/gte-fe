@@ -153,19 +153,17 @@ export class ChatBoxComponent implements OnChanges, AfterViewInit {
   }
 
   onRemoveChat() {
-    this.confirmService.confirm(
-      'Are you sure you want to delete this item?',
-      () => {
+    this.confirmService.confirmDelete()?.subscribe((confirmed: boolean) => {
+      if (confirmed) {
         this.pipelineService.deleteActivity(this.message?.id!).subscribe((res: ApiResponseModel) => {
           if (res.succeeded) {
-            this.toastService.success('Delete successfully');
+            this.toastService.success('Chat is deleted!');
             this.reload.emit();
             return;
           }
           this.toastService.responseError(res);
         });
-      },
-      () => {},
-    );
+      }
+    });
   }
 }

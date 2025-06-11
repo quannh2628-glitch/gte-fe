@@ -1,7 +1,9 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { DialogSize } from '@enum/dialog.size';
+import { ActBtnCancel, ActBtnSave } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
+import { OptionModel } from '@model/base/option.model';
 import { ClientModel, ClientTableModel } from '@model/client/client.model';
 import { LeadTrackingModel } from '@model/lead-tracking/lead-tracking.model';
 import { ClientService } from '@service/client.service';
@@ -26,7 +28,10 @@ export class ClientGeneralDialogComponent implements OnChanges {
   detail?: ClientModel;
   pDateFormat = DatetimeHelper.P_DATE_FORMAT;
   dialogSize = DialogSize;
-
+  actionList = [
+    { ...ActBtnSave, label: 'Create Client', command: () => this.onSave() },
+    { ...ActBtnCancel, command: () => this.onClose() },
+  ];
   constructor(
     public clientDataService: ClientDataService,
     private fb: FormBuilder,
@@ -46,8 +51,8 @@ export class ClientGeneralDialogComponent implements OnChanges {
       industryId: ['', [Validators.required]],
       status: [{ value: '', disabled: true }, [Validators.required]],
       leadSource: [{ value: '', disabled: true }],
-      stage: [{ value: '', disabled: true }],
-      size: ['', [Validators.required]],
+      stage: [{ value: this._defaultValue(this.clientDataService.accountStages), disabled: true }],
+      size: [this._defaultValue(this.clientDataService.accountSizes), [Validators.required]],
       facingStaff1: ['', [Validators.required]],
       sales: [''],
       facingStaff2: [''],
@@ -142,6 +147,8 @@ export class ClientGeneralDialogComponent implements OnChanges {
       .subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
           this.toastService.success('Client is created!');
+          this.reload.emit(true);
+          this.onClose();
           return;
         }
         this.toastService.responseError(res);
@@ -235,5 +242,12 @@ export class ClientGeneralDialogComponent implements OnChanges {
 
   get cfHistory() {
     return this.mForm.get('cfHistory') as FormControl;
+  }
+
+  private _defaultValue(list: OptionModel[]) {
+    if (list?.length > 0) {
+      return list[0].value;
+    }
+    return null;
   }
 }

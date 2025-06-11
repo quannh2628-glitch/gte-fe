@@ -29,16 +29,18 @@ export class HeaderComponent implements OnInit {
 
   ngOnInit(): void {
     const url = this.router.url;
+    const pathArr = url.split('/');
     PageTitle.forEach((item: any) => {
-      if (`/${item.router}` === url) {
+      if (pathArr?.length > 1 && item.router === pathArr[1]) {
         this.pageTitle = item.title;
         this.titleService.setTitle(`${this.pageTitle}`);
       }
     });
     this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((event) => {
       const url = event.url;
+      const pathArr = url.split('/');
       PageTitle.forEach((item: any) => {
-        if (`/${item.router}` === url) {
+        if (pathArr?.length > 1 && item.router === pathArr[1]) {
           this.pageTitle = item.title;
           this.titleService.setTitle(`${this.pageTitle}`);
         }

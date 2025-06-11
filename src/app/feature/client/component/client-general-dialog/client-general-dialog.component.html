@@ -1,5 +1,6 @@
 <app-form-layout
   [visible]="visible"
+  [actionList]="actionList"
   pageTitle="Client General Info"
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
@@ -227,7 +228,7 @@
           />
         </div>
         <div class="field col-span-1">
-          <label class="label">PMS</label>
+          <label class="label">PMs</label>
           <p-multiSelect
             class="w-full"
             [formControl]="pms"

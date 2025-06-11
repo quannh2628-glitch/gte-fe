@@ -1,0 +1,12 @@
+<div class="confirm-dialog">
+  <div class="header">
+    <app-icon className="dialog-icon" [svgIcon]="icon"></app-icon>
+    <app-icon className="close-icon" svgIcon="close" (click)="cancel()" />
+  </div>
+  <div class="title">{{ title }}</div>
+  <div class="message">{{ message }}</div>
+  <div class="footer">
+    <app-button label="OK" [type]="buttonType.Primary" (click)="confirm()" />
+    <app-button label="Cancel" [type]="buttonType.Secondary" (click)="cancel()" />
+  </div>
+</div>

@@ -68,19 +68,17 @@ export class InvoicingPortalSystemComponent implements OnChanges {
   }
 
   onDelete() {
-    this.confirmService.confirm(
-      'Are you sure you want to delete this item?',
-      () => {
+    this.confirmService.confirmDelete()?.subscribe((confirmed: boolean) => {
+      if (confirmed) {
         this.clientIpPortalSystemService.delete(this.selectedRow?.id!).subscribe((res: ApiResponseModel) => {
           if (res.succeeded) {
-            this.toastService.success('Delete portal system successfully');
+            this.toastService.success('Portal System is deleted!');
             this.getData();
             return;
           }
           this.toastService.responseError(res);
         });
-      },
-      () => {},
-    );
+      }
+    });
   }
 }

@@ -1,6 +1,6 @@
 <app-form-layout
   [visible]="visible"
-  pageTitle="Add new Deal"
+  pageTitle="{{ item ? 'Update deal' : 'Add new Deal' }}"
   (visibleChange)="visibleChange.emit($event)"
   [layoutWidth]="dialogSize.LG"
   (close)="onClose()"
@@ -107,7 +107,14 @@
             optionValue="value"
             optionLabel="label"
             placeholder="Select priority"
-          ></p-dropdown>
+          >
+            <ng-template pTemplate="item" let-item>
+              <div class="flex items-center gap-3">
+                <app-icon svgIcon="dot" class="priority {{ item.label.toLowerCase() }}">&#x2022;</app-icon>
+                <span>{{ item.label }}</span>
+              </div>
+            </ng-template>
+          </p-dropdown>
         </div>
       </div>
       <div class="grid grid-cols-3 gap-8 mb-4">
@@ -118,10 +125,10 @@
               <p class="message">This field is required.</p>
             </div>
           </div>
-          <div class="field col-span-3" [class.error]="submitted && amount.errors?.['required']">
-            <p-inputNumber styleClass="w-full" [formControl]="amount"></p-inputNumber>
+          <div class="flex field col-span-3 mr-3 items-center" [class.error]="submitted && amount.errors?.['required']">
+            <p-inputNumber class="w-full amount" [formControl]="amount"></p-inputNumber>
           </div>
-          <div class="field col-span-2" [class.error]="submitted && currencyId.errors?.['required']">
+          <div class="flex field col-span-2 items-center" [class.error]="submitted && currencyId.errors?.['required']">
             <p-dropdown
               styleClass="w-full"
               [options]="pipelineDataService.currencies"
@@ -150,7 +157,7 @@
             <label class="label require">Close Date</label>
             <p class="message">This field is required.</p>
           </div>
-          <p-datePicker styleClass="w-full" [formControl]="closeDate" placeholder="Select date"></p-datePicker>
+          <p-datePicker [showIcon]="true" styleClass="w-full" [formControl]="closeDate" placeholder="Select date"></p-datePicker>
         </div>
       </div>
       <div class="field mb-4" [class.error]="submitted && lastActivity.errors?.['required']">

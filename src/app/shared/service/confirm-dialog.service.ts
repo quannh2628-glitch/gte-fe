@@ -1,11 +1,18 @@
 import { Injectable } from '@angular/core';
 import { ConfirmationService } from 'primeng/api';
+import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { ConfirmDialogComponent } from '../component/confirm-dialog/confirm-dialog.component';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ConfirmDialogService {
-  constructor(private confirmationService: ConfirmationService) {}
+  ref: DynamicDialogRef | undefined;
+
+  constructor(
+    private confirmationService: ConfirmationService,
+    private dialogService: DialogService,
+  ) {}
 
   confirm(message: string, accept: () => void, reject: () => void) {
     this.confirmationService.confirm({
@@ -16,5 +23,16 @@ export class ConfirmDialogService {
       accept: () => accept(),
       reject: () => reject(),
     });
+  }
+
+  confirmDelete(message = 'Are you sure to delete this record?', title = 'Warning') {
+    this.ref = this.dialogService.open(ConfirmDialogComponent, {
+      showHeader: false,
+      width: '400px',
+      data: { message, title, icon: 'confirm-delete' },
+      closable: false,
+      dismissableMask: true,
+    });
+    return this.ref?.onClose;
   }
 }

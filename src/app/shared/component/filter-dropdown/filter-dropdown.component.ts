@@ -25,7 +25,7 @@ export class FilterDropdownComponent implements OnChanges, OnInit {
 
   onCheckAll(event: boolean) {
     this.checkAll = !this.checkAll;
-    this.col.filterData.forEach((item: any) => {
+    this.displayList.forEach((item: any) => {
       item.checked = this.checkAll;
     });
   }

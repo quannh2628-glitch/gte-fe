@@ -1,0 +1,53 @@
+@import 'variables';
+
+:host::ng-deep {
+  .confirm-dialog {
+    .header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: $space-lg;
+      margin-top: $space-md;
+      .dialog-icon {
+        svg {
+          width: 48px;
+          height: 48px;
+        }
+      }
+
+      .close-icon {
+        svg {
+          width: 24px;
+          height: 24px;
+
+          path {
+            stroke: $gray-400;
+          }
+        }
+      }
+    }
+
+    .title {
+      color: $gray-900;
+      font-size: $text-xl;
+      line-height: $line-height-xl;
+      font-weight: $semibold;
+    }
+
+    .message {
+      color: $gray-600;
+      font-size: $text-md;
+      line-height: $line-height-md;
+      font-weight: $regular;
+      margin-bottom: $space-d-lg;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .app-button {
+      width: 170px;
+    }
+  }
+}

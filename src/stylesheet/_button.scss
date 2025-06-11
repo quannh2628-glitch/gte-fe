@@ -1,8 +1,17 @@
-.p-component {
-  &.p-button {
-    &.p-button-icon-only {
-      @apply py-2 px-2;
+.p-button-text {
+  &.p-button-secondary {
+    &:not(:disabled) {
+      background: transparent !important;
     }
-    @apply py-1 px-3;
+  }
+
+  .p-component {
+    &.p-button {
+      &.p-button-icon-only {
+        @apply py-2 px-2;
+      }
+
+      @apply py-1 px-3;
+    }
   }
 }

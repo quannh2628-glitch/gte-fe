@@ -48,7 +48,7 @@ export class DealFormComponent implements OnChanges {
       createdDate: [{ value: new Date(), disabled: true }],
       contact: [null, [Validators.required]],
       email: ['', [Validators.required]],
-      phone: ['', [Validators.required]],
+      phone: [''],
       dealName: ['', [Validators.required]],
       ownerId: ['', [Validators.required]],
       priority: ['', [Validators.required]],
@@ -111,7 +111,7 @@ export class DealFormComponent implements OnChanges {
   }
 
   private bindDealClientData() {
-    this.clientOrLeadId.setValue((this.selectedLeadClient! as ClientLeadModel).clientOrLeadId);
+    this.clientOrLeadId.setValue((this.selectedLeadClient! as ClientLeadModel).code);
     this.clientOrLeadName.setValue((this.selectedLeadClient! as ClientLeadModel).fullName);
     this.clientOrLeadCode.setValue((this.selectedLeadClient! as ClientLeadModel).code);
     this.leadScore.setValue((this.selectedLeadClient! as ClientLeadModel).leadScore);
@@ -175,21 +175,19 @@ export class DealFormComponent implements OnChanges {
   }
 
   onDelete() {
-    this.dialogService.confirm(
-      'Are you sure to delete this Deal?',
-      () => {
+    this.dialogService.confirmDelete()?.subscribe((confirmed: boolean) => {
+      if (confirmed) {
         this.pipelineService.delete(this.item!.id).subscribe((res: ApiResponseModel) => {
           if (res.succeeded) {
-            this.toastService.success('Deal is deleted.');
+            this.toastService.success('Deal is deleted!');
             this.visibleChange.emit(false);
             this.reload.emit();
             return;
           }
           this.toastService.responseError(res);
         });
-      },
-      () => {},
-    );
+      }
+    });
   }
 
   onShowActivity() {

@@ -1,6 +1,7 @@
 import { CdkDragDrop } from '@angular/cdk/drag-drop';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { ButtonType } from '@enum/button.type';
 import { SizeEnum } from '@enum/size.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { OptionModel } from '@model/base/option.model';
@@ -45,7 +46,7 @@ export class PipelineComponent implements OnInit {
   sizeEnum = SizeEnum;
   totalWeighted = 0;
   percentage = 0;
-
+  buttonType = ButtonType;
   constructor(
     private pipelineService: PipelineService,
     private toastService: ToastService,
@@ -172,7 +173,7 @@ export class PipelineComponent implements OnInit {
         if (res.succeeded) {
           const data = res.data;
           this.totalWeighted = data.totalWeighted;
-          this.percentage = data.totalWeighted;
+          this.percentage = data.percentage;
           return;
         }
         this.toastService.responseError(res);

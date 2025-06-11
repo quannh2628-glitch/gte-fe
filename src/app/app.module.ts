@@ -8,6 +8,7 @@ import { AppService } from '@service/app.service';
 import { LocalStorageService } from '@service/local-storage.service';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { providePrimeNG } from 'primeng/config';
+import { DialogService } from 'primeng/dynamicdialog';
 import { of } from 'rxjs';
 import { AppComponent } from './app.component';
 import { AppRoutes } from './app.routes';
@@ -31,6 +32,7 @@ export function initializeApp(appService: AppService) {
     AppService,
     MessageService,
     ConfirmationService,
+    DialogService,
     {
       provide: APP_INITIALIZER,
       useFactory: initializeApp,

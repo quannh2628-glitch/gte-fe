@@ -35,12 +35,15 @@
     </div>
     <div class="right">
       <div class="money">
-        <div class="label">{{ totalWeighted }}</div>
+        <div class="w-full flex justify-between">
+          <div class="label">{{ totalWeighted | number }} USD</div>
+          <div class="per">{{ percentage }}%</div>
+        </div>
         <div class="percent-wrap">
-          <div class="percent"></div>
+          <div class="percent" [style.width.%]="percentage"></div>
         </div>
       </div>
-      <app-button icon="plus-circle" label="Add New Deal" (click)="onAddDeal()" />
+      <app-button icon="plus-circle" label="Add New Deal" (click)="onAddDeal()" [type]="buttonType.OutlinePrimary" />
     </div>
   </div>
   <div class="pipeline-content">

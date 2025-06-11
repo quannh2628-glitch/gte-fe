@@ -10,4 +10,37 @@
       }
     }
   }
+  .amount {
+    input {
+      width: 100%;
+    }
+  }
+  .priority {
+    width: 12px;
+    height: 12px;
+    transform: translateY(-4px);
+    &.low {
+      svg {
+        circle {
+          fill: $gray-500;
+        }
+      }
+    }
+
+    &.medium {
+      svg {
+        circle {
+          fill: $brand-500;
+        }
+      }
+    }
+
+    &.high {
+      svg {
+        circle {
+          fill: $error-500;
+        }
+      }
+    }
+  }
 }

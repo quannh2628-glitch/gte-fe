@@ -67,11 +67,13 @@ export abstract class ITableLayoutComponent<T> {
 
   onDelete(item: any) {
     this.selectedItem = item;
-    this.confirmService.confirm(
-      this.deleteConfirmMessage,
-      () => this.accept(),
-      () => this.notAccept(),
-    );
+    this.confirmService.confirmDelete(this.deleteConfirmMessage).subscribe((confirmed: boolean) => {
+      if (confirmed) {
+        this.accept();
+        return;
+      }
+      this.notAccept();
+    });
   }
 
   accept() {

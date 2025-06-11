@@ -28,6 +28,7 @@ export class ProductionPortalSystemComponent implements OnChanges {
   showPortalSystemForm: boolean = false;
   selectedRow?: ProductionPortalSystemModel;
   buttonType = ButtonType;
+
   constructor(
     private clientService: ClientService,
     private toastService: ToastService,
@@ -70,9 +71,8 @@ export class ProductionPortalSystemComponent implements OnChanges {
   }
 
   onDelete() {
-    this.confirmService.confirm(
-      'Are you sure you want to delete this item?',
-      () => {
+    this.confirmService.confirmDelete()?.subscribe((confirmed: boolean) => {
+      if (confirmed) {
         this.clientPPPortalSystemService.delete(this.selectedRow?.id!).subscribe((res: ApiResponseModel) => {
           if (res.succeeded) {
             this.toastService.success('Delete portal system successfully');
@@ -81,8 +81,7 @@ export class ProductionPortalSystemComponent implements OnChanges {
           }
           this.toastService.responseError(res);
         });
-      },
-      () => {},
-    );
+      }
+    });
   }
 }
