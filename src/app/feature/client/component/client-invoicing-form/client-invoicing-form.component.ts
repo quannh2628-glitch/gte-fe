@@ -30,7 +30,6 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
   buttonType = ButtonType;
   detail?: ClientInvoicingModel;
   selectedField = -1;
-
   constructor(
     private fb: FormBuilder,
     private elRef: ElementRef,
@@ -152,7 +151,7 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
       return;
     }
     content.scrollTo({
-      top: field.offsetTop - 64,
+      top: field.offsetTop - 64 - 72,
       behavior: 'smooth',
     });
   }

@@ -1,4 +1,5 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { ButtonType } from '@enum/button.type';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { PTableLoadModel } from '@model/base/p-table-load.model';
 import { TableColumModel } from '@model/base/table-colum.model';
@@ -17,13 +18,14 @@ import { InvoicingLegalInfoTableColumns } from '../../../config/invoicing-legal-
 })
 export class InvoicingLegalInfoComponent implements OnChanges {
   @Input() client!: ClientTableModel;
+  @Input() selected = false;
   columns: TableColumModel[] = [...InvoicingLegalInfoTableColumns];
   data: InvoicingLegalInfoTableModel[] = [];
   first = 0;
   pageSize = 10;
   totalRecords = 0;
   selectedRow?: InvoicingLegalInfoTableModel;
-
+  buttonType = ButtonType;
   constructor(
     private clientService: ClientService,
     private clientIpLegalInfoService: ClientIpLegalInfoService,

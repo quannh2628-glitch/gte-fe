@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { ActBtnCancel, ActionButtonModel } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { TableColumModel } from '@model/base/table-colum.model';
 import { ClientTableModel } from '@model/client/client.model';
@@ -22,6 +23,7 @@ export class ProductionHistoryComponent implements OnChanges {
   first = 0;
   pageSize = 10;
   totalRecords = 0;
+  actionList: ActionButtonModel[] = [{ ...ActBtnCancel, command: () => this.onClose() }];
 
   constructor(
     private clientService: ClientService,

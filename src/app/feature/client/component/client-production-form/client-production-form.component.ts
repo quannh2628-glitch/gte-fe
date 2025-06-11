@@ -148,7 +148,7 @@ export class ClientProductionFormComponent implements OnChanges {
       return;
     }
     content.scrollTo({
-      top: field.offsetTop - 64,
+      top: field.offsetTop - 64 - 72,
       behavior: 'smooth',
     });
   }

@@ -1,6 +1,7 @@
 <app-form-layout
   [visible]="visible"
-  pageTitle="Credit Rating History"
+  [actionList]="actionList"
+  pageTitle="Production Log"
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
   (save)="onSave()"

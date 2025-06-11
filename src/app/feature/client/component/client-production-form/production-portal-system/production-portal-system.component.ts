@@ -1,4 +1,5 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { ButtonType } from '@enum/button.type';
 import { SizeEnum } from '@enum/size.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { PTableLoadModel } from '@model/base/p-table-load.model';
@@ -18,6 +19,7 @@ import { ProductionPortalSystemTableColumns } from '../../../config/production-p
 })
 export class ProductionPortalSystemComponent implements OnChanges {
   @Input() item!: ClientTableModel;
+  @Input() selected = false;
   columns: TableColumModel[] = [...ProductionPortalSystemTableColumns];
   data: ProductionPortalSystemModel[] = [];
   first = 0;
@@ -25,7 +27,7 @@ export class ProductionPortalSystemComponent implements OnChanges {
   totalRecords = 0;
   showPortalSystemForm: boolean = false;
   selectedRow?: ProductionPortalSystemModel;
-
+  buttonType = ButtonType;
   constructor(
     private clientService: ClientService,
     private toastService: ToastService,

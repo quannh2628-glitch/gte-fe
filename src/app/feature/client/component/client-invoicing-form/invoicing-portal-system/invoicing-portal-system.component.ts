@@ -1,4 +1,5 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { ButtonType } from '@enum/button.type';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { PTableLoadModel } from '@model/base/p-table-load.model';
 import { TableColumModel } from '@model/base/table-colum.model';
@@ -17,6 +18,7 @@ import { InvoicingPortalSystemTableColumns } from '../../../config/invoicing-por
 })
 export class InvoicingPortalSystemComponent implements OnChanges {
   @Input() client!: ClientTableModel;
+  @Input() selected = false;
   columns: TableColumModel[] = [...InvoicingPortalSystemTableColumns];
   data: InvoicingPortalSystemModel[] = [];
   first = 0;
@@ -24,6 +26,7 @@ export class InvoicingPortalSystemComponent implements OnChanges {
   totalRecords = 0;
   showForm = false;
   selectedRow?: InvoicingPortalSystemModel;
+  buttonType = ButtonType;
 
   constructor(
     private clientService: ClientService,
