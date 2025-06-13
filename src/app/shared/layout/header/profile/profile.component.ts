@@ -6,6 +6,7 @@ import { ToastService } from '@service/toast.service';
 import { UserService } from '@service/user.service';
 import { EditorInitEvent } from 'primeng/editor';
 import { environment } from '../../../../../environments/environment';
+import { AppState } from '../../../state/app.state';
 
 @Component({
   selector: 'app-profile',
@@ -31,6 +32,7 @@ export class ProfileComponent implements OnInit {
     private fb: FormBuilder,
     private userService: UserService,
     private toastService: ToastService,
+    private appState: AppState,
   ) {
     this.mForm = this.fb.group({
       id: [{ value: '', disabled: true }],
@@ -69,6 +71,10 @@ export class ProfileComponent implements OnInit {
     formData.append('Avatar', this.image);
     this.userService.updateProfile(formData).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
+        const data = res.data as ProfileModel;
+        const profile = this.appState.profile()!;
+        profile.avatarUrl = data.avatarUrl;
+        this.appState.setProfile(profile);
         this.toastService.success('User profile is updated!');
         this.onClose();
         return;

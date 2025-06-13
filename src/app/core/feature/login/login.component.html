@@ -4,11 +4,11 @@
       <div>
         <img src="assets/image/logo.svg" alt="logo" class="h-[120px]" />
       </div>
-      <p-icon-field class="field">
+      <p-icon-field class="field mb-3" [class.error]="submitted && password.errors?.['required']">
         <p-inputicon styleClass="pi pi-user"></p-inputicon>
         <input pInputText type="text" class="w-full text-sm" placeholder="Username" [formControl]="username" />
       </p-icon-field>
-      <p-icon-field class="field">
+      <p-icon-field class="field mb-3" [class.error]="submitted && password.errors?.['required']">
         <p-inputicon styleClass="pi pi-lock"></p-inputicon>
         <input
           pInputText
@@ -21,12 +21,7 @@
         <p-inputicon class="cursor-pointer" styleClass="pi pi-eye" (click)="onChangePasswordType()"></p-inputicon>
       </p-icon-field>
       <div *ngIf="message" class="text-red-500">{{ message }}</div>
-      <app-button
-        [label]="logging ? 'Logging ...' : 'Login'"
-        [disabled]="password.invalid || username.invalid || logging"
-        (click)="onLogin()"
-        class="login-btn"
-      ></app-button>
+      <app-button [label]="logging ? 'Logging ...' : 'Login'" (click)="onLogin()" class="login-btn"></app-button>
     </div>
   </div>
 </app-auth-layout>

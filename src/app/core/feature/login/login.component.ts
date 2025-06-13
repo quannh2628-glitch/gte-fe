@@ -16,6 +16,7 @@ export class LoginComponent {
   mForm: FormGroup;
   message = '';
   logging = false;
+  submitted = false;
   showPassword = false;
   get username() {
     return this.mForm.get('username') as FormControl;
@@ -39,6 +40,10 @@ export class LoginComponent {
   }
 
   onLogin() {
+    this.submitted = true;
+    if (this.mForm.invalid) {
+      return;
+    }
     this.logging = true;
     this.authService.login(this.username.value, this.password.value).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {

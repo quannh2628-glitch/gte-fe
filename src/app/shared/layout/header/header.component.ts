@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, effect, inject, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { NavigationEnd, Router } from '@angular/router';
 import { PageTitle } from '@enum/navigation.enum';
@@ -7,6 +7,7 @@ import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { LocalStorageService } from '@service/local-storage.service';
 import { filter } from 'rxjs';
 import { environment } from '../../../../environments/environment';
+import { AppState } from '../../state/app.state';
 
 @Component({
   selector: 'app-header',
@@ -14,6 +15,7 @@ import { environment } from '../../../../environments/environment';
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent implements OnInit {
+  appState = inject(AppState);
   user?: UserModel;
   showProfile = false;
   pageTitle = '';
@@ -25,6 +27,12 @@ export class HeaderComponent implements OnInit {
     private titleService: Title,
   ) {
     this.user = this.localStorageService.getUser();
+    effect(() => {
+      const profile = this.appState.profile();
+      if (profile) {
+        this.user = profile;
+      }
+    });
   }
 
   ngOnInit(): void {

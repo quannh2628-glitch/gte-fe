@@ -6,6 +6,7 @@ import { ProfileModel } from '@model/profile.model';
 import { HttpService } from '@service/http.service';
 import { LocalStorageService } from '@service/local-storage.service';
 import { BehaviorSubject } from 'rxjs';
+import { AppState } from '../state/app.state';
 
 @Injectable({
   providedIn: 'root',
@@ -20,6 +21,7 @@ export class AppService {
     private http: HttpService,
     private router: Router,
     private localstorageService: LocalStorageService,
+    private appState: AppState,
   ) {
     this.categoryTypeList$.subscribe((res) => {
       this.categoryTypeList = res;
@@ -55,6 +57,12 @@ export class AppService {
       const userProfile = res.data as ProfileModel;
       this.localstorageService.setEngName(userProfile.engName);
       this.localstorageService.setPermissions((userProfile.permissions || []).map((item) => item.code));
+      this.localstorageService.setAvatar(userProfile.avatarUrl);
+      const user = this.localstorageService.getUser();
+      if (user) {
+        this.appState.setProfile(user);
+        console.log(user);
+      }
     });
   }
 }

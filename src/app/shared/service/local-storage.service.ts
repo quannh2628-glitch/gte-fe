@@ -19,6 +19,14 @@ export class LocalStorageService {
     }
   }
 
+  setAvatar(avatarUrl: string) {
+    const user = this.getUser();
+    if (user) {
+      user.avatarUrl = avatarUrl;
+      this.setUser(user);
+    }
+  }
+
   getUser(): UserModel | undefined {
     const strUser = localStorage.getItem(USER);
     if (!strUser) {
