@@ -8,7 +8,6 @@ import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { CrudService } from '@service/crud-service';
 import { ToastService } from '@service/toast.service';
 import { BehaviorSubject } from 'rxjs';
-import { DatetimeHelper } from '../helper/datetime.helper';
 
 @Directive()
 export abstract class IFormLayoutComponent<T> implements OnChanges {
@@ -33,6 +32,7 @@ export abstract class IFormLayoutComponent<T> implements OnChanges {
   buttonType = ButtonType;
   formType = FormType;
   dateFormat = 'M dd, yy';
+
   abstract initForm(): void;
 
   abstract identify(): string | number;
@@ -42,6 +42,8 @@ export abstract class IFormLayoutComponent<T> implements OnChanges {
   abstract onGetDetailSuccess(data?: any): void;
 
   abstract onSave(): void;
+
+  abstract isChanged(): boolean;
 
   constructor(
     protected service: CrudService,
@@ -71,7 +73,16 @@ export abstract class IFormLayoutComponent<T> implements OnChanges {
   }
 
   onClose() {
-    this.visibleChange.emit(false);
+    if (this.isChanged()) {
+      this.confirmService.confirmUnsave()?.subscribe((confirmed: boolean) => {
+        if (confirmed) {
+          this.visibleChange.emit(false);
+          return;
+        }
+      });
+    } else {
+      this.visibleChange.emit(false);
+    }
   }
 
   protected create(body = this.mForm!.value) {

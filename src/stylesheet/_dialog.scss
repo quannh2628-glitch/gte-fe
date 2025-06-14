@@ -29,13 +29,14 @@
     }
 
     .p-dialog-header {
-      padding: $space-md $space-md-p $space-md $space-d-sm;
+      height: 48px;
+      padding: 0 $space-md 0 $space-lg;
       background: $brand-500;
       border-top-left-radius: $border-md-p;
       border-top-right-radius: $border-md-p;
       font-size: $text-d-xs;
-      font-weight: $semibold;
-      line-height: $line-height-d-xs;
+      font-weight: $medium;
+      line-height: $line-height-d-sm;
       color: $gray-900;
 
       .p-dialog-close-button {

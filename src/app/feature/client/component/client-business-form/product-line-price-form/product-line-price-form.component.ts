@@ -15,6 +15,9 @@ import { BusinessDataService } from '../../../service/business-data.service';
   styleUrl: './product-line-price-form.component.scss',
 })
 export class ProductLinePriceFormComponent extends IFormLayoutComponent<BusinessEndClientPriceModel> {
+  override isChanged(): boolean {
+    return false;
+  }
   createdMessage = 'New record is created.';
   updatedMessage = 'Record is updated!';
   needDetail = true;

@@ -7,11 +7,13 @@ import { ApiResponseModel } from '@model/base/api-response.model';
 import { OptionModel } from '@model/base/option.model';
 import { UserModel } from '@model/base/user.model';
 import { SalesModel } from '@model/lead-tracking/handler.model';
-import { LeadTrackingModel } from '@model/lead-tracking/lead-tracking.model';
+import { LeadContactModel, LeadTrackingModel } from '@model/lead-tracking/lead-tracking.model';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { LeadTrackingService } from '@service/lead-tracking.service';
 import { LocalStorageService } from '@service/local-storage.service';
 import { StaffService } from '@service/staff.service';
 import { ToastService } from '@service/toast.service';
+import * as _ from 'lodash';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { DownloadHelper } from '../../../../shared/helper/download.helper';
 import { LeadTrackingDataService } from '../../service/lead-tracking-data.service';
@@ -95,6 +97,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     protected leadTrackingDataService: LeadTrackingDataService,
     private staffService: StaffService,
     private toastService: ToastService,
+    private confirmService: ConfirmDialogService,
   ) {
     this.form = this.fb.group({
       leadId: [{ value: '', disabled: true }],
@@ -345,7 +348,91 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   }
 
   onClose() {
-    this.visibleChange.emit(false);
+    if (this._isChange()) {
+      this.confirmService.confirmUnsave()?.subscribe((confirmed: boolean) => {
+        if (confirmed) {
+          this.visibleChange.emit(false);
+        }
+      });
+    } else {
+      this.visibleChange.emit(false);
+    }
+  }
+
+  private _isChange(): boolean {
+    console.log(this.detail);
+    console.log(this.form.value);
+    if (this.detail?.city !== this.stageCity.value) {
+      return true;
+    }
+    if (this.detail?.companyName !== this.companyName.value) {
+      return true;
+    }
+    if (this.detail?.companySizeId !== this.companySizeId.value) {
+      return true;
+    }
+    if (this.detail?.country !== this.country.value) {
+      return true;
+    }
+    if (this.detail?.currencyId !== this.currencyId.value) {
+      return true;
+    }
+    if (this.detail?.emailDomain !== this.emailDomain.value) {
+      return true;
+    }
+    if (this.detail?.entityId !== this.entityId.value) {
+      return true;
+    }
+    if (this.detail?.handledById !== this.handledById.value) {
+      return true;
+    }
+    if (this.detail?.industryId !== this.industryId.value) {
+      return true;
+    }
+    if (this.detail?.leadCategory !== this.leadCategory.value) {
+      return true;
+    }
+    if (this.detail?.leadProof != this.proofFile?.name) {
+      return true;
+    }
+    if (this.detail?.leadScore !== this.leadScore.value) {
+      return true;
+    }
+    if (this.detail?.leadSourceId !== this.leadSourceId.value) {
+      return true;
+    }
+    if (this.detail?.leadSourceNote !== this.leadSourceNote.value) {
+      return true;
+    }
+    if (this.detail?.leadSourceOeId !== this.leadSourceOeId.value) {
+      return true;
+    }
+    if (this.detail?.leadSourceType !== this.leadSourceType.value) {
+      return true;
+    }
+    if (this.detail?.leadStageId !== this.leadStageId.value) {
+      return true;
+    }
+    if (this.detail?.note !== this.note.value) {
+      return true;
+    }
+    if (this.detail?.website !== this.website.value) {
+      return true;
+    }
+    const detailContact = this.detail?.leadContacts.map((item: LeadContactModel) => {
+      return {
+        id: item.id,
+        name: item.name,
+        email: item.email,
+        title: item.title,
+        phone: item.phoneNumber,
+      };
+    });
+    const formContact = this.contact.value;
+    if (!_.isEqual(formContact, detailContact)) {
+      return true;
+    }
+    return false;
   }
 
   private formatDate(date: any): string {
@@ -378,6 +465,26 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
         this.toastService.responseError(response);
       }
     });
+  }
+
+  onDownloadProof() {
+    if (!this.detail?.leadProof) {
+      return;
+    }
+    this.leadTrackingService.downloadProof(this.detail.leadProof.id).subscribe((blob: Blob) => {
+      DownloadHelper.downloadFile(blob, this.detail!.leadProof.name);
+    });
+  }
+
+  isLeadSourceValid() {
+    return (this.isMKT() || this.isComp() || this.isSales()) && this.leadSourceId.valid;
+  }
+
+  private _defaultValue(list: OptionModel[]) {
+    if (list?.length > 0) {
+      return list[0].value;
+    }
+    return null;
   }
 
   get contact() {
@@ -474,25 +581,5 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
 
   get note() {
     return this.form.get('note') as FormControl;
-  }
-
-  onDownloadProof() {
-    if (!this.detail?.leadProof) {
-      return;
-    }
-    this.leadTrackingService.downloadProof(this.detail.leadProof.id).subscribe((blob: Blob) => {
-      DownloadHelper.downloadFile(blob, this.detail!.leadProof.name);
-    });
-  }
-
-  isLeadSourceValid() {
-    return (this.isMKT() || this.isComp() || this.isSales()) && this.leadSourceId.valid;
-  }
-
-  private _defaultValue(list: OptionModel[]) {
-    if (list?.length > 0) {
-      return list[0].value;
-    }
-    return null;
   }
 }

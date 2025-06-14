@@ -139,7 +139,67 @@ export class DealFormComponent implements OnChanges {
   }
 
   onClose() {
+    if (this._isChanged()) {
+      this.dialogService.confirmUnsave()?.subscribe((confirmed: boolean) => {
+        if (confirmed) {
+          this.visibleChange.emit(false);
+        }
+      });
+      return;
+    }
     this.visibleChange.emit(false);
+  }
+
+  private _isChanged() {
+    if (this.detail?.amount !== this.amount.value) {
+      return true;
+    }
+    if (this.detail?.clientOrLeadCode !== this.clientOrLeadCode.value) {
+      return true;
+    }
+    if (this.detail?.clientOrLeadName !== this.clientOrLeadName.value) {
+      return true;
+    }
+    if (this.detail?.clientOrLeadId !== this.clientOrLeadId.value) {
+      return true;
+    }
+    if (this.detail?.closeDate !== DatetimeHelper.dateToDateStr(this.closeDate.value)) {
+      return true;
+    }
+    if (this.detail.contact !== this.contact.value) {
+      return true;
+    }
+    if (this.detail.currencyId !== this.currencyId.value) {
+      return true;
+    }
+    if (this.detail.dealName !== this.dealName.value) {
+      return true;
+    }
+    if (this.detail.email !== this.email.value) {
+      return true;
+    }
+    if (this.detail.lastActivity !== this.lastActivity.value) {
+      return true;
+    }
+    if (this.detail.leadScore !== this.leadScore.value) {
+      return true;
+    }
+    if (this.detail.nextStep !== this.nextStep.value) {
+      return true;
+    }
+    if (this.detail.ownerId !== this.ownerId.value) {
+      return true;
+    }
+    if (this.detail.phone !== this.phone.value) {
+      return true;
+    }
+    if (this.detail.priority !== this.priority.value) {
+      return true;
+    }
+    if (this.detail.type !== this.type.value) {
+      return true;
+    }
+    return false;
   }
 
   onSave() {

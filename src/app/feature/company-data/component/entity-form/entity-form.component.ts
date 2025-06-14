@@ -5,6 +5,7 @@ import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { EntityService } from '@service/entity.service';
 import { ToastService } from '@service/toast.service';
 import { IFormLayoutComponent } from '../../../../shared/component/iform-layout.component';
+import * as _ from 'lodash';
 
 @Component({
   selector: 'app-entity-form',
@@ -23,6 +24,7 @@ export class EntityFormComponent extends IFormLayoutComponent<EntityModel> imple
 
   initForm(): void {
     this.mForm = this.fb.group({
+      id: [''],
       code: ['', [Validators.required]],
       name: ['', [Validators.required]],
       phoneNumber: ['', [Validators.required]],
@@ -45,6 +47,10 @@ export class EntityFormComponent extends IFormLayoutComponent<EntityModel> imple
     confirmService: ConfirmDialogService,
   ) {
     super(entityService, fb, toastService, confirmService);
+  }
+
+  override isChanged(): boolean {
+    return !_.isEqual(this.detail, this.mForm.value);
   }
 
   onSave() {

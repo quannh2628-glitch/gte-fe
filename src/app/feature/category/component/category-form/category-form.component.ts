@@ -5,6 +5,7 @@ import { CategoryModel } from '@model/category/category.model';
 import { CategoryService } from '@service/category.service';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
+import * as _ from 'lodash';
 import { IFormLayoutComponent } from '../../../../shared/component/iform-layout.component';
 
 @Component({
@@ -49,6 +50,10 @@ export class CategoryFormComponent extends IFormLayoutComponent<CategoryModel> i
     super(categoryService, fb, toastService, confirmService);
   }
 
+  override isChanged(): boolean {
+    return !_.isEqual(this.detail, this._getBody());
+  }
+
   onSave() {
     this.submitted = true;
     if (this.mForm.invalid) {
@@ -75,6 +80,13 @@ export class CategoryFormComponent extends IFormLayoutComponent<CategoryModel> i
       }
       this.toastService.responseError(res);
     });
+  }
+
+  _getBody() {
+    return {
+      id: this.item?.id,
+      ...this.mForm.value,
+    };
   }
 
   get name() {

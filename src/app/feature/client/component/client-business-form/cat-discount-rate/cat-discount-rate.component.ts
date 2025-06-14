@@ -13,6 +13,9 @@ import { IFormLayoutComponent } from '../../../../../shared/component/iform-layo
   styleUrl: './cat-discount-rate.component.scss',
 })
 export class CatDiscountRateComponent extends IFormLayoutComponent<BusinessCatDiscountRateModel> implements OnChanges {
+  override isChanged(): boolean {
+    return false;
+  }
   createdMessage = 'New record is created.';
   updatedMessage = 'Record is updated!';
   needDetail = true;

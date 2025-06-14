@@ -1,7 +1,7 @@
 <app-form-layout
   [visible]="visible"
   pageTitle="Edit Permission"
-  (visibleChange)="visibleChange.emit($event)"
+  (visibleChange)="onClose()"
   (close)="onClose()"
   (save)="onSave()"
   [layoutWidth]="dialogSize.XL"

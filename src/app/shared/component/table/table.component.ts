@@ -58,7 +58,6 @@ export class TableComponent implements OnChanges, OnInit, AfterContentInit {
   }
 
   ngAfterContentInit(): void {
-    console.log(this.templates);
     this.templates?.forEach((item: AppTemplate) => {
       switch (item.getType()) {
         case 'action':

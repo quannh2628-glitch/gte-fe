@@ -5,7 +5,9 @@ import { ApiResponseModel } from '@model/base/api-response.model';
 import { ClientModel, ClientTableModel } from '@model/client/client.model';
 import { LeadTrackingModel } from '@model/lead-tracking/lead-tracking.model';
 import { ClientService } from '@service/client.service';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
+import * as _ from 'lodash';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { ClientDataService } from '../../service/client-data.service';
 
@@ -32,6 +34,7 @@ export class ClientGeneralFormComponent implements OnChanges {
     private fb: FormBuilder,
     private toastService: ToastService,
     private clientService: ClientService,
+    private confirmService: ConfirmDialogService,
   ) {
     this.mForm = this.fb.group({
       clientName: ['', [Validators.required]],
@@ -123,7 +126,77 @@ export class ClientGeneralFormComponent implements OnChanges {
   }
 
   onClose() {
+    if (this._isChanged()) {
+      this.confirmService.confirmUnsave()?.subscribe((confirmed: boolean) => {
+        if (confirmed) {
+          this.visibleChange.emit(false);
+        }
+      });
+      return;
+    }
     this.visibleChange.emit(false);
+  }
+
+  _isChanged() {
+    if (this.detail?.am !== this.am.value) {
+      return true;
+    }
+    if (this.detail?.clientName !== this.clientName.value) {
+      return true;
+    }
+    if (this.detail?.onboardingDate !== DatetimeHelper.dateToDateStr(this.onboardingDate.value)) {
+      return true;
+    }
+    if (this.detail.country !== this.country.value) {
+      return true;
+    }
+    if (this.detail.currencyId !== this.currencyId.value) {
+      return true;
+    }
+    if (this.detail.email !== this.email.value) {
+      return true;
+    }
+    if (this.detail.entityId !== this.entityId.value) {
+      return true;
+    }
+    if (this.detail.facingStaff1 !== this.facingStaff1.value) {
+      return true;
+    }
+    if (this.detail.facingStaff2 !== this.facingStaff2.value) {
+      return true;
+    }
+    if (this.detail.facingStaff3 !== this.facingStaff3.value) {
+      return true;
+    }
+    if (this.detail.industryId !== this.industryId.value) {
+      return true;
+    }
+    if (this.detail.leadSource !== this.leadSource.value) {
+      return true;
+    }
+    if (!_.isEqual(this.detail.pMs, this.pms.value)) {
+      return true;
+    }
+    if (!_.isEqual(this.detail.sales, this.sales.value)) {
+      return true;
+    }
+    if (this.detail.size !== this.size.value) {
+      return true;
+    }
+    if (this.detail.stage !== this.stage.value) {
+      return true;
+    }
+    if (this.detail.status !== this.status.value) {
+      return true;
+    }
+    if (this.detail.timezone !== this.timeZone.value) {
+      return true;
+    }
+    if (this.detail.website !== this.website.value) {
+      return true;
+    }
+
+    return false;
   }
 
   onSave() {

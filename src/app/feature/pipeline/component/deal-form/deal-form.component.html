@@ -1,7 +1,7 @@
 <app-form-layout
   [visible]="visible"
   pageTitle="{{ item ? 'Update deal' : 'Add new Deal' }}"
-  (visibleChange)="visibleChange.emit($event)"
+  (visibleChange)="onClose()"
   [layoutWidth]="dialogSize.LG"
   (close)="onClose()"
   (save)="onSave()"

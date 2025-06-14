@@ -1,12 +1,14 @@
-import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { DialogSize } from '@enum/dialog.size';
-import { PermissionService } from '@service/permission.service';
-import { PermissionLayerModel } from '@model/permission/permission-layer.model';
-import { RoleModel } from '@model/company-data/role.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
-import { ToastService } from '@service/toast.service';
-import { PermissionType } from '../../config/enums/model.type';
+import { RoleModel } from '@model/company-data/role.model';
 import { StaffModel } from '@model/company-data/staff.model';
+import { PermissionLayerModel } from '@model/permission/permission-layer.model';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
+import { PermissionService } from '@service/permission.service';
+import { ToastService } from '@service/toast.service';
+import * as _ from 'lodash';
+import { PermissionType } from '../../config/enums/model.type';
 
 @Component({
   selector: 'app-permission-info-form',
@@ -21,9 +23,12 @@ export class PermissionInfoFormComponent implements OnInit {
   permissionList: PermissionLayerModel[] = [];
   selectedPermissions: Set<string> = new Set();
   dialogSize = DialogSize;
+  detail: number[] = [];
+
   constructor(
     private permissionService: PermissionService,
     private toastService: ToastService,
+    private confirmService: ConfirmDialogService,
   ) {}
 
   ngOnInit(): void {
@@ -56,6 +61,7 @@ export class PermissionInfoFormComponent implements OnInit {
 
     serviceCall.subscribe((response: ApiResponseModel) => {
       if (response.succeeded) {
+        this.detail = response.data.map((item: any) => item.id);
         this.setSelectedPermissions(response.data);
       } else {
         this.toastService.responseError(response);
@@ -99,6 +105,19 @@ export class PermissionInfoFormComponent implements OnInit {
   }
 
   onClose() {
-    this.visibleChange.emit(false);
+    const selectedPermissionIds = this.permissionList
+      .flatMap((group) => group.permissions)
+      .filter((permission) => permission.checked)
+      .map((permission) => permission.id);
+    console.log(selectedPermissionIds, this.detail);
+    if (_.isEqual(this.detail, selectedPermissionIds)) {
+      this.visibleChange.emit(false);
+      return;
+    }
+    this.confirmService.confirmUnsave()?.subscribe((confirmed: boolean) => {
+      if (confirmed) {
+        this.visibleChange.emit(false);
+      }
+    });
   }
 }

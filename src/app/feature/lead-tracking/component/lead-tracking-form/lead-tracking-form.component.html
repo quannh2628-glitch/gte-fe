@@ -1,7 +1,7 @@
 <app-form-layout
   [visible]="visible"
   pageTitle="{{ item ? 'Update Lead' : 'Add new Lead' }}"
-  (visibleChange)="visibleChange.emit($event)"
+  (visibleChange)="onClose()"
   [actionList]="customActionList"
   [layoutWidth]="dialogSize.XL"
   className="lead-tracking"

@@ -30,6 +30,7 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
   buttonType = ButtonType;
   detail?: ClientInvoicingModel;
   selectedField = -1;
+
   constructor(
     private fb: FormBuilder,
     private elRef: ElementRef,
@@ -62,6 +63,7 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
   ngOnInit() {
     this.clientService.getClientIPDropdownItems().subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
+        this;
         this.invoicingDataService.setCutoffDateTypes(res.data);
         this.invoicingDataService.setPaymentTermDayTypes(res.data);
         this.invoicingDataService.setPaymentMethods(res.data);
@@ -93,6 +95,25 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
 
   onClose() {
     this.visibleChange.emit(false);
+  }
+
+  _isChanged() {
+    if (this.detail?.paymentProcedure !== this.paymentProcedure.value) {
+      return true;
+    }
+    if (this.detail?.paymentTerm !== this.paymentTerm.value) {
+      return true;
+    }
+    if (this.detail?.dayType !== this.dayType.value) {
+      return true;
+    }
+    if (this.detail?.paymentMethodId !== this.paymentMethodId.value) {
+      return true;
+    }
+    if (this.detail?.note !== this.note.value) {
+      return true;
+    }
+    return false;
   }
 
   onSave() {

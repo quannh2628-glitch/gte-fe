@@ -77,6 +77,10 @@ export class CurrencyRateFormComponent extends IFormLayoutComponent<CurrencyRate
     }
   }
 
+  override isChanged(): boolean {
+    return this.isAction;
+  }
+
   onSave() {
     this.submitted = true;
     let formArrInvalid = false;

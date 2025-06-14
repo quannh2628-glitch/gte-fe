@@ -4,6 +4,7 @@ import { VpAnnouncementModel } from '@model/vp-announcement/vp-announcement.mode
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { VPAnnouncementService } from '@service/vp-announcement.service';
+import * as _ from 'lodash';
 import { IFormLayoutComponent } from '../../../../shared/component/iform-layout.component';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 
@@ -52,24 +53,32 @@ export class VendorNotifyFormComponent extends IFormLayoutComponent<VpAnnounceme
     });
   }
 
+  override isChanged(): boolean {
+    return !_.isEqual(this.detail, this._getBody());
+  }
+
   onSave() {
     this.submitted = true;
     if (this.mForm.invalid) {
       return;
     }
 
-    const body = {
+    const body = this._getBody();
+    if (!this.item) {
+      this.create(body);
+      return;
+    }
+    this.update(body);
+  }
+
+  _getBody() {
+    return {
       id: this.item ? this.item.id : '',
       title: this.mForm.value.title,
       validDate: DatetimeHelper.dateToDateStr(this.mForm.value.validForm),
       expiredDate: DatetimeHelper.dateToDateStr(this.mForm.value.validTo),
       content: this.mForm.value.content,
     };
-    if (!this.item) {
-      this.create(body);
-      return;
-    }
-    this.update(body);
   }
 
   get title() {

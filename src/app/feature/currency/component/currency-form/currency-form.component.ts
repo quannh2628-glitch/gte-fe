@@ -4,6 +4,7 @@ import { CurrencyModel } from '@model/currency/currency.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { CurrencyService } from '@service/currency.service';
 import { ToastService } from '@service/toast.service';
+import * as _ from 'lodash';
 import { IFormLayoutComponent } from '../../../../shared/component/iform-layout.component';
 
 @Component({
@@ -23,6 +24,7 @@ export class CurrencyFormComponent extends IFormLayoutComponent<CurrencyModel> i
 
   initForm(): void {
     this.mForm = this.fb.group({
+      id: [''],
       name: ['', [Validators.required]],
     });
   }
@@ -42,6 +44,10 @@ export class CurrencyFormComponent extends IFormLayoutComponent<CurrencyModel> i
     confirmService: ConfirmDialogService,
   ) {
     super(currencyService, fb, toastService, confirmService);
+  }
+
+  override isChanged(): boolean {
+    return !_.isEqual(this.detail, this.mForm.value);
   }
 
   onSave() {

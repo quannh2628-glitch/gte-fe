@@ -5,6 +5,7 @@ import { TaskTypeModel } from '@model/task/task-type.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { TaskTypeService } from '@service/task-type.service';
 import { ToastService } from '@service/toast.service';
+import * as _ from 'lodash';
 import { IFormLayoutComponent } from '../../../../shared/component/iform-layout.component';
 
 @Component({
@@ -40,6 +41,7 @@ export class TaskTypeFormComponent extends IFormLayoutComponent<TaskTypeModel> i
 
   initForm(): void {
     this.mForm = this.fb.group({
+      id: [''],
       code: ['', [Validators.required]],
       name: ['', [Validators.required]],
       description: [''],
@@ -50,9 +52,7 @@ export class TaskTypeFormComponent extends IFormLayoutComponent<TaskTypeModel> i
 
   onGetDetailSuccess(): void {
     this.mForm.patchValue({
-      ...this.detail,
-      qualityCriteria: this.detail!.qualityCriteria || [],
-      serviceCriteria: this.detail!.serviceCriteria || [],
+      ..._.cloneDeep(this.detail),
     });
   }
 
@@ -68,6 +68,18 @@ export class TaskTypeFormComponent extends IFormLayoutComponent<TaskTypeModel> i
       serviceCriteria: this.mForm.value.serviceCriteria || [],
     };
     this.item ? this.update(body) : this.create(body);
+  }
+
+  _getBody() {
+    return {
+      ...this.mForm.value,
+      qualityCriteria: this.mForm.value.qualityCriteria || [],
+      serviceCriteria: this.mForm.value.serviceCriteria || [],
+    };
+  }
+
+  override isChanged(): boolean {
+    return !_.isEqual(this.detail, this._getBody());
   }
 
   get name() {

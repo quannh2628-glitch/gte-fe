@@ -6,6 +6,7 @@ import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { TaskTypeService } from '@service/task-type.service';
 import { ToastService } from '@service/toast.service';
 import { WorkflowTemplateService } from '@service/workflow-template.service';
+import * as _ from 'lodash';
 import { DropdownChangeEvent } from 'primeng/dropdown';
 import { IFormLayoutComponent } from '../../../../shared/component/iform-layout.component';
 
@@ -66,6 +67,7 @@ export class WorkflowTemplateFormComponent extends IFormLayoutComponent<Workflow
 
   initForm(): void {
     this.mForm = this.fb.group({
+      id: [''],
       index: [0, [Validators.required]],
       name: ['', [Validators.required]],
       description: [''],
@@ -93,6 +95,11 @@ export class WorkflowTemplateFormComponent extends IFormLayoutComponent<Workflow
     });
   }
 
+  override isChanged(): boolean {
+    console.log(this.detail, this._getBody());
+    return !_.isEqual(this.detail, this._getBody());
+  }
+
   onSave() {
     this.submitted = true;
     let isValid = true;
@@ -106,15 +113,20 @@ export class WorkflowTemplateFormComponent extends IFormLayoutComponent<Workflow
       return;
     }
 
+    const body = this._getBody();
+    this.item ? this.update(body) : this.create(body);
+  }
+
+  _getBody() {
     const flows = this.flowList.getRawValue().map((i: any) => ({
       ...i,
       indx: i.index,
     }));
-    const body = {
-      ...this.mForm.value,
+    const { flowList, ...formData } = this.mForm.value;
+    return {
+      ...formData,
       flows,
     };
-    this.item ? this.update(body) : this.create(body);
   }
 
   onAddFlow() {

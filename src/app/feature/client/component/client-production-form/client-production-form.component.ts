@@ -66,6 +66,10 @@ export class ClientProductionFormComponent implements OnChanges {
     this.visibleChange.emit(false);
   }
 
+  _isChanged() {
+    return false;
+  }
+
   onSave() {
     this.submitted = true;
     if (this.mForm.invalid) {
