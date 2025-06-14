@@ -1,7 +1,8 @@
+import { HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { ParamModel } from '@model/base/filter.model';
 import { HttpService } from '@service/http.service';
 import { Observable } from 'rxjs';
-import { HttpParams } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root',
@@ -52,6 +53,7 @@ export class LeadTrackingService {
     const params = new HttpParams().set('isApprove', isApprove.toString());
     return this.http.put(`lead-tracking/approval/${id}`, null, { params });
   }
+
   downloadProof(id: string) {
     return this.http.get(`files/download/${id}`, {
       responseType: 'blob',
@@ -60,5 +62,13 @@ export class LeadTrackingService {
 
   export(body: any) {
     return this.http.post(`lead-tracking/export-data`, body, { responseType: 'blob' });
+  }
+
+  getEmailContact(id: string, params: ParamModel): Observable<any> {
+    return this.http.get(`lead-tracking/email-contact/${id}?PageNumber=${params.pageNumber}&PageSize=${params.pageSize}`);
+  }
+
+  syncManualContact(id: string): Observable<any> {
+    return this.http.put(`lead-tracking/email-contact/manual-sync/${id}`);
   }
 }

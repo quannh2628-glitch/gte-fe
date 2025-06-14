@@ -44,7 +44,7 @@
 <app-lead-tracking-form
   *ngIf="showLeadTrackingForm"
   [(visible)]="showLeadTrackingForm"
-  [item]="selectedRow"
+  [item]="selectedRow!"
   (reload)="loadData()"
 ></app-lead-tracking-form>
 <app-short-name-form

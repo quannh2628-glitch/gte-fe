@@ -7,6 +7,7 @@ import { ApiResponseModel } from '@model/base/api-response.model';
 import { OptionModel } from '@model/base/option.model';
 import { UserModel } from '@model/base/user.model';
 import { SalesModel } from '@model/lead-tracking/handler.model';
+import { LeadTrackingItemModel } from '@model/lead-tracking/lead-tracking-response.model';
 import { LeadContactModel, LeadTrackingModel } from '@model/lead-tracking/lead-tracking.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { LeadTrackingService } from '@service/lead-tracking.service';
@@ -25,7 +26,7 @@ import { LeadTrackingDataService } from '../../service/lead-tracking-data.servic
 })
 export class LeadTrackingFormComponent implements OnInit, OnChanges {
   @Input() visible = false;
-  @Input() item: any;
+  @Input() item!: LeadTrackingItemModel;
   @Input() customActionList: ActionButtonModel[] = [];
 
   @Output() visibleChange = new EventEmitter<boolean>();
@@ -256,15 +257,6 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
           label: item.name,
           value: item.id,
         }));
-
-        if (this.item?.saleId) {
-          const selectedSale = this.sales.find((h: SalesModel) => h.value === this.item.saleId);
-          if (selectedSale) {
-            this.form.patchValue({
-              saleId: selectedSale.value,
-            });
-          }
-        }
       } else {
         this.toastService.responseError(res);
       }
@@ -360,8 +352,6 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   }
 
   private _isChange(): boolean {
-    console.log(this.detail);
-    console.log(this.form.value);
     if (this.detail?.city !== this.stageCity.value) {
       return true;
     }
@@ -392,7 +382,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     if (this.detail?.leadCategory !== this.leadCategory.value) {
       return true;
     }
-    if (this.detail?.leadProof != this.proofFile?.name) {
+    if (this.detail?.leadProof?.name != this.proofFile?.name) {
       return true;
     }
     if (this.detail?.leadScore !== this.leadScore.value) {
@@ -428,7 +418,9 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
         phone: item.phoneNumber,
       };
     });
-    const formContact = this.contact.value;
+    const formContact = (this.contact.value || []).filter((item: any) => {
+      return item.email || item.name || item.phone || item.title;
+    });
     if (!_.isEqual(formContact, detailContact)) {
       return true;
     }

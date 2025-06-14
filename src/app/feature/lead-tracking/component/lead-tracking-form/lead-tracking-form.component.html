@@ -4,7 +4,7 @@
   (visibleChange)="onClose()"
   [actionList]="customActionList"
   [layoutWidth]="dialogSize.XL"
-  className="lead-tracking"
+  className="lead-tracking dialog-table-only"
 >
   <ng-template appTemplate="content">
     <p-tabs [(value)]="selectedTab">
@@ -400,7 +400,9 @@
             </div>
           </div>
         </p-tabpanel>
-        <p-tabpanel [value]="1" *ngIf="item && selectedTab == 1"> </p-tabpanel>
+        <p-tabpanel [value]="1" *ngIf="item && selectedTab == 1">
+          <app-contact-list [lead]="item"></app-contact-list>
+        </p-tabpanel>
       </p-tabpanels>
     </p-tabs>
   </ng-template>

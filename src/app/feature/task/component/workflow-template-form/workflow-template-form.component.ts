@@ -42,8 +42,8 @@ export class WorkflowTemplateFormComponent extends IFormLayoutComponent<Workflow
       this.flowList.push(
         this.fb.group({
           id: [i.id],
-          index: [i.indx],
-          codeIndex: [i.codeIndex],
+          indx: [i.indx],
+          codeIndx: [i.codeIndx],
           code: [{ value: i.code, disabled: true }],
           taskTypeId: [i.taskTypeId, Validators.required],
         }),
@@ -96,7 +96,6 @@ export class WorkflowTemplateFormComponent extends IFormLayoutComponent<Workflow
   }
 
   override isChanged(): boolean {
-    console.log(this.detail, this._getBody());
     return !_.isEqual(this.detail, this._getBody());
   }
 
@@ -120,7 +119,6 @@ export class WorkflowTemplateFormComponent extends IFormLayoutComponent<Workflow
   _getBody() {
     const flows = this.flowList.getRawValue().map((i: any) => ({
       ...i,
-      indx: i.index,
     }));
     const { flowList, ...formData } = this.mForm.value;
     return {
@@ -133,8 +131,8 @@ export class WorkflowTemplateFormComponent extends IFormLayoutComponent<Workflow
     this.flowList.push(
       this.fb.group({
         id: [null],
-        index: [this.flowList.value.length],
-        codeIndex: [''],
+        indx: [this.flowList.value.length],
+        codeIndx: [''],
         code: [{ value: '', disabled: true }],
         taskTypeId: ['', [Validators.required]],
       }),
@@ -173,7 +171,7 @@ export class WorkflowTemplateFormComponent extends IFormLayoutComponent<Workflow
         const taskType = this.taskTypeList.find((t) => t.value === key);
         gi.patchValue({
           code: taskType.code + `0${idx < 10 ? '0' + (idx + 1) : idx + 1}`,
-          codeIndex: idx + 1,
+          codeIndx: idx + 1,
         });
       });
     }
