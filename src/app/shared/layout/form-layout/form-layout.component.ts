@@ -1,5 +1,7 @@
 import { AfterContentInit, Component, ContentChildren, EventEmitter, Input, OnInit, Output, QueryList, TemplateRef } from '@angular/core';
 import { ActBtnCancel, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
+import { LoadingService } from '@service/loading.service';
+import { Observable } from 'rxjs';
 import { AppTemplate } from '../../directive/app-template';
 
 @Component({
@@ -25,6 +27,7 @@ export class FormLayoutComponent implements OnInit, AfterContentInit {
   @Output() visibleChange = new EventEmitter<boolean>();
   @ContentChildren(AppTemplate) templates?: QueryList<any>;
   contentTemplate: TemplateRef<any> | null;
+  loading$: Observable<boolean>;
 
   get getFormStyle() {
     return {
@@ -32,7 +35,8 @@ export class FormLayoutComponent implements OnInit, AfterContentInit {
     };
   }
 
-  constructor() {
+  constructor(private loadingService: LoadingService) {
+    this.loading$ = this.loadingService.loading$;
     this.contentTemplate = null;
   }
 

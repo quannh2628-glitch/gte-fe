@@ -6,6 +6,7 @@ import { ApiResponseModel } from '@model/base/api-response.model';
 import { ClientProductionModel } from '@model/client/client-production.model';
 import { ClientTableModel } from '@model/client/client.model';
 import { ClientService } from '@service/client.service';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 
 @Component({
@@ -27,11 +28,13 @@ export class ClientProductionFormComponent implements OnChanges {
   showHistory = false;
   detail: ClientProductionModel | null = null;
   selectedField = -1;
+
   constructor(
     private fb: FormBuilder,
     private clientService: ClientService,
     private toastService: ToastService,
     private elRef: ElementRef,
+    private confirmService: ConfirmDialogService,
   ) {
     this.mForm = fb.group({
       overview: ['', [Validators.required]],
@@ -63,10 +66,42 @@ export class ClientProductionFormComponent implements OnChanges {
   }
 
   onClose() {
+    if (this._isChanged()) {
+      this.confirmService.confirmUnsave()?.subscribe((confirmed: boolean) => {
+        if (confirmed) {
+          this.visibleChange.emit(false);
+        }
+      });
+      return;
+    }
     this.visibleChange.emit(false);
   }
 
   _isChanged() {
+    if (this.detail?.overview !== this.overview.value) {
+      return true;
+    }
+    if (this.detail?.scopeOfWork !== this.scopeOfWork.value) {
+      return true;
+    }
+    if (this.detail?.handOffProcess !== this.handOffProcess.value) {
+      return true;
+    }
+    if (this.detail?.handBackProcess !== this.handBackProcess.value) {
+      return true;
+    }
+    if (this.detail?.referenceMaterials !== this.referenceMaterials.value) {
+      return true;
+    }
+    if (this.detail?.linguisticQueryManagement !== this.linguisticQueryManagement.value) {
+      return true;
+    }
+    if (this.detail?.technicalSupport !== this.technicalSupport.value) {
+      return true;
+    }
+    if (this.detail?.note !== this.note.value) {
+      return true;
+    }
     return false;
   }
 
@@ -81,9 +116,8 @@ export class ClientProductionFormComponent implements OnChanges {
     };
     this.clientService.saveClientProductionProfile(body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
-        this.toastService.success(res.message);
+        this.toastService.success('Production Profile is updated!');
         this.reload.emit();
-        this.onClose();
       } else {
         this.toastService.responseError(res);
       }

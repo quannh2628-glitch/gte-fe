@@ -11,6 +11,7 @@
     <h5>{{ pageTitle }}</h5>
   </ng-template>
   <div class="body">
+    <app-loading-spinner *ngIf="loading$ | async"></app-loading-spinner>
     <ng-container *ngTemplateOutlet="contentTemplate"></ng-container>
   </div>
   <ng-template pTemplate="footer" *ngIf="isAction">

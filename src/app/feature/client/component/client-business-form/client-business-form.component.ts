@@ -6,7 +6,9 @@ import { ClientBusinessModel } from '@model/client/client-business.model';
 import { ClientTableModel } from '@model/client/client.model';
 import { ClientService } from '@service/client.service';
 import { ClientBpProductLineService } from '@service/client/client-bp-product-line.service';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
+import * as _ from 'lodash';
 import { BusinessDataService } from '../../service/business-data.service';
 
 @Component({
@@ -29,6 +31,7 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
   showContactList = false;
   buttonType = ButtonType;
   selectedField = -1;
+
   constructor(
     private fb: FormBuilder,
     private elRef: ElementRef,
@@ -36,6 +39,7 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
     private toastService: ToastService,
     protected businessDataService: BusinessDataService,
     private clientBpProductLineService: ClientBpProductLineService,
+    private confirmService: ConfirmDialogService,
   ) {
     this.mForm = this.fb.group({
       overview: ['', [Validators.required]],
@@ -96,7 +100,7 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
     this.handOffProcess.setValue(this.detail?.handOffProcess);
     this.handBackProcess.setValue(this.detail?.handBackProcess);
     this.testimonial.clear();
-    if (this.detail?.testimonial?.length !== 0) {
+    if (this.detail?.testimonial?.length && this.detail?.testimonial?.length !== 0) {
       this.detail?.testimonial.forEach((item) => {
         this.testimonial.push(
           this.fb.group({
@@ -111,10 +115,44 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
   }
 
   onClose() {
+    if (this._isChanged()) {
+      this.confirmService.confirmUnsave()?.subscribe((confirmed: boolean) => {
+        if (confirmed) {
+          this.visibleChange.emit(false);
+        }
+      });
+      return;
+    }
     this.visibleChange.emit(false);
   }
 
   _isChanged() {
+    if (this.detail?.overview !== this.overview.value) {
+      return true;
+    }
+    if (this.detail?.businessIntelligence !== this.businessIntelligence.value) {
+      return true;
+    }
+    if (this.detail?.clientDomain !== this.clientDomain.value) {
+      return true;
+    }
+    if (this.detail?.communicationNote !== this.communicationNote.value) {
+      return true;
+    }
+    if (this.detail?.scopeOfWork !== this.scopeOfWork.value) {
+      return true;
+    }
+    if (this.detail?.handOffProcess !== this.handBackProcess.value) {
+      return true;
+    }
+    if (this.detail?.handBackProcess !== this.handBackProcess.value) {
+      return true;
+    }
+    const detailTestimonial = this.detail?.testimonial || [];
+    const formTestimonial = this.testimonial.value || [];
+    if (!_.isEqual(detailTestimonial, formTestimonial)) {
+      return true;
+    }
     return false;
   }
 
@@ -133,9 +171,8 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
     };
     this.clientService.saveClientBP(body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
-        this.toastService.success('Business Profile is Updated!');
+        this.toastService.success('Business Profile is updated!');
         this.reload.emit();
-        this.onClose();
         return;
       }
       this.toastService.responseError(res);

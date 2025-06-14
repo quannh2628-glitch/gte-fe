@@ -6,6 +6,7 @@ import { ApiResponseModel } from '@model/base/api-response.model';
 import { ClientInvoicingModel } from '@model/client/client-invoicing.model';
 import { ClientTableModel } from '@model/client/client.model';
 import { ClientService } from '@service/client.service';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { InvoicingDataService } from '../../service/invoicing-data.service';
 
@@ -37,6 +38,7 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
     private clientService: ClientService,
     private toastService: ToastService,
     public invoicingDataService: InvoicingDataService,
+    public confirmService: ConfirmDialogService,
   ) {
     this.mForm = this.fb.group({
       paymentProcedure: ['', [Validators.required]],
@@ -94,6 +96,14 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
   }
 
   onClose() {
+    if (this._isChanged()) {
+      this.confirmService.confirmUnsave()?.subscribe((confirmed: boolean) => {
+        if (confirmed) {
+          this.visibleChange.emit(false);
+        }
+      });
+      return;
+    }
     this.visibleChange.emit(false);
   }
 
@@ -130,7 +140,6 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
         if (res.succeeded) {
           this.toastService.success('Client invoicing is updated!');
           this.reload.emit();
-          this.visibleChange.emit(false);
           return;
         }
         this.toastService.responseError(res);
