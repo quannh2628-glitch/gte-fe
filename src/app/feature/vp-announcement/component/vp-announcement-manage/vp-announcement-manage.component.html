@@ -23,7 +23,7 @@
     >
       <ng-template appTemplate="action" let-row>
         <div class="w-[60px] table-action">
-          <div class="line flex items-center gap-3" (click)="onEdit()">
+          <div *hasPermission="permissionEnum.SYS_VPA_EDT" class="line flex items-center gap-3" (click)="onEdit()">
             <span class="label">Edit</span>
           </div>
         </div>

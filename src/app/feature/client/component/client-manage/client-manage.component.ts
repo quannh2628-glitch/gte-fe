@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ButtonType } from '@enum/button.type';
+import { PermissionEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { DropdownFilterModel } from '@model/base/filter.model';
 import { OptionModel } from '@model/base/option.model';
@@ -35,7 +36,7 @@ export class ClientManageComponent implements OnInit {
   buttonType = ButtonType;
   selectedQuickClient?: QuickClientModel | string;
   quickClientList: QuickClientModel[] = [];
-
+  permissionEnum = PermissionEnum;
   constructor(
     public clientDataService: ClientDataService,
     private clientService: ClientService,

@@ -1,10 +1,10 @@
 <div class="production-resource">
   <div class="flex justify-between items-center gap-4">
     <span class="label font-bold" [class.selected]="selected">Resource</span>
-    <app-button icon="plus" [type]="buttonType.OutlineSuccess" (click)="onAdd()" />
+    <app-button *ngIf="canEdit" icon="plus" [type]="buttonType.OutlineSuccess" (click)="onAdd()" />
   </div>
   <div class="mt-4">
-    <app-table [columns]="columns" [data]="data"> </app-table>
+    <app-table [columns]="columns" [data]="data"></app-table>
   </div>
 </div>
 <app-production-resource-form *ngIf="showForm" [(visible)]="showForm" [item]="selectedRow"></app-production-resource-form>

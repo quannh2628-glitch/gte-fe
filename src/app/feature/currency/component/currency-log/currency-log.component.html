@@ -7,7 +7,15 @@
   [actionList]="actionList"
 >
   <ng-template appTemplate="content">
-    <app-table [columns]="columns" [data]="data" [action]="false" [paging]="false"></app-table>
+    <app-table
+      [columns]="columns"
+      [data]="data"
+      [action]="false"
+      [first]="first"
+      [pageSize]="pageSize"
+      [totalRecords]="totalRecords"
+      (onLoad)="getByPage($event)"
+    ></app-table>
   </ng-template>
 </app-form-layout>
 <ng-template #logTemplate let-row>

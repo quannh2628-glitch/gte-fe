@@ -222,6 +222,6 @@
   </div>
 </div>
 <div class="footer">
-  <app-button label="Save" (click)="onSave()" />
+  <app-button *ngIf="canEdit" label="Save" (click)="onSave()" />
   <app-button label="Cancel" [type]="buttonType.Secondary" (click)="onClose()" />
 </div>

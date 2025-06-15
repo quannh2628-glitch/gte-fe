@@ -1,7 +1,13 @@
 <app-table-layout tableName="Currency Management">
   <ng-template appTemplate="header_right">
     <div class="flex gap-2">
-      <app-button icon="plus-circle" label="Add new" [type]="buttonType.Primary" (click)="onAddCurrency()" />
+      <app-button
+        *hasPermission="permissionEnum.SYS_CURR_CRE"
+        icon="plus-circle"
+        label="Add new"
+        [type]="buttonType.Primary"
+        (click)="onAddCurrency()"
+      />
     </div>
   </ng-template>
   <ng-template appTemplate="content">

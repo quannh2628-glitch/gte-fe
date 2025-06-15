@@ -6,6 +6,16 @@
   [layoutWidth]="dialogSize.XL"
   className="lead-tracking dialog-table-only"
 >
+  <ng-template appTemplate="header">
+    <div class="w-full flex justify-between">
+      <div>
+        {{ item ? 'Update Lead' : 'Add new Lead' }}
+      </div>
+      <div>
+        <span *ngIf="item" class="approve-status">{{ this.isApproved ? 'Approved' : 'Disapproved' }}</span>
+      </div>
+    </div>
+  </ng-template>
   <ng-template appTemplate="content">
     <p-tabs [(value)]="selectedTab">
       <p-tablist>

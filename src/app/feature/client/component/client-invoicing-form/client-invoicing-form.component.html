@@ -3,7 +3,7 @@
     <span class="font-semibold text-xl">{{ detail?.companyName }}</span>
   </div>
   <div class="col-span-3 flex justify-end gap-4">
-    <app-button icon="star-01" label="Credit Rating" [type]="buttonType.OutlinePrimary" (click)="onAddRating()" />
+    <app-button *ngIf="canEdit" icon="star-01" label="Credit Rating" [type]="buttonType.OutlinePrimary" (click)="onAddRating()" />
     <app-button icon="file-02" label="Show log" [type]="buttonType.OutlinePrimary" (click)="onShowHistory()" />
   </div>
 </div>
@@ -27,7 +27,7 @@
       </div>
     </div>
     <div class="mt-4 dialog-table field-2">
-      <app-invoicing-legal-info [client]="item" [selected]="selectedField == 2"></app-invoicing-legal-info>
+      <app-invoicing-legal-info [canEdit]="canEdit" [client]="item" [selected]="selectedField == 2"></app-invoicing-legal-info>
     </div>
     <div class="field mt-4 field-3" [class.error]="submitted && paymentProcedure.errors?.['required']">
       <div class="top">
@@ -62,7 +62,7 @@
       </div>
     </div>
     <div class="mt-4 dialog-table field-6">
-      <app-invoicing-portal-system [client]="item" [selected]="selectedField == 6"></app-invoicing-portal-system>
+      <app-invoicing-portal-system [canEdit]="canEdit" [client]="item" [selected]="selectedField == 6"></app-invoicing-portal-system>
     </div>
     <div class="field mt-4 field-7">
       <div class="top">

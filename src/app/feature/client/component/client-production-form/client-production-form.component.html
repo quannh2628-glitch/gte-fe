@@ -35,7 +35,7 @@
       <p-editor class="w-full" [formControl]="scopeOfWork"></p-editor>
     </div>
     <div class="mb-4 dialog-table field-3">
-      <app-production-portal-system [item]="item!" [selected]="selectedField == 3"></app-production-portal-system>
+      <app-production-portal-system [canEdit]="canEdit" [item]="item!" [selected]="selectedField == 3"></app-production-portal-system>
     </div>
     <div class="field mb-4 field-4" [class.error]="submitted && handOffProcess.errors?.['required']">
       <div class="top">
@@ -70,7 +70,7 @@
       <p-editor class="w-full" [formControl]="technicalSupport"></p-editor>
     </div>
     <div class="mb-4 dialog-table field-9">
-      <app-production-resource [selected]="selectedField == 9"></app-production-resource>
+      <app-production-resource [canEdit]="canEdit" [selected]="selectedField == 9"></app-production-resource>
     </div>
     <div class="field mb-4 field-10">
       <div class="top">
@@ -80,7 +80,7 @@
     </div>
   </div>
   <div class="footer col-span-6">
-    <app-button label="Save" (click)="onSave()" />
+    <app-button *ngIf="canEdit" label="Save" (click)="onSave()" />
     <app-button label="Cancel" [type]="buttonType.Secondary" (click)="onClose()" />
   </div>
 </div>

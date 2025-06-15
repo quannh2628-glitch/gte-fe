@@ -110,7 +110,7 @@ export class PermissionInfoFormComponent implements OnInit {
       .filter((permission) => permission.checked)
       .map((permission) => permission.id);
     console.log(selectedPermissionIds, this.detail);
-    if (_.isEqual(this.detail, selectedPermissionIds)) {
+    if (_.isEqual(_.sortBy(this.detail), _.sortBy(selectedPermissionIds))) {
       this.visibleChange.emit(false);
       return;
     }

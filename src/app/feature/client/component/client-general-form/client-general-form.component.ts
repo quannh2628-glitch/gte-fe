@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
+import { PermissionEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ClientModel, ClientTableModel } from '@model/client/client.model';
 import { LeadTrackingModel } from '@model/lead-tracking/lead-tracking.model';
@@ -8,6 +9,7 @@ import { ClientService } from '@service/client.service';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import * as _ from 'lodash';
+import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { ClientDataService } from '../../service/client-data.service';
 
@@ -28,7 +30,7 @@ export class ClientGeneralFormComponent implements OnChanges {
   detail?: ClientModel;
   pDateFormat = DatetimeHelper.P_DATE_FORMAT;
   buttonType = ButtonType;
-
+  canEdit = false;
   constructor(
     public clientDataService: ClientDataService,
     private fb: FormBuilder,
@@ -36,6 +38,7 @@ export class ClientGeneralFormComponent implements OnChanges {
     private clientService: ClientService,
     private confirmService: ConfirmDialogService,
   ) {
+    this.canEdit = CommonHelper.hasPermission([PermissionEnum.CRM_CLI_EDT_GEN]);
     this.mForm = this.fb.group({
       clientName: ['', [Validators.required]],
       shortName: [{ value: '', disabled: true }],
@@ -60,6 +63,7 @@ export class ClientGeneralFormComponent implements OnChanges {
       email: ['', [Validators.required]],
       cfHistory: [{ value: '', disabled: true }],
     });
+    !this.canEdit && this.mForm.disable();
   }
 
   ngOnChanges(changes: SimpleChanges): void {

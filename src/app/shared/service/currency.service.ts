@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { ParamModel } from '@model/base/filter.model';
 import { CrudService } from '@service/crud-service';
 import { data } from 'autoprefixer';
 import { Observable } from 'rxjs';
@@ -35,8 +36,8 @@ export class CurrencyService implements CrudService {
     return this.http.get(`currency/${id}`);
   }
 
-  currencyLog(id: string) {
-    return this.http.get(`currency/log/${id}`);
+  currencyLog(id: string, params: ParamModel) {
+    return this.http.get(`currency/log/${id}?pageNumber=${params.pageNumber}&pageSize=${params.pageSize}`);
   }
 
   exchangeRateList(id: number) {

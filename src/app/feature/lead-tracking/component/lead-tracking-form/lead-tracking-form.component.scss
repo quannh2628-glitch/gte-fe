@@ -33,3 +33,12 @@
 .file-input-hidden {
   display: none;
 }
+
+.approve-status {
+  font-size: $text-md;
+  padding: $space-sm-p $space-lg;
+  background: $gray-400;
+  border-radius: $border-md;
+  color: white;
+  font-weight: $medium;
+}

@@ -27,7 +27,13 @@
   </ng-template>
   <ng-template appTemplate="header_right">
     <div class="flex gap-4">
-      <app-button label="Export" icon="download-01" [type]="buttonType.Secondary" (click)="onExport()" />
+      <app-button
+        *hasPermission="permissionEnum.CRM_CLI_EXP"
+        label="Export"
+        icon="download-01"
+        [type]="buttonType.Secondary"
+        (click)="onExport()"
+      />
     </div>
   </ng-template>
   <ng-template appTemplate="content">

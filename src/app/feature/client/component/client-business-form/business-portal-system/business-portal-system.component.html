@@ -1,7 +1,7 @@
 <div class="portal-system">
   <div class="flex justify-between items-center gap-4">
     <span class="label font-bold" [class.selected]="selected">Portals & Systems</span>
-    <app-button icon="plus" [type]="buttonType.OutlineSuccess" (click)="onAdd()" />
+    <app-button *ngIf="canEdit" icon="plus" [type]="buttonType.OutlineSuccess" (click)="onAdd()" />
   </div>
   <div class="mt-4">
     <app-table
@@ -12,6 +12,7 @@
       [totalRecords]="totalRecords"
       (onLoad)="getByPage($event)"
       [(selectedRow)]="selectedItem"
+      [action]="canEdit"
     >
       <ng-template appTemplate="action" let-row>
         <div class="w-[100px] table-action">

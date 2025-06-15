@@ -26,6 +26,7 @@ export class FormLayoutComponent implements OnInit, AfterContentInit {
   @Output() save = new EventEmitter();
   @Output() visibleChange = new EventEmitter<boolean>();
   @ContentChildren(AppTemplate) templates?: QueryList<any>;
+  headerTemplate: TemplateRef<any> | null;
   contentTemplate: TemplateRef<any> | null;
   loading$: Observable<boolean>;
 
@@ -37,6 +38,7 @@ export class FormLayoutComponent implements OnInit, AfterContentInit {
 
   constructor(private loadingService: LoadingService) {
     this.loading$ = this.loadingService.loading$;
+    this.headerTemplate = null;
     this.contentTemplate = null;
   }
 
@@ -53,6 +55,9 @@ export class FormLayoutComponent implements OnInit, AfterContentInit {
   ngAfterContentInit(): void {
     this.templates?.forEach((item: AppTemplate) => {
       switch (item.getType()) {
+        case 'header':
+          this.headerTemplate = item.template;
+          break;
         case 'content':
           this.contentTemplate = item.template;
           break;

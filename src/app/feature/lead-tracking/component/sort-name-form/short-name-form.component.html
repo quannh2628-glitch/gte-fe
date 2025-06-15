@@ -1,5 +1,6 @@
 <app-form-layout
   [visible]="visible"
+  [actionList]="actionList"
   pageTitle="Create Short Name"
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
@@ -13,7 +14,9 @@
           The lead will have a short name <strong>{{ suggestedShortName }}</strong
           >. Press <strong>OK</strong> to create a test project.
         </p>
-        <p class="mb-4">OR <strong>type the new short name</strong> here to change & press <strong>OK</strong>.</p>
+        <p class="mb-4">
+          OR <strong>type the new short name</strong> here to change & press <strong>Save shortname & create client</strong>.
+        </p>
 
         <div class="field flex flex-col mb-4">
           <input pInputText class="w-full" [formControl]="shortName" placeholder="Enter short name" />

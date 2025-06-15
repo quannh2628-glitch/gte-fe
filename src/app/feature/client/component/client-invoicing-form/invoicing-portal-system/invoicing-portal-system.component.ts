@@ -19,6 +19,7 @@ import { InvoicingPortalSystemTableColumns } from '../../../config/invoicing-por
 export class InvoicingPortalSystemComponent implements OnChanges {
   @Input() client!: ClientTableModel;
   @Input() selected = false;
+  @Input() canEdit = false;
   columns: TableColumModel[] = [...InvoicingPortalSystemTableColumns];
   data: InvoicingPortalSystemModel[] = [];
   first = 0;

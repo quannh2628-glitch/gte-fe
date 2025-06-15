@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { MenuItemModel } from '@model/navigation/menu-item.model';
 import { AppState } from '../../state/app.state';
@@ -10,15 +10,25 @@ import { NAVIGATION_MENU } from './config/navigation.config';
   styleUrl: './navigation.component.scss',
 })
 export class NavigationComponent implements OnInit {
+  appState = inject(AppState);
   navigationList: MenuItemModel[] = [...NAVIGATION_MENU];
   showFull = true;
 
-  constructor(
-    private router: Router,
-    private appState: AppState,
-  ) {}
+  constructor(private router: Router) {}
 
   ngOnInit(): void {
+    const profile = this.appState.profile();
+    if (!profile) {
+      this.navigationList = [];
+    }
+    const permissions = profile?.permissions || [];
+    this.navigationList.forEach((item) => {
+      item.hasPermission = item.permission.some((i: string) => permissions.includes(i));
+      item.items?.forEach((child: MenuItemModel) => {
+        child.hasPermission = child.permission.some((i: string) => permissions.includes(i));
+      });
+    });
+    console.log(this.navigationList);
     const url = this.router.url;
     this.highlightMenu(url);
     this.router.events.subscribe((event) => {

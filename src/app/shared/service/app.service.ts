@@ -5,7 +5,7 @@ import { OptionModel } from '@model/base/option.model';
 import { ProfileModel } from '@model/profile.model';
 import { HttpService } from '@service/http.service';
 import { LocalStorageService } from '@service/local-storage.service';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, catchError, map, of, tap } from 'rxjs';
 import { AppState } from '../state/app.state';
 
 @Injectable({
@@ -49,20 +49,27 @@ export class AppService {
   }
 
   userProfile() {
-    this.http.get('profile').subscribe((res: ApiResponseModel) => {
-      if (!res.succeeded) {
+    return this.http.get('profile').pipe(
+      tap((res: ApiResponseModel) => {
+        if (!res.succeeded) {
+          this.router.navigate(['auth/login']);
+          return;
+        }
+        const userProfile = res.data as ProfileModel;
+        this.localstorageService.setEngName(userProfile.engName);
+        this.localstorageService.setPermissions((userProfile.permissions || []).map((item) => item.code));
+        this.localstorageService.setAvatar(userProfile.avatarUrl);
+        const user = this.localstorageService.getUser();
+        if (user) {
+          this.appState.setProfile(user);
+          console.log(user);
+        }
+      }),
+      catchError((err: any) => {
         this.router.navigate(['auth/login']);
-        return;
-      }
-      const userProfile = res.data as ProfileModel;
-      this.localstorageService.setEngName(userProfile.engName);
-      this.localstorageService.setPermissions((userProfile.permissions || []).map((item) => item.code));
-      this.localstorageService.setAvatar(userProfile.avatarUrl);
-      const user = this.localstorageService.getUser();
-      if (user) {
-        this.appState.setProfile(user);
-        console.log(user);
-      }
-    });
+        return of();
+      }),
+      map(() => void 0),
+    );
   }
 }

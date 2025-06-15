@@ -1,6 +1,7 @@
 import { Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
+import { PermissionEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ClientBusinessModel } from '@model/client/client-business.model';
 import { ClientTableModel } from '@model/client/client.model';
@@ -9,6 +10,7 @@ import { ClientBpProductLineService } from '@service/client/client-bp-product-li
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import * as _ from 'lodash';
+import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { BusinessDataService } from '../../service/business-data.service';
 
 @Component({
@@ -31,6 +33,7 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
   showContactList = false;
   buttonType = ButtonType;
   selectedField = -1;
+  canEdit = false;
 
   constructor(
     private fb: FormBuilder,
@@ -41,6 +44,7 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
     private clientBpProductLineService: ClientBpProductLineService,
     private confirmService: ConfirmDialogService,
   ) {
+    this.canEdit = CommonHelper.hasPermission([PermissionEnum.CRM_CLI_EDT_BP]);
     this.mForm = this.fb.group({
       overview: ['', [Validators.required]],
       businessIntelligence: ['', [Validators.required]],
@@ -52,6 +56,7 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
       testimonial: this.fb.array([]),
     });
     this.addTestimonial();
+    !this.canEdit && this.mForm.disable();
   }
 
   ngOnChanges(changes: SimpleChanges): void {

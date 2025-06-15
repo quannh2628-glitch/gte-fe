@@ -1,8 +1,10 @@
 import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { DialogSize } from '@enum/dialog.size';
+import { PermissionEnum } from '@enum/permission.enum';
 import { ClientTableModel } from '@model/client/client.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { Tab } from 'primeng/tabs';
+import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { ClientBusinessFormComponent } from '../client-business-form/client-business-form.component';
 import { ClientGeneralFormComponent } from '../client-general-form/client-general-form.component';
 import { ClientInvoicingFormComponent } from '../client-invoicing-form/client-invoicing-form.component';
@@ -27,6 +29,7 @@ export class ClientFormComponent implements OnInit, AfterViewInit {
   @ViewChild('tab') tab!: Tab;
   dialogSize = DialogSize;
   selectedTab = 1;
+  permissionEnum = PermissionEnum;
 
   constructor(private confirmService: ConfirmDialogService) {}
 
@@ -103,5 +106,9 @@ export class ClientFormComponent implements OnInit, AfterViewInit {
       default:
         break;
     }
+  }
+
+  hasPermission(per: string): boolean {
+    return CommonHelper.hasPermission([per]);
   }
 }

@@ -1,7 +1,7 @@
 <div class="discount-rate">
   <div class="flex justify-between items-center gap-4">
     <span class="label font-bold" [class.selected]="selected">CAT Discount Rate</span>
-    <app-button icon="plus" [type]="buttonType.OutlineSuccess" (click)="onAdd()" />
+    <app-button *ngIf="canEdit" icon="plus" [type]="buttonType.OutlineSuccess" (click)="onAdd()" />
   </div>
   <div class="mt-4">
     <app-table
@@ -12,6 +12,7 @@
       [totalRecords]="totalRecords"
       [(selectedRow)]="selectedItem"
       (onLoad)="getByPage($event)"
+      [action]="canEdit"
     >
       <ng-template appTemplate="action" let-row>
         <div class="w-[100px] table-action">

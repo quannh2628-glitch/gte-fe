@@ -13,6 +13,7 @@ import { ProductionResourceTableColumns } from '../../../config/production-resou
 })
 export class ProductionResourceComponent {
   @Input() selected = false;
+  @Input() canEdit = false;
   columns: TableColumModel[] = [...ProductionResourceTableColumns];
   data: ProductionResourceModel[] = [];
   showForm: boolean = false;

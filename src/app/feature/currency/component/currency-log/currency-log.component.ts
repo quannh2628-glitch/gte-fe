@@ -2,8 +2,10 @@ import { AfterContentInit, Component, EventEmitter, Input, OnChanges, Output, Si
 import { DialogSize } from '@enum/dialog.size';
 import { ActBtnCancel, ActionButtonModel } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
+import { ParamModel } from '@model/base/filter.model';
 import { CurrencyLogModel } from '@model/currency/currency-log.model';
 import { CurrencyModel } from '@model/currency/currency.model';
+import { EmailContactModel } from '@model/lead-tracking/email-contact.model';
 import { CurrencyService } from '@service/currency.service';
 import { ToastService } from '@service/toast.service';
 import { CurrencyLogTableColumns } from '../../config/currency.config';
@@ -22,6 +24,9 @@ export class CurrencyLogComponent implements OnChanges, AfterContentInit {
   data: CurrencyLogModel[] = [];
   dialogSize = DialogSize;
   actionList: ActionButtonModel[] = [{ ...ActBtnCancel, command: () => this.onClose() }];
+  pageSize = 10;
+  first = 0;
+  totalRecords = 0;
   @ViewChild('logTemplate', { static: true }) logTemplate?: TemplateRef<any>;
 
   constructor(
@@ -32,17 +37,30 @@ export class CurrencyLogComponent implements OnChanges, AfterContentInit {
   ngOnChanges(changes: SimpleChanges): void {
     const { item } = changes;
     if (item && item.currentValue) {
-      this.currencyService.currencyLog(this.item!.id).subscribe((res: ApiResponseModel) => {
-        if (res.succeeded) {
-          this.data = (res.data || []).map((item: CurrencyLogModel) => ({
-            ...item,
-            logs: item.log.split('\n'),
-          }));
-          return;
-        }
-        this.toastService.responseError(res);
-      });
+      this.getByPage();
     }
+  }
+
+  getByPage(event: any = null) {
+    let pageIndex = this.first / this.pageSize + 1;
+    if (event) {
+      this.first = event.first;
+      this.pageSize = event.rows;
+      pageIndex = event.first / event.rows + 1;
+    }
+    const params: ParamModel = {
+      pageNumber: pageIndex,
+      pageSize: this.pageSize,
+      searchText: '',
+    };
+    this.currencyService.currencyLog(this.item!.id, params).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.data = res.data as CurrencyLogModel[];
+        this.totalRecords = res.total!;
+        return;
+      }
+      this.toastService.responseError(res);
+    });
   }
 
   ngAfterContentInit(): void {
@@ -56,5 +74,4 @@ export class CurrencyLogComponent implements OnChanges, AfterContentInit {
   onClose() {
     this.visibleChange.emit(false);
   }
-  protected readonly DialogSize = DialogSize;
 }

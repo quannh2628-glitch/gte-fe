@@ -21,7 +21,10 @@
         <p-inputicon class="cursor-pointer" styleClass="pi pi-eye" (click)="onChangePasswordType()"></p-inputicon>
       </p-icon-field>
       <div *ngIf="message" class="text-red-500">{{ message }}</div>
-      <app-button [label]="logging ? 'Logging ...' : 'Login'" (click)="onLogin()" class="login-btn"></app-button>
+      <div class="relative w-full">
+        <app-button [label]="logging ? 'Logging ...' : 'Login'" (click)="onLogin()" class="login-btn"></app-button>
+        <i *ngIf="logging" class="pi pi-spin pi-spinner loading" style="font-size: 2rem"></i>
+      </div>
     </div>
   </div>
 </app-auth-layout>

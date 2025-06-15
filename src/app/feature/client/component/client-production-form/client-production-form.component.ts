@@ -2,12 +2,14 @@ import { Component, ElementRef, EventEmitter, Input, OnChanges, Output, SimpleCh
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
 import { FormType } from '@enum/layout.type';
+import { PermissionEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ClientProductionModel } from '@model/client/client-production.model';
 import { ClientTableModel } from '@model/client/client.model';
 import { ClientService } from '@service/client.service';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
+import { CommonHelper } from '../../../../shared/helper/common.helper';
 
 @Component({
   selector: 'app-client-production-form',
@@ -28,7 +30,7 @@ export class ClientProductionFormComponent implements OnChanges {
   showHistory = false;
   detail: ClientProductionModel | null = null;
   selectedField = -1;
-
+  canEdit = false;
   constructor(
     private fb: FormBuilder,
     private clientService: ClientService,
@@ -36,6 +38,8 @@ export class ClientProductionFormComponent implements OnChanges {
     private elRef: ElementRef,
     private confirmService: ConfirmDialogService,
   ) {
+    this.canEdit = CommonHelper.hasPermission([PermissionEnum.CRM_CLI_EDT_PP]);
+
     this.mForm = fb.group({
       overview: ['', [Validators.required]],
       scopeOfWork: ['', [Validators.required]],
@@ -46,6 +50,7 @@ export class ClientProductionFormComponent implements OnChanges {
       technicalSupport: [''],
       note: [''],
     });
+    !this.canEdit && this.mForm.disable();
   }
 
   ngOnChanges(changes: SimpleChanges): void {

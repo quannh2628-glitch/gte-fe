@@ -60,13 +60,17 @@
       <p-editor class="w-full" [formControl]="communicationNote"></p-editor>
     </div>
     <div class="mb-4 dialog-table field-5">
-      <app-business-portal-system [client]="client" [selected]="selectedField == 5"></app-business-portal-system>
+      <app-business-portal-system [client]="client" [selected]="selectedField == 5" [canEdit]="canEdit"></app-business-portal-system>
     </div>
     <div class="mb-4 dialog-table field-6">
-      <app-business-cat-discount-rate [client]="client" [selected]="selectedField == 6"></app-business-cat-discount-rate>
+      <app-business-cat-discount-rate
+        [client]="client"
+        [selected]="selectedField == 6"
+        [canEdit]="canEdit"
+      ></app-business-cat-discount-rate>
     </div>
     <div class="mb-4 dialog-table field-7">
-      <app-business-end-client-price [client]="client" [selected]="selectedField == 7"></app-business-end-client-price>
+      <app-business-end-client-price [client]="client" [selected]="selectedField == 7" [canEdit]="canEdit"></app-business-end-client-price>
     </div>
     <div class="field mb-4 field-8" [class.error]="submitted && scopeOfWork.errors?.['required']">
       <div class="top">
@@ -99,7 +103,7 @@
           <div class="col-span-4">
             <input pInputText class="w-full" formControlName="link" />
           </div>
-          <div class="col-span-2 flex justify-end gap-4">
+          <div *ngIf="canEdit" class="col-span-2 flex justify-end gap-4">
             <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="addTestimonial()"></app-button>
             <app-button
               *ngIf="idx !== 0 || testimonial.controls!.length > 1"
@@ -113,7 +117,7 @@
     </div>
   </div>
   <div class="footer col-span-6">
-    <app-button label="Save" (click)="onSave()" />
+    <app-button *ngIf="canEdit" label="Save" (click)="onSave()" />
     <app-button label="Cancel" [type]="buttonType.Secondary" (click)="onClose()" />
   </div>
 </div>

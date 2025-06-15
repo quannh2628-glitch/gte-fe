@@ -2,12 +2,14 @@ import { Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, 
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
 import { FormType } from '@enum/layout.type';
+import { PermissionEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ClientInvoicingModel } from '@model/client/client-invoicing.model';
 import { ClientTableModel } from '@model/client/client.model';
 import { ClientService } from '@service/client.service';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
+import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { InvoicingDataService } from '../../service/invoicing-data.service';
 
 @Component({
@@ -31,7 +33,7 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
   buttonType = ButtonType;
   detail?: ClientInvoicingModel;
   selectedField = -1;
-
+  canEdit = false;
   constructor(
     private fb: FormBuilder,
     private elRef: ElementRef,
@@ -40,6 +42,8 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
     public invoicingDataService: InvoicingDataService,
     public confirmService: ConfirmDialogService,
   ) {
+    this.canEdit = CommonHelper.hasPermission([PermissionEnum.CRM_CLI_EDT_PP]);
+
     this.mForm = this.fb.group({
       paymentProcedure: ['', [Validators.required]],
       paymentTerm: ['', [Validators.required]],
@@ -47,6 +51,7 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
       paymentMethodId: ['', [Validators.required]],
       note: [''],
     });
+    !this.canEdit && this.mForm.disable();
   }
 
   ngOnChanges(changes: SimpleChanges) {

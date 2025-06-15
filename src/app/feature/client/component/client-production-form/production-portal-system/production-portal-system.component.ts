@@ -20,6 +20,7 @@ import { ProductionPortalSystemTableColumns } from '../../../config/production-p
 export class ProductionPortalSystemComponent implements OnChanges {
   @Input() item!: ClientTableModel;
   @Input() selected = false;
+  @Input() canEdit = false;
   columns: TableColumModel[] = [...ProductionPortalSystemTableColumns];
   data: ProductionPortalSystemModel[] = [];
   first = 0;

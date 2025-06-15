@@ -19,6 +19,7 @@ import { InvoicingLegalInfoTableColumns } from '../../../config/invoicing-legal-
 export class InvoicingLegalInfoComponent implements OnChanges {
   @Input() client!: ClientTableModel;
   @Input() selected = false;
+  @Input() canEdit = false;
   columns: TableColumModel[] = [...InvoicingLegalInfoTableColumns];
   data: InvoicingLegalInfoTableModel[] = [];
   first = 0;

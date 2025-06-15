@@ -18,6 +18,7 @@ import { BusinessPortalSystemTableColumns } from '../../../config/business-porta
 export class BusinessPortalSystemComponent extends ITableLayoutComponent<BusinessPortalSystemModel> {
   @Input() client!: ClientTableModel;
   @Input() selected = false;
+  @Input() canEdit = false;
   deleteConfirmMessage = 'Are you sure to delete this item?';
   deleteSuccessMessage = 'Delete successfully';
 

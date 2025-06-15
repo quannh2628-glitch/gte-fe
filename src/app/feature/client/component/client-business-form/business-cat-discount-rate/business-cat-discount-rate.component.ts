@@ -21,6 +21,7 @@ export class BusinessCatDiscountRateComponent extends ITableLayoutComponent<Busi
 
   @Input() client!: ClientTableModel;
   @Input() selected: boolean = false;
+  @Input() canEdit: boolean = false;
   columns: TableColumModel[] = [...BusinessCatDiscountRateTableColumns];
 
   constructor(

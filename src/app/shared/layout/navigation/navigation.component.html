@@ -19,7 +19,7 @@
   </div>
   <div class="menu-wrapper" [class.full]="showFull">
     <ng-container *ngFor="let menu of navigationList">
-      <div class="menu">
+      <div *ngIf="menu.hasPermission" class="menu">
         <div class="item-list">
           <div class="item" (click)="onOpenMenu(menu)" [class.selecting]="menu.isSelect">
             <div class="flex items-center gap-3">
@@ -40,10 +40,12 @@
         <ng-container *ngIf="menu.items?.length != 0 && showFull">
           <div class="sub-list" *ngIf="menu.isOpen">
             <ng-container *ngFor="let sub of menu.items">
-              <a class="sub-item" [class.highlight]="sub.isSelect" [routerLink]="sub.link">
-                <span class="mr-1">&#x2022;</span>
-                {{ sub.label }}
-              </a>
+              @if (sub.hasPermission) {
+                <a class="sub-item" [class.highlight]="sub.isSelect" [routerLink]="sub.link">
+                  <span class="mr-1">&#x2022;</span>
+                  {{ sub.label }}
+                </a>
+              }
             </ng-container>
           </div>
         </ng-container>

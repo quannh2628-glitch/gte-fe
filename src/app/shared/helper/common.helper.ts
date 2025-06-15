@@ -1,3 +1,5 @@
+import { USER } from '@service/local-storage.service';
+
 export class CommonHelper {
   static deepCleanObject(obj: any): any {
     if (Array.isArray(obj)) {
@@ -15,5 +17,18 @@ export class CommonHelper {
     }
 
     return obj;
+  }
+
+  static hasPermission(needPer: string[]): boolean {
+    const user = localStorage.getItem(USER);
+    if (!user) {
+      return false;
+    }
+    const jsonUser = JSON.parse(user);
+    if (!jsonUser) {
+      return false;
+    }
+    const permissions = jsonUser.permissions || [];
+    return permissions.some((item: any) => needPer.includes(item));
   }
 }

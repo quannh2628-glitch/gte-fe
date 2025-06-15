@@ -1,7 +1,13 @@
 <app-table-layout>
   <ng-template appTemplate="header_right">
     <div class="flex gap-2">
-      <app-button icon="plus-circle" label="Add new" [type]="buttonType.Primary" (click)="onAdd()" />
+      <app-button
+        *hasPermission="permissionEnum.SYS_TASK_CRE"
+        icon="plus-circle"
+        label="Add new"
+        [type]="buttonType.Primary"
+        (click)="onAdd()"
+      />
     </div>
   </ng-template>
   <ng-template appTemplate="content">
@@ -17,13 +23,13 @@
     >
       <ng-template appTemplate="action" let-row>
         <div class="w-[120px] table-action">
-          <div class="line flex items-center gap-3" (click)="onOpenConversionTable()">
+          <div *hasPermission="permissionEnum.SYS_TASK_EDT" class="line flex items-center gap-3" (click)="onOpenConversionTable()">
             <span class="label">Conversion Table</span>
           </div>
-          <div class="line flex items-center gap-3" (click)="onEdit()">
+          <div *hasPermission="permissionEnum.SYS_TASK_EDT" class="line flex items-center gap-3" (click)="onEdit()">
             <span class="label">Edit</span>
           </div>
-          <div class="line flex items-center gap-3" (click)="onDelete(row)">
+          <div *hasPermission="permissionEnum.SYS_TASK_DEL" class="line flex items-center gap-3" (click)="onDelete(row)">
             <span class="label">Delete</span>
           </div>
         </div>

@@ -321,7 +321,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
           if (response && response.succeeded) {
             if (this.item) {
               this.toastService.success('Lead is updated!');
-              this.onClose();
+              this.visibleChange.emit(false);
               this.reload.emit();
               return;
             }
@@ -451,7 +451,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       if (response && response.succeeded) {
         this.isApproved = !isApproved;
         this.updateActionList();
-        this.toastService.success(!isApproved ? 'Approve successfully' : 'Unapprove successfully');
+        this.toastService.success(!isApproved ? 'Lead is approved!' : 'Lead is unapproved!');
         this.reload.emit();
       } else {
         this.toastService.responseError(response);

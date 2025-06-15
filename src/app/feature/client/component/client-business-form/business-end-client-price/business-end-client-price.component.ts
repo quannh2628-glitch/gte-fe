@@ -17,6 +17,7 @@ import { BusinessEndClientPriceTableColumns } from '../../../config/business-end
 export class BusinessEndClientPriceComponent extends ITableLayoutComponent<BusinessEndClientPriceTableModel> {
   @Input() client!: ClientTableModel;
   @Input() selected = false;
+  @Input() canEdit = false;
   columns: TableColumModel[] = [...BusinessEndClientPriceTableColumns];
 
   deleteConfirmMessage = 'Are you sure you want to delete this item?';

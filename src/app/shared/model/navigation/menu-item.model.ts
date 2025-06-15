@@ -8,5 +8,6 @@ export interface MenuItemModel {
   isSelect?: boolean;
   class?: string;
   isLogout?: boolean;
-  role: any[];
+  permission: string[];
+  hasPermission?: boolean;
 }

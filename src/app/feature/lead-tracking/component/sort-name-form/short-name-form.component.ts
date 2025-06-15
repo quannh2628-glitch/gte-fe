@@ -1,9 +1,10 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { ToastService } from '@service/toast.service';
-import { LeadTrackingService } from '@service/lead-tracking.service';
+import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
+import { ActBtnCancel, ActBtnSave } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
+import { LeadTrackingService } from '@service/lead-tracking.service';
+import { ToastService } from '@service/toast.service';
 
 @Component({
   selector: 'app-short-name-form',
@@ -18,6 +19,10 @@ export class ShortNameFormComponent implements OnChanges {
   @Output() saveShortName = new EventEmitter<string>();
   mForm: FormGroup;
   submitted = false;
+  actionList = [
+    { ...ActBtnSave, label: 'Save shortname & create client', command: () => this.onSave() },
+    { ...ActBtnCancel, command: () => this.onClose() },
+  ];
 
   constructor(
     private leadTrackingService: LeadTrackingService,
@@ -44,15 +49,12 @@ export class ShortNameFormComponent implements OnChanges {
       return;
     }
 
-    this.leadTrackingService.updateShortName(this.id, shortNameValue).subscribe({
-      next: (res: ApiResponseModel) => {
-        if (res.succeeded && res.data === true) {
-          this.navigateToCreateClient(this.id);
-        } else {
-          this.toastService.responseError(res);
-        }
-        this.onClose();
-      },
+    this.leadTrackingService.updateShortName(this.id, shortNameValue).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded && res.data === true) {
+        this.navigateToCreateClient(this.id);
+      } else {
+        this.toastService.responseError(res);
+      }
     });
   }
 

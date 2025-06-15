@@ -16,11 +16,7 @@ import { AuthInterceptor } from './shared/interceptor/auth.interceptor';
 
 export function initializeApp(appService: AppService) {
   return (): Promise<any> => {
-    return of()
-      .toPromise()
-      .then((res) => {
-        appService.userProfile();
-      });
+    return appService.userProfile().toPromise();
   };
 }
 
