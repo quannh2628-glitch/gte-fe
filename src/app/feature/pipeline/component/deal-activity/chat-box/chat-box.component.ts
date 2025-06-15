@@ -127,7 +127,7 @@ export class ChatBoxComponent implements OnChanges, AfterViewInit {
         })
         .subscribe((res: ApiResponseModel) => {
           if (res.succeeded) {
-            this.toastService.success('Activity is added.');
+            this.toastService.success('Activity is updated!');
             this.message.content = this.chatInputRef.nativeElement.innerHTML;
             this.isContentUpdating = false;
             return;
@@ -144,7 +144,7 @@ export class ChatBoxComponent implements OnChanges, AfterViewInit {
       })
       .subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
-          this.toastService.success('Activity is added.');
+          this.toastService.success('Activity is added!');
           this.reload.emit();
           return;
         }

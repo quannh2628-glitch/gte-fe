@@ -43,7 +43,13 @@
           <div class="percent" [style.width.%]="percentage"></div>
         </div>
       </div>
-      <app-button icon="plus-circle" label="Add New Deal" (click)="onAddDeal()" [type]="buttonType.OutlinePrimary" />
+      <app-button
+        *hasPermission="permissionEnum.CRM_PIPE_CRE"
+        icon="plus-circle"
+        label="Add New Deal"
+        (click)="onAddDeal()"
+        [type]="buttonType.OutlinePrimary"
+      />
     </div>
   </div>
   <div class="pipeline-content">

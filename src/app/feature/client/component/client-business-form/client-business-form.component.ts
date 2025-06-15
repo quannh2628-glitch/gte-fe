@@ -154,7 +154,9 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
       return true;
     }
     const detailTestimonial = this.detail?.testimonial || [];
-    const formTestimonial = this.testimonial.value || [];
+    const formTestimonial = (this.testimonial.value || []).filter((item: any) => {
+      return item.link || item.platform;
+    });
     if (!_.isEqual(detailTestimonial, formTestimonial)) {
       return true;
     }

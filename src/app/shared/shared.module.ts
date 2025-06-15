@@ -21,6 +21,7 @@ import { MultiSelectModule } from 'primeng/multiselect';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { PopoverModule } from 'primeng/popover';
 import { RatingModule } from 'primeng/rating';
+import { SelectModule } from 'primeng/select';
 import { TableModule } from 'primeng/table';
 import { TabsModule } from 'primeng/tabs';
 import { TextareaModule } from 'primeng/textarea';
@@ -86,6 +87,7 @@ const primengModules = [
   MultiSelectModule,
   ListboxModule,
   TooltipModule,
+  SelectModule,
 ];
 
 @NgModule({

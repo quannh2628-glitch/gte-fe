@@ -42,7 +42,7 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
     public invoicingDataService: InvoicingDataService,
     public confirmService: ConfirmDialogService,
   ) {
-    this.canEdit = CommonHelper.hasPermission([PermissionEnum.CRM_CLI_EDT_PP]);
+    this.canEdit = CommonHelper.hasPermission([PermissionEnum.CRM_CLI_EDT_IP]);
 
     this.mForm = this.fb.group({
       paymentProcedure: ['', [Validators.required]],
@@ -81,11 +81,11 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
   }
 
   processData() {
-    this.paymentProcedure.setValue(this.detail?.paymentProcedure);
-    this.paymentTerm.setValue(this.detail?.paymentTerm);
-    this.dayType.setValue(this.detail?.dayType);
-    this.paymentMethodId.setValue(this.detail?.paymentMethodId);
-    this.note.setValue(this.detail?.note);
+    this.paymentProcedure.setValue(this.detail?.paymentProcedure || '');
+    this.paymentTerm.setValue(this.detail?.paymentTerm || '');
+    this.dayType.setValue(this.detail?.dayType || '');
+    this.paymentMethodId.setValue(this.detail?.paymentMethodId || '');
+    this.note.setValue(this.detail?.note || '');
   }
 
   onAddRating() {
@@ -113,19 +113,19 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
   }
 
   _isChanged() {
-    if (this.detail?.paymentProcedure !== this.paymentProcedure.value) {
+    if ((this.detail?.paymentProcedure || '') !== this.paymentProcedure.value) {
       return true;
     }
-    if (this.detail?.paymentTerm !== this.paymentTerm.value) {
+    if ((this.detail?.paymentTerm || '') !== this.paymentTerm.value) {
       return true;
     }
-    if (this.detail?.dayType !== this.dayType.value) {
+    if ((this.detail?.dayType || '') !== this.dayType.value) {
       return true;
     }
-    if (this.detail?.paymentMethodId !== this.paymentMethodId.value) {
+    if ((this.detail?.paymentMethodId || '') !== this.paymentMethodId.value) {
       return true;
     }
-    if (this.detail?.note !== this.note.value) {
+    if ((this.detail?.note || '') !== this.note.value) {
       return true;
     }
     return false;

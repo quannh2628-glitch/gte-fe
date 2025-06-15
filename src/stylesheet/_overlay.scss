@@ -8,6 +8,14 @@
     }
     .p-popover-content {
       padding: unset;
+      .chat-mention {
+        .mention-list {
+          .mention-item {
+            padding: $space-xs $space-md;
+            cursor: pointer;
+          }
+        }
+      }
     }
   }
 }

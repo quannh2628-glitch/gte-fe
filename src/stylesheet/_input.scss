@@ -53,4 +53,14 @@
       }
     }
   }
+  .p-select {
+    height: 36px;
+    .p-select-label {
+      height: 36px;
+      padding: $space-md;
+    }
+    .p-select-dropdown-icon {
+      font-size: $text-md;
+    }
+  }
 }

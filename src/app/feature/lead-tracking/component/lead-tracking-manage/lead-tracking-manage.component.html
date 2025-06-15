@@ -6,8 +6,14 @@
   </ng-template>
   <ng-template appTemplate="header_right">
     <div class="flex gap-4">
-      <app-button icon="plus-circle" label="Add new Lead" (click)="onAdd()" />
-      <app-button label="Export" icon="download-01" (click)="onExport()" [type]="buttonType.Secondary" />
+      <app-button *hasPermission="permissionEnum.CRM_LEAD_CRE" icon="plus-circle" label="Add new Lead" (click)="onAdd()" />
+      <app-button
+        *hasPermission="permissionEnum.CRM_LEAD_EXP"
+        label="Export"
+        icon="download-01"
+        (click)="onExport()"
+        [type]="buttonType.Secondary"
+      />
     </div>
   </ng-template>
   <ng-template appTemplate="content">
@@ -24,7 +30,7 @@
     >
       <ng-template appTemplate="action" let-row>
         <div class="w-[150px] table-action">
-          <div class="line flex items-center gap-3" (click)="onEdit()">
+          <div *hasPermission="permissionEnum.CRM_LEAD_EDT" class="line flex items-center gap-3" (click)="onEdit()">
             <span class="label">Edit Lead</span>
           </div>
           <!--          <div class="line flex items-center gap-3" (click)="onCreateQuote()">-->
@@ -33,7 +39,7 @@
           <!--          <div class="line flex items-center gap-3" (click)="onCreateTestProject()">-->
           <!--            <span class="label">Create Test Project</span>-->
           <!--          </div>-->
-          <div class="line flex items-center gap-3" (click)="onCreateClient()">
+          <div *hasPermission="permissionEnum.CRM_LEAD_CONVERT" class="line flex items-center gap-3" (click)="onCreateClient()">
             <span class="label">Create Client</span>
           </div>
         </div>

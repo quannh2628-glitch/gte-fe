@@ -1,7 +1,8 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { ButtonType } from '@enum/button.type';
 import { DialogSize } from '@enum/dialog.size';
-import { ActBtnCancel, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
+import { ActBtnCancel, ActBtnDelete, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ClientLeadModel } from '@model/pipeline/client-lead.model';
 import { DealCardModel } from '@model/pipeline/deal-card.model';
@@ -32,7 +33,7 @@ export class DealFormComponent implements OnChanges {
   actionList: ActionButtonModel[] = [];
   showActivity = false;
   pDateFormat = DatetimeHelper.P_DATE_FORMAT;
-
+  buttonType = ButtonType;
   constructor(
     private fb: FormBuilder,
     private pipelineService: PipelineService,
@@ -70,7 +71,7 @@ export class DealFormComponent implements OnChanges {
           this.fillToForm();
           this.actionList = [
             { ...ActBtnSave, command: () => this.onSave() },
-            { ...ActBtnSave, command: () => this.onDelete() },
+            { ...ActBtnDelete, command: () => this.onDelete() },
             { ...ActBtnCancel, command: () => this.onClose() },
           ];
           return;

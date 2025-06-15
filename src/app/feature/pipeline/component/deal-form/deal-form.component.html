@@ -1,5 +1,6 @@
 <app-form-layout
   [visible]="visible"
+  [actionList]="actionList"
   pageTitle="{{ item ? 'Update deal' : 'Add new Deal' }}"
   (visibleChange)="onClose()"
   [layoutWidth]="dialogSize.LG"
@@ -180,7 +181,7 @@
         ></textarea>
       </div>
       <div class="flex justify-end" *ngIf="detail">
-        <app-button icon="message-chat-square" label="Activity" (click)="onShowActivity()" />
+        <app-button icon="message-chat-square" label="Activity" [type]="buttonType.OutlinePrimary" (click)="onShowActivity()" />
       </div>
     </div>
   </ng-template>

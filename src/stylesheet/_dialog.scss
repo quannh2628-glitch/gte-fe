@@ -40,6 +40,7 @@
       color: $gray-900;
 
       .p-dialog-close-button {
+        outline: none;
         svg {
           path {
             fill: black;

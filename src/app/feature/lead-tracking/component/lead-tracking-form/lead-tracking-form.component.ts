@@ -2,6 +2,7 @@ import { Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, 
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
 import { DialogSize } from '@enum/dialog.size';
+import { PermissionEnum } from '@enum/permission.enum';
 import { ActBtnApprove, ActBtnCancel, ActBtnCreateLeadQuote, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { OptionModel } from '@model/base/option.model';
@@ -15,6 +16,7 @@ import { LocalStorageService } from '@service/local-storage.service';
 import { StaffService } from '@service/staff.service';
 import { ToastService } from '@service/toast.service';
 import * as _ from 'lodash';
+import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { DownloadHelper } from '../../../../shared/helper/download.helper';
 import { LeadTrackingDataService } from '../../service/lead-tracking-data.service';
@@ -48,6 +50,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   dialogSize = DialogSize;
   pDateFormat = DatetimeHelper.P_DATE_FORMAT;
   selectedTab = 0;
+  canApprove: boolean = false;
 
   ngOnChanges(changes: SimpleChanges): void {
     const { item } = changes;
@@ -72,7 +75,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   updateActionList(): void {
     const isUpdateMode = this.item && this.item.id;
 
-    if (isUpdateMode) {
+    if (isUpdateMode && this.canApprove) {
       const approveLabel = this.isApproved ? 'Unapprove' : 'Approve';
       this.customActionList = [
         {
@@ -100,6 +103,8 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     private toastService: ToastService,
     private confirmService: ConfirmDialogService,
   ) {
+    this.canApprove = CommonHelper.hasPermission([PermissionEnum.CRM_LEAD_APR]);
+
     this.form = this.fb.group({
       leadId: [{ value: '', disabled: true }],
       createdBy: [{ value: this.currentUser?.userName, disabled: true }],

@@ -1,6 +1,6 @@
 <div class="grid grid-cols-6 mb-4">
   <div class="col-span-3">
-    <span class="font-semibold text-xl">{{ detail?.companyName }}</span>
+    <span class="font-semibold text-xl">{{ item.clientName }}</span>
   </div>
   <div class="col-span-3 flex justify-end gap-4">
     <app-button *ngIf="canEdit" icon="star-01" label="Credit Rating" [type]="buttonType.OutlinePrimary" (click)="onAddRating()" />
@@ -44,7 +44,7 @@
         </div>
         <div class="grid grid-cols-6 gap-4 mt-2">
           <div class="col-span-2">
-            <p-inputNumber class="w-full" [formControl]="paymentTerm"></p-inputNumber>
+            <p-inputNumber class="w-full payment-term" [formControl]="paymentTerm"></p-inputNumber>
           </div>
           <div class="col-span-4">
             <p-dropdown class="w-full" [options]="invoicingDataService.paymentTermDayTypes" [formControl]="dayType" />

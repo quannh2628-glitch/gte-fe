@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { ButtonType } from '@enum/button.type';
+import { PermissionEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { DropdownFilterModel } from '@model/base/filter.model';
 import { PTableLoadModel } from '@model/base/p-table-load.model';
@@ -33,6 +34,7 @@ export class LeadTrackingComponent implements OnInit, AfterViewInit {
   totalRecords = 0;
   buttonType = ButtonType;
   suggestedShortName: string = '';
+  permissionEnum = PermissionEnum;
   @ViewChild('leadName', { static: true }) leadName!: ElementRef;
 
   constructor(

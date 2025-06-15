@@ -12,7 +12,7 @@
   (onLazyLoad)="onload($event)"
   selectionMode="single"
   [showCurrentPageReport]="true"
-  currentPageReportTemplate="Display {first} to {last} on {totalRecords} records"
+  currentPageReportTemplate="{first}-{last} of {totalRecords} items"
   [scrollable]="true"
   scrollHeight="flex"
   [paginatorDropdownAppendTo]="'body'"
@@ -230,5 +230,11 @@
     <ng-container *ngIf="footerTemplate">
       <ng-container *ngTemplateOutlet="footerTemplate"></ng-container>
     </ng-container>
+  </ng-template>
+  <ng-template pTemplate="paginatorleft">
+    <div class="flex items-center gap-3">
+      <p-select [options]="pageOptions" [(ngModel)]="pageSize" />
+      <span class="select-label"> items per page </span>
+    </div>
   </ng-template>
 </p-table>

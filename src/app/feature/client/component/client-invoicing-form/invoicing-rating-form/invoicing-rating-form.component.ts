@@ -47,7 +47,7 @@ export class InvoicingRatingFormComponent {
       })
       .subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
-          this.toastService.success('Credit Rating is saved.');
+          this.toastService.success('Credit Rating is saved!');
           this.visibleChange.emit(false);
           return;
         }

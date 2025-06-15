@@ -12,9 +12,9 @@
   </div>
 </div>
 <p-popover #op>
-  <div>
+  <div class="chat-mention">
     <ul class="mention-list">
-      <li class="cursor-pointer" *ngFor="let user of filteredUsers" (click)="onSelectStaff(user, chatInput)">
+      <li class="mention-item" *ngFor="let user of filteredUsers" (click)="onSelectStaff(user, chatInput)">
         {{ user.label }}
       </li>
     </ul>

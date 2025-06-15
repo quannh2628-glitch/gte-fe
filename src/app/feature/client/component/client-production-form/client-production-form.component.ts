@@ -31,6 +31,7 @@ export class ClientProductionFormComponent implements OnChanges {
   detail: ClientProductionModel | null = null;
   selectedField = -1;
   canEdit = false;
+
   constructor(
     private fb: FormBuilder,
     private clientService: ClientService,
@@ -40,7 +41,7 @@ export class ClientProductionFormComponent implements OnChanges {
   ) {
     this.canEdit = CommonHelper.hasPermission([PermissionEnum.CRM_CLI_EDT_PP]);
 
-    this.mForm = fb.group({
+    this.mForm = this.fb.group({
       overview: ['', [Validators.required]],
       scopeOfWork: ['', [Validators.required]],
       handOffProcess: ['', [Validators.required]],
@@ -83,28 +84,28 @@ export class ClientProductionFormComponent implements OnChanges {
   }
 
   _isChanged() {
-    if (this.detail?.overview !== this.overview.value) {
+    if ((this.detail?.overview || '') != this.overview.value) {
       return true;
     }
-    if (this.detail?.scopeOfWork !== this.scopeOfWork.value) {
+    if ((this.detail?.scopeOfWork || '') !== this.scopeOfWork.value) {
       return true;
     }
-    if (this.detail?.handOffProcess !== this.handOffProcess.value) {
+    if ((this.detail?.handOffProcess || '') !== this.handOffProcess.value) {
       return true;
     }
-    if (this.detail?.handBackProcess !== this.handBackProcess.value) {
+    if ((this.detail?.handBackProcess || '') !== this.handBackProcess.value) {
       return true;
     }
-    if (this.detail?.referenceMaterials !== this.referenceMaterials.value) {
+    if ((this.detail?.referenceMaterials || '') !== this.referenceMaterials.value) {
       return true;
     }
-    if (this.detail?.linguisticQueryManagement !== this.linguisticQueryManagement.value) {
+    if ((this.detail?.linguisticQueryManagement || '') !== this.linguisticQueryManagement.value) {
       return true;
     }
-    if (this.detail?.technicalSupport !== this.technicalSupport.value) {
+    if ((this.detail?.technicalSupport || '') !== this.technicalSupport.value) {
       return true;
     }
-    if (this.detail?.note !== this.note.value) {
+    if ((this.detail?.note || '') !== this.note.value) {
       return true;
     }
     return false;

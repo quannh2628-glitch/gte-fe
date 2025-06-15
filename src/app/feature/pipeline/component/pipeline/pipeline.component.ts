@@ -2,6 +2,7 @@ import { CdkDragDrop } from '@angular/cdk/drag-drop';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ButtonType } from '@enum/button.type';
+import { PermissionEnum } from '@enum/permission.enum';
 import { SizeEnum } from '@enum/size.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { OptionModel } from '@model/base/option.model';
@@ -10,10 +11,11 @@ import { DealColumnModel } from '@model/pipeline/deal-column.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { PipelineService } from '@service/pipeline.service';
 import { ToastService } from '@service/toast.service';
+import * as _ from 'lodash';
+import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { PipelineColumnConfig } from '../../config/pipeline.config';
 import { PipelineDataService } from '../../service/pipeline-data.service';
-import * as _ from 'lodash';
 
 @Component({
   selector: 'app-pipeline',
@@ -47,6 +49,9 @@ export class PipelineComponent implements OnInit {
   totalWeighted = 0;
   percentage = 0;
   buttonType = ButtonType;
+  permissionEnum = PermissionEnum;
+  canEdit = false;
+
   constructor(
     private pipelineService: PipelineService,
     private toastService: ToastService,
@@ -54,6 +59,7 @@ export class PipelineComponent implements OnInit {
     private pipelineDataService: PipelineDataService,
     private dialogService: ConfirmDialogService,
   ) {
+    this.canEdit = CommonHelper.hasPermission([PermissionEnum.CRM_PIPE_EDT]);
     const dropdownData = this.activatedRoute.snapshot.data['dropdownItems'];
     this.pipelineDataService.setDealOwners(dropdownData);
     this.pipelineDataService.setCurrencies(dropdownData);
@@ -136,8 +142,10 @@ export class PipelineComponent implements OnInit {
   }
 
   onEditDeal(deal: DealCardModel) {
-    this.selectedItem = deal;
-    this.showForm = true;
+    if (this.canEdit) {
+      this.selectedItem = deal;
+      this.showForm = true;
+    }
   }
 
   getData() {

@@ -48,7 +48,7 @@ export class TableComponent implements OnChanges, OnInit, AfterContentInit {
   actionTemplate?: TemplateRef<any>;
   footerTemplate?: TemplateRef<any>;
   sizeEnum = SizeEnum;
-
+  pageOptions = [5, 10, 20, 50];
   constructor() {}
 
   ngOnInit(): void {}
