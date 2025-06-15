@@ -10,4 +10,5 @@ export interface MenuItemModel {
   isLogout?: boolean;
   permission: string[];
   hasPermission?: boolean;
+  roles?: string[];
 }

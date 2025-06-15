@@ -97,17 +97,4 @@ export class ProfileComponent implements OnInit {
   get serverUrl() {
     return environment.server;
   }
-
-  onEditorInit(event: EditorInitEvent) {
-    this.quillEditor = event.editor;
-
-    this.quillEditor.root.addEventListener('paste', (e: ClipboardEvent) => {
-      e.preventDefault();
-      const html = (e.clipboardData || (window as any).clipboardData).getData('text/html');
-      console.log(html);
-      if (html) {
-        this.quillEditor.clipboard.dangerouslyPasteHTML(this.quillEditor.getSelection().index, html);
-      }
-    });
-  }
 }

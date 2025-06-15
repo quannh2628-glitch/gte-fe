@@ -13,4 +13,5 @@ export interface ProfileModel {
   title: string;
   signature: string;
   permissions: PermissionModel[];
+  roles: string[];
 }

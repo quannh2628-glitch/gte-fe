@@ -62,7 +62,6 @@ export class AppService {
         const user = this.localstorageService.getUser();
         if (user) {
           this.appState.setProfile(user);
-          console.log(user);
         }
       }),
       catchError((err: any) => {

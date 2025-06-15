@@ -10,12 +10,13 @@ import {
   QueryList,
   SimpleChanges,
   TemplateRef,
+  ViewChild,
   ViewChildren,
 } from '@angular/core';
 import { ColumnType, FilterTypeEnum } from '@enum/column.type';
 import { SizeEnum } from '@enum/size.enum';
 import { TableColumModel } from '@model/base/table-colum.model';
-import { ColumnFilter } from 'primeng/table';
+import { ColumnFilter, Table } from 'primeng/table';
 import { AppTemplate } from '../../directive/app-template';
 
 @Component({
@@ -44,7 +45,7 @@ export class TableComponent implements OnChanges, OnInit, AfterContentInit {
 
   @ContentChildren(AppTemplate) templates?: QueryList<AppTemplate>;
   @ViewChildren(ColumnFilter) columnFilterList!: QueryList<ColumnFilter>;
-
+  @ViewChild(Table) table!: Table;
   actionTemplate?: TemplateRef<any>;
   footerTemplate?: TemplateRef<any>;
   sizeEnum = SizeEnum;
@@ -102,5 +103,12 @@ export class TableComponent implements OnChanges, OnInit, AfterContentInit {
       return false;
     }
     return (col?.filterData || []).filter((item: any) => item.checked).map((item: any) => item.value).length !== 0;
+  }
+
+  onChangePageSize() {
+    this.table.onLazyLoad.emit({
+      first: this.first,
+      rows: this.pageSize,
+    });
   }
 }

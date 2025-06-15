@@ -55,6 +55,7 @@ export class MainLayoutComponent implements OnInit {
               avatarUrl: profile.avatarUrl,
               permissions: profile.permissions.map((item: PermissionModel) => item.code),
               refreshToken: '',
+              roles: profile.roles,
             });
           }
         });

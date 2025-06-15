@@ -105,6 +105,7 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
       PermissionEnum.SYS_CURR_VIEW,
       PermissionEnum.SYS_VPA_VIEW,
     ],
+    roles: ['ADMIN'],
     items: [
       {
         label: 'Company Data',

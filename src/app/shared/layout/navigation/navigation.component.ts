@@ -22,13 +22,19 @@ export class NavigationComponent implements OnInit {
       this.navigationList = [];
     }
     const permissions = profile?.permissions || [];
+    const roles = profile?.roles || [];
     this.navigationList.forEach((item) => {
       item.hasPermission = item.permission.some((i: string) => permissions.includes(i));
+      if (item.hasPermission && item.roles) {
+        item.hasPermission = item.roles?.some((i: string) => roles.includes(i));
+      }
       item.items?.forEach((child: MenuItemModel) => {
         child.hasPermission = child.permission.some((i: string) => permissions.includes(i));
+        if (item.hasPermission && item.roles) {
+          item.hasPermission = item.roles?.some((i: string) => roles.includes(i));
+        }
       });
     });
-    console.log(this.navigationList);
     const url = this.router.url;
     this.highlightMenu(url);
     this.router.events.subscribe((event) => {

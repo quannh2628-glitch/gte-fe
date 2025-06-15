@@ -69,7 +69,6 @@ export class ProductLinePriceFormComponent extends IFormLayoutComponent<Business
   }
 
   onGetDetailSuccess(data: any): void {
-    console.log(this.detail);
     this.mForm.reset();
     this.mForm.patchValue({
       ...this.detail,

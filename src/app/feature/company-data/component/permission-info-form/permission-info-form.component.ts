@@ -109,7 +109,6 @@ export class PermissionInfoFormComponent implements OnInit {
       .flatMap((group) => group.permissions)
       .filter((permission) => permission.checked)
       .map((permission) => permission.id);
-    console.log(selectedPermissionIds, this.detail);
     if (_.isEqual(_.sortBy(this.detail), _.sortBy(selectedPermissionIds))) {
       this.visibleChange.emit(false);
       return;

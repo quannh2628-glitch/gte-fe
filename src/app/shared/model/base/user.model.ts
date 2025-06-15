@@ -5,4 +5,5 @@ export interface UserModel {
   refreshToken: string;
   engName?: string;
   permissions: string[];
+  roles: string[];
 }

@@ -126,7 +126,6 @@ export class EntityBankInfoFormComponent implements OnInit, OnChanges {
   }
 
   onClose() {
-    console.log(this.detail, this.mForm.value.bankInfoList);
     if (
       _.isEqual(
         this.detail,
