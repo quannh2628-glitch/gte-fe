@@ -215,7 +215,7 @@ export class LeadTrackingComponent implements OnInit, AfterViewInit {
   onExport() {
     const body = this._getBody();
     this.leadTrackingService.export(body).subscribe((blob: Blob) => {
-      const date = DatetimeHelper.dateToDateStr(new Date(), DatetimeHelper.DATE_FILE_FORMAT);
+      const date = DatetimeHelper.dateToDateStr(new Date(), DatetimeHelper.DATE_FILE_FORMAT, false);
       DownloadHelper.downloadFile(blob, `GO_ListLeadTracking_${date}.xlsx`);
     });
   }
@@ -254,8 +254,8 @@ export class LeadTrackingComponent implements OnInit, AfterViewInit {
 
     const obDateFilter = this.columns[15].filterData;
     if (obDateFilter && obDateFilter?.length !== 0) {
-      filter['onboardingDateFrom'] = DatetimeHelper.dateToDateStr(obDateFilter[0], DatetimeHelper.DATE_FORMAT);
-      filter['onboardingDateTo'] = DatetimeHelper.dateToDateStr(obDateFilter[1], DatetimeHelper.DATE_FORMAT);
+      filter['onboardingDateFrom'] = DatetimeHelper.dateToDateStr(obDateFilter[0], DatetimeHelper.DATE_FORMAT, true);
+      filter['onboardingDateTo'] = DatetimeHelper.dateToDateStr(obDateFilter[1], DatetimeHelper.DATE_FORMAT, true);
     }
 
     return {

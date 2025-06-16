@@ -1,0 +1,21 @@
+@import 'variables';
+:host::ng-deep {
+  .md-drppicker {
+    box-shadow: unset;
+    font-family: 'Inter', sans-serif;
+    th {
+      color: $gray-700;
+    }
+    td {
+      &.active {
+        background: $brand-500;
+        &:hover {
+          background: $brand-500;
+        }
+      }
+    }
+  }
+  .md-drppicker {
+    box-shadow: unset;
+  }
+}

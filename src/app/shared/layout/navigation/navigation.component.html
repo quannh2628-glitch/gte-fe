@@ -21,16 +21,16 @@
     <ng-container *ngFor="let menu of navigationList">
       <div *ngIf="menu.hasPermission" class="menu">
         <div class="item-list">
-          <div class="item" (click)="onOpenMenu(menu)" [class.selecting]="menu.isSelect">
-            <div class="flex items-center gap-3">
+          <div class="item" [class.selecting]="menu.isSelect">
+            <div class="flex flex-1 items-center gap-3">
               @if (menu.items?.length != 0) {
-                <a [routerLink]="menu.items?.[0]?.link">
+                <a (click)="onOpenNewTab(menu, $event)">
                   <app-icon [svgIcon]="menu.icon"></app-icon>
                 </a>
               } @else {
                 <app-icon [svgIcon]="menu.icon"></app-icon>
               }
-              <span *ngIf="showFull" class="label">{{ menu.label }}</span>
+              <span *ngIf="showFull" class="label" (click)="onOpenMenu(menu)">{{ menu.label }}</span>
             </div>
             <ng-container *ngIf="menu.items?.length != 0 && showFull">
               <app-icon class="arrow" [class.rotate]="menu.isOpen" svgIcon="nav-arrow-down"></app-icon>

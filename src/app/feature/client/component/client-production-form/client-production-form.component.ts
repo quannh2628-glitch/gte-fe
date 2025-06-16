@@ -124,6 +124,7 @@ export class ClientProductionFormComponent implements OnChanges {
       if (res.succeeded) {
         this.toastService.success('Production Profile is updated!');
         this.reload.emit();
+        this.detail = res.data as ClientProductionModel;
       } else {
         this.toastService.responseError(res);
       }

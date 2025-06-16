@@ -49,7 +49,14 @@
   </ng-container>
   <ng-template #editable>
     <div class="w-[100px] flex">
-      <p-inputNumber [ngModel]="row.jan" styleClass="w-full" (onBlur)="onEditable(row, 'jan', $event)"></p-inputNumber>
+      <p-inputNumber
+        [ngModel]="row.jan"
+        styleClass="w-full"
+        (onBlur)="onEditable(row, 'jan', $event)"
+        [minFractionDigits]="0"
+        [maxFractionDigits]="2"
+        [min]="0"
+      ></p-inputNumber>
     </div>
   </ng-template>
 </ng-template>
@@ -60,7 +67,14 @@
   </ng-container>
   <ng-template #editable>
     <div class="w-[100px] flex">
-      <p-inputNumber [(ngModel)]="row.feb" styleClass="w-full" (onBlur)="onEditable(row, 'feb', $event)"></p-inputNumber>
+      <p-inputNumber
+        [(ngModel)]="row.feb"
+        styleClass="w-full"
+        (onBlur)="onEditable(row, 'feb', $event)"
+        [minFractionDigits]="0"
+        [maxFractionDigits]="2"
+        [min]="0"
+      ></p-inputNumber>
     </div>
   </ng-template>
 </ng-template>
@@ -71,7 +85,14 @@
   </ng-container>
   <ng-template #editable>
     <div class="w-[100px] flex">
-      <p-inputNumber [(ngModel)]="row.mar" styleClass="w-full" (onBlur)="onEditable(row, 'mar', $event)"></p-inputNumber>
+      <p-inputNumber
+        [(ngModel)]="row.mar"
+        styleClass="w-full"
+        (onBlur)="onEditable(row, 'mar', $event)"
+        [minFractionDigits]="0"
+        [maxFractionDigits]="2"
+        [min]="0"
+      ></p-inputNumber>
     </div>
   </ng-template>
 </ng-template>
@@ -82,7 +103,14 @@
   </ng-container>
   <ng-template #editable>
     <div class="w-[100px] flex">
-      <p-inputNumber [(ngModel)]="row.apr" styleClass="w-full" (onBlur)="onEditable(row, 'apr', $event)"></p-inputNumber>
+      <p-inputNumber
+        [(ngModel)]="row.apr"
+        styleClass="w-full"
+        (onBlur)="onEditable(row, 'apr', $event)"
+        [minFractionDigits]="0"
+        [maxFractionDigits]="2"
+        [min]="0"
+      ></p-inputNumber>
     </div>
   </ng-template>
 </ng-template>
@@ -93,7 +121,14 @@
   </ng-container>
   <ng-template #editable>
     <div class="w-[100px] flex">
-      <p-inputNumber [(ngModel)]="row.may" styleClass="w-full" (onBlur)="onEditable(row, 'may', $event)"></p-inputNumber>
+      <p-inputNumber
+        [(ngModel)]="row.may"
+        styleClass="w-full"
+        (onBlur)="onEditable(row, 'may', $event)"
+        [minFractionDigits]="0"
+        [maxFractionDigits]="2"
+        [min]="0"
+      ></p-inputNumber>
     </div>
   </ng-template>
 </ng-template>
@@ -104,7 +139,14 @@
   </ng-container>
   <ng-template #editable>
     <div class="w-[100px] flex">
-      <p-inputNumber [(ngModel)]="row.jun" styleClass="w-full" (onBlur)="onEditable(row, 'jun', $event)"></p-inputNumber>
+      <p-inputNumber
+        [(ngModel)]="row.jun"
+        styleClass="w-full"
+        (onBlur)="onEditable(row, 'jun', $event)"
+        [minFractionDigits]="0"
+        [maxFractionDigits]="2"
+        [min]="0"
+      ></p-inputNumber>
     </div>
   </ng-template>
 </ng-template>
@@ -115,7 +157,14 @@
   </ng-container>
   <ng-template #editable>
     <div class="w-[100px] flex">
-      <p-inputNumber [(ngModel)]="row.jul" styleClass="w-full" (onBlur)="onEditable(row, 'jul', $event)"></p-inputNumber>
+      <p-inputNumber
+        [(ngModel)]="row.jul"
+        styleClass="w-full"
+        (onBlur)="onEditable(row, 'jul', $event)"
+        [minFractionDigits]="0"
+        [maxFractionDigits]="2"
+        [min]="0"
+      ></p-inputNumber>
     </div>
   </ng-template>
 </ng-template>
@@ -126,7 +175,14 @@
   </ng-container>
   <ng-template #editable>
     <div class="w-[100px] flex">
-      <p-inputNumber [(ngModel)]="row.aug" styleClass="w-full" (onBlur)="onEditable(row, 'aug', $event)"></p-inputNumber>
+      <p-inputNumber
+        [(ngModel)]="row.aug"
+        styleClass="w-full"
+        (onBlur)="onEditable(row, 'aug', $event)"
+        [minFractionDigits]="0"
+        [maxFractionDigits]="2"
+        [min]="0"
+      ></p-inputNumber>
     </div>
   </ng-template>
 </ng-template>
@@ -137,7 +193,14 @@
   </ng-container>
   <ng-template #editable>
     <div class="w-[100px] flex">
-      <p-inputNumber [(ngModel)]="row['sep']" styleClass="w-full" (onBlur)="onEditable(row, 'sep', $event)"></p-inputNumber>
+      <p-inputNumber
+        [(ngModel)]="row['sep']"
+        styleClass="w-full"
+        (onBlur)="onEditable(row, 'sep', $event)"
+        [minFractionDigits]="0"
+        [maxFractionDigits]="2"
+        [min]="0"
+      ></p-inputNumber>
     </div>
   </ng-template>
 </ng-template>
@@ -148,7 +211,14 @@
   </ng-container>
   <ng-template #editable>
     <div class="w-[100px] flex">
-      <p-inputNumber [(ngModel)]="row.oct" styleClass="w-full" (onBlur)="onEditable(row, 'oct', $event)"></p-inputNumber>
+      <p-inputNumber
+        [(ngModel)]="row.oct"
+        styleClass="w-full"
+        (onBlur)="onEditable(row, 'oct', $event)"
+        [minFractionDigits]="0"
+        [maxFractionDigits]="2"
+        [min]="0"
+      ></p-inputNumber>
     </div>
   </ng-template>
 </ng-template>
@@ -159,7 +229,14 @@
   </ng-container>
   <ng-template #editable>
     <div class="w-[100px] flex">
-      <p-inputNumber [(ngModel)]="row.nov" styleClass="w-full" (onBlur)="onEditable(row, 'nov', $event)"></p-inputNumber>
+      <p-inputNumber
+        [(ngModel)]="row.nov"
+        styleClass="w-full"
+        (onBlur)="onEditable(row, 'nov', $event)"
+        [minFractionDigits]="0"
+        [maxFractionDigits]="2"
+        [min]="0"
+      ></p-inputNumber>
     </div>
   </ng-template>
 </ng-template>
@@ -170,7 +247,14 @@
   </ng-container>
   <ng-template #editable>
     <div class="w-[100px] flex">
-      <p-inputNumber [(ngModel)]="row.dec" styleClass="w-full" (onBlur)="onEditable(row, 'dec', $event)"></p-inputNumber>
+      <p-inputNumber
+        [(ngModel)]="row.dec"
+        styleClass="w-full"
+        (onBlur)="onEditable(row, 'dec', $event)"
+        [minFractionDigits]="0"
+        [maxFractionDigits]="2"
+        [min]="0"
+      ></p-inputNumber>
     </div>
   </ng-template>
 </ng-template>

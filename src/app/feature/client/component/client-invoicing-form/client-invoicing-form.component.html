@@ -76,6 +76,11 @@
     <app-button label="Cancel" [type]="buttonType.Secondary" (click)="onClose()" />
   </div>
 </div>
-<app-invoicing-rating-form *ngIf="showRatingForm" [(visible)]="showRatingForm" [client]="item"></app-invoicing-rating-form>
+<app-invoicing-rating-form
+  *ngIf="showRatingForm"
+  [(visible)]="showRatingForm"
+  [client]="item"
+  (savedRating)="onSavedRating($event)"
+></app-invoicing-rating-form>
 <app-invoicing-log *ngIf="showRatingHistory" [(visible)]="showRatingHistory" [client]="item"></app-invoicing-log>
 <app-invoicing-history *ngIf="showHistory" [(visible)]="showHistory" [client]="item"></app-invoicing-history>

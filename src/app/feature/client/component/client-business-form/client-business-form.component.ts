@@ -180,6 +180,7 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
       if (res.succeeded) {
         this.toastService.success('Business Profile is updated!');
         this.reload.emit();
+        this.detail = res.data as ClientBusinessModel;
         return;
       }
       this.toastService.responseError(res);

@@ -71,4 +71,12 @@ export class NavigationComponent implements OnInit {
       }
     });
   }
+
+  onOpenNewTab(menu: MenuItemModel, event: any) {
+    event.preventDefault();
+    const selectedItem = (menu.items || []).find((i: MenuItemModel) => i.hasPermission);
+    if (selectedItem) {
+      window.open(`${location.origin}/${selectedItem.link}`, '_blank');
+    }
+  }
 }

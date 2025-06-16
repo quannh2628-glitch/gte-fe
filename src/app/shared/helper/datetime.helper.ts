@@ -5,6 +5,7 @@ import { LEFT_PARENTHESIS } from '../constant/constant';
 export class DatetimeHelper {
   static DATE_FORMAT = 'MMM DD, YYYY';
   static PRIME_DATE_FORMAT = 'M dd, yy';
+  static ANG_DATE_FORMAT = 'MMM dd, YYYY';
   static P_DATE_FORMAT = 'M dd, yy';
   static DATETIME_FORMAT = 'MMM DD, YYYY HH:mm';
   static DATE_FILE_FORMAT = 'DD_MM_YYYY';
@@ -24,13 +25,29 @@ export class DatetimeHelper {
     'December',
   ];
 
-  static dateToDateStr(date: Date, format: string = this.DATE_FORMAT) {
+  static dateToDateStr(date: Date, format: string = this.DATE_FORMAT, toUTC = false) {
     if (!date) {
       return null;
     }
+    if (!toUTC) {
+      return moment(date).format(format);
+    }
     const userTz = date.getTimezoneOffset() * 60000;
-    const dateWithoutTz = new Date(date.getTime() - userTz);
+    const dateWithoutTz = new Date(date.getTime() + userTz);
     return moment(dateWithoutTz).format(format);
+  }
+
+  static toUTCDate(date: Date) {
+    const userTz = date.getTimezoneOffset() * 60000;
+    return new Date(date.getTime() + userTz);
+  }
+
+  static addMinutes(date: Date, minutes: number) {
+    return moment(date).add(minutes, 'minutes');
+  }
+
+  static addMilliseconds(date: Date, milliseconds: number) {
+    return moment(date).add(milliseconds, 'milliseconds');
   }
 
   static dateStrToDate(date: string) {

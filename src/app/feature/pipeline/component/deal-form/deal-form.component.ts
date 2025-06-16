@@ -30,7 +30,10 @@ export class DealFormComponent implements OnChanges {
   detail?: DealModel;
   selectedLeadClient?: ClientLeadModel | string;
   leadClientList: ClientLeadModel[] = [];
-  actionList: ActionButtonModel[] = [];
+  actionList: ActionButtonModel[] = [
+    { ...ActBtnSave, command: () => this.onSave() },
+    { ...ActBtnCancel, command: () => this.onClose() },
+  ];
   showActivity = false;
   pDateFormat = DatetimeHelper.P_DATE_FORMAT;
   buttonType = ButtonType;

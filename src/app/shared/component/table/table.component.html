@@ -127,6 +127,7 @@
                   [showApplyButton]="false"
                   [showClearButton]="false"
                   class="column-filter-{{ col.field }}"
+                  [class.filtering]="col.filterData?.length > 0"
                 >
                   <ng-template pTemplate="filter">
                     <app-filter-from-to [col]="col" (filter)="onFilter(col.field, $event)" />
@@ -233,7 +234,7 @@
   </ng-template>
   <ng-template pTemplate="paginatorleft">
     <div class="flex items-center gap-3">
-      <p-select [options]="pageOptions" [(ngModel)]="pageSize" (ngModelChange)="onChangePageSize()" />
+      <p-select [options]="pageOptions" [(ngModel)]="pageSize" (ngModelChange)="onChangePageSize()" appendTo="body" />
       <span class="select-label"> items per page </span>
     </div>
   </ng-template>

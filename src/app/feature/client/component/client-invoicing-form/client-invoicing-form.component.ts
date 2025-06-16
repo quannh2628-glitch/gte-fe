@@ -34,6 +34,7 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
   detail?: ClientInvoicingModel;
   selectedField = -1;
   canEdit = false;
+
   constructor(
     private fb: FormBuilder,
     private elRef: ElementRef,
@@ -145,6 +146,7 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
         if (res.succeeded) {
           this.toastService.success('Client invoicing is updated!');
           this.reload.emit();
+          this.detail = res.data as ClientInvoicingModel;
           return;
         }
         this.toastService.responseError(res);
@@ -189,5 +191,9 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
       top: field.offsetTop - 64 - 72,
       behavior: 'smooth',
     });
+  }
+
+  onSavedRating(event: number) {
+    this.detail!.creditRating = event;
   }
 }

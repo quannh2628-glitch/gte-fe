@@ -1,9 +1,23 @@
 <div class="filter-from-to">
   <div>
-    <p-datepicker [(ngModel)]="dateRange" selectionMode="range" [numberOfMonths]="2" [dateFormat]="dateFormat"></p-datepicker>
+    <ngx-daterangepicker-material
+      [autoApply]="true"
+      (choosedDate)="ngModelChange($event)"
+      [singleDatePicker]="false"
+      [startDate]="dateFrom"
+      [endDate]="dateTo"
+    >
+    </ngx-daterangepicker-material>
   </div>
-  <div class="filter-bottom flex justify-end gap-4 pt-4">
-    <app-button label="Filter" icon="" [type]="buttonType.Primary" (click)="onFilter()"></app-button>
-    <app-button label="Clear" icon="" [type]="buttonType.Secondary" (click)="onClear()"></app-button>
+  <div class="filter-bottom flex justify-between pt-4">
+    <div class="flex items-center">
+      <input pInputText value="{{ dateFromStr }}" class="w-[120px]" />
+      <span class="px-3">-</span>
+      <input pInputText value="{{ dateToStr }}" class="w-[120px]" />
+    </div>
+    <div class="flex justify-end gap-4">
+      <app-button label="Filter" icon="" [type]="buttonType.Primary" (click)="onFilter()"></app-button>
+      <app-button label="Clear" icon="" [type]="buttonType.Secondary" (click)="onClear()"></app-button>
+    </div>
   </div>
 </div>

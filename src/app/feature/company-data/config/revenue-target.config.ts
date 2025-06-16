@@ -34,7 +34,7 @@ export const RevenueTargetTableColumns: TableColumModel[] = [
     field: 'role',
     label: 'Role',
     type: ColumnType.Text,
-    width: '200px',
+    width: '120px',
     frozen: true,
     frozenAlign: 'left',
     left: '300px',

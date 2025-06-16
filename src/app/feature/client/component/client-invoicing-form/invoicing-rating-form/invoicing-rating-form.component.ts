@@ -16,6 +16,8 @@ export class InvoicingRatingFormComponent {
   @Input() client?: ClientTableModel;
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() reload = new EventEmitter();
+  @Output() savedRating = new EventEmitter<number>();
+
   mForm: FormGroup;
   submitted = false;
   dialogSize = DialogSize;
@@ -48,6 +50,7 @@ export class InvoicingRatingFormComponent {
       .subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
           this.toastService.success('Credit Rating is saved!');
+          this.savedRating.emit(this.rate.value);
           this.visibleChange.emit(false);
           return;
         }

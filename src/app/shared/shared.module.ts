@@ -3,6 +3,7 @@ import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { CKEditorModule } from 'ckeditor4-angular';
+import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
 import { AutoCompleteModule } from 'primeng/autocomplete';
 import { ButtonModule } from 'primeng/button';
 import { CalendarModule } from 'primeng/calendar';
@@ -102,6 +103,7 @@ const primengModules = [
     DragDropModule,
     ...primengModules,
     CKEditorModule,
+    NgxDaterangepickerMd.forRoot(),
   ],
   providers: [],
   bootstrap: [],

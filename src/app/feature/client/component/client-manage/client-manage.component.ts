@@ -37,6 +37,7 @@ export class ClientManageComponent implements OnInit {
   selectedQuickClient?: QuickClientModel | string;
   quickClientList: QuickClientModel[] = [];
   permissionEnum = PermissionEnum;
+
   constructor(
     public clientDataService: ClientDataService,
     private clientService: ClientService,
@@ -117,7 +118,7 @@ export class ClientManageComponent implements OnInit {
   onExport() {
     const body = this.getBody();
     this.clientService.export(body).subscribe((blob: Blob) => {
-      const date = DatetimeHelper.dateToDateStr(new Date(), DatetimeHelper.DATE_FILE_FORMAT);
+      const date = DatetimeHelper.dateToDateStr(new Date(), DatetimeHelper.DATE_FILE_FORMAT, false);
       DownloadHelper.downloadFile(blob, `GO_ListClient_${date}.xlsx`);
     });
   }
@@ -220,13 +221,13 @@ export class ClientManageComponent implements OnInit {
 
     const obDateFilter = this.columns[14].filterData;
     if (obDateFilter && obDateFilter?.length !== 0) {
-      filter['onboardingDateFrom'] = DatetimeHelper.dateToDateStr(obDateFilter[0], DatetimeHelper.DATE_FORMAT);
-      filter['onboardingDateTo'] = DatetimeHelper.dateToDateStr(obDateFilter[1], DatetimeHelper.DATE_FORMAT);
+      filter['onboardingDateFrom'] = DatetimeHelper.dateToDateStr(obDateFilter[0], DatetimeHelper.DATE_FORMAT, true);
+      filter['onboardingDateTo'] = DatetimeHelper.dateToDateStr(obDateFilter[1], DatetimeHelper.DATE_FORMAT, true);
     }
     const lastAssignedDateFilter = this.columns[15].filterData;
     if (lastAssignedDateFilter && lastAssignedDateFilter?.length !== 0) {
-      filter['lastAssignedDateFrom'] = DatetimeHelper.dateToDateStr(lastAssignedDateFilter[0], DatetimeHelper.DATE_FORMAT);
-      filter['lastAssignedDateTo'] = DatetimeHelper.dateToDateStr(lastAssignedDateFilter[1], DatetimeHelper.DATE_FORMAT);
+      filter['lastAssignedDateFrom'] = DatetimeHelper.dateToDateStr(lastAssignedDateFilter[0], DatetimeHelper.DATE_FORMAT, true);
+      filter['lastAssignedDateTo'] = DatetimeHelper.dateToDateStr(lastAssignedDateFilter[1], DatetimeHelper.DATE_FORMAT, true);
     }
 
     return {

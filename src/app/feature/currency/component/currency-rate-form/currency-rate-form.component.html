@@ -17,7 +17,13 @@
                 <label class="label require">Exchange Rate</label>
                 <p class="message">This field is required</p>
               </div>
-              <p-inputnumber class="w-full" formControlName="value"></p-inputnumber>
+              <p-inputnumber
+                class="w-full"
+                formControlName="value"
+                [min]="0"
+                [minFractionDigits]="0"
+                [maxFractionDigits]="5"
+              ></p-inputnumber>
             </div>
             <div class="field col-span-4" [class.error]="submitted && exchange.get('effectiveFrom')?.errors?.['required']">
               <div class="top">
