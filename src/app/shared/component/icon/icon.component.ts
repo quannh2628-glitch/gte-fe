@@ -1,7 +1,7 @@
-import { HttpClient } from '@angular/common/http';
 import { Component, Input } from '@angular/core';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { SafeHtml } from '@angular/platform-browser';
 import { SizeEnum } from '@enum/size.enum';
+import { IconService } from './icon.service';
 
 @Component({
   selector: 'app-icon',
@@ -13,24 +13,17 @@ export class IconComponent {
   @Input() size: SizeEnum = SizeEnum.MD;
   @Input() className = '';
   svgContent: SafeHtml | null = null;
+  private cache: Map<string, SafeHtml> = new Map();
 
-  constructor(
-    private http: HttpClient,
-    private sanitizer: DomSanitizer,
-  ) {}
+  constructor(private iconService: IconService) {}
 
   ngOnInit(): void {
     if (this.svgIcon) {
-      const path = `assets/icon/${this.svgIcon}.svg`;
-
-      this.http.get(path, { responseType: 'text' }).subscribe({
-        next: (svgText) => {
-          this.svgContent = this.sanitizer.bypassSecurityTrustHtml(svgText);
-        },
-        error: (err) => {
-          console.error(`error while loading icon: ${path}`, err);
-        },
-      });
+      if (this.svgIcon) {
+        this.iconService.getIcon(this.svgIcon).subscribe((icon) => {
+          this.svgContent = icon;
+        });
+      }
     }
   }
 }

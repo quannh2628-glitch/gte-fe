@@ -44,7 +44,7 @@
           <p class="message">This field is required</p>
         </div>
         <div class="flex gap-3 items-center">
-          <app-icon svgIcon="reload-brand" pTooltip="Sync contact manually" tooltipPosition="top" />
+          <app-icon svgIcon="reload-brand" pTooltip="Sync contact manually" tooltipPosition="top" (click)="onManualSyncEmailContact()" />
           <app-icon svgIcon="contact-blue" pTooltip="Contact list" tooltipPosition="top" (click)="onShowBusinessContactList()" />
         </div>
       </div>

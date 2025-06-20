@@ -8,4 +8,9 @@ import { ButtonType } from '@enum/button.type';
 })
 export class ManageFilterComponent {
   buttonType = ButtonType;
+  showMoreFilter = false;
+
+  onToggleMoreFilter() {
+    this.showMoreFilter = !this.showMoreFilter;
+  }
 }

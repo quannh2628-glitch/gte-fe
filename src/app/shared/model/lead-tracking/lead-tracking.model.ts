@@ -36,6 +36,7 @@ export interface LeadTrackingModel {
   leadSourceOeId: string;
   leadSourceNote: string;
   note: string;
+  noteHistory?: string;
   createdBy: string;
   createdDate: string;
   isApproved: boolean;

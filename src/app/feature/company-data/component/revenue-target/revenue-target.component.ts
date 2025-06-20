@@ -36,6 +36,7 @@ export class RevenueTargetComponent implements OnInit, AfterContentInit {
   @ViewChild('dec', { static: true }) decTemplate?: TemplateRef<any>;
   @ViewChild('total', { static: true }) totalTemplate?: TemplateRef<any>;
   buttonType = ButtonType;
+
   constructor(
     private revenueTargetService: RevenueTargetService,
     private toastService: ToastService,
@@ -201,6 +202,7 @@ export class RevenueTargetComponent implements OnInit, AfterContentInit {
   onChangeYear() {
     this.loadData();
   }
+
   get totalByMonth() {
     const result: any = {};
     this.data
@@ -219,6 +221,19 @@ export class RevenueTargetComponent implements OnInit, AfterContentInit {
         result['nov'] = (result['nov'] || 0) + item.nov;
         result['dec'] = (result['dec'] || 0) + item.dec;
       });
+    result['total'] =
+      (result['jan'] || 0) +
+      (result['feb'] || 0) +
+      (result['mar'] || 0) +
+      (result['apr'] || 0) +
+      (result['may'] || 0) +
+      (result['jun'] || 0) +
+      (result['jul'] || 0) +
+      (result['aug'] || 0) +
+      (result['sep'] || 0) +
+      (result['oct'] || 0) +
+      (result['nov'] || 0) +
+      (result['dec'] || 0);
     return result;
   }
 }

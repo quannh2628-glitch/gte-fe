@@ -13,9 +13,9 @@
       >
         <ng-template let-client #item>
           <div>
-            <div>{{ client.code }} - {{ client.shortName }}</div>
+            <div class="font-semibold">{{ client.code }} - {{ client.shortName }}</div>
             <div>{{ client.clientName }}</div>
-            <div>
+            <div class="flex gap-2">
               <app-icon svgIcon="mail-01"></app-icon>
               {{ client.email }}
             </div>

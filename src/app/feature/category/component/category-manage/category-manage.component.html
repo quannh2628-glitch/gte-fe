@@ -1,15 +1,16 @@
 <app-table-layout tableName="Category management">
   <ng-template appTemplate="header_left">
     <div class="flex items-center gap-2">
-      <p-dropdown
+      <p-select
         [options]="categoryTypeList"
         [(ngModel)]="selectedType"
         (ngModelChange)="getByPage()"
         styleClass="w-[250px]"
+        scrollHeight="360px"
         optionLabel="label"
         optionValue="value"
         placeholder="Select a category"
-      ></p-dropdown>
+      ></p-select>
     </div>
   </ng-template>
   <ng-template appTemplate="header_right">

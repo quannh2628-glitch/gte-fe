@@ -49,6 +49,7 @@ export class DealFormComponent implements OnChanges {
       clientOrLeadName: [''],
       clientOrLeadCode: [''],
       leadScore: [{ value: null, disabled: true }],
+      leadScoreStr: [{ value: null, disabled: true }],
       createdDate: [{ value: new Date(), disabled: true }],
       contact: [null, [Validators.required]],
       email: ['', [Validators.required]],

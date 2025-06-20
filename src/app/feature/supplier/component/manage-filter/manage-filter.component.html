@@ -1,7 +1,7 @@
 <div class="manage-filter form">
   <div class="grid grid-cols-3 gap-8 mb-4">
     <div class="col-span-1">
-      <p-autoComplete />
+      <p-autoComplete placeholder="Enter Supplier name, Short name, ID, or email" />
     </div>
     <div class="col-span-1 grid grid-cols-2 gap-4">
       <div class="col-span-1">
@@ -11,93 +11,98 @@
         <input pInputText class="w-full" />
       </div>
     </div>
-  </div>
-  <div class="grid grid-cols-3 gap-8 mb-4">
-    <div class="field col-span-1">
-      <div class="top">
-        <label class="label">Source Language</label>
-      </div>
-      <p-dropdown styleClass="w-full" placeholder="Select Language" />
-    </div>
-    <div class="field col-span-1">
-      <div class="top">
-        <label class="label">Target Language</label>
-      </div>
-      <p-dropdown styleClass="w-full" placeholder="Select Language" />
-    </div>
-    <div class="field col-span-1">
-      <div class="top">
-        <label class="label">Availability</label>
-      </div>
-      <p-dropdown styleClass="w-full" placeholder="Select Availability" />
+    <div class="more-filter col-span-1 flex justify-end" [class.rotate]="showMoreFilter">
+      <app-button label="More filter" icon="nav-arrow-down" [type]="buttonType.Secondary" (click)="onToggleMoreFilter()" />
     </div>
   </div>
-  <div class="grid grid-cols-3 gap-8 mb-4">
-    <div class="field col-span-1">
-      <div class="top">
-        <label class="label">Domain</label>
-      </div>
-      <p-dropdown styleClass="w-full" placeholder="Select Domain" />
-    </div>
-    <div class="field col-span-1">
-      <div class="top">
-        <label class="label">Service</label>
-      </div>
-      <p-dropdown styleClass="w-full" placeholder="Select Service" />
-    </div>
-    <div class="field col-span-1">
-      <div class="top">
-        <label class="label">CAT Tool</label>
-      </div>
-      <p-dropdown styleClass="w-full" placeholder="Select Cat Tool" />
-    </div>
-  </div>
-  <div class="grid grid-cols-3 gap-8 mb-4">
-    <div class="field col-span-1">
-      <div class="top">
-        <label class="label">Unit</label>
-      </div>
-      <p-dropdown styleClass="w-full" placeholder="Select Unit" />
-    </div>
-    <div class="col-span-1 grid grid-cols-7 gap-4">
-      <div class="field col-span-2">
+  <div class="more-filter" *ngIf="showMoreFilter">
+    <div class="grid grid-cols-3 gap-8 mb-4">
+      <div class="field col-span-1">
         <div class="top">
-          <label class="label">Rate</label>
+          <label class="label">Source Language</label>
         </div>
-        <p-dropdown styleClass="w-full" placeholder="From" />
+        <p-dropdown styleClass="w-full" placeholder="Select Language" />
       </div>
-      <div class="field col-span-2">
+      <div class="field col-span-1">
         <div class="top">
-          <label class="label">&nbsp;</label>
+          <label class="label">Target Language</label>
         </div>
-        <p-dropdown styleClass="w-full" placeholder="To" />
+        <p-dropdown styleClass="w-full" placeholder="Select Language" />
       </div>
-      <div class="field col-span-3">
+      <div class="field col-span-1">
         <div class="top">
-          <label class="label">&nbsp;</label>
+          <label class="label">Availability</label>
         </div>
-        <p-dropdown styleClass="w-full" placeholder="Select Currency" />
+        <p-dropdown styleClass="w-full" placeholder="Select Availability" />
       </div>
     </div>
-  </div>
-  <div class="grid grid-cols-3 gap-8 mb-4">
-    <div class="field col-span-1">
-      <div class="top">
-        <label class="label">Cooperation Status</label>
+    <div class="grid grid-cols-3 gap-8 mb-4">
+      <div class="field col-span-1">
+        <div class="top">
+          <label class="label">Domain</label>
+        </div>
+        <p-dropdown styleClass="w-full" placeholder="Select Domain" />
       </div>
-      <p-dropdown styleClass="w-full" placeholder="Select Status" />
+      <div class="field col-span-1">
+        <div class="top">
+          <label class="label">Service</label>
+        </div>
+        <p-dropdown styleClass="w-full" placeholder="Select Service" />
+      </div>
+      <div class="field col-span-1">
+        <div class="top">
+          <label class="label">CAT Tool</label>
+        </div>
+        <p-dropdown styleClass="w-full" placeholder="Select Cat Tool" />
+      </div>
     </div>
-    <div class="field col-span-1">
-      <div class="top">
-        <label class="label">Country</label>
+    <div class="grid grid-cols-3 gap-8 mb-4">
+      <div class="field col-span-1">
+        <div class="top">
+          <label class="label">Unit</label>
+        </div>
+        <p-dropdown styleClass="w-full" placeholder="Select Unit" />
       </div>
-      <p-dropdown styleClass="w-full" placeholder="Select Country" />
+      <div class="col-span-1 grid grid-cols-7 gap-4">
+        <div class="field col-span-2">
+          <div class="top">
+            <label class="label">Rate</label>
+          </div>
+          <p-dropdown styleClass="w-full" placeholder="From" />
+        </div>
+        <div class="field col-span-2">
+          <div class="top">
+            <label class="label">&nbsp;</label>
+          </div>
+          <p-dropdown styleClass="w-full" placeholder="To" />
+        </div>
+        <div class="field col-span-3">
+          <div class="top">
+            <label class="label">&nbsp;</label>
+          </div>
+          <p-dropdown styleClass="w-full" placeholder="Select Currency" />
+        </div>
+      </div>
     </div>
-    <div class="field col-span-1">
-      <div class="top">
-        <label class="label">VM in Charge</label>
+    <div class="grid grid-cols-3 gap-8 mb-4">
+      <div class="field col-span-1">
+        <div class="top">
+          <label class="label">Cooperation Status</label>
+        </div>
+        <p-dropdown styleClass="w-full" placeholder="Select Status" />
       </div>
-      <p-dropdown styleClass="w-full" placeholder="Select VM in Charge" />
+      <div class="field col-span-1">
+        <div class="top">
+          <label class="label">Country</label>
+        </div>
+        <p-dropdown styleClass="w-full" placeholder="Select Country" />
+      </div>
+      <div class="field col-span-1">
+        <div class="top">
+          <label class="label">VM in Charge</label>
+        </div>
+        <p-dropdown styleClass="w-full" placeholder="Select VM in Charge" />
+      </div>
     </div>
   </div>
   <div class="bottom">

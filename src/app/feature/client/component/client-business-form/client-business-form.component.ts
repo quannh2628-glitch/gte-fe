@@ -267,4 +267,14 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
       behavior: 'smooth',
     });
   }
+
+  onManualSyncEmailContact() {
+    this.clientService.manualSyncEmail(this.client.id).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.toastService.success('Email Contact is synced!');
+        return;
+      }
+      this.toastService.responseError(res);
+    });
+  }
 }

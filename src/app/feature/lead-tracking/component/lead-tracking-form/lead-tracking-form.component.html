@@ -294,8 +294,8 @@
               <div class="grid grid-cols-12 gap-8">
                 <div class="col-span-6">
                   <div class="w-full flex justify-between items-center mb-3">
-                    <label class="label require" [class.error]="submitted && !isLeadSourceValid()">Lead Source</label>
-                    <p class="message error" *ngIf="submitted && !isLeadSourceValid()">* This field is required.</p>
+                    <label class="label require" [class.error]="submitted && !isMKT() && !isSales() && !isComp()">Lead Source</label>
+                    <p class="message error" *ngIf="submitted && !isMKT() && !isSales() && !isComp()">* This field is required.</p>
                   </div>
                   <div>
                     <div class="grid grid-cols-7 h-[36px] gap-8">
@@ -308,7 +308,10 @@
                         ></p-checkbox>
                         <label>MKT</label>
                       </div>
-                      <div class="col-span-2">
+                      <div class="field absolute-message col-span-2" [class.error]="isMKT() && submitted && !isLeadSourceValid()">
+                        <div class="top">
+                          <p class="message error">This field is required.</p>
+                        </div>
                         <p-dropdown
                           *ngIf="isMKT()"
                           [options]="leadTrackingDataService.leadSourcesMKT"
@@ -320,7 +323,10 @@
                           appendTo="body"
                         ></p-dropdown>
                       </div>
-                      <div class="col-span-4">
+                      <div class="field absolute-message col-span-4" [class.error]="isMKT() && submitted && !isLeadSourceValid()">
+                        <div class="top">
+                          <p class="message error">This field is required.</p>
+                        </div>
                         <input
                           *ngIf="isMKT()"
                           pInputText
@@ -340,7 +346,10 @@
                         ></p-checkbox>
                         <label>Sales</label>
                       </div>
-                      <div class="col-span-2">
+                      <div class="field absolute-message col-span-2" [class.error]="isSales() && submitted && !isLeadSourceValid()">
+                        <div class="top">
+                          <p class="message error">This field is required.</p>
+                        </div>
                         <p-dropdown
                           *ngIf="isSales()"
                           [options]="leadTrackingDataService.leadSourcesSale"
@@ -352,7 +361,10 @@
                           appendTo="body"
                         ></p-dropdown>
                       </div>
-                      <div class="col-span-4">
+                      <div class="field absolute-message col-span-4" [class.error]="isSales() && submitted && !isLeadSourceValid()">
+                        <div class="top">
+                          <p class="message error">This field is required.</p>
+                        </div>
                         <p-dropdown
                           *ngIf="isSales()"
                           [options]="leadTrackingDataService.sales"
@@ -375,7 +387,10 @@
                         ></p-checkbox>
                         <label>Comp</label>
                       </div>
-                      <div class="col-span-6">
+                      <div class="field absolute-message col-span-6" [class.error]="isComp() && submitted && !isLeadSourceValid()">
+                        <div class="top">
+                          <p class="message error">This field is required.</p>
+                        </div>
                         <input
                           *ngIf="isComp()"
                           pInputText
@@ -407,6 +422,11 @@
                 <label class="label">Notes</label>
               </div>
               <input pInputText [formControl]="note" class="w-full" placeholder="Notes..." />
+              <ng-container *ngIf="(noteHistory || []).length > 0">
+                <ng-container *ngFor="let item of noteHistory">
+                  <p class="italic mt-3">{{ item }}</p>
+                </ng-container>
+              </ng-container>
             </div>
           </div>
         </p-tabpanel>

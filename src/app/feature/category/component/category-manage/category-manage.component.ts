@@ -17,7 +17,7 @@ import { CategoryTableColumns } from '../../config/category-management.config';
 })
 export class CategoryManageComponent extends ITableLayoutComponent<CategoryModel> implements OnInit {
   deleteConfirmMessage = 'Are you sure you want to delete this item?';
-  deleteSuccessMessage = 'Delete successfully';
+  deleteSuccessMessage = 'Item is deleted!';
 
   categoryTypeList: OptionModel[] = [];
   selectedType?: number;

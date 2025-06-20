@@ -9,14 +9,21 @@ import { LocalStorageService } from '@service/local-storage.service';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { providePrimeNG } from 'primeng/config';
 import { DialogService } from 'primeng/dynamicdialog';
-import { of } from 'rxjs';
 import { AppComponent } from './app.component';
 import { AppRoutes } from './app.routes';
 import { AuthInterceptor } from './shared/interceptor/auth.interceptor';
 
 export function initializeApp(appService: AppService) {
   return (): Promise<any> => {
-    return appService.userProfile().toPromise();
+    return appService
+      .userProfile()
+      .toPromise()
+      .finally(() => {
+        const loader = document.getElementById('pre-loader');
+        if (loader) {
+          loader.remove();
+        }
+      });
   };
 }
 

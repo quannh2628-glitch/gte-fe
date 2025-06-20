@@ -15,6 +15,7 @@ import * as _ from 'lodash';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { PipelineColumnConfig } from '../../config/pipeline.config';
+import { SourceType } from '../../config/source.type';
 import { PipelineDataService } from '../../service/pipeline-data.service';
 
 @Component({
@@ -95,29 +96,37 @@ export class PipelineComponent implements OnInit {
   onDrop(event: CdkDragDrop<DealCardModel[], any>) {
     if (event.previousContainer === event.container) {
       return;
-      // this.moveItemInArray(event.container, event.previousIndex, event.currentIndex);
-    } else {
+    }
+    const preColumn = this.pipelineColumns.find((item) => item.key === event.previousContainer.id);
+    const item = preColumn?.data[event.previousIndex];
+    if (item?.sourceType === SourceType.FromLead) {
       this.dialogService.confirm(
         'Do you want to sync this Deal stage to Lead stage',
         () => {
-          const preColumn = this.pipelineColumns.find((item) => item.key === event.previousContainer.id);
-          const currColumn = this.pipelineColumns.find((item) => item.key === event.container.id);
-          if (!preColumn || !currColumn) {
-            return;
-          }
-          const item = preColumn.data[event.previousIndex];
-
-          this.pipelineService.updateDealStage(item.id, currColumn.order).subscribe((res: ApiResponseModel) => {});
-          this.transferArrayItem(event.previousContainer, event.container, event.previousIndex, event.currentIndex);
-          this.pipelineColumns.forEach((item: DealColumnModel) => {
-            const total = item.data.reduce((total, item) => total + item.amountUsd, 0);
-            item.total = total;
-            item.weighted = _.round(total * item.percent, 2);
-          });
+          this.onDropCard(event);
         },
         () => {},
       );
+      return;
     }
+    this.onDropCard(event);
+  }
+
+  onDropCard(event: CdkDragDrop<DealCardModel[], any>) {
+    const preColumn = this.pipelineColumns.find((item) => item.key === event.previousContainer.id);
+    const currColumn = this.pipelineColumns.find((item) => item.key === event.container.id);
+    if (!preColumn || !currColumn) {
+      return;
+    }
+    const item = preColumn.data[event.previousIndex];
+
+    this.pipelineService.updateDealStage(item.id, currColumn.order).subscribe((res: ApiResponseModel) => {});
+    this.transferArrayItem(event.previousContainer, event.container, event.previousIndex, event.currentIndex);
+    this.pipelineColumns.forEach((item: DealColumnModel) => {
+      const total = item.data.reduce((total, item) => total + item.amountUsd, 0);
+      item.total = total;
+      item.weighted = _.round(total * item.percent, 2);
+    });
   }
 
   moveItemInArray(container: any, prev: number, curr: number) {

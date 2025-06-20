@@ -1,14 +1,43 @@
 @import 'variables';
 
-.manage-filter {
-  height: 100%;
-  padding: $space-lg;
-  position: relative;
-  .bottom {
-    position: absolute;
-    right: $space-lg;
-    bottom: $space-lg;
-    display: flex;
-    gap: $space-lg;
+:host::ng-deep {
+  .manage-filter {
+    .p-autocomplete {
+      width: 100%;
+
+      .p-inputtext {
+        width: 100%;
+      }
+    }
   }
+
+  .more-filter {
+    .app-button {
+      .app-icon {
+        transition: all 0.3s ease;
+      }
+    }
+
+    &.rotate {
+      .app-button {
+        .app-icon {
+          transform: rotate(180deg);
+        }
+      }
+    }
+  }
+}
+
+.manage-filter {
+  height: calc(100% - 68px);
+  padding: $space-lg $space-lg 0 $space-lg;
+  position: relative;
+  overflow: auto;
+}
+
+.bottom {
+  display: flex;
+  justify-content: flex-end;
+  gap: $space-lg;
+  padding: $space-lg 0 $space-lg $space-lg;
 }

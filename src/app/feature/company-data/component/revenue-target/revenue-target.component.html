@@ -1,6 +1,9 @@
 <app-table-layout>
   <ng-template appTemplate="header_left">
-    <p-dropdown [options]="years" [(ngModel)]="selectedYear" optionLabel="label" optionValue="value" (ngModelChange)="onChangeYear()" />
+    <div class="flex gap-3 items-center">
+      <p-dropdown [options]="years" [(ngModel)]="selectedYear" optionLabel="label" optionValue="value" (ngModelChange)="onChangeYear()" />
+      <span>Currency: <span class="font-bold">USD</span></span>
+    </div>
   </ng-template>
   <ng-template appTemplate="header_right">
     <app-button label="Save target" icon="save-01" [type]="buttonType.Primary" (click)="onSave()" />
@@ -27,6 +30,7 @@
           <td>{{ totalByMonth?.oct | number }}</td>
           <td>{{ totalByMonth?.nov | number }}</td>
           <td>{{ totalByMonth?.dec | number }}</td>
+          <td>{{ totalByMonth?.total | number }}</td>
           <td>&nbsp;</td>
         </tr>
       </ng-template>

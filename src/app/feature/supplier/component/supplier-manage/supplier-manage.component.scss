@@ -1,11 +1,13 @@
 @import 'variables';
+
 .supplier {
   height: 100%;
+
   .filter {
-    height: 50%;
     border-bottom: 1px solid $gray-300;
   }
+
   .manage {
-    height: 50%;
+    flex: 1;
   }
 }

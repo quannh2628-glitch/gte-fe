@@ -82,7 +82,7 @@ export const LeadTrackingTableColumns: TableColumModel[] = [
   {
     field: 'leadScore',
     label: 'Lead Score',
-    type: ColumnType.Number,
+    type: ColumnType.Text,
     width: '140px',
     filterable: true,
     filterType: FilterTypeEnum.Dropdown,

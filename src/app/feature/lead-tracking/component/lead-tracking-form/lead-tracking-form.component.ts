@@ -51,6 +51,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   pDateFormat = DatetimeHelper.P_DATE_FORMAT;
   selectedTab = 0;
   canApprove: boolean = false;
+  noteHistory: string[] = [];
 
   ngOnChanges(changes: SimpleChanges): void {
     const { item } = changes;
@@ -153,6 +154,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
         this.fillFormData();
         this.checkProof();
         this.updateActionList();
+        this.noteHistory = (this.detail.noteHistory || '').split('\n');
       } else {
         this.toastService.responseError(response);
       }
@@ -193,7 +195,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
           this.fb.group({
             id: contact.id,
             name: [contact.name, [Validators.required]],
-            email: [contact.email],
+            email: [contact.email, [Validators.required]],
             title: [contact.title],
             phone: [contact.phoneNumber],
           }),

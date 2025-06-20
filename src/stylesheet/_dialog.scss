@@ -3,6 +3,7 @@
     border-radius: $border-md-p;
     border: unset;
     max-width: 92% !important;
+    overflow: hidden;
 
     &.dialog-table-only {
       .p-dialog-content {

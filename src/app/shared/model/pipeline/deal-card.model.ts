@@ -9,4 +9,5 @@ export interface DealCardModel {
   priority: number;
   type: number;
   status?: string;
+  sourceType?: number;
 }

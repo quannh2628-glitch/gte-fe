@@ -1,4 +1,6 @@
 import { Injectable } from '@angular/core';
+import { ParamModel } from '@model/base/filter.model';
+import { PagingModel } from '@model/base/paging.model';
 import { HttpService } from '@service/http.service';
 
 @Injectable({
@@ -46,6 +48,14 @@ export class ClientService {
 
   export(body: any) {
     return this.http.post(`client/export-data`, body, { responseType: 'blob' });
+  }
+
+  getEmailContact(id: string, page: ParamModel) {
+    return this.http.get(`client/email-contact/${id}&pageNumber=${page.pageNumber}&pageSize=${page.pageSize}`);
+  }
+
+  manualSyncEmail(id: string) {
+    return this.http.get(`client/email-contact/manual-sync/${id}`);
   }
 
   getClientProductionProfile(clientId: string) {
@@ -115,6 +125,7 @@ export class ClientService {
   getClientBPPortalSystemList(clientId: string, pageNumber: number, pageSize: number) {
     return this.http.get(`client/client-bp/portal-system?clientId=${clientId}&pageNumber=${pageNumber}&pageSize=${pageSize}`);
   }
+
   getClientBPCatDiscountRateList(clientId: string, pageNumber: number, pageSize: number) {
     return this.http.get(`client/client-bp/cat-discount-rate?clientId=${clientId}&pageNumber=${pageNumber}&pageSize=${pageSize}`);
   }
