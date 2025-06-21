@@ -25,14 +25,14 @@
         <label class="label require font-bold" [class.selected]="selectedField == 1">Overview</label>
         <p class="message">This field is required</p>
       </div>
-      <p-editor class="w-full" [formControl]="overview"></p-editor>
+      <ckeditor class="w-full" [formControl]="overview" [config]="ckEditorConfig" />
     </div>
     <div class="field mb-4 field-2" [class.error]="submitted && scopeOfWork.errors?.['required']">
       <div class="top">
         <label class="label require font-bold" [class.selected]="selectedField == 2">Scope of Work</label>
         <p class="message">This field is required</p>
       </div>
-      <p-editor class="w-full" [formControl]="scopeOfWork"></p-editor>
+      <ckeditor class="w-full" [formControl]="scopeOfWork" [config]="ckEditorConfig" />
     </div>
     <div class="mb-4 dialog-table field-3">
       <app-production-portal-system [canEdit]="canEdit" [item]="item!" [selected]="selectedField == 3"></app-production-portal-system>
@@ -42,32 +42,32 @@
         <label class="label require font-bold" [class.selected]="selectedField == 4">Client's Hand-off Process</label>
         <p class="message">This field is required</p>
       </div>
-      <p-editor class="w-full" [formControl]="handOffProcess"></p-editor>
+      <ckeditor class="w-full" [formControl]="handOffProcess" [config]="ckEditorConfig" />
     </div>
     <div class="field mb-4 field-5" [class.error]="submitted && handBackProcess.errors?.['required']">
       <div class="top">
         <label class="label require font-bold" [class.selected]="selectedField == 5">Client's Hand-back Process</label>
         <p class="message">This field is required</p>
       </div>
-      <p-editor class="w-full" [formControl]="handBackProcess"></p-editor>
+      <ckeditor class="w-full" [formControl]="handBackProcess" [config]="ckEditorConfig" />
     </div>
     <div class="field mb-4 field-6">
       <div class="top">
         <label class="label font-bold" [class.selected]="selectedField == 6">Reference/Linguistic Materials</label>
       </div>
-      <p-editor class="w-full" [formControl]="referenceMaterials"></p-editor>
+      <ckeditor class="w-full" [formControl]="referenceMaterials" [config]="ckEditorConfig" />
     </div>
     <div class="field mb-4 field-7">
       <div class="top">
         <label class="label font-bold" [class.selected]="selectedField == 7">Linguistic Query Management</label>
       </div>
-      <p-editor class="w-full" [formControl]="linguisticQueryManagement"></p-editor>
+      <ckeditor class="w-full" [formControl]="linguisticQueryManagement" [config]="ckEditorConfig" />
     </div>
     <div class="field mb-4 field-8">
       <div class="top">
         <label class="label font-bold" [class.selected]="selectedField == 8">Technical Support</label>
       </div>
-      <p-editor class="w-full" [formControl]="technicalSupport"></p-editor>
+      <ckeditor class="w-full" [formControl]="technicalSupport" [config]="ckEditorConfig" />
     </div>
     <div class="mb-4 dialog-table field-9">
       <app-production-resource [canEdit]="canEdit" [selected]="selectedField == 9"></app-production-resource>
@@ -76,7 +76,7 @@
       <div class="top">
         <label class="label font-bold" [class.selected]="selectedField == 10">Other Notes</label>
       </div>
-      <p-editor class="w-full" [formControl]="note"></p-editor>
+      <ckeditor class="w-full" [formControl]="note" [config]="ckEditorConfig" />
     </div>
   </div>
   <div class="footer col-span-6">

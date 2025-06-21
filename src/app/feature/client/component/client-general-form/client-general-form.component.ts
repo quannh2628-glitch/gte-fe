@@ -9,6 +9,7 @@ import { ClientService } from '@service/client.service';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import * as _ from 'lodash';
+import { CKEditorConfig } from '../../../../shared/constant/constant';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { ClientDataService } from '../../service/client-data.service';
@@ -31,6 +32,7 @@ export class ClientGeneralFormComponent implements OnChanges {
   pDateFormat = DatetimeHelper.P_DATE_FORMAT;
   buttonType = ButtonType;
   canEdit = false;
+
   constructor(
     public clientDataService: ClientDataService,
     private fb: FormBuilder,

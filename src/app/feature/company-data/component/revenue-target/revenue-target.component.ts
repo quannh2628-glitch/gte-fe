@@ -166,7 +166,7 @@ export class RevenueTargetComponent implements OnInit, AfterContentInit {
     existed[field] =
       target[field] -
       this.data.reduce((acc: number, item: any) => {
-        if (item.type !== 4) {
+        if (item.type !== 4 && item.index !== existed.index) {
           acc += item[field];
         }
         return acc;
@@ -179,20 +179,6 @@ export class RevenueTargetComponent implements OnInit, AfterContentInit {
       acc += row[field];
       return acc;
     }, 0);
-  }
-
-  calcTarget() {
-    const target = this.getTarget()! as any;
-    const fieldList = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
-    fieldList.forEach((field) => {
-      target[field] = this.data.reduce((acc: number, item: any) => {
-        if (item.type !== 4) {
-          acc += item[field];
-        }
-        return acc;
-      }, 0);
-    });
-    this.data.forEach((item: any) => {});
   }
 
   getTarget() {

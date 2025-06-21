@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { DialogSize } from '@enum/dialog.size';
+import { ActBtnCancel, ActionButtonModel } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { OptionModel } from '@model/base/option.model';
 import { DealCardModel } from '@model/pipeline/deal-card.model';
@@ -21,7 +22,7 @@ export class DealActivityComponent implements OnChanges, OnInit {
   @Output() reload = new EventEmitter<boolean>();
   messageList: ActivityMessageModel[] = [];
   tagableUser: OptionModel[] = [];
-
+  actionList: ActionButtonModel[] = [{ ...ActBtnCancel, command: () => this.onClose() }];
   constructor(
     private toastService: ToastService,
     private pipelineService: PipelineService,

@@ -101,18 +101,20 @@ export class PipelineComponent implements OnInit {
     const item = preColumn?.data[event.previousIndex];
     if (item?.sourceType === SourceType.FromLead) {
       this.dialogService.confirm(
-        'Do you want to sync this Deal stage to Lead stage',
+        'Do you want to sync this Deal stage to Lead stage?',
         () => {
-          this.onDropCard(event);
+          this.onDropCard(event, true);
         },
-        () => {},
+        () => {
+          this.onDropCard(event, false);
+        },
       );
       return;
     }
-    this.onDropCard(event);
+    this.onDropCard(event, false);
   }
 
-  onDropCard(event: CdkDragDrop<DealCardModel[], any>) {
+  onDropCard(event: CdkDragDrop<DealCardModel[], any>, isSyncLeadStage: boolean) {
     const preColumn = this.pipelineColumns.find((item) => item.key === event.previousContainer.id);
     const currColumn = this.pipelineColumns.find((item) => item.key === event.container.id);
     if (!preColumn || !currColumn) {
@@ -120,7 +122,7 @@ export class PipelineComponent implements OnInit {
     }
     const item = preColumn.data[event.previousIndex];
 
-    this.pipelineService.updateDealStage(item.id, currColumn.order).subscribe((res: ApiResponseModel) => {});
+    this.pipelineService.updateDealStage(item.id, currColumn.order, isSyncLeadStage).subscribe((res: ApiResponseModel) => {});
     this.transferArrayItem(event.previousContainer, event.container, event.previousIndex, event.currentIndex);
     this.pipelineColumns.forEach((item: DealColumnModel) => {
       const total = item.data.reduce((total, item) => total + item.amountUsd, 0);

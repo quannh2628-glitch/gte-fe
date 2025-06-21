@@ -9,6 +9,7 @@ import { ClientTableModel } from '@model/client/client.model';
 import { ClientService } from '@service/client.service';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
+import { CKEditorConfig } from '../../../../shared/constant/constant';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
 
 @Component({
@@ -31,6 +32,7 @@ export class ClientProductionFormComponent implements OnChanges {
   detail: ClientProductionModel | null = null;
   selectedField = -1;
   canEdit = false;
+  ckEditorConfig = CKEditorConfig;
 
   constructor(
     private fb: FormBuilder,

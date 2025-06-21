@@ -5,6 +5,7 @@
   </div>
   <div class="bottom" (click)="onReply()">
     <div class="content" [innerHTML]="message.content"></div>
+    <app-icon className="reply-icon" svgIcon="share-06" pTooltip="Reply" tooltipPosition="top" />
   </div>
   <div class="section-chat">
     <ng-container *ngIf="message.children?.length !== 0">

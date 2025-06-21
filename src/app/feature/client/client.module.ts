@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { DropdownItemResolver } from '@service/client/dropdown-item.resolver';
+import { CKEditorModule } from 'ckeditor4-angular';
 import { SharedModule } from '../../shared/shared.module';
 import { BusinessCatDiscountRateComponent } from './component/client-business-form/business-cat-discount-rate/business-cat-discount-rate.component';
 import { BusinessContactListComponent } from './component/client-business-form/business-contact-list/business-contact-list.component';

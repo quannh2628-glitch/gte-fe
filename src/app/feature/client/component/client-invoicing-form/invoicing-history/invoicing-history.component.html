@@ -1,6 +1,7 @@
 <app-form-layout
   [visible]="visible"
   pageTitle="Invoicing Log"
+  [actionList]="actionList"
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
   (save)="onSave()"

@@ -7,6 +7,7 @@ import { VPAnnouncementService } from '@service/vp-announcement.service';
 import * as _ from 'lodash';
 import { IFormLayoutComponent } from '../../../../shared/component/iform-layout.component';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
+import { ObjectHelper } from '../../../../shared/helper/object.helper';
 
 @Component({
   selector: 'app-vendor-notify-form',
@@ -54,6 +55,9 @@ export class VendorNotifyFormComponent extends IFormLayoutComponent<VpAnnounceme
   }
 
   override isChanged(): boolean {
+    if (!this.detail && ObjectHelper.isTrulyEmpty(this._getBody())) {
+      return false;
+    }
     return !_.isEqual(this.detail, this._getBody());
   }
 

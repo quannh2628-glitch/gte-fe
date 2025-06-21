@@ -9,6 +9,7 @@ import { ClientTableModel } from '@model/client/client.model';
 import { ClientService } from '@service/client.service';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
+import { CKEditorConfig } from '../../../../shared/constant/constant';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { InvoicingDataService } from '../../service/invoicing-data.service';
 
@@ -34,6 +35,7 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
   detail?: ClientInvoicingModel;
   selectedField = -1;
   canEdit = false;
+  ckEditorConfig = CKEditorConfig;
 
   constructor(
     private fb: FormBuilder,

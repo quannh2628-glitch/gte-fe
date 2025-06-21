@@ -21,6 +21,7 @@ export class PortalSystemFormComponent implements OnChanges {
   mForm: FormGroup;
   submitted = false;
   dialogSize = DialogSize;
+
   constructor(
     private fb: FormBuilder,
     private toastService: ToastService,

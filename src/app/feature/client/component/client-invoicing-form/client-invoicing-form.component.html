@@ -34,7 +34,7 @@
         <label class="label require semibold" [class.selected]="selectedField == 3">Payment Procedure</label>
         <p class="message">This field is required</p>
       </div>
-      <p-editor class="w-full" [formControl]="paymentProcedure"></p-editor>
+      <ckeditor class="w-full" [formControl]="paymentProcedure" [config]="ckEditorConfig" />
     </div>
     <div class="grid grid-cols-12 gap-8 mt-4 field-4">
       <div class="field col-span-6" [class.error]="submitted && paymentTerm.errors?.['required']">
@@ -68,7 +68,7 @@
       <div class="top">
         <label class="label font-bold" [class.selected]="selectedField == 7">Other Notes</label>
       </div>
-      <p-editor class="w-full" [formControl]="note"></p-editor>
+      <ckeditor class="w-full" [formControl]="note" [config]="ckEditorConfig" />
     </div>
   </div>
   <div class="footer col-span-6">

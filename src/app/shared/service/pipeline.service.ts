@@ -40,9 +40,10 @@ export class PipelineService {
     return this.http.put(`pipeline/${id}`, body);
   }
 
-  updateDealStage(id: string, stage: number) {
+  updateDealStage(id: string, stage: number, isSyncLeadStage: boolean) {
     const body = {
       newStage: stage,
+      isSyncLeadStage,
     };
     return this.http.put(`pipeline/update-dealstage/${id}`, body);
   }

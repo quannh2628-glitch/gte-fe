@@ -4,7 +4,7 @@
     <div>{{ message.timeStamp }}</div>
   </div>
   <div class="chat-wrapper">
-    <div class="chat-input" contenteditable="true" (input)="onInput($event)" (keydown)="onKeyDown($event)" #chatInput></div>
+    <div class="chat-input" contenteditable="true" (keyup)="onKeyDown($event)" #chatInput></div>
 
     <app-icon *ngIf="!isContentUpdating" className="green" svgIcon="save-green" (click)="onSaveChat()"></app-icon>
     <app-icon *ngIf="isContentUpdating" className="green-outline" svgIcon="save-green-outline" (click)="onSaveChat()"></app-icon>

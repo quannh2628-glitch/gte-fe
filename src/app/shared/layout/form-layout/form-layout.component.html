@@ -20,7 +20,18 @@
   </div>
   <ng-template pTemplate="footer" *ngIf="isAction">
     <ng-container *ngFor="let item of actionList">
-      <app-button [icon]="item.icon" (click)="item.command()" [label]="item.label" [type]="item.type" />
+      @if (item.placeHolder) {
+        <app-button
+          [icon]="item.icon"
+          (click)="item.command()"
+          [label]="item.label"
+          [type]="item.type"
+          [pTooltip]="item.placeHolder"
+          tooltipPosition="top"
+        />
+      } @else {
+        <app-button [icon]="item.icon" (click)="item.command()" [label]="item.label" [type]="item.type" />
+      }
     </ng-container>
   </ng-template>
 </p-dialog>

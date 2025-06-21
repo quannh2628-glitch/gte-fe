@@ -20,7 +20,7 @@ export class ShortNameFormComponent implements OnChanges {
   mForm: FormGroup;
   submitted = false;
   actionList = [
-    { ...ActBtnSave, label: 'Save shortname & create client', command: () => this.onSave() },
+    { ...ActBtnSave, command: () => this.onSave(), placeHolder: 'Save shortname & create client' },
     { ...ActBtnCancel, command: () => this.onClose() },
   ];
 

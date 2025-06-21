@@ -10,6 +10,7 @@ import { ClientBpProductLineService } from '@service/client/client-bp-product-li
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import * as _ from 'lodash';
+import { CKEditorConfig } from '../../../../shared/constant/constant';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { BusinessDataService } from '../../service/business-data.service';
 
@@ -34,7 +35,7 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
   buttonType = ButtonType;
   selectedField = -1;
   canEdit = false;
-
+  ckEditorConfig = CKEditorConfig;
   constructor(
     private fb: FormBuilder,
     private elRef: ElementRef,

@@ -7,6 +7,7 @@ import { TaskTypeService } from '@service/task-type.service';
 import { ToastService } from '@service/toast.service';
 import * as _ from 'lodash';
 import { IFormLayoutComponent } from '../../../../shared/component/iform-layout.component';
+import { ObjectHelper } from '../../../../shared/helper/object.helper';
 
 @Component({
   selector: 'app-task-type-form',
@@ -79,6 +80,9 @@ export class TaskTypeFormComponent extends IFormLayoutComponent<TaskTypeModel> i
   }
 
   override isChanged(): boolean {
+    if (!this.detail && ObjectHelper.isTrulyEmpty(this._getBody())) {
+      return false;
+    }
     return !_.isEqual(this.detail, this._getBody());
   }
 

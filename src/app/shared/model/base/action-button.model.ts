@@ -6,6 +6,7 @@ export interface ActionButtonModel {
   label: string;
   type: ButtonType;
   command: any;
+  placeHolder?: string;
 }
 
 export const ActBtnSave: ActionButtonModel = {

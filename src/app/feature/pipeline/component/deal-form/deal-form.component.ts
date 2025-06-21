@@ -47,7 +47,7 @@ export class DealFormComponent implements OnChanges {
     this.mForm = this.fb.group({
       clientOrLeadId: [{ value: '', disabled: true }],
       clientOrLeadName: [''],
-      clientOrLeadCode: [''],
+      clientOrLeadCode: [{ value: '', disabled: true }],
       leadScore: [{ value: null, disabled: true }],
       leadScoreStr: [{ value: null, disabled: true }],
       createdDate: [{ value: new Date(), disabled: true }],
@@ -116,7 +116,7 @@ export class DealFormComponent implements OnChanges {
   }
 
   private bindDealClientData() {
-    this.clientOrLeadId.setValue((this.selectedLeadClient! as ClientLeadModel).code);
+    this.clientOrLeadId.setValue((this.selectedLeadClient! as ClientLeadModel).clientOrLeadId);
     this.clientOrLeadName.setValue((this.selectedLeadClient! as ClientLeadModel).fullName);
     this.clientOrLeadCode.setValue((this.selectedLeadClient! as ClientLeadModel).code);
     this.leadScore.setValue((this.selectedLeadClient! as ClientLeadModel).leadScore);
@@ -219,7 +219,7 @@ export class DealFormComponent implements OnChanges {
     if (this.detail) {
       this.pipelineService.update(this.detail.id, body).subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
-          this.toastService.success('Deal is updated.');
+          this.toastService.success('Deal is updated!');
           this.visibleChange.emit(false);
           this.reload.emit();
           return;
@@ -230,7 +230,7 @@ export class DealFormComponent implements OnChanges {
     }
     this.pipelineService.create(body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
-        this.toastService.success('Deal is created.');
+        this.toastService.success('Deal is created!');
         this.visibleChange.emit(false);
         this.reload.emit();
         return;

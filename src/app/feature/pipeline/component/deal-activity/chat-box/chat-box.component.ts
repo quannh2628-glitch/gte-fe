@@ -55,10 +55,12 @@ export class ChatBoxComponent implements OnChanges, AfterViewInit {
     }
   }
 
-  onInput(event: Event) {}
-
   onKeyDown(event: KeyboardEvent) {
     const text = this.getTextBeforeCursor();
+    if (!text) {
+      this.chatInputRef.nativeElement.innerHTML = '';
+      return;
+    }
     const mentionMatch = text.match(/@(\w*)$/);
     if (mentionMatch) {
       this.mentionQuery = mentionMatch[1];
@@ -155,6 +157,10 @@ export class ChatBoxComponent implements OnChanges, AfterViewInit {
   onRemoveChat() {
     this.confirmService.confirmDelete()?.subscribe((confirmed: boolean) => {
       if (confirmed) {
+        if (!this.message?.id) {
+          this.chatInputRef.nativeElement.innerHTML = '';
+          return;
+        }
         this.pipelineService.deleteActivity(this.message?.id!).subscribe((res: ApiResponseModel) => {
           if (res.succeeded) {
             this.toastService.success('Chat is deleted!');

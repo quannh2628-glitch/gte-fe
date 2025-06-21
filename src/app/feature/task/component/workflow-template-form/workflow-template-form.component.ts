@@ -9,6 +9,7 @@ import { WorkflowTemplateService } from '@service/workflow-template.service';
 import * as _ from 'lodash';
 import { DropdownChangeEvent } from 'primeng/dropdown';
 import { IFormLayoutComponent } from '../../../../shared/component/iform-layout.component';
+import { ObjectHelper } from '../../../../shared/helper/object.helper';
 
 @Component({
   selector: 'app-workflow-template-form',
@@ -96,6 +97,9 @@ export class WorkflowTemplateFormComponent extends IFormLayoutComponent<Workflow
   }
 
   override isChanged(): boolean {
+    if (!this.detail && ObjectHelper.isTrulyEmpty(this._getBody())) {
+      return false;
+    }
     return !_.isEqual(this.detail, this._getBody());
   }
 

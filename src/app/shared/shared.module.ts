@@ -107,6 +107,6 @@ const primengModules = [
   ],
   providers: [],
   bootstrap: [],
-  exports: [CommonModule, FormsModule, ReactiveFormsModule, ...components, ...primengModules],
+  exports: [CommonModule, FormsModule, ReactiveFormsModule, ...components, ...primengModules, CKEditorModule],
 })
 export class SharedModule {}

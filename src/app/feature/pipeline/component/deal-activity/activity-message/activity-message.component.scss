@@ -1,5 +1,11 @@
 @import 'variables';
-
+:host::ng-deep {
+  .app-icon {
+    &.reply-icon {
+      transform: scaleX(-1);
+    }
+  }
+}
 .activity-message {
   margin-bottom: $space-lg;
   .top {
