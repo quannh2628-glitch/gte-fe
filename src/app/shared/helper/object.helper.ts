@@ -14,6 +14,7 @@ export class ObjectHelper {
 
       return keys.every((key) => this.isTrulyEmpty(value[key]));
     }
+
     return false;
   }
 }

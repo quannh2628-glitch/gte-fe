@@ -7,6 +7,7 @@ import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import * as _ from 'lodash';
 import { IFormLayoutComponent } from '../../../../shared/component/iform-layout.component';
+import { ObjectHelper } from '../../../../shared/helper/object.helper';
 
 @Component({
   selector: 'app-category-form',
@@ -51,6 +52,9 @@ export class CategoryFormComponent extends IFormLayoutComponent<CategoryModel> i
   }
 
   override isChanged(): boolean {
+    if (!this.detail && ObjectHelper.isTrulyEmpty(this._getBody())) {
+      return false;
+    }
     return !_.isEqual(this.detail, this._getBody());
   }
 

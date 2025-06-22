@@ -4,8 +4,9 @@ import { EntityModel } from '@model/company-data/entity.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { EntityService } from '@service/entity.service';
 import { ToastService } from '@service/toast.service';
-import { IFormLayoutComponent } from '../../../../shared/component/iform-layout.component';
 import * as _ from 'lodash';
+import { IFormLayoutComponent } from '../../../../shared/component/iform-layout.component';
+import { ObjectHelper } from '../../../../shared/helper/object.helper';
 
 @Component({
   selector: 'app-entity-form',
@@ -50,6 +51,9 @@ export class EntityFormComponent extends IFormLayoutComponent<EntityModel> imple
   }
 
   override isChanged(): boolean {
+    if (!this.detail && ObjectHelper.isTrulyEmpty(this.mForm.value)) {
+      return false;
+    }
     return !_.isEqual(this.detail, this.mForm.value);
   }
 

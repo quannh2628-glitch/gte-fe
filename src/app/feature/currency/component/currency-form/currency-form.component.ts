@@ -6,6 +6,7 @@ import { CurrencyService } from '@service/currency.service';
 import { ToastService } from '@service/toast.service';
 import * as _ from 'lodash';
 import { IFormLayoutComponent } from '../../../../shared/component/iform-layout.component';
+import { ObjectHelper } from '../../../../shared/helper/object.helper';
 
 @Component({
   selector: 'app-currency-form',
@@ -47,6 +48,9 @@ export class CurrencyFormComponent extends IFormLayoutComponent<CurrencyModel> i
   }
 
   override isChanged(): boolean {
+    if (!this.detail && ObjectHelper.isTrulyEmpty(this.mForm.value)) {
+      return false;
+    }
     return !_.isEqual(this.detail, this.mForm.value);
   }
 
