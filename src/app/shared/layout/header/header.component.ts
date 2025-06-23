@@ -61,14 +61,12 @@ export class HeaderComponent implements OnInit {
   }
 
   onLogout() {
-    this.dialogService.confirm(
-      'Are you sure to you want to logout?',
-      () => {
+    this.dialogService.confirmLogout()?.subscribe((confirmed: boolean) => {
+      if (confirmed) {
         this.localStorageService.removeUser();
         this.router.navigate(['/auth/login']);
-      },
-      () => {},
-    );
+      }
+    });
   }
 
   get serverUrl() {

@@ -323,7 +323,7 @@
                           appendTo="body"
                         ></p-dropdown>
                       </div>
-                      <div class="field absolute-message col-span-4" [class.error]="isMKT() && submitted && !isLeadSourceValid()">
+                      <div class="field absolute-message col-span-4" [class.error]="isMKT() && submitted && !isLeadSourceNoteValid()">
                         <div class="top">
                           <p class="message error">This field is required.</p>
                         </div>
@@ -361,7 +361,7 @@
                           appendTo="body"
                         ></p-dropdown>
                       </div>
-                      <div class="field absolute-message col-span-4" [class.error]="isSales() && submitted && !isLeadSourceValid()">
+                      <div class="field absolute-message col-span-4" [class.error]="isSales() && submitted && !isLeadSourceOeIdValid()">
                         <div class="top">
                           <p class="message error">This field is required.</p>
                         </div>
@@ -387,7 +387,7 @@
                         ></p-checkbox>
                         <label>Comp</label>
                       </div>
-                      <div class="field absolute-message col-span-6" [class.error]="isComp() && submitted && !isLeadSourceValid()">
+                      <div class="field absolute-message col-span-6" [class.error]="isComp() && submitted && !isLeadSourceNoteValid()">
                         <div class="top">
                           <p class="message error">This field is required.</p>
                         </div>

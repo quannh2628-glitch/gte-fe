@@ -293,57 +293,61 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
 
   onSave() {
     this.submitted = true;
-    if (this.form.valid) {
-      const formData = new FormData();
-      const formValue = this.form.value;
-
-      Object.keys(formValue).forEach((key) => {
-        if (formValue[key] !== null && formValue[key] !== undefined) {
-          if (key === 'onboardingDate') {
-            formData.append(key, this.formatDate(formValue[key]));
-          } else {
-            formData.append(key, formValue[key]);
-          }
-        }
-      });
-
-      if (this.proofFile) {
-        formData.append('proof', this.proofFile);
-      }
-      if (this.contact.length > 0) {
-        const contacts = this.contact.value.map((contact: any) => ({
-          Id: contact.id,
-          Name: contact.name,
-          Email: contact.email,
-          Title: contact.title,
-          PhoneNumber: contact.phone,
-        }));
-        formData.append('LeadContactsJson', JSON.stringify(contacts));
-      }
-      const service =
-        this.item && this.item.id ? this.leadTrackingService.update(this.item.id, formData) : this.leadTrackingService.create(formData);
-
-      service.subscribe({
-        next: (response) => {
-          if (response && response.succeeded) {
-            if (this.item) {
-              this.toastService.success('Lead is updated!');
-              this.visibleChange.emit(false);
-              this.reload.emit();
-              return;
-            }
-            this.toastService.success('Lead is created!');
-            this.customActionList.unshift({
-              ...ActBtnCreateLeadQuote,
-              command: () => this.onApprove(this.isApproved),
-            });
-            this.reload.emit();
-          } else {
-            this.toastService.responseError(response);
-          }
-        },
-      });
+    if (!this.form.valid) {
+      return;
     }
+    if (!this.isLeadSourceValid() || !this.isLeadSourceNoteValid() || !this.isLeadSourceOeIdValid()) {
+      return;
+    }
+    const formData = new FormData();
+    const formValue = this.form.value;
+
+    Object.keys(formValue).forEach((key) => {
+      if (formValue[key] !== null && formValue[key] !== undefined) {
+        if (key === 'onboardingDate') {
+          formData.append(key, this.formatDate(formValue[key]));
+        } else {
+          formData.append(key, formValue[key]);
+        }
+      }
+    });
+
+    if (this.proofFile) {
+      formData.append('proof', this.proofFile);
+    }
+    if (this.contact.length > 0) {
+      const contacts = this.contact.value.map((contact: any) => ({
+        Id: contact.id,
+        Name: contact.name,
+        Email: contact.email,
+        Title: contact.title,
+        PhoneNumber: contact.phone,
+      }));
+      formData.append('LeadContactsJson', JSON.stringify(contacts));
+    }
+    const service =
+      this.item && this.item.id ? this.leadTrackingService.update(this.item.id, formData) : this.leadTrackingService.create(formData);
+
+    service.subscribe({
+      next: (response) => {
+        if (response && response.succeeded) {
+          if (this.item) {
+            this.toastService.success('Lead is updated!');
+            this.visibleChange.emit(false);
+            this.reload.emit();
+            return;
+          }
+          this.toastService.success('Lead is created!');
+          this.customActionList.unshift({
+            ...ActBtnCreateLeadQuote,
+            command: () => this.onApprove(this.isApproved),
+          });
+          this.reload.emit();
+        } else {
+          this.toastService.responseError(response);
+        }
+      },
+    });
   }
 
   onClose() {
@@ -477,6 +481,20 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
 
   isLeadSourceValid() {
     return (this.isMKT() || this.isComp() || this.isSales()) && this.leadSourceId.valid;
+  }
+
+  isLeadSourceNoteValid() {
+    if (!this.isMKT() && !this.isComp()) {
+      return true;
+    }
+    return !!this.leadSourceNote.value;
+  }
+
+  isLeadSourceOeIdValid() {
+    if (!this.isSales()) {
+      return true;
+    }
+    return !!this.leadSourceOeId.value;
   }
 
   private _defaultValue(list: OptionModel[]) {

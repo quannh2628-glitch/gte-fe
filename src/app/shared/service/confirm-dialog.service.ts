@@ -57,4 +57,15 @@ export class ConfirmDialogService {
     });
     return this.ref?.onClose;
   }
+
+  confirmLogout(message = 'Are you sure to you want to logout?', title = 'Warning') {
+    this.ref = this.dialogService.open(ConfirmDialogComponent, {
+      showHeader: false,
+      width: '400px',
+      data: { message, title, icon: 'confirm-logout' },
+      closable: false,
+      dismissableMask: true,
+    });
+    return this.ref?.onClose;
+  }
 }
