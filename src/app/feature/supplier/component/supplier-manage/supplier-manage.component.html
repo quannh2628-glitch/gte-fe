@@ -2,5 +2,17 @@
   <div class="filter">
     <app-manage-filter />
   </div>
-  <div class="manage"></div>
+  <div class="manage">
+    <app-table [columns]="columns" [data]="data" [first]="first" [pageSize]="pageSize" [totalRecords]="totalRecords"></app-table>
+  </div>
+  <div class="footer">
+    <app-button icon="plus-circle" label="Add Supplier" (click)="onAdd()"></app-button>
+    <app-button icon="send-01" label="Send Email" [type]="buttonType.Secondary"></app-button>
+  </div>
 </div>
+<!--<app-supplier-form-->
+<!--  *ngIf="showSupplierForm"-->
+<!--  [(visible)]="showSupplierForm"-->
+<!--  [item]="selectedItem"-->
+<!--/>-->
+<app-supplier-edit *ngIf="showSupplierForm" [(visible)]="showSupplierForm" [item]="selectedItem" />

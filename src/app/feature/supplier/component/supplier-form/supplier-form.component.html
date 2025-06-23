@@ -1,1 +1,100 @@
-<p>supplier-form works!</p>
+<app-form-layout
+  [visible]="visible"
+  [pageTitle]="(item ? 'Update' : 'Add new') + ' Supplier'"
+  [actionList]="actionList"
+  (visibleChange)="onClose()"
+  (close)="onClose()"
+  (save)="onSave()"
+  [layoutWidth]="dialogSize.XL"
+>
+  <ng-template appTemplate="content">
+    <div class="form">
+      <div class="grid grid-cols-4 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Full name/Company Name</label>
+            <p class="message">This field is required</p>
+          </div>
+          <input pInputText class="w-full" placeholder="Type name" />
+        </div>
+        <div class="col-span-1 grid grid-cols-2 gap-4">
+          <div class="field col-span-1">
+            <div class="top">
+              <label class="label require">Short name</label>
+              <p class="message">This field is required</p>
+            </div>
+            <input pInputText class="w-full" placeholder="Type short name" />
+          </div>
+          <div class="field col-span-1">
+            <div class="top">
+              <label class="label">ID</label>
+            </div>
+            <input pInputText class="w-full" />
+          </div>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">OB Date</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-datePicker appendTo="body" [showIcon]="true" styleClass="w-full"></p-datePicker>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">VM In Charge</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Availability</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Cooperation Status</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Currency</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Primary Email</label>
+            <p class="message">This field is required</p>
+          </div>
+          <input pInputText class="w-full" />
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Level</label>
+            <p class="message">This field is required</p>
+          </div>
+          <div class="flex justify-between items-center mt-4">
+            <div class="flex gap-3 items-center">
+              <p-checkbox />
+              <label>Translator</label>
+            </div>
+            <div class="flex gap-3 items-center">
+              <p-checkbox />
+              <label>Editor</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>

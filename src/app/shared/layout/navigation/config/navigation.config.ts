@@ -27,7 +27,7 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
     isOpen: false,
     permission: [PermissionEnum.VENDOR_SUP_VIEW, PermissionEnum.VENDOR_REQ_VIEW],
     items: [
-      { label: 'Supplier', icon: '', link: NavigationRouter.Supplier, permission: [PermissionEnum.VENDOR_SUP_VIEW] },
+      { label: 'Supplier DB', icon: '', link: NavigationRouter.Supplier, permission: [PermissionEnum.VENDOR_SUP_VIEW] },
       {
         label: 'Resource Request',
         icon: '',
@@ -105,7 +105,6 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
       PermissionEnum.SYS_CURR_VIEW,
       PermissionEnum.SYS_VPA_VIEW,
     ],
-    roles: ['ADMIN'],
     items: [
       {
         label: 'Company Data',

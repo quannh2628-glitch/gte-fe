@@ -1,0 +1,278 @@
+<app-form-layout
+  [visible]="visible"
+  pageTitle="Update Supplier Profile"
+  [actionList]="actionList"
+  (visibleChange)="onClose()"
+  (close)="onClose()"
+  (save)="onSave()"
+  [layoutWidth]="dialogSize.XXL"
+>
+  <ng-template appTemplate="content">
+    <div class="form" [formGroup]="mForm">
+      <div class="grid grid-cols-4 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Full name/Company Name</label>
+            <p class="message">This field is required</p>
+          </div>
+          <input pInputText class="w-full" placeholder="Type name" />
+        </div>
+        <div class="col-span-1 grid grid-cols-2 gap-4">
+          <div class="field col-span-1">
+            <div class="top">
+              <label class="label require">Short name</label>
+              <p class="message">This field is required</p>
+            </div>
+            <input pInputText class="w-full" placeholder="Type short name" />
+          </div>
+          <div class="field col-span-1">
+            <div class="top">
+              <label class="label">ID</label>
+            </div>
+            <input pInputText class="w-full" />
+          </div>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Date of Birth/Date of Establishment</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-datePicker appendTo="body" [showIcon]="true" styleClass="w-full"></p-datePicker>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Gender</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Contact Person</label>
+            <p class="message">This field is required</p>
+          </div>
+          <input pInputText class="w-full" placeholder="Contact name" />
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Location</label>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+        <div class="field col-span-2">
+          <div class="top">
+            <label class="label">Address</label>
+          </div>
+          <input pInputText class="w-full" placeholder="Contact name" />
+        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Nationality</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Native Language</label>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Tax Code</label>
+          </div>
+          <input pInputText class="w-full" />
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">ID/Passport/Comp Register No.</label>
+          </div>
+          <input pInputText class="w-full" />
+        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">OB Date</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-datePicker appendTo="body" styleClass="w-full"></p-datePicker>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Availability</label>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">VM In Charge</label>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Level</label>
+            <p class="message">This field is required</p>
+          </div>
+          <div class="flex items-center gap-8 mt-4">
+            <div class="flex gap-3 items-center">
+              <p-checkbox />
+              <label>Translator</label>
+            </div>
+            <div class="flex gap-3 items-center">
+              <p-checkbox />
+              <label>Editor</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Cooperation Status</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Currency</label>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Primary Email</label>
+            <p class="message">This field is required</p>
+          </div>
+          <input pInputText class="w-full" />
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Secondary Email</label>
+          </div>
+          <input pInputText class="w-full" />
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Phone</label>
+          </div>
+          <input pInputText class="w-full" />
+        </div>
+      </div>
+      <div formArrayName="messenger">
+        <div class="mb-4" *ngFor="let exchange of messenger.controls; index as idx" [formGroupName]="idx">
+          <div class="grid grid-cols-4 gap-8">
+            <div class="field col-span-1">
+              <div class="top">
+                <label class="label">Instant Messenger</label>
+              </div>
+              <p-select appendTo="body" class="w-full"></p-select>
+            </div>
+            <div class="field col-span-2">
+              <div class="top">
+                <label class="label">Details</label>
+              </div>
+              <input pInputText class="w-full" />
+            </div>
+            <div class="field col-span-1">
+              <div class="top">
+                <label class="label">&nbsp;</label>
+              </div>
+              <div class="flex gap-3">
+                <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="onAddMessenger(idx)"></app-button>
+                <app-button
+                  *ngIf="idx !== 0 && messenger.controls!.length > 1"
+                  icon="red-minus"
+                  [type]="buttonType.Danger"
+                  (click)="onRemoveMessenger(idx)"
+                ></app-button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mb-4">
+        <app-production-info />
+      </div>
+      <div class="grid grid-cols-1 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">CAT Tool</label>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+      </div>
+      <div class="mb-4">Supporting Document</div>
+      <div class="grid grid-cols-4 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Latest CV/Business Profile</label>
+          </div>
+          <input pInputText class="w-full" />
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Passport/Scanned ID/Scanned Business License</label>
+          </div>
+          <input pInputText class="w-full" />
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Signed Contract</label>
+          </div>
+          <input pInputText class="w-full" />
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Signed NDA</label>
+          </div>
+          <input pInputText class="w-full" />
+        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Signed SLA</label>
+          </div>
+          <input pInputText class="w-full" />
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Degree/Certificates</label>
+          </div>
+          <input pInputText class="w-full" />
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Blind CV</label>
+          </div>
+          <input pInputText class="w-full" />
+        </div>
+      </div>
+      <div class="mb-4">Payment Details</div>
+      <div class="grid grid-cols-4 gap-8 mb-4">
+        <div class="field payment-term col-span-1 flex items-center gap-4">
+          <div class="top">
+            <label class="label">Payment Term</label>
+          </div>
+          <p-inputNumber></p-inputNumber>
+        </div>
+        <div class="field col-span-1">
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+      </div>
+      <div class="mb-4">
+        <app-test-result />
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>

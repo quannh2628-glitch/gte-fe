@@ -46,7 +46,7 @@ export const PageTitle = [
   },
   {
     router: NavigationRouter.Supplier,
-    title: 'Supplier',
+    title: 'Supplier DB',
   },
   {
     router: NavigationRouter.ResourceRequest,

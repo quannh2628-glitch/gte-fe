@@ -47,7 +47,14 @@ export function initializeApp(appService: AppService) {
       useClass: AuthInterceptor,
       multi: true,
     },
-    providePrimeNG({ theme: { preset: Aura } }),
+    providePrimeNG({
+      theme: {
+        preset: Aura,
+        options: {
+          darkModeSelector: false || 'none',
+        },
+      },
+    }),
   ],
   bootstrap: [AppComponent],
 })

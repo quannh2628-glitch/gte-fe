@@ -1,0 +1,13 @@
+:host::ng-deep {
+  .payment-term {
+    justify-content: space-between;
+    .label {
+      white-space: nowrap;
+    }
+    .p-inputnumber {
+      input {
+        width: 200px;
+      }
+    }
+  }
+}

@@ -100,15 +100,16 @@ export class PipelineComponent implements OnInit {
     const preColumn = this.pipelineColumns.find((item) => item.key === event.previousContainer.id);
     const item = preColumn?.data[event.previousIndex];
     if (item?.sourceType === SourceType.FromLead) {
-      this.dialogService.confirm(
-        'Do you want to sync this Deal stage to Lead stage?',
-        () => {
+      this.dialogService.confirmSync()?.subscribe((confirm: boolean | null) => {
+        if (confirm === true) {
           this.onDropCard(event, true);
-        },
-        () => {
+          return;
+        }
+        if (confirm === false) {
           this.onDropCard(event, false);
-        },
-      );
+          return;
+        }
+      });
       return;
     }
     this.onDropCard(event, false);

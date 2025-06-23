@@ -3,6 +3,7 @@ export interface DealModel {
   clientOrLeadName: string;
   clientOrLeadCode: string;
   leadScore: number;
+  leadScoreStr?: string;
   createdDate: string;
   contact: string;
   email: string;

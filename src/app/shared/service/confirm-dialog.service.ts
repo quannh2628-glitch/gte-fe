@@ -46,4 +46,15 @@ export class ConfirmDialogService {
     });
     return this.ref?.onClose;
   }
+
+  confirmSync(message = 'Do you want to sync this Deal stage to Lead stage?', title = 'Message') {
+    this.ref = this.dialogService.open(ConfirmDialogComponent, {
+      showHeader: false,
+      width: '400px',
+      data: { message, title, icon: 'confirm-sync' },
+      closable: false,
+      dismissableMask: true,
+    });
+    return this.ref?.onClose;
+  }
 }

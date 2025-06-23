@@ -54,7 +54,7 @@ export class DealFormComponent implements OnChanges {
       contact: [null, [Validators.required]],
       email: ['', [Validators.required]],
       phone: [''],
-      dealName: ['', [Validators.required]],
+      dealName: [''],
       ownerId: ['', [Validators.required]],
       priority: ['', [Validators.required]],
       amount: ['', [Validators.required]],
@@ -100,6 +100,7 @@ export class DealFormComponent implements OnChanges {
     this.clientOrLeadName.setValue(this.detail?.clientOrLeadName);
     this.clientOrLeadCode.setValue(this.detail?.clientOrLeadCode);
     this.leadScore.setValue(this.detail?.leadScore);
+    this.leadScoreStr.setValue(this.detail?.leadScoreStr);
     this.createdDate.setValue(DatetimeHelper.dateStrToDate(this.detail!.createdDate));
     this.contact.setValue(this.detail?.contact);
     this.email.setValue(this.detail?.email);
@@ -120,6 +121,7 @@ export class DealFormComponent implements OnChanges {
     this.clientOrLeadName.setValue((this.selectedLeadClient! as ClientLeadModel).fullName);
     this.clientOrLeadCode.setValue((this.selectedLeadClient! as ClientLeadModel).code);
     this.leadScore.setValue((this.selectedLeadClient! as ClientLeadModel).leadScore);
+    this.leadScoreStr.setValue(this._toLeadScoreStr((this.selectedLeadClient! as ClientLeadModel).leadScore));
     this.contact.setValue((this.selectedLeadClient! as ClientLeadModel).contact);
     this.email.setValue((this.selectedLeadClient! as ClientLeadModel).email);
     this.phone.setValue((this.selectedLeadClient! as ClientLeadModel).phone);
@@ -259,6 +261,13 @@ export class DealFormComponent implements OnChanges {
     this.showActivity = true;
   }
 
+  private _toLeadScoreStr(leadScore: number) {
+    if (leadScore < 0) {
+      return 'None';
+    }
+    return leadScore + '';
+  }
+
   get clientOrLeadId() {
     return this.mForm.get('clientOrLeadId') as FormControl;
   }
@@ -273,6 +282,10 @@ export class DealFormComponent implements OnChanges {
 
   get leadScore() {
     return this.mForm.get('leadScore') as FormControl;
+  }
+
+  get leadScoreStr() {
+    return this.mForm.get('leadScoreStr') as FormControl;
   }
 
   get createdDate() {

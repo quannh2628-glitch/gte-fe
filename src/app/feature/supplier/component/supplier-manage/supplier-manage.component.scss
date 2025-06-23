@@ -2,12 +2,21 @@
 
 .supplier {
   height: 100%;
-
+  display: flex;
+  flex-direction: column;
   .filter {
     border-bottom: 1px solid $gray-300;
   }
 
   .manage {
     flex: 1;
+    padding: 0 $space-lg;
+  }
+  .footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: $space-lg;
+    padding: $space-lg;
+    border-top: 1px solid $gray-300;
   }
 }

@@ -29,4 +29,8 @@ export class ConfirmDialogComponent {
   cancel() {
     this.ref.close(false);
   }
+
+  close() {
+    this.ref.close(null);
+  }
 }
