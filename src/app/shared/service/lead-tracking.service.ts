@@ -69,6 +69,6 @@ export class LeadTrackingService {
   }
 
   syncManualContact(id: string): Observable<any> {
-    return this.http.put(`lead-tracking/email-contact/manual-sync/${id}`);
+    return this.http.get(`lead-tracking/email-contact/manual-sync/${id}`);
   }
 }

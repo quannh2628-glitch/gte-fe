@@ -210,7 +210,9 @@
       </td>
       <p-popover #op appendTo="body" class="table-action-wrapper" styleClass="table-action-wrapper">
         <ng-container *ngIf="actionTemplate">
-          <ng-container *ngTemplateOutlet="actionTemplate; context: { $implicit: item }"></ng-container>
+          <div (click)="op.hide()">
+            <ng-container *ngTemplateOutlet="actionTemplate; context: { $implicit: item }"></ng-container>
+          </div>
         </ng-container>
       </p-popover>
     </tr>

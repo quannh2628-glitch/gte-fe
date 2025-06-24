@@ -1,1 +1,77 @@
-<p>production-info-form works!</p>
+<app-form-layout
+  [visible]="visible"
+  [pageTitle]="(item ? 'Update' : 'Add new') + ' Service & Rate'"
+  (visibleChange)="onClose()"
+  (close)="onClose()"
+  (save)="onSave()"
+  [layoutWidth]="dialogSize.MD"
+>
+  <ng-template appTemplate="content">
+    <div class="form">
+      <div class="grid grid-cols-2 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Source Language</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Target Language</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Service</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Domain</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Unit</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Rate</label>
+            <p class="message">This field is required</p>
+          </div>
+          <input pInputText class="w-full" />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Currency</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Status</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>

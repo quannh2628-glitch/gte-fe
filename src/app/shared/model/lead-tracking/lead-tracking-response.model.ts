@@ -8,7 +8,7 @@ export interface LeadTrackingItemModel {
   companySize: string;
   entity: string;
   leadStage: string;
-  leadScore: number;
+  leadScore: string;
   leadSourceType: string;
   industry: string;
   contactPersons: string;

@@ -1,1 +1,92 @@
-<p>test-result-form works!</p>
+<app-form-layout
+  [visible]="visible"
+  [pageTitle]="(item ? 'Update' : 'Add new') + ' Service & Rate'"
+  (visibleChange)="onClose()"
+  (close)="onClose()"
+  (save)="onSave()"
+  [layoutWidth]="dialogSize.LG"
+>
+  <ng-template appTemplate="content">
+    <div class="form">
+      <div class="grid grid-cols-3 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Created Date</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Created By</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Service </label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Source Language</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Target Language</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Domain</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Source Language</label>
+            <p class="message">This field is required</p>
+          </div>
+          <div class="flex">
+            <p-inputNumber></p-inputNumber>
+            <span>-</span>
+            <p-select appendTo="body" styleClass="w-full"></p-select>
+          </div>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">LQAer</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">LQA Form</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select appendTo="body" styleClass="w-full"></p-select>
+        </div>
+      </div>
+      <div class="field">
+        <div class="top">
+          <label class="label require">VM’s Notes</label>
+        </div>
+        <textarea pTextarea rows="3" class="w-full"></textarea>
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>

@@ -111,4 +111,59 @@ export class ClientFormComponent implements OnInit, AfterViewInit {
   hasPermission(per: string): boolean {
     return CommonHelper.hasPermission([per]);
   }
+
+  onClose() {
+    switch (this.selectedTab) {
+      case 1:
+        if (this.generalTab._isChanged()) {
+          this.confirmService.confirmUnsave()?.subscribe((confirmed: boolean) => {
+            if (confirmed) {
+              this.visibleChange.emit(false);
+              return;
+            }
+          });
+          return;
+        }
+        this.visibleChange.emit(false);
+        break;
+      case 2:
+        if (this.businessTab._isChanged()) {
+          this.confirmService.confirmUnsave()?.subscribe((confirmed: boolean) => {
+            if (confirmed) {
+              this.visibleChange.emit(false);
+              return;
+            }
+          });
+          return;
+        }
+        this.visibleChange.emit(false);
+        break;
+      case 3:
+        if (this.productionTab._isChanged()) {
+          this.confirmService.confirmUnsave()?.subscribe((confirmed: boolean) => {
+            if (confirmed) {
+              this.visibleChange.emit(false);
+              return;
+            }
+          });
+          return;
+        }
+        this.visibleChange.emit(false);
+        break;
+      case 4:
+        if (this.invoicingTab._isChanged()) {
+          this.confirmService.confirmUnsave()?.subscribe((confirmed: boolean) => {
+            if (confirmed) {
+              this.visibleChange.emit(false);
+              return;
+            }
+          });
+          return;
+        }
+        this.visibleChange.emit(false);
+        break;
+      default:
+        break;
+    }
+  }
 }

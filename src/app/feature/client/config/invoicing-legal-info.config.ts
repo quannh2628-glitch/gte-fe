@@ -2,7 +2,7 @@ import { ColumnType } from '@enum/column.type';
 import { TableColumModel } from '@model/base/table-colum.model';
 
 export const InvoicingLegalInfoTableColumns: TableColumModel[] = [
-  { field: 'no', label: 'No.', type: ColumnType.Text },
+  { field: 'index', label: 'No.', type: ColumnType.Text },
   { field: 'legalName', label: 'Legal Name', type: ColumnType.Text },
   { field: 'taxNumber', label: 'Tax No.', type: ColumnType.Text },
   { field: 'clientAddress', label: "Client's Address", type: ColumnType.Text },

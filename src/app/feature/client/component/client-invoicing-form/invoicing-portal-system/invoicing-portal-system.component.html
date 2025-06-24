@@ -12,6 +12,7 @@
       [totalRecords]="totalRecords"
       [(selectedRow)]="selectedRow"
       [action]="canEdit"
+      (onLoad)="getData($event)"
     >
       <ng-template appTemplate="action" let-row>
         <div class="w-[100px] table-action">

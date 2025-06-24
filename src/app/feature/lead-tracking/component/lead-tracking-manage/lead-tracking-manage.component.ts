@@ -270,10 +270,14 @@ export class LeadTrackingComponent implements OnInit, AfterViewInit {
     if (!row.leadScore) {
       return 'white';
     }
-    if (row.leadScore < 3) {
+    if (row.leadScore == 'None') {
       return 'white';
     }
-    if (row.leadScore === 3) {
+    const score = Number(row.leadScore);
+    if (score < 3) {
+      return 'white';
+    }
+    if (score === 3) {
       return 'orange';
     }
     return 'red';

@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { ButtonType } from '@enum/button.type';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ParamModel } from '@model/base/filter.model';
 import { EmailContactModel } from '@model/lead-tracking/email-contact.model';
@@ -19,6 +20,7 @@ export class ContactListComponent implements OnInit {
   pageSize = 10;
   first = 0;
   totalRecords = 0;
+  buttonType = ButtonType;
 
   constructor(
     private leadTrackingService: LeadTrackingService,
@@ -48,6 +50,15 @@ export class ContactListComponent implements OnInit {
         return;
       }
       this.toastService.responseError(res);
+    });
+  }
+
+  onManualSync() {
+    this.leadTrackingService.syncManualContact(this.lead.id).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.toastService.success('Manual Sync is succeed!');
+        this.getByPage();
+      }
     });
   }
 }

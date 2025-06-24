@@ -3,8 +3,11 @@ import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms'
 import { DialogSize } from '@enum/dialog.size';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ClientTableModel } from '@model/client/client.model';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { CrudService } from '@service/crud-service';
 import { ToastService } from '@service/toast.service';
+import * as _ from 'lodash';
+import { ObjectHelper } from '../../../../shared/helper/object.helper';
 
 @Component({
   selector: 'app-portal-system-form',
@@ -25,6 +28,7 @@ export class PortalSystemFormComponent implements OnChanges {
   constructor(
     private fb: FormBuilder,
     private toastService: ToastService,
+    private confirmService: ConfirmDialogService,
   ) {
     this.mForm = this.fb.group({
       name: ['', [Validators.required]],
@@ -45,7 +49,37 @@ export class PortalSystemFormComponent implements OnChanges {
   }
 
   onClose() {
-    this.visibleChange.emit(false);
+    if (this.isChanged()) {
+      this.confirmService.confirmUnsave()?.subscribe((confirmed: boolean) => {
+        if (confirmed) {
+          this.visibleChange.emit(false);
+          return;
+        }
+      });
+    } else {
+      this.visibleChange.emit(false);
+    }
+  }
+
+  isChanged(): boolean {
+    console.log(this.item, this._getBody());
+    if (!this.item && ObjectHelper.isTrulyEmpty(this._getBody())) {
+      return false;
+    }
+    return !_.isEqual(this.item, this._getBody());
+  }
+
+  _getBody(): FormGroup {
+    if (this.item) {
+      return {
+        id: this.item.id,
+        index: this.item.index,
+        ...this.mForm.value,
+      };
+    }
+    return {
+      ...this.mForm.value,
+    };
   }
 
   onSave() {

@@ -1,1 +1,8 @@
-<p>production-info works!</p>
+<div class="production-info">
+  <div>Approved Service & Rate</div>
+  <div>
+    <app-table [columns]="columns" [data]="data" [first]="first" [pageSize]="pageSize" [totalRecords]="totalRecords"></app-table>
+  </div>
+  <app-button label="add" (click)="onAdd()" />
+</div>
+<app-production-info-form *ngIf="showForm" [(visible)]="showForm" [item]="selectedItem" />

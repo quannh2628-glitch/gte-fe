@@ -1,1 +1,7 @@
-<p>test-result works!</p>
+<div class="test-result">
+  <div>
+    <app-table [columns]="columns" [data]="data" [first]="first" [pageSize]="pageSize" [totalRecords]="totalRecords"></app-table>
+  </div>
+  <app-button label="add" (click)="onAdd()" />
+</div>
+<app-test-result-form *ngIf="showForm" [(visible)]="showForm" [item]="selectedItem" />
