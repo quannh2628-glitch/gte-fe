@@ -108,11 +108,13 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
       this.confirmService.confirmUnsave()?.subscribe((confirmed: boolean) => {
         if (confirmed) {
           this.visibleChange.emit(false);
+          this.reload.emit();
         }
       });
       return;
     }
     this.visibleChange.emit(false);
+    this.reload.emit();
   }
 
   _isChanged() {

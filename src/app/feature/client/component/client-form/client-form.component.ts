@@ -118,52 +118,57 @@ export class ClientFormComponent implements OnInit, AfterViewInit {
         if (this.generalTab._isChanged()) {
           this.confirmService.confirmUnsave()?.subscribe((confirmed: boolean) => {
             if (confirmed) {
-              this.visibleChange.emit(false);
+              this.closeAndReload();
               return;
             }
           });
           return;
         }
-        this.visibleChange.emit(false);
+        this.closeAndReload();
         break;
       case 2:
         if (this.businessTab._isChanged()) {
           this.confirmService.confirmUnsave()?.subscribe((confirmed: boolean) => {
             if (confirmed) {
-              this.visibleChange.emit(false);
+              this.closeAndReload();
               return;
             }
           });
           return;
         }
-        this.visibleChange.emit(false);
+        this.closeAndReload();
         break;
       case 3:
         if (this.productionTab._isChanged()) {
           this.confirmService.confirmUnsave()?.subscribe((confirmed: boolean) => {
             if (confirmed) {
-              this.visibleChange.emit(false);
+              this.closeAndReload();
               return;
             }
           });
           return;
         }
-        this.visibleChange.emit(false);
+        this.closeAndReload();
         break;
       case 4:
         if (this.invoicingTab._isChanged()) {
           this.confirmService.confirmUnsave()?.subscribe((confirmed: boolean) => {
             if (confirmed) {
-              this.visibleChange.emit(false);
+              this.closeAndReload();
               return;
             }
           });
           return;
         }
-        this.visibleChange.emit(false);
+        this.closeAndReload();
         break;
       default:
         break;
     }
+  }
+
+  closeAndReload() {
+    this.reload.emit(true);
+    this.visibleChange.emit(false);
   }
 }

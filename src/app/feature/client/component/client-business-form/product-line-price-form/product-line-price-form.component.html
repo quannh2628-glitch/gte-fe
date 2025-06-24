@@ -1,7 +1,7 @@
 <app-form-layout
   [visible]="visible"
   pageTitle="{{ item ? 'Update' : 'Add new' }} Product Line & Price"
-  (visibleChange)="visibleChange.emit($event)"
+  (visibleChange)="onClose()"
   (close)="onClose()"
   (save)="onSave()"
   [layoutWidth]="dialogSize.LG"
@@ -109,9 +109,10 @@
             placeholder="Select unit"
           ></p-dropdown>
         </div>
-        <div class="field col-span-1">
+        <div class="field col-span-1" [class.error]="submitted && unitPrice.errors?.['required']">
           <div class="top">
-            <label class="label">Unit Price</label>
+            <label class="label require">Unit Price</label>
+            <p class="message">This field is required</p>
           </div>
           <input pInputText class="w-full" [formControl]="unitPrice" placeholder="Type unit price" />
         </div>

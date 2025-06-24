@@ -58,6 +58,7 @@
   [(visible)]="showShortNameForm"
   [id]="selectedRow ? selectedRow.id : ''"
   [suggestedShortName]="suggestedShortName"
+  [shortNameType]="shortNameType"
   (reload)="loadData()"
 ></app-short-name-form>
 <ng-template #leadName let-row>

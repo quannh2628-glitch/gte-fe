@@ -126,7 +126,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       leadStageId: [this._defaultValue(this.leadTrackingDataService.leadStages), Validators.required],
       leadScore: [this._defaultValue(this.leadTrackingDataService.leadScores), Validators.required],
       leadSourceType: [null],
-      leadSourceId: [null, Validators.required],
+      leadSourceId: [''],
       leadSourceNote: [''],
       leadSourceOeId: [''],
       note: [''],
@@ -480,7 +480,10 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   }
 
   isLeadSourceValid() {
-    return (this.isMKT() || this.isComp() || this.isSales()) && this.leadSourceId.valid;
+    if (this.isComp()) {
+      return true;
+    }
+    return !!this.leadSourceId.value;
   }
 
   isLeadSourceNoteValid() {

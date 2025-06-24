@@ -62,7 +62,6 @@ export class PortalSystemFormComponent implements OnChanges {
   }
 
   isChanged(): boolean {
-    console.log(this.item, this._getBody());
     if (!this.item && ObjectHelper.isTrulyEmpty(this._getBody())) {
       return false;
     }
@@ -96,7 +95,7 @@ export class PortalSystemFormComponent implements OnChanges {
         .subscribe((res: ApiResponseModel) => {
           if (res.succeeded) {
             this.toastService.success('Record is updated!');
-            this.onClose();
+            this.visibleChange.emit(false);
             this.reload.emit();
             return;
           }

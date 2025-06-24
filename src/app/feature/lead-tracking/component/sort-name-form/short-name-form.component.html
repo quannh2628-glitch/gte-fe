@@ -2,7 +2,7 @@
   [visible]="visible"
   [actionList]="actionList"
   pageTitle="Create Short Name"
-  (visibleChange)="visibleChange.emit($event)"
+  (visibleChange)="onClose()"
   (close)="onClose()"
   (save)="onSave()"
   layoutWidth="500px"
@@ -17,7 +17,7 @@
         <p class="mb-4">OR <strong>type the new short name</strong> here to change & press <strong>Save</strong>.</p>
 
         <div class="field flex flex-col mb-4">
-          <input pInputText class="w-full" [formControl]="shortName" placeholder="Enter short name" />
+          <input pInputText class="w-full" [formControl]="shortName" placeholder="Type new short name" />
         </div>
       </div>
     </div>

@@ -20,7 +20,7 @@ export class BusinessPortalSystemComponent extends ITableLayoutComponent<Busines
   @Input() selected = false;
   @Input() canEdit = false;
   deleteConfirmMessage = 'Are you sure to delete this item?';
-  deleteSuccessMessage = 'Delete successfully';
+  deleteSuccessMessage = 'Record is deleted!';
 
   columns: TableColumModel[] = [...BusinessPortalSystemTableColumns];
 

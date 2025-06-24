@@ -13,6 +13,7 @@ import { ToastService } from '@service/toast.service';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { DownloadHelper } from '../../../../shared/helper/download.helper';
 import { LeadTrackingTableColumns } from '../../config/lead-tracking.config';
+import { ShortNameType } from '../../config/short-name.type';
 import { LeadTrackingDataService } from '../../service/lead-tracking-data.service';
 
 @Component({
@@ -35,6 +36,8 @@ export class LeadTrackingComponent implements OnInit, AfterViewInit {
   buttonType = ButtonType;
   suggestedShortName: string = '';
   permissionEnum = PermissionEnum;
+  shortNameType!: ShortNameType;
+
   @ViewChild('leadName', { static: true }) leadName!: ElementRef;
 
   constructor(
@@ -173,39 +176,43 @@ export class LeadTrackingComponent implements OnInit, AfterViewInit {
   }
 
   onCreateTestProject() {
-    if (this.selectedRow) {
-      this.leadTrackingService.getShortNameTestProject(this.selectedRow.id).subscribe((res: ApiResponseModel) => {
-        if (res.succeeded) {
-          const dataShortName = res.data;
-          if (dataShortName.isShortNameExisting) {
-            this.navigateToCreateClient();
-          } else {
-            this.suggestedShortName = dataShortName.shortName;
-            this.showShortNameForm = true;
-          }
-        } else {
-          this.toastService.responseError(res);
-        }
-      });
+    if (!this.selectedRow) {
+      return;
     }
+    this.shortNameType = ShortNameType.Project;
+    this.leadTrackingService.getShortNameTestProject(this.selectedRow.id).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        const dataShortName = res.data;
+        if (dataShortName.isShortNameExisting) {
+          this.navigateToCreateClient();
+        } else {
+          this.suggestedShortName = dataShortName.shortName;
+          this.showShortNameForm = true;
+        }
+      } else {
+        this.toastService.responseError(res);
+      }
+    });
   }
 
   onCreateClient() {
-    if (this.selectedRow) {
-      this.leadTrackingService.getShortNameCreateClient(this.selectedRow.id).subscribe((res: ApiResponseModel) => {
-        if (res.succeeded) {
-          const dataShortName = res.data;
-          if (dataShortName.isShortNameExisting) {
-            this.navigateToCreateClient();
-          } else {
-            this.suggestedShortName = dataShortName.shortName;
-            this.showShortNameForm = true;
-          }
-        } else {
-          this.toastService.responseError(res);
-        }
-      });
+    if (!this.selectedRow) {
+      return;
     }
+    this.shortNameType = ShortNameType.Client;
+    this.leadTrackingService.getShortNameCreateClient(this.selectedRow.id).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        const dataShortName = res.data;
+        if (dataShortName.isShortNameExisting) {
+          this.navigateToCreateClient();
+        } else {
+          this.suggestedShortName = dataShortName.shortName;
+          this.showShortNameForm = true;
+        }
+      } else {
+        this.toastService.responseError(res);
+      }
+    });
   }
 
   private navigateToCreateClient() {

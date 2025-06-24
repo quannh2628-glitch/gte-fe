@@ -49,7 +49,7 @@ export class ClientGeneralDialogComponent implements OnChanges {
       entityId: ['', [Validators.required]],
       onboardingDate: [''],
       industryId: ['', [Validators.required]],
-      status: [{ value: '', disabled: true }, [Validators.required]],
+      status: [{ value: this._defaultValue(this.clientDataService.status), disabled: true }, [Validators.required]],
       leadSource: [{ value: '', disabled: true }],
       stage: [{ value: this._defaultValue(this.clientDataService.accountStages), disabled: true }],
       size: [this._defaultValue(this.clientDataService.accountSizes), [Validators.required]],
@@ -140,7 +140,7 @@ export class ClientGeneralDialogComponent implements OnChanges {
     this.clientService
       .create({
         leadId: this.leadId,
-        ...this.mForm.value,
+        ...this.mForm.getRawValue(),
         onboardingDate: DatetimeHelper.dateToDateStr(this.onboardingDate.value),
         pMs: this.pms.value ? this.pms.value : [],
       })

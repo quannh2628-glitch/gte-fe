@@ -1,7 +1,7 @@
 <app-form-layout
   [visible]="visible"
   pageTitle="{{ item ? 'Update' : 'Add new' }} Portal & System"
-  (visibleChange)="visibleChange.emit($event)"
+  (visibleChange)="onClose()"
   (close)="onClose()"
   (save)="onSave()"
   [layoutWidth]="dialogSize.MD"

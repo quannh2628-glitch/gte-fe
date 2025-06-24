@@ -7,7 +7,9 @@ import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { IFormLayoutComponent } from '../../../../../shared/component/iform-layout.component';
 import { DatetimeHelper } from '../../../../../shared/helper/datetime.helper';
+import { ObjectHelper } from '../../../../../shared/helper/object.helper';
 import { BusinessDataService } from '../../../service/business-data.service';
+import * as _ from 'lodash';
 
 @Component({
   selector: 'app-product-line-price-form',
@@ -15,9 +17,6 @@ import { BusinessDataService } from '../../../service/business-data.service';
   styleUrl: './product-line-price-form.component.scss',
 })
 export class ProductLinePriceFormComponent extends IFormLayoutComponent<BusinessEndClientPriceModel> {
-  override isChanged(): boolean {
-    return false;
-  }
   createdMessage = 'New record is created.';
   updatedMessage = 'Record is updated!';
   needDetail = true;
@@ -44,11 +43,33 @@ export class ProductLinePriceFormComponent extends IFormLayoutComponent<Business
       sourceLanguage: [null, [Validators.required]],
       targetLanguage: ['', [Validators.required]],
       unit: [''],
-      unitPrice: [''],
+      unitPrice: [null, [Validators.required]],
       priceStatus: [''],
       effectiveDate: [''],
       note: [''],
     });
+  }
+
+  isChanged(): boolean {
+    console.log(this.item, this._getBody());
+    if (!this.detail && ObjectHelper.isTrulyEmpty(this._getBody())) {
+      return false;
+    }
+    return !_.isEqual(this.detail, this._getBody());
+  }
+
+  _getBody() {
+    if (this.item) {
+      return {
+        id: this.item.id,
+        ...this.mForm.value,
+        effectiveDate: DatetimeHelper.dateToDateStr(this.effectiveDate.value),
+      };
+    }
+    return {
+      ...this.mForm.value,
+      effectiveDate: DatetimeHelper.dateToDateStr(this.effectiveDate.value),
+    };
   }
 
   onSave() {

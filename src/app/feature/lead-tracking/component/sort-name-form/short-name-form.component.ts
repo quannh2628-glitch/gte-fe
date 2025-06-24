@@ -3,8 +3,10 @@ import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ActBtnCancel, ActBtnSave } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { LeadTrackingService } from '@service/lead-tracking.service';
 import { ToastService } from '@service/toast.service';
+import { ShortNameType } from '../../config/short-name.type';
 
 @Component({
   selector: 'app-short-name-form',
@@ -13,6 +15,7 @@ import { ToastService } from '@service/toast.service';
 export class ShortNameFormComponent implements OnChanges {
   @Input() visible = false;
   @Input() id: string = '';
+  @Input() shortNameType!: ShortNameType;
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() reload = new EventEmitter();
   @Input() suggestedShortName: string = '';
@@ -29,6 +32,7 @@ export class ShortNameFormComponent implements OnChanges {
     private toastService: ToastService,
     private fb: FormBuilder,
     private router: Router,
+    private confirmService: ConfirmDialogService,
   ) {
     this.mForm = this.fb.group({
       shortName: [''],
@@ -37,9 +41,6 @@ export class ShortNameFormComponent implements OnChanges {
 
   ngOnChanges(changes: SimpleChanges): void {
     const { suggestedShortName: item } = changes;
-    if (item && item.currentValue) {
-      this.shortName.setValue(item.currentValue);
-    }
   }
 
   onSave(): void {
@@ -59,9 +60,20 @@ export class ShortNameFormComponent implements OnChanges {
   }
 
   onClose(): void {
-    this.visible = false;
-    this.visibleChange.emit(false);
-    this.mForm.reset();
+    if (this.isChanged()) {
+      this.confirmService.confirmUnsave()?.subscribe((confirmed: boolean) => {
+        if (confirmed) {
+          this.visibleChange.emit(false);
+          return;
+        }
+      });
+    } else {
+      this.visibleChange.emit(false);
+    }
+  }
+
+  isChanged(): boolean {
+    return this.shortName.value && this.suggestedShortName !== this.shortName.value;
   }
 
   get shortName() {
