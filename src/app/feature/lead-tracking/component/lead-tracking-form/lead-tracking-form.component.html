@@ -43,7 +43,8 @@
                 <div class="top">
                   <label class="label">Create Date</label>
                 </div>
-                <p-datePicker styleClass="w-full" [showIcon]="true" [formControl]="createDate" [dateFormat]="pDateFormat"></p-datePicker>
+                <p-datePicker styleClass="w-full" [showIcon]="true" [formControl]="createDate"
+                              [dateFormat]="pDateFormat"></p-datePicker>
               </div>
               <div class="field flex flex-col">
                 <div class="top">
@@ -149,7 +150,8 @@
                   <label class="label require">Email Domain</label>
                   <p class="message">This field is required.</p>
                 </div>
-                <input pInputText class="w-full" [formControl]="emailDomain" placeholder="domain1.com, domain2.com..." />
+                <input pInputText class="w-full" [formControl]="emailDomain"
+                       placeholder="domain1.com, domain2.com..." />
               </div>
             </div>
 
@@ -213,8 +215,10 @@
                     <div class="top">&nbsp;</div>
                     <div class="flex items-center gap-4">
                       <input pInputText class="w-full" formControlName="phone" placeholder="Phone number" />
-                      <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="addContactGroup()"></app-button>
-                      <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger" (click)="removeContactGroup(i)"></app-button>
+                      <app-button icon="green-plus" [type]="buttonType.OutlineSuccess"
+                                  (click)="addContactGroup()"></app-button>
+                      <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger"
+                                  (click)="removeContactGroup(i)"></app-button>
                     </div>
                   </div>
                 </div>
@@ -294,8 +298,10 @@
               <div class="grid grid-cols-12 gap-8">
                 <div class="col-span-6">
                   <div class="w-full flex justify-between items-center mb-3">
-                    <label class="label require" [class.error]="submitted && !isMKT() && !isSales() && !isComp()">Lead Source</label>
-                    <p class="message error" *ngIf="submitted && !isMKT() && !isSales() && !isComp()">* This field is required.</p>
+                    <label class="label require" [class.error]="submitted && !isMKT() && !isSales() && !isComp()">Lead
+                      Source</label>
+                    <p class="message error" *ngIf="submitted && !isMKT() && !isSales() && !isComp()">* This field is
+                      required.</p>
                   </div>
                   <div>
                     <div class="grid grid-cols-7 h-[36px] gap-8">
@@ -308,7 +314,8 @@
                         ></p-checkbox>
                         <label>MKT</label>
                       </div>
-                      <div class="field absolute-message col-span-2" [class.error]="isMKT() && submitted && !isLeadSourceValid()">
+                      <div class="field absolute-message col-span-2"
+                           [class.error]="isMKT() && submitted && !isLeadSourceValid()">
                         <div class="top">
                           <p class="message error">This field is required.</p>
                         </div>
@@ -323,7 +330,8 @@
                           appendTo="body"
                         ></p-dropdown>
                       </div>
-                      <div class="field absolute-message col-span-4" [class.error]="isMKT() && submitted && !isLeadSourceNoteValid()">
+                      <div class="field absolute-message col-span-4"
+                           [class.error]="isMKT() && submitted && !isLeadSourceNoteValid()">
                         <div class="top">
                           <p class="message error">This field is required.</p>
                         </div>
@@ -346,7 +354,8 @@
                         ></p-checkbox>
                         <label>Sales</label>
                       </div>
-                      <div class="field absolute-message col-span-2" [class.error]="isSales() && submitted && !isLeadSourceValid()">
+                      <div class="field absolute-message col-span-2"
+                           [class.error]="isSales() && submitted && !isLeadSourceValid()">
                         <div class="top">
                           <p class="message error">This field is required.</p>
                         </div>
@@ -361,7 +370,8 @@
                           appendTo="body"
                         ></p-dropdown>
                       </div>
-                      <div class="field absolute-message col-span-4" [class.error]="isSales() && submitted && !isLeadSourceOeIdValid()">
+                      <div class="field absolute-message col-span-4"
+                           [class.error]="isSales() && submitted && !isLeadSourceOeIdValid()">
                         <div class="top">
                           <p class="message error">This field is required.</p>
                         </div>
@@ -387,7 +397,8 @@
                         ></p-checkbox>
                         <label>Comp</label>
                       </div>
-                      <div class="field absolute-message col-span-6" [class.error]="isComp() && submitted && !isLeadSourceNoteValid()">
+                      <div class="field absolute-message col-span-6"
+                           [class.error]="isComp() && submitted && !isLeadSourceNoteValid()">
                         <div class="top">
                           <p class="message error">This field is required.</p>
                         </div>
@@ -404,15 +415,26 @@
                 </div>
                 <div class="col-span-6">
                   <div class="field" [class.error]="submitted && !hasProofFile">
-                    <div class="w-full flex justify-between items-center mb-3">
+                    <div class="w-full flex justify-between items-center mb-[11px]">
                       <label class="label require">Lead Proof</label>
                       <p *ngIf="submitted && !hasProofFile" class="message error">* This field is required.</p>
                     </div>
-                    <div class="flex gap-4">
-                      <app-icon svgIcon="share-01" (click)="onProofSelect($event)"></app-icon>
-                      <p *ngIf="hasProofFile" class="cursor-pointer text-primary" (click)="onDownloadProof()">{{ proofFile?.name }}</p>
-                      <input type="file" #fileInput class="file-input-hidden" (change)="onFileSelected($event)" />
-                    </div>
+                    <p-fileupload
+                      (onSelect)="onProofSelect($event)"
+                      [multiple]="false"
+                      [showUploadButton]="false"
+                      [showCancelButton]="false"
+                      maxFileSize="1000000"
+                      mode="advanced"
+                    >
+                      <ng-template #content>
+                        @if (!proofFile) {
+                          <div class="no-file">Drag and drop files to here to upload.</div>
+                        } @else {
+                          <div>{{ proofFile.name }} - {{ proofFile.size }} bytes</div>
+                        }
+                      </ng-template>
+                    </p-fileupload>
                   </div>
                 </div>
               </div>

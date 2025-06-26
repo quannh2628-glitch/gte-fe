@@ -4,7 +4,6 @@ import { ApiResponseModel } from '@model/base/api-response.model';
 import { ProfileModel } from '@model/profile.model';
 import { ToastService } from '@service/toast.service';
 import { UserService } from '@service/user.service';
-import { EditorInitEvent } from 'primeng/editor';
 import { environment } from '../../../../../environments/environment';
 import { AppState } from '../../../state/app.state';
 
@@ -21,6 +20,7 @@ export class ProfileComponent implements OnInit {
   image?: any;
   imagePreview: any;
   quillEditor: any;
+
   get emailPassword() {
     return this.mForm.get('emailPassword') as FormControl;
   }
@@ -28,6 +28,7 @@ export class ProfileComponent implements OnInit {
   get signature() {
     return this.mForm.get('signature') as FormControl;
   }
+
   constructor(
     private fb: FormBuilder,
     private userService: UserService,

@@ -46,6 +46,7 @@
       }
     }
   }
+
   .p-textarea {
     &:enabled {
       &:focus {
@@ -53,14 +54,22 @@
       }
     }
   }
-  .p-select {
+
+  &.p-select {
     height: 36px;
+
     .p-select-label {
       height: 36px;
       padding: $space-md;
     }
+
     .p-select-dropdown-icon {
       font-size: $text-md;
+    }
+  }
+  &.p-multiselect {
+    .p-multiselect-label-container {
+      height: 36px;
     }
   }
 }

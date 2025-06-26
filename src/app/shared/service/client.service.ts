@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { ParamModel } from '@model/base/filter.model';
-import { PagingModel } from '@model/base/paging.model';
 import { HttpService } from '@service/http.service';
 
 @Injectable({

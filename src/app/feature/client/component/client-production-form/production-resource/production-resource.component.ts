@@ -1,8 +1,6 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { Component, Input } from '@angular/core';
 import { ButtonType } from '@enum/button.type';
 import { TableColumModel } from '@model/base/table-colum.model';
-import { BusinessPortalSystemModel } from '@model/client/business-portal-system.model';
 import { ProductionResourceModel } from '@model/client/production-resource.model';
 import { ProductionResourceTableColumns } from '../../../config/production-resource.config';
 
@@ -19,6 +17,7 @@ export class ProductionResourceComponent {
   showForm: boolean = false;
   selectedRow?: ProductionResourceModel;
   buttonType = ButtonType;
+
   onAdd() {
     this.showForm = true;
   }

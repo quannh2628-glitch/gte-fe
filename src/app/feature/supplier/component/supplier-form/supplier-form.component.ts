@@ -1,7 +1,14 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { DialogSize } from '@enum/dialog.size';
 import { ActBtnCancel, ActBtnSave } from '@model/base/action-button.model';
+import { ApiResponseModel } from '@model/base/api-response.model';
+import { OptionModel } from '@model/base/option.model';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
+import { ToastService } from '@service/toast.service';
+import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
+import { CreateDropdownService } from '../../service/create-dropdown.service';
+import { SupplierService } from '../../service/supplier.service';
 
 @Component({
   selector: 'app-supplier-form',
@@ -23,26 +30,129 @@ export class SupplierFormComponent {
     { ...ActBtnCancel, command: () => this.onClose() },
   ];
 
-  constructor(private fb: FormBuilder) {
+  constructor(
+    private fb: FormBuilder,
+    private supplierService: SupplierService,
+    private confirmService: ConfirmDialogService,
+    private toastService: ToastService,
+    public dropdown: CreateDropdownService,
+  ) {
     this.mForm = this.fb.group({
-      supplierName: ['', Validators.required],
+      fullName: ['', Validators.required],
       shortName: ['', Validators.required],
       id: [{ value: '', disabled: true }],
-      obDate: [new Date(), Validators.required],
-      vmInCharge: ['', Validators.required],
-      availability: ['', Validators.required],
-      cooperationStatus: ['', Validators.required],
-      currency: ['', Validators.required],
-      primaryEmail: ['', Validators.required],
+      onboardingDate: [new Date(), Validators.required],
+      vmInchargeId: [this._defaultValue(this.dropdown.vmInCharges), Validators.required],
+      availability: [this._defaultValue(this.dropdown.availabilities), Validators.required],
+      status: [this._defaultValue(this.dropdown.statuses), Validators.required],
+      currencyId: ['', Validators.required],
+      email: ['', Validators.required],
       level: ['', Validators.required],
     });
   }
 
   onClose() {
-    this.visibleChange.emit(false);
+    if (this.isChanged()) {
+      this.confirmService.confirmUnsave()?.subscribe((confirmed: boolean) => {
+        if (confirmed) {
+          this.visibleChange.emit(false);
+          this.reload.emit();
+          return;
+        }
+      });
+    } else {
+      this.visibleChange.emit(false);
+      this.reload.emit();
+    }
+  }
+
+  isChanged(): boolean {
+    if (this.id.value) {
+      return false;
+    }
+    return true;
   }
 
   onSave() {
-    this.visibleChange.emit(false);
+    this.submitted = true;
+    if (!this.mForm.valid) {
+      return;
+    }
+    this.supplierService
+      .create({
+        ...this.mForm.value,
+        onboardingDate: DatetimeHelper.dateToDateStr(this.onboardingDate.value),
+        level: this.level.value[0],
+      })
+      .subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          this.toastService.success('Supplier is created!');
+          this.actionList = [
+            {
+              ...ActBtnSave,
+              label: 'Activate Account',
+              placeHolder: 'Activate & Send G-One VP account into to Supplier',
+              command: () => this.onActivate(),
+            },
+            { ...ActBtnCancel, command: () => this.onClose() },
+          ];
+          this.id.setValue(res.data.code);
+          return;
+        }
+        this.toastService.responseError(res);
+      });
+  }
+
+  private _defaultValue(list: OptionModel[]) {
+    if (list?.length > 0) {
+      return list[0].value;
+    }
+    return null;
+  }
+
+  onSupplierLevelChange(value: string | number) {
+    this.level.setValue([value]);
+  }
+
+  onActivate() {}
+
+  get fullName() {
+    return this.mForm.get('fullName') as FormControl;
+  }
+
+  get shortName() {
+    return this.mForm.get('shortName') as FormControl;
+  }
+
+  get id() {
+    return this.mForm.get('id') as FormControl;
+  }
+
+  get onboardingDate() {
+    return this.mForm.get('onboardingDate') as FormControl;
+  }
+
+  get vmInchargeId() {
+    return this.mForm.get('vmInchargeId') as FormControl;
+  }
+
+  get availability() {
+    return this.mForm.get('availability') as FormControl;
+  }
+
+  get status() {
+    return this.mForm.get('status') as FormControl;
+  }
+
+  get currencyId() {
+    return this.mForm.get('currencyId') as FormControl;
+  }
+
+  get email() {
+    return this.mForm.get('email') as FormControl;
+  }
+
+  get level() {
+    return this.mForm.get('level') as FormControl;
   }
 }

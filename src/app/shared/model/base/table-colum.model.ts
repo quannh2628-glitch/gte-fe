@@ -7,6 +7,7 @@ export interface TableColumModel {
   class?: string;
   style?: string;
   width?: string;
+  minWidth?: string;
   frozen?: boolean;
   frozenAlign?: string;
   left?: string;

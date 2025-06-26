@@ -24,6 +24,7 @@ export class CurrencyRateFormComponent extends IFormLayoutComponent<CurrencyRate
   needDetail = true;
   needReload = true;
   actionList: ActionButtonModel[] = [{ ...ActBtnCancel, command: () => this.onClose() }];
+
   identify(): string | number {
     return this.item.id;
   }

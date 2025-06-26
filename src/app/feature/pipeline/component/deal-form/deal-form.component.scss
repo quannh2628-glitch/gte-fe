@@ -4,21 +4,25 @@
   .deal {
     .p-autocomplete {
       width: 100%;
+
       .p-autocomplete-input {
         width: 100%;
         border: 1px solid $gray-300;
       }
     }
   }
+
   .amount {
     input {
       width: 100%;
     }
   }
+
   .priority {
     width: 12px;
     height: 12px;
     transform: translateY(-4px);
+
     &.low {
       svg {
         circle {

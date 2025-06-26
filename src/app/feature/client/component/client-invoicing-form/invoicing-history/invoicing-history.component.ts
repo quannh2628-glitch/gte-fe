@@ -1,11 +1,9 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
-import { FormGroup } from '@angular/forms';
 import { DialogSize } from '@enum/dialog.size';
 import { ActBtnCancel, ActionButtonModel } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { PTableLoadModel } from '@model/base/p-table-load.model';
 import { TableColumModel } from '@model/base/table-colum.model';
-import { BusinessPortalSystemModel } from '@model/client/business-portal-system.model';
 import { ClientTableModel } from '@model/client/client.model';
 import { InvoicingHistoryModel } from '@model/client/invoicing-history.model';
 import { ProductionHistoryModel } from '@model/client/production-history.model';

@@ -58,6 +58,7 @@
           font-weight: $semibold;
           padding-left: $space-md;
         }
+
         .per {
           color: $gray-500;
           padding-right: $space-md;
@@ -73,6 +74,7 @@
           border-bottom-left-radius: $border-md;
           border-bottom-right-radius: $border-md;
           overflow: hidden;
+
           .percent {
             height: 8px;
             background: $brand-500;

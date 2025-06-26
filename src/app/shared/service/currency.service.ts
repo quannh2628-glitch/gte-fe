@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { ParamModel } from '@model/base/filter.model';
 import { CrudService } from '@service/crud-service';
-import { data } from 'autoprefixer';
 import { Observable } from 'rxjs';
 import { HttpService } from './http.service';
 

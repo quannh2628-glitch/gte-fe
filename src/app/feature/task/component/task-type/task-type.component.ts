@@ -1,7 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ApiResponseModel } from '@model/base/api-response.model';
 import { OptionModel } from '@model/base/option.model';
-import { PTableLoadModel } from '@model/base/p-table-load.model';
 import { TaskTypeModel } from '@model/task/task-type.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { TaskTypeService } from '@service/task-type.service';

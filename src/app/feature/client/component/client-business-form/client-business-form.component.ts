@@ -36,6 +36,7 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
   selectedField = -1;
   canEdit = false;
   ckEditorConfig = CKEditorConfig;
+
   constructor(
     private fb: FormBuilder,
     private elRef: ElementRef,

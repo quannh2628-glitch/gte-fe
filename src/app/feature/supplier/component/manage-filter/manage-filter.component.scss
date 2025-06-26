@@ -2,11 +2,25 @@
 
 :host::ng-deep {
   .manage-filter {
+    padding: $space-lg;
+    background: white;
+    border-radius: $border-md;
+
     .p-autocomplete {
       width: 100%;
+      border: 1px solid $gray-300;
+      border-radius: $border-md;
 
       .p-inputtext {
         width: 100%;
+      }
+    }
+
+    .p-inputnumber {
+      &.rate {
+        input {
+          width: 30%;
+        }
       }
     }
   }
@@ -26,6 +40,53 @@
       }
     }
   }
+
+  .any-search {
+    width: 100%;
+    display: flex;
+    gap: $space-md;
+    align-items: center;
+    position: relative;
+
+    .no-record {
+      position: absolute;
+      top: 38px;
+      left: 0;
+      right: 26px;
+      height: 64px;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      background: white;
+      border: 1px solid var(--p-autocomplete-overlay-border-color);
+      border-radius: var(--p-autocomplete-overlay-border-radius);
+      box-shadow: var(--p-autocomplete-overlay-shadow);
+      border-bottom-left-radius: $border-md;
+      border-bottom-right-radius: $border-md;
+      padding-left: $space-lg;
+      font-weight: $medium;
+    }
+
+    p-autocomplete {
+      flex: 1;
+    }
+
+    .app-icon {
+      svg {
+        path {
+          stroke: $brand-500;
+        }
+      }
+    }
+  }
+  .expand-wrap {
+    .app-icon {
+      svg {
+        path {
+        }
+      }
+    }
+  }
 }
 
 .manage-filter {
@@ -35,8 +96,22 @@
 }
 
 .bottom {
+  width: 100%;
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: $space-lg;
-  padding: $space-lg 0 $space-lg $space-lg;
+  padding: $space-lg 0;
+  position: relative;
+  .expand-wrap {
+    position: absolute;
+    left: 8px;
+    bottom: 0;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.supplier-level {
+  margin-bottom: 12px !important;
 }

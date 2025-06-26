@@ -1,18 +1,69 @@
 <div class="supplier">
   <div class="filter">
-    <app-manage-filter />
+    <app-manage-filter [totalRecords]="totalRecords" (quickFilter)="onQuickFilter($event)" (filter)="onFilter($event)" />
   </div>
   <div class="manage">
-    <app-table [columns]="columns" [data]="data" [first]="first" [pageSize]="pageSize" [totalRecords]="totalRecords"></app-table>
-  </div>
-  <div class="footer">
-    <app-button icon="plus-circle" label="Add Supplier" (click)="onAdd()"></app-button>
-    <app-button icon="send-01" label="Send Email" [type]="buttonType.Secondary"></app-button>
+    <div class="manage-wrap">
+      <div class="table-wrap">
+        <app-table
+          [columns]="columns"
+          [data]="data"
+          [first]="first"
+          [pageSize]="pageSize"
+          [totalRecords]="totalRecords"
+          [(selectedRow)]="selectedItem"
+          className="white"
+          (onLoad)="getByPage($event)"
+        >
+          <ng-template appTemplate="action" let-row>
+            <div class="w-[150px] table-action">
+              <div class="line flex items-center gap-3" (click)="onEditSupplier()">
+                <span class="label">Edit Supplier</span>
+              </div>
+              <div class="line flex items-center gap-3" (click)="onEditSupplier()">
+                <span class="label">View Details</span>
+              </div>
+              <div class="line flex items-center gap-3" (click)="onActivateAccount()">
+                <span class="label">Activate Account</span>
+              </div>
+              <div class="line flex items-center gap-3" (click)="onActivateAccount()">
+                <span class="label">Add Feedback</span>
+              </div>
+            </div>
+          </ng-template>
+        </app-table>
+      </div>
+      <div class="footer">
+        <app-button icon="plus-circle" label="Add Supplier" (click)="onAdd()"></app-button>
+        <app-button icon="send-01" label="Send Email" [type]="buttonType.Secondary"></app-button>
+      </div>
+    </div>
   </div>
 </div>
-<!--<app-supplier-form-->
-<!--  *ngIf="showSupplierForm"-->
-<!--  [(visible)]="showSupplierForm"-->
-<!--  [item]="selectedItem"-->
-<!--/>-->
-<app-supplier-edit *ngIf="showSupplierForm" [(visible)]="showSupplierForm" [item]="selectedItem" />
+<ng-template #fullName let-row>
+  <div class="flex gap-2">
+    @switch (getAvailabilityStr(row.availability)) {
+      @case (availabilityEnum.OneMember) {
+        <app-icon svgIcon="user-01" [pTooltip]="availabilityEnum.OneMember" tooltipPosition="top" />
+      }
+      @case (availabilityEnum.Freelancer) {
+        <app-icon svgIcon="user-01" [pTooltip]="availabilityEnum.Freelancer" tooltipPosition="top" />
+      }
+      @case (availabilityEnum.Team) {
+        <app-icon svgIcon="users-01" [pTooltip]="availabilityEnum.Team" tooltipPosition="top" />
+      }
+      @case (availabilityEnum.Company) {
+        <app-icon svgIcon="building-03" [pTooltip]="availabilityEnum.Company" tooltipPosition="top" />
+      }
+      @case (availabilityEnum.InHouse) {
+        <app-icon svgIcon="building-03" [pTooltip]="availabilityEnum.InHouse" tooltipPosition="top" />
+      }
+      @default {
+        <app-icon svgIcon="user-01" [pTooltip]="availabilityEnum.InHouse" tooltipPosition="top" />
+      }
+    }
+    <label class="fullname">{{ row.fullName }}</label>
+  </div>
+</ng-template>
+<app-supplier-form *ngIf="showSupplierForm" [(visible)]="showSupplierForm" [item]="selectedItem" (reload)="getByPage()" />
+<app-supplier-edit *ngIf="showEditForm" [(visible)]="showEditForm" [item]="selectedItem" />

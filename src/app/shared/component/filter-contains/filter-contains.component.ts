@@ -12,6 +12,7 @@ export class FilterContainsComponent implements OnChanges {
   @Input() col!: TableColumModel;
   @Output() filter = new EventEmitter();
   buttonType = ButtonType;
+
   onClear() {
     this.col.filterData = '';
     this.filter.emit(this.textSearch);

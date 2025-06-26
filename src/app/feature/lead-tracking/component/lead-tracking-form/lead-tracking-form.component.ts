@@ -285,9 +285,9 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   }
 
   onProofSelect(event: any) {
-    this.fileInput.nativeElement.click();
     if (event.files && event.files.length > 0) {
       this.proofFile = event.files[0];
+      this.hasProofFile = true;
     }
   }
 

@@ -1,22 +1,26 @@
-import { Component, OnInit } from '@angular/core';
+import { AfterContentInit, Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { AvailabilityEnum, ProductAvailability } from '@enum/availability.enum';
 import { ButtonType } from '@enum/button.type';
+import { PermissionEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
-import { ParamModel } from '@model/base/filter.model';
+import { TableColumModel } from '@model/base/table-colum.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
-import { ITableLayoutComponent } from '../../../../shared/component/itable-layout.component';
 import { SupplierTableColumns } from '../../config/supplier-table.config';
 import { SupplierTableModel } from '../../model/supplier-table.model';
-import { TableColumModel } from '@model/base/table-colum.model';
-import { Observable } from 'rxjs';
+import { CreateDropdownService } from '../../service/create-dropdown.service';
+import { EditDropdownService } from '../../service/edit-dropdown.service';
+import { FilterDropdownService } from '../../service/filter-dropdown.service';
 import { SupplierService } from '../../service/supplier.service';
 
 @Component({
   selector: 'app-supplier-manage',
   templateUrl: './supplier-manage.component.html',
   styleUrl: './supplier-manage.component.scss',
+  providers: [FilterDropdownService, CreateDropdownService, EditDropdownService],
 })
-export class SupplierManageComponent implements OnInit {
+export class SupplierManageComponent implements OnInit, AfterContentInit {
   columns: TableColumModel[] = SupplierTableColumns;
   data: SupplierTableModel[] = [];
   selectedItem?: SupplierTableModel;
@@ -26,28 +30,64 @@ export class SupplierManageComponent implements OnInit {
 
   buttonType = ButtonType;
   showSupplierForm = false;
+  showEditForm = false;
+  availabilityEnum = AvailabilityEnum;
+
+  @ViewChild('fullName', { static: true }) fullNameTemplate!: TemplateRef<any>;
 
   constructor(
     private supplierService: SupplierService,
     private toastService: ToastService,
     private confirmService: ConfirmDialogService,
-  ) {}
+    private activatedRoute: ActivatedRoute,
+    public filterDropdownService: FilterDropdownService,
+    public createDropdownService: CreateDropdownService,
+    public editDropdownService: EditDropdownService,
+  ) {
+    const filterDropdown = this.activatedRoute.snapshot.data['filterDropdown'];
+    this.filterDropdownService.setFilter(filterDropdown);
+    const createDropdown = this.activatedRoute.snapshot.data['createDropdown'];
+    this.createDropdownService.setFilter(createDropdown);
+    const editDropdown = this.activatedRoute.snapshot.data['editDropdown'];
+    this.editDropdownService.setFilter(editDropdown);
+  }
+
+  ngAfterContentInit(): void {
+    this.columns.forEach((column) => {
+      if (column.field == 'fullName') {
+        column.template = this.fullNameTemplate;
+      }
+    });
+  }
+
   ngOnInit(): void {}
 
-  getByPage(event: any = null) {
+  getByPage(event: any = null, id: string = '', filter: any = null) {
+    let body: any = {};
+    if (id) {
+      this.first = 0;
+      body['id'] = id;
+    }
+    if (filter) {
+      body = {
+        ...filter,
+      };
+      if (body['supplierLevel']) {
+        body['supplierLevel'] = body['supplierLevel'][0];
+      }
+    }
     let pageIndex = this.first / this.pageSize + 1;
     if (event) {
       this.first = event.first;
       this.pageSize = event.rows;
       pageIndex = event.first / event.rows + 1;
     }
-    const params: ParamModel = {
-      pageNumber: pageIndex,
-      pageSize: this.pageSize,
-    };
-    this.supplierService.getPage(params).subscribe((res: ApiResponseModel) => {
+    body['pageNumber'] = pageIndex;
+    body['pageSize'] = this.pageSize;
+
+    this.supplierService.getPage(body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
-        this.data = [];
+        this.data = res.data as SupplierTableModel[];
         this.totalRecords = res.total!;
         return;
       }
@@ -58,5 +98,29 @@ export class SupplierManageComponent implements OnInit {
   onAdd() {
     this.selectedItem = undefined;
     this.showSupplierForm = true;
+  }
+
+  onQuickFilter(id: string) {
+    this.getByPage(null, id);
+  }
+
+  onFilter(event: any) {
+    this.getByPage(null, '', event);
+  }
+
+  protected readonly permissionEnum = PermissionEnum;
+
+  onEditSupplier() {
+    this.showEditForm = true;
+  }
+
+  onActivateAccount() {}
+
+  getAvailabilityStr(num: number): string {
+    const u = ProductAvailability.find((item) => item.value == num);
+    if (u) {
+      return u.label;
+    }
+    return '';
   }
 }

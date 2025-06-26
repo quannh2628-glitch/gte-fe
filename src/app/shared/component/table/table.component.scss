@@ -2,6 +2,67 @@
 
 :host::ng-deep {
   .p-component {
+    &.p-datatable {
+      &.white {
+        .p-paginator {
+          background: white;
+        }
+
+        &.p-datatable-scrollable {
+          .p-datatable-table-container {
+            .p-datatable-table {
+              .p-datatable-thead {
+                background: transparent;
+
+                tr {
+                  th {
+                    background: white;
+                  }
+                }
+              }
+
+              .p-datatable-tbody {
+                tr {
+                  td {
+                    &.action {
+                      transition: unset;
+                      background: white;
+                    }
+                  }
+
+                  background: white;
+
+                  &.selected {
+                    background: $brand-100;
+
+                    .frozen-column {
+                      background: $brand-100;
+                    }
+
+                    .action {
+                      background: $brand-100;
+                    }
+                  }
+
+                  &:hover {
+                    background: $brand-100;
+
+                    .frozen-column {
+                      background: $brand-100;
+                    }
+
+                    .action {
+                      background: $brand-100;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
     &.p-datatable-scrollable {
       .p-datatable-table-container {
         .p-datatable-table {
@@ -146,10 +207,12 @@
     padding: 16px 0;
     position: relative;
     border-top: 1px solid $gray-300;
+
     .select-label {
       color: $gray-500;
       font-size: $text-md;
     }
+
     .p-paginator-current {
       color: $gray-500;
       position: absolute;
@@ -158,6 +221,7 @@
       transform: translate(-50%, -50%);
       font-size: $text-md;
     }
+
     .p-paginator-page {
       border: 1px solid $gray-300;
       border-radius: unset;
@@ -165,10 +229,12 @@
       color: $gray-800;
       min-width: 32px;
       height: 32px;
+
       &.p-paginator-page-selected {
         background: $gray-100;
       }
     }
+
     .p-paginator-first,
     .p-paginator-last,
     .p-paginator-prev,
@@ -176,6 +242,7 @@
       min-width: 32px;
       height: 32px;
     }
+
     .p-paginator-rpp-dropdown {
       display: none;
     }

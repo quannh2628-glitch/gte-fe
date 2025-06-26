@@ -1,112 +1,259 @@
-<div class="manage-filter form">
+<div class="manage-filter form" [formGroup]="mForm">
   <div class="grid grid-cols-3 gap-8 mb-4">
     <div class="col-span-1">
-      <p-autoComplete placeholder="Enter Supplier name, Short name, ID, or email" />
-    </div>
-    <div class="col-span-1 grid grid-cols-2 gap-4">
-      <div class="col-span-1">
-        <input pInputText class="w-full" />
+      <div class="any-search">
+        <p-autoComplete
+          placeholder="Enter Supplier name, Short name, ID, or email"
+          optionLabel="fullName"
+          [minLength]="2"
+          [(ngModel)]="selectedQuickSupplier"
+          (ngModelChange)="onQuickSearchChange()"
+          [suggestions]="quickSupplierList"
+          [showEmptyMessage]="true"
+          (completeMethod)="onSearchSupplier($event)"
+          [ngModelOptions]="{ standalone: true }"
+          appendTo="body"
+        >
+          <ng-template let-supplier pTemplate="item">
+            <div class="quick-search-result">
+              <div class="font-medium">{{ supplier.code }} - {{ supplier.shortName }}</div>
+              <div>
+                <span class="font-medium">{{ supplier.fullName }}</span
+                >&nbsp;<span class="font-normal">{{ supplier.email }}</span>
+              </div>
+            </div>
+          </ng-template>
+        </p-autoComplete>
+        <div *ngIf="isQuickSearching && quickSupplierList.length == 0" class="no-record">No records found</div>
+        <app-icon svgIcon="repeat-04" (click)="onRefreshQuickSearch()" />
       </div>
-      <div class="col-span-1">
-        <input pInputText class="w-full" />
-      </div>
     </div>
-    <div class="more-filter col-span-1 flex justify-end" [class.rotate]="showMoreFilter">
-      <app-button label="More filter" icon="nav-arrow-down" [type]="buttonType.Secondary" (click)="onToggleMoreFilter()" />
+    <div class="more-filter col-span-1 col-start-3 flex justify-end" [class.rotate]="showMoreFilter">
+      <app-button
+        [label]="showMoreFilter ? 'Less filter' : 'More filter'"
+        icon="nav-arrow-down"
+        [type]="buttonType.Secondary"
+        (click)="onToggleMoreFilter()"
+      />
     </div>
   </div>
   <div class="more-filter" *ngIf="showMoreFilter">
-    <div class="grid grid-cols-3 gap-8 mb-4">
+    <div class="grid grid-cols-4 gap-8 mb-4">
       <div class="field col-span-1">
         <div class="top">
           <label class="label">Source Language</label>
         </div>
-        <p-dropdown styleClass="w-full" placeholder="Select Language" />
+        <p-multiSelect
+          styleClass="w-full"
+          placeholder="Select Language"
+          [options]="dropdown.languages"
+          optionLabel="label"
+          optionValue="value"
+          appendTo="body"
+          [formControl]="sourceLanguages"
+        ></p-multiSelect>
       </div>
       <div class="field col-span-1">
         <div class="top">
           <label class="label">Target Language</label>
         </div>
-        <p-dropdown styleClass="w-full" placeholder="Select Language" />
+        <p-multiSelect
+          styleClass="w-full"
+          placeholder="Select Language"
+          [options]="dropdown.languages"
+          optionLabel="label"
+          optionValue="value"
+          appendTo="body"
+          [formControl]="targetLanguages"
+        />
       </div>
       <div class="field col-span-1">
         <div class="top">
           <label class="label">Availability</label>
         </div>
-        <p-dropdown styleClass="w-full" placeholder="Select Availability" />
+        <p-multiSelect
+          styleClass="w-full"
+          placeholder="Select Availability"
+          [options]="dropdown.availabilities"
+          optionLabel="label"
+          optionValue="value"
+          appendTo="body"
+          [formControl]="availabilities"
+        />
       </div>
-    </div>
-    <div class="grid grid-cols-3 gap-8 mb-4">
       <div class="field col-span-1">
         <div class="top">
           <label class="label">Domain</label>
         </div>
-        <p-dropdown styleClass="w-full" placeholder="Select Domain" />
+        <p-multiSelect
+          styleClass="w-full"
+          placeholder="Select Domain"
+          [options]="dropdown.domains"
+          optionLabel="label"
+          optionValue="value"
+          appendTo="body"
+          [formControl]="domains"
+        />
       </div>
+    </div>
+    <div class="grid grid-cols-4 gap-8 mb-4">
       <div class="field col-span-1">
         <div class="top">
           <label class="label">Service</label>
         </div>
-        <p-dropdown styleClass="w-full" placeholder="Select Service" />
+        <p-multiSelect
+          styleClass="w-full"
+          placeholder="Select Service"
+          [options]="dropdown.services"
+          optionLabel="label"
+          optionValue="value"
+          appendTo="body"
+          [formControl]="services"
+        />
       </div>
-      <div class="field col-span-1">
-        <div class="top">
-          <label class="label">CAT Tool</label>
-        </div>
-        <p-dropdown styleClass="w-full" placeholder="Select Cat Tool" />
-      </div>
-    </div>
-    <div class="grid grid-cols-3 gap-8 mb-4">
       <div class="field col-span-1">
         <div class="top">
           <label class="label">Unit</label>
         </div>
-        <p-dropdown styleClass="w-full" placeholder="Select Unit" />
+        <p-select
+          styleClass="w-full"
+          placeholder="Select Unit"
+          [options]="dropdown.units"
+          optionLabel="label"
+          optionValue="value"
+          appendTo="body"
+          [formControl]="unit"
+        />
       </div>
       <div class="col-span-1 grid grid-cols-7 gap-4">
         <div class="field col-span-2">
           <div class="top">
             <label class="label">Rate</label>
           </div>
-          <p-dropdown styleClass="w-full" placeholder="From" />
+          <p-inputNumber
+            class="rate"
+            placeholder="From"
+            [formControl]="rateFrom"
+            [minFractionDigits]="0"
+            [maxFractionDigits]="2"
+          ></p-inputNumber>
         </div>
         <div class="field col-span-2">
           <div class="top">
             <label class="label">&nbsp;</label>
           </div>
-          <p-dropdown styleClass="w-full" placeholder="To" />
+          <p-inputNumber
+            class="rate"
+            placeholder="To"
+            [formControl]="rateTo"
+            [minFractionDigits]="0"
+            [maxFractionDigits]="2"
+          ></p-inputNumber>
         </div>
         <div class="field col-span-3">
           <div class="top">
             <label class="label">&nbsp;</label>
           </div>
-          <p-dropdown styleClass="w-full" placeholder="Select Currency" />
+          <p-select
+            styleClass="w-full"
+            placeholder="Select Currency"
+            [options]="dropdown.currencies"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+            [formControl]="currency"
+          />
         </div>
       </div>
+      <div class="field col-span-1">
+        <div class="top">
+          <label class="label">CAT Tool</label>
+        </div>
+        <p-multiSelect
+          styleClass="w-full"
+          placeholder="Select Cat Tool"
+          [options]="dropdown.catTools"
+          optionLabel="label"
+          optionValue="value"
+          appendTo="body"
+          [formControl]="catTools"
+        />
+      </div>
     </div>
-    <div class="grid grid-cols-3 gap-8 mb-4">
+    <div class="grid grid-cols-4 gap-8 mb-4">
       <div class="field col-span-1">
         <div class="top">
           <label class="label">Cooperation Status</label>
         </div>
-        <p-dropdown styleClass="w-full" placeholder="Select Status" />
+        <p-select
+          styleClass="w-full"
+          placeholder="Select Status"
+          [options]="dropdown.statuses"
+          optionLabel="label"
+          optionValue="value"
+          appendTo="body"
+          [formControl]="statuses"
+        />
       </div>
       <div class="field col-span-1">
         <div class="top">
-          <label class="label">Country</label>
+          <label class="label">Localtion</label>
         </div>
-        <p-dropdown styleClass="w-full" placeholder="Select Country" />
+        <p-select
+          styleClass="w-full"
+          placeholder="Select Country"
+          [options]="dropdown.countries"
+          optionLabel="label"
+          optionValue="value"
+          appendTo="body"
+          [formControl]="country"
+        />
       </div>
       <div class="field col-span-1">
         <div class="top">
           <label class="label">VM in Charge</label>
         </div>
-        <p-dropdown styleClass="w-full" placeholder="Select VM in Charge" />
+        <p-select
+          styleClass="w-full"
+          placeholder="Select VM in Charge"
+          [options]="dropdown.vmInCharges"
+          optionLabel="label"
+          optionValue="value"
+          appendTo="body"
+          [formControl]="vmInCharge"
+        />
+      </div>
+      <div class="field col-span-1">
+        <div class="top supplier-level">
+          <label>Supplier Level</label>
+        </div>
+        <div class="flex gap-8">
+          <ng-container *ngFor="let item of dropdown.supplierLevels">
+            <div class="flex gap-3 items-center">
+              <p-checkbox
+                [binary]="false"
+                [value]="item.value"
+                [formControl]="supplierLevel"
+                (onChange)="onChangeLevel(item.value)"
+              ></p-checkbox>
+              <label>{{ item.label }}</label>
+            </div>
+          </ng-container>
+        </div>
       </div>
     </div>
   </div>
-  <div class="bottom">
-    <app-button icon="search-sm" label="Search" [type]="buttonType.Primary" />
-    <app-button label="Clear" [type]="buttonType.Secondary" />
+  <div class="bottom" *ngIf="showMoreFilter">
+    <div class="expand-wrap"></div>
+    <div class="flex items-center" *ngIf="showMoreFilter">
+      <div *ngIf="isSearched" class="flex items-center gap-3">
+        <app-icon svgIcon="save-green-outline" />
+        <span>{{ totalRecords }} result(s) found.</span>
+      </div>
+    </div>
+    <div class="flex justify-end gap-3" *ngIf="showMoreFilter">
+      <app-button icon="search-sm" label="Search" [type]="buttonType.Primary" (click)="onSearch()" />
+      <app-button label="Clear" [type]="buttonType.Secondary" (click)="onClear()" />
+    </div>
   </div>
 </div>

@@ -5,10 +5,12 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+
   .form {
     border-top: 1px solid $gray-300;
     padding-top: $space-lg;
   }
+
   &::ng-deep {
     .content {
       .label {
@@ -18,10 +20,12 @@
       }
     }
   }
+
   .field {
     background: $gray-25;
     padding: $space-lg;
     border-radius: $border-md;
+
     .top {
       margin-bottom: $space-lg;
     }

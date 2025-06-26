@@ -1,4 +1,5 @@
 @import 'variables';
+
 :host {
   .login-form {
     display: flex;
@@ -12,6 +13,7 @@
       }
     }
   }
+
   .loading {
     color: white;
     position: absolute;

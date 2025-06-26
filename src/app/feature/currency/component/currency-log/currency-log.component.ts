@@ -5,7 +5,6 @@ import { ApiResponseModel } from '@model/base/api-response.model';
 import { ParamModel } from '@model/base/filter.model';
 import { CurrencyLogModel } from '@model/currency/currency-log.model';
 import { CurrencyModel } from '@model/currency/currency.model';
-import { EmailContactModel } from '@model/lead-tracking/email-contact.model';
 import { CurrencyService } from '@service/currency.service';
 import { ToastService } from '@service/toast.service';
 import { CurrencyLogTableColumns } from '../../config/currency.config';

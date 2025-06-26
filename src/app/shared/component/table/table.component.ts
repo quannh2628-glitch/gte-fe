@@ -36,7 +36,7 @@ export class TableComponent implements OnChanges, OnInit, AfterContentInit {
   @Input() action = true;
   @Input() selection = true;
   @Input() selectedRow: any;
-
+  @Input() className = '';
   @Output() onLoad = new EventEmitter();
   @Output() selectedRowChange = new EventEmitter();
   @Output() filter = new EventEmitter();
@@ -50,6 +50,7 @@ export class TableComponent implements OnChanges, OnInit, AfterContentInit {
   footerTemplate?: TemplateRef<any>;
   sizeEnum = SizeEnum;
   pageOptions = [5, 10, 20, 50, 100];
+
   constructor() {}
 
   ngOnInit(): void {}

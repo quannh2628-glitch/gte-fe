@@ -3,6 +3,7 @@ export interface ParamModel {
   pageSize: number;
   searchText?: string;
 }
+
 export interface FilterModel {
   keyword: string;
   filter: {

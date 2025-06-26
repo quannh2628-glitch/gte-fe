@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { TableColumModel } from '@model/base/table-colum.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
-import { CrudService } from '@service/crud-service';
 import { ToastService } from '@service/toast.service';
 import { Observable } from 'rxjs';
 import { ITableLayoutComponent } from '../../../../shared/component/itable-layout.component';

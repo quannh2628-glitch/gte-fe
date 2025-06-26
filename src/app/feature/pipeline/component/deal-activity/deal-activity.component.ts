@@ -23,6 +23,7 @@ export class DealActivityComponent implements OnChanges, OnInit {
   messageList: ActivityMessageModel[] = [];
   tagableUser: OptionModel[] = [];
   actionList: ActionButtonModel[] = [{ ...ActBtnCancel, command: () => this.onClose() }];
+
   constructor(
     private toastService: ToastService,
     private pipelineService: PipelineService,

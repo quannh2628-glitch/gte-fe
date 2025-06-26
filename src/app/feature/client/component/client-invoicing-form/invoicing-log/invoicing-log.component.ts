@@ -6,7 +6,6 @@ import { PTableLoadModel } from '@model/base/p-table-load.model';
 import { TableColumModel } from '@model/base/table-colum.model';
 import { ClientTableModel } from '@model/client/client.model';
 import { InvoicingLogModel } from '@model/client/invoicing-log.model';
-import { ProductionHistoryModel } from '@model/client/production-history.model';
 import { ClientService } from '@service/client.service';
 import { ToastService } from '@service/toast.service';
 import { InvoicingLogTableColumns } from '../../../config/invoicing-log.config';

@@ -16,6 +16,7 @@
   [scrollable]="true"
   scrollHeight="flex"
   [paginatorDropdownAppendTo]="'body'"
+  styleClass="{{ className }}"
 >
   <ng-template pTemplate="header" let-columns>
     <tr>
@@ -73,7 +74,7 @@
         </th>
         <ng-template #notFrozenHeader>
           <th class="{{ col.class }}" [class.filterable]="col.filterable">
-            <div [style.width]="col.width">
+            <div [style.width]="col.width" [style.min-width]="col.minWidth">
               <span>
                 {{ col.label }}
               </span>
@@ -176,7 +177,7 @@
             </td>
           </ng-container>
           <ng-container *ngIf="col.type === columDataType.Text">
-            <td class="{{ col.class }}" [style.width]="col.width">
+            <td class="{{ col.class }}" [style.width]="col.width" [style.min-width]="col.minWidth">
               <span>{{ item[col.field] }}</span>
             </td>
           </ng-container>

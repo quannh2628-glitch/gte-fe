@@ -33,6 +33,7 @@ export class LeadConversionComponent implements OnInit, AfterContentInit {
   @ViewChild('nov', { static: true }) novTemplate?: TemplateRef<any>;
   @ViewChild('dec', { static: true }) decTemplate?: TemplateRef<any>;
   buttonType = ButtonType;
+
   constructor(
     private leadConversionService: LeadConversionService,
     private toastService: ToastService,

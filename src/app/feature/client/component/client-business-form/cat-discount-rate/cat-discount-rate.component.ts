@@ -16,6 +16,7 @@ export class CatDiscountRateComponent extends IFormLayoutComponent<BusinessCatDi
   override isChanged(): boolean {
     return false;
   }
+
   createdMessage = 'New record is created.';
   updatedMessage = 'Record is updated!';
   needDetail = true;

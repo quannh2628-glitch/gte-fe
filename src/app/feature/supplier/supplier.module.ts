@@ -9,9 +9,25 @@ import { SupplierFormComponent } from './component/supplier-form/supplier-form.c
 import { SupplierManageComponent } from './component/supplier-manage/supplier-manage.component';
 import { TestResultFormComponent } from './component/test-result-form/test-result-form.component';
 import { TestResultComponent } from './component/test-result/test-result.component';
+import { CreateDropdownResolver } from './service/create-dropdown.resolver';
+import { EditDropdownResolver } from './service/edit-dropdown.resolver';
+import { FilterDropdownResolver } from './service/filter-dropdown.resolver';
 
 @NgModule({
-  imports: [RouterModule.forChild([{ path: '', component: SupplierManageComponent }]), SharedModule],
+  imports: [
+    RouterModule.forChild([
+      {
+        path: '',
+        component: SupplierManageComponent,
+        resolve: {
+          filterDropdown: FilterDropdownResolver,
+          createDropdown: CreateDropdownResolver,
+          editDropdown: EditDropdownResolver,
+        },
+      },
+    ]),
+    SharedModule,
+  ],
   declarations: [
     SupplierManageComponent,
     SupplierFormComponent,

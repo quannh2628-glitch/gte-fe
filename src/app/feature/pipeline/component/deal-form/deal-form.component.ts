@@ -37,6 +37,7 @@ export class DealFormComponent implements OnChanges {
   showActivity = false;
   pDateFormat = DatetimeHelper.P_DATE_FORMAT;
   buttonType = ButtonType;
+
   constructor(
     private fb: FormBuilder,
     private pipelineService: PipelineService,

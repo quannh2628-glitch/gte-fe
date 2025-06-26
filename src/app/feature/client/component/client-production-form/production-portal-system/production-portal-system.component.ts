@@ -76,7 +76,7 @@ export class ProductionPortalSystemComponent implements OnChanges {
       if (confirmed) {
         this.clientPPPortalSystemService.delete(this.selectedRow?.id!).subscribe((res: ApiResponseModel) => {
           if (res.succeeded) {
-            this.toastService.success('Delete portal system successfully');
+            this.toastService.success('Record is deleted!');
             this.getData();
             return;
           }

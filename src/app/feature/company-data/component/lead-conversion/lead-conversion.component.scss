@@ -1,8 +1,10 @@
 @import 'variables';
+
 :host {
   flex: 1;
   overflow: auto;
 }
+
 :host::ng-deep {
   .table-layout {
     padding-bottom: $space-lg;

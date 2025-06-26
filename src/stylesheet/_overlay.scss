@@ -3,11 +3,14 @@
     &::before {
       content: unset;
     }
+
     &::after {
       content: unset;
     }
+
     .p-popover-content {
       padding: unset;
+
       .chat-mention {
         .mention-list {
           .mention-item {
@@ -19,6 +22,7 @@
     }
   }
 }
+
 .p-component {
   &.p-datatable-filter-overlay {
     padding-bottom: 0;
@@ -28,6 +32,7 @@
 .table-action-wrapper {
   &.p-popover {
     background: #58595b;
+
     .p-popover-content {
       padding: $space-md;
     }

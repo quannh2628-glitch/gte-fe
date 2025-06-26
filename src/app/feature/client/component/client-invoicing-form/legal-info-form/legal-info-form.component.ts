@@ -27,6 +27,7 @@ export class LegalInfoFormComponent implements OnChanges {
   submitted = false;
   dateInMonthOptions = DatetimeHelper.dateInMonthOptions();
   dialogSize = DialogSize;
+
   constructor(
     private fb: FormBuilder,
     private clientIpLegalInfoService: ClientIpLegalInfoService,

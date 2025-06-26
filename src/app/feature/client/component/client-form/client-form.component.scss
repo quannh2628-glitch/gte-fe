@@ -32,6 +32,7 @@
                 font-weight: $semibold;
                 font-size: $text-sm;
                 cursor: pointer;
+
                 &.selected {
                   color: $brand-500;
                 }

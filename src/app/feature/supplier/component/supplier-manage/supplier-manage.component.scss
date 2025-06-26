@@ -3,20 +3,48 @@
 .supplier {
   height: 100%;
   display: flex;
+  overflow: hidden;
   flex-direction: column;
+
   .filter {
-    border-bottom: 1px solid $gray-300;
+    padding: $space-lg;
   }
 
   .manage {
     flex: 1;
-    padding: 0 $space-lg;
+    padding: 0 $space-lg $space-lg $space-lg;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    .manage-wrap {
+      flex: 1;
+      overflow: hidden;
+      background: white;
+      height: 100%;
+      border-radius: $border-md;
+      display: flex;
+      flex-direction: column;
+      padding: $space-lg $space-lg 0 $space-lg;
+
+      .table-wrap {
+        flex: 1;
+        overflow: auto;
+      }
+    }
   }
+
   .footer {
     display: flex;
     justify-content: flex-end;
     gap: $space-lg;
-    padding: $space-lg;
+    padding: $space-lg 0 $space-lg $space-lg;
     border-top: 1px solid $gray-300;
   }
+}
+
+.fullname {
+  color: $blue;
+  text-decoration: underline;
+  cursor: pointer;
 }

@@ -5,11 +5,11 @@ import { ClientTableModel } from '@model/client/client.model';
 import { ClientBpProductLineService } from '@service/client/client-bp-product-line.service';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
+import * as _ from 'lodash';
 import { IFormLayoutComponent } from '../../../../../shared/component/iform-layout.component';
 import { DatetimeHelper } from '../../../../../shared/helper/datetime.helper';
 import { ObjectHelper } from '../../../../../shared/helper/object.helper';
 import { BusinessDataService } from '../../../service/business-data.service';
-import * as _ from 'lodash';
 
 @Component({
   selector: 'app-product-line-price-form',
@@ -107,33 +107,43 @@ export class ProductLinePriceFormComponent extends IFormLayoutComponent<Business
   get productLine() {
     return this.mForm.get('productLine') as FormControl;
   }
+
   get serviceTypeId() {
     return this.mForm.get('serviceTypeId') as FormControl;
   }
+
   get serviceId() {
     return this.mForm.get('serviceId') as FormControl;
   }
+
   get expertiseId() {
     return this.mForm.get('expertiseId') as FormControl;
   }
+
   get sourceLanguage() {
     return this.mForm.get('sourceLanguage') as FormControl;
   }
+
   get targetLanguage() {
     return this.mForm.get('targetLanguage') as FormControl;
   }
+
   get unit() {
     return this.mForm.get('unit') as FormControl;
   }
+
   get unitPrice() {
     return this.mForm.get('unitPrice') as FormControl;
   }
+
   get priceStatus() {
     return this.mForm.get('priceStatus') as FormControl;
   }
+
   get effectiveDate() {
     return this.mForm.get('effectiveDate') as FormControl;
   }
+
   get note() {
     return this.mForm.get('note') as FormControl;
   }

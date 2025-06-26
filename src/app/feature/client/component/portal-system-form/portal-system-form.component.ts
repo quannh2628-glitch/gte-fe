@@ -110,7 +110,7 @@ export class PortalSystemFormComponent implements OnChanges {
         .subscribe((res: ApiResponseModel) => {
           if (res.succeeded) {
             this.toastService.success('New record is created!');
-            this.onClose();
+            this.visibleChange.emit(false);
             this.reload.emit();
             return;
           }

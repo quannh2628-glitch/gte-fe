@@ -7,10 +7,12 @@
   border-radius: $border-md;
   font-weight: $semibold;
   outline: none;
+
   &:disabled {
     border: 1px solid $gray-200 !important;
     background: $gray-100 !important;
     color: $gray-400 !important;
+
     &::ng-deep {
       svg {
         path {
@@ -19,6 +21,7 @@
       }
     }
   }
+
   &.sm {
   }
 
@@ -26,6 +29,7 @@
     &.icon-only {
       padding: 4px 8px;
     }
+
     height: 36px;
     gap: 4px;
     padding: 6px 14px;
@@ -51,6 +55,7 @@
         }
       }
     }
+
     &:hover {
       background: $brand-600;
     }
@@ -60,6 +65,7 @@
     border: 1px solid $success-500;
     background: white;
     color: $success-500;
+
     &::ng-deep {
       svg {
         path {
@@ -90,6 +96,7 @@
         }
       }
     }
+
     &:hover {
       background: $gray-50;
     }
@@ -99,6 +106,7 @@
     background: white;
     border: 1px solid $pink;
     color: $btn-secondary-fg;
+
     &:not(.icon-only) {
       &::ng-deep {
         svg {

@@ -73,7 +73,7 @@ export class InvoicingPortalSystemComponent implements OnChanges {
       if (confirmed) {
         this.clientIpPortalSystemService.delete(this.selectedRow?.id!).subscribe((res: ApiResponseModel) => {
           if (res.succeeded) {
-            this.toastService.success('Portal System is deleted!');
+            this.toastService.success('Record is deleted!');
             this.getData();
             return;
           }

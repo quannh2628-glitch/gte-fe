@@ -25,6 +25,7 @@ export class ClientIpLegalInfoService implements CrudService {
     const { clientId, pageNumber, pageSize } = body;
     return this.http.get(`client/client-ip/legal-info?clientId=${clientId}&pageNumber=${pageNumber}&pageSize=${pageSize}`);
   }
+
   getById(id: string): Observable<any> {
     return this.http.get(`client/client-ip/legal-info/${id}`);
   }

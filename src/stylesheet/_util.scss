@@ -1,10 +1,13 @@
 .form {
   .field {
     position: relative;
+
     &.absolute-message {
       position: relative;
+
       .top {
         margin-bottom: 0;
+
         .message {
           position: absolute;
           right: 0;
@@ -12,12 +15,14 @@
           transform: translateY(-120%);
         }
       }
+
       &.error {
         .message {
           display: block;
         }
       }
     }
+
     &.error {
       .top {
         display: flex;
@@ -51,7 +56,12 @@
           }
         }
       }
+
       .p-textarea {
+        border: 1px solid red;
+      }
+
+      .p-select {
         border: 1px solid red;
       }
     }
@@ -94,9 +104,11 @@
 
 .error {
   color: red;
+
   &.message {
     font-size: $text-sm;
   }
+
   &.absolute-position {
     position: absolute;
     top: -24px;

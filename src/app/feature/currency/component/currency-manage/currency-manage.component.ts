@@ -1,10 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ButtonType } from '@enum/button.type';
 import { FormType } from '@enum/layout.type';
-import { PermissionEnum } from '@enum/permission.enum';
-import { SizeEnum } from '@enum/size.enum';
-import { ApiResponseModel } from '@model/base/api-response.model';
-import { PTableLoadModel } from '@model/base/p-table-load.model';
 import { CurrencyModel } from '@model/currency/currency.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { CurrencyService } from '@service/currency.service';
@@ -42,6 +37,7 @@ export class CurrencyManageComponent extends ITableLayoutComponent<CurrencyModel
   }
 
   ngOnInit(): void {}
+
   constructor(
     private currencyService: CurrencyService,
     toastService: ToastService,

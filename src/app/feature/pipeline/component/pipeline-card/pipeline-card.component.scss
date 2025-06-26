@@ -23,12 +23,15 @@
       width: 24px;
       height: 12px;
       border-radius: $border-md;
+
       &.Low {
         background: $gray-500;
       }
+
       &.Medium {
         background: $warning-500;
       }
+
       &.High {
         background: $error-500;
       }

@@ -5,93 +5,125 @@
   (visibleChange)="onClose()"
   (close)="onClose()"
   (save)="onSave()"
-  [layoutWidth]="dialogSize.XL"
+  [layoutWidth]="dialogSize.XXL"
 >
   <ng-template appTemplate="content">
-    <div class="form">
+    <div class="form" [formGroup]="mForm">
       <div class="grid grid-cols-4 gap-8 mb-4">
-        <div class="field col-span-1">
+        <div class="field col-span-1" [class.error]="submitted && fullName.errors?.['required']">
           <div class="top">
             <label class="label require">Full name/Company Name</label>
             <p class="message">This field is required</p>
           </div>
-          <input pInputText class="w-full" placeholder="Type name" />
+          <input pInputText class="w-full" placeholder="Type name" [formControl]="fullName" />
         </div>
-        <div class="col-span-1 grid grid-cols-2 gap-4">
-          <div class="field col-span-1">
+        <div class="col-span-1 grid grid-cols-1">
+          <div class="field col-span-1" [class.error]="submitted && shortName.errors?.['required']">
             <div class="top">
               <label class="label require">Short name</label>
               <p class="message">This field is required</p>
             </div>
-            <input pInputText class="w-full" placeholder="Type short name" />
+            <input pInputText class="w-full" placeholder="Type short name" [formControl]="shortName" />
           </div>
+        </div>
+        <div class="col-span-1 grid grid-cols-1">
           <div class="field col-span-1">
             <div class="top">
               <label class="label">ID</label>
             </div>
-            <input pInputText class="w-full" />
+            <input pInputText class="w-full" [formControl]="id" />
           </div>
         </div>
-        <div class="field col-span-1">
+        <div class="field col-span-1" [class.error]="submitted && onboardingDate.errors?.['required']">
           <div class="top">
             <label class="label require">OB Date</label>
             <p class="message">This field is required</p>
           </div>
-          <p-datePicker appendTo="body" [showIcon]="true" styleClass="w-full"></p-datePicker>
+          <p-datePicker appendTo="body" [showIcon]="true" styleClass="w-full" [formControl]="onboardingDate"></p-datePicker>
         </div>
-        <div class="field col-span-1">
+      </div>
+      <div class="grid grid-cols-4 gap-8 mb-4">
+        <div class="field col-span-1" [class.error]="submitted && vmInchargeId.errors?.['required']">
           <div class="top">
             <label class="label require">VM In Charge</label>
             <p class="message">This field is required</p>
           </div>
-          <p-select appendTo="body" styleClass="w-full"></p-select>
+          <p-select
+            appendTo="body"
+            styleClass="w-full"
+            placeholder="Select VM In Charge"
+            [options]="dropdown.vmInCharges"
+            optionLabel="label"
+            optionValue="value"
+            [formControl]="vmInchargeId"
+          ></p-select>
         </div>
-      </div>
-      <div class="grid grid-cols-4 gap-8 mb-4">
-        <div class="field col-span-1">
+        <div class="field col-span-1" [class.error]="submitted && availability.errors?.['required']">
           <div class="top">
             <label class="label require">Availability</label>
             <p class="message">This field is required</p>
           </div>
-          <p-select appendTo="body" styleClass="w-full"></p-select>
+          <p-select
+            appendTo="body"
+            styleClass="w-full"
+            placeholder="Select Availability"
+            [options]="dropdown.availabilities"
+            optionLabel="label"
+            optionValue="value"
+            [formControl]="availability"
+          ></p-select>
         </div>
-        <div class="field col-span-1">
+        <div class="field col-span-1" [class.error]="submitted && status.errors?.['required']">
           <div class="top">
             <label class="label require">Cooperation Status</label>
             <p class="message">This field is required</p>
           </div>
-          <p-select appendTo="body" styleClass="w-full"></p-select>
+          <p-select
+            appendTo="body"
+            styleClass="w-full"
+            placeholder="Select Cooperation Status"
+            [options]="dropdown.statuses"
+            optionLabel="label"
+            optionValue="value"
+            [formControl]="status"
+          ></p-select>
         </div>
-        <div class="field col-span-1">
+        <div class="field col-span-1" [class.error]="submitted && currencyId.errors?.['required']">
           <div class="top">
             <label class="label require">Currency</label>
             <p class="message">This field is required</p>
           </div>
-          <p-select appendTo="body" styleClass="w-full"></p-select>
+          <p-select
+            appendTo="body"
+            styleClass="w-full"
+            placeholder="Select Currency"
+            [options]="dropdown.currencies"
+            optionLabel="label"
+            optionValue="value"
+            [formControl]="currencyId"
+          ></p-select>
         </div>
       </div>
       <div class="grid grid-cols-4 gap-8 mb-4">
-        <div class="field col-span-1">
+        <div class="field col-span-1" [class.error]="submitted && email.errors?.['required']">
           <div class="top">
             <label class="label require">Primary Email</label>
             <p class="message">This field is required</p>
           </div>
-          <input pInputText class="w-full" />
+          <input pInputText class="w-full" placeholder="Enter Email" [formControl]="email" />
         </div>
-        <div class="field col-span-1">
+        <div class="field col-span-1" [class.error]="submitted && level.errors?.['required']">
           <div class="top">
             <label class="label require">Level</label>
             <p class="message">This field is required</p>
           </div>
           <div class="flex justify-between items-center mt-4">
-            <div class="flex gap-3 items-center">
-              <p-checkbox />
-              <label>Translator</label>
-            </div>
-            <div class="flex gap-3 items-center">
-              <p-checkbox />
-              <label>Editor</label>
-            </div>
+            <ng-container *ngFor="let item of dropdown.supplierLevels">
+              <div class="flex gap-3 items-center">
+                <p-checkbox [value]="item.value" [binary]="false" [formControl]="level" (onChange)="onSupplierLevelChange(item.value)" />
+                <label>{{ item.label }}</label>
+              </div>
+            </ng-container>
           </div>
         </div>
       </div>

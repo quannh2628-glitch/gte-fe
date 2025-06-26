@@ -8,9 +8,11 @@ import { Observable, of } from 'rxjs';
 })
 export class VPAnnouncementService implements CrudService {
   constructor(private http: HttpService) {}
+
   getAll(): Observable<any> {
     return of([]);
   }
+
   getPage(body: any): Observable<any> {
     const { pageNumber, pageSize } = body;
     return this.http.get(`vendor-notify?PageNumber=${pageNumber}&PageSize=${pageSize}`);
