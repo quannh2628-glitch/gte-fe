@@ -127,8 +127,8 @@ export class PipelineComponent implements OnInit {
     this.transferArrayItem(event.previousContainer, event.container, event.previousIndex, event.currentIndex);
     this.pipelineColumns.forEach((item: DealColumnModel) => {
       const total = item.data.reduce((total, item) => total + item.amountUsd, 0);
-      item.total = total;
-      item.weighted = _.round(total * item.percent, 2);
+      item.total = _.round(total, 5);
+      item.weighted = _.round(total * item.percent, 5);
     });
   }
 
@@ -180,8 +180,8 @@ export class PipelineComponent implements OnInit {
           });
           this.pipelineColumns.forEach((item: DealColumnModel) => {
             const total = item.data.reduce((total, item) => total + item.amountUsd, 0);
-            item.total = total;
-            item.weighted = _.round(total * item.percent, 2);
+            item.total = _.round(total, 5);
+            item.weighted = _.round(total * item.percent, 5);
           });
           return;
         }

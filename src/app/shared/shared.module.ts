@@ -13,6 +13,7 @@ import { DialogModule } from 'primeng/dialog';
 import { DragDropModule } from 'primeng/dragdrop';
 import { DropdownModule } from 'primeng/dropdown';
 import { EditorModule } from 'primeng/editor';
+import { FileUpload } from 'primeng/fileupload';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
 import { InputNumberModule } from 'primeng/inputnumber';
@@ -30,6 +31,7 @@ import { TooltipModule } from 'primeng/tooltip';
 import { ButtonComponent } from './component/button/button.component';
 import { ConfirmDeleteComponent } from './component/confirm-delete/confirm-delete.component';
 import { ConfirmDialogComponent } from './component/confirm-dialog/confirm-dialog.component';
+import { FileUploadComponent } from './component/file-upload/file-upload.component';
 import { FilterContainsComponent } from './component/filter-contains/filter-contains.component';
 import { FilterDropdownComponent } from './component/filter-dropdown/filter-dropdown.component';
 import { FilterFromToComponent } from './component/filter-from-to/filter-from-to.component';
@@ -65,6 +67,7 @@ const components = [
   SearchInputComponent,
   ConfirmDeleteComponent,
   ConfirmDialogComponent,
+  FileUploadComponent,
 ];
 
 const primengModules = [
@@ -104,6 +107,7 @@ const primengModules = [
     ...primengModules,
     CKEditorModule,
     NgxDaterangepickerMd.forRoot(),
+    FileUpload,
   ],
   providers: [],
   bootstrap: [],

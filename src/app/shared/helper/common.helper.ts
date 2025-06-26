@@ -31,4 +31,31 @@ export class CommonHelper {
     const permissions = jsonUser.permissions || [];
     return permissions.some((item: any) => needPer.includes(item));
   }
+
+  static generateShortName(fullName: string): string {
+    const nameParts = fullName.trim().split(/\s+/);
+    if (nameParts.length < 2) {
+      if (fullName.length < 5) {
+        return fullName;
+      }
+      return fullName.substring(0, 5);
+    }
+
+    const firstNameRaw = nameParts[nameParts.length - 1];
+    const lastNameRaw = nameParts[0];
+    const firstName = this.removeVietnameseTones(firstNameRaw);
+    const lastName = this.removeVietnameseTones(lastNameRaw);
+    const lastNamePart = lastName.substring(0, 3).toUpperCase();
+    const firstNamePart = firstName.substring(0, 2).toUpperCase();
+
+    return lastNamePart + firstNamePart;
+  }
+
+  static removeVietnameseTones(str: string): string {
+    return str
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/Đ/g, 'D');
+  }
 }

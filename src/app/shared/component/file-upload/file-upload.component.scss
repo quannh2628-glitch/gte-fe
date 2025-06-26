@@ -1,0 +1,23 @@
+@import 'variables';
+:host::ng-deep {
+  .p-fileupload-header {
+    display: none;
+  }
+
+  .p-fileupload-content {
+    padding: $space-md;
+    gap: 0;
+    border: 1px dashed $gray-300;
+    height: 36px;
+    .p-progressbar {
+      display: none;
+    }
+    .no-file {
+      color: $gray-500;
+    }
+  }
+
+  .p-fileupload-file {
+    display: none;
+  }
+}

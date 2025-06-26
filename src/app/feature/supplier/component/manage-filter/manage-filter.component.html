@@ -134,8 +134,9 @@
             class="rate"
             placeholder="From"
             [formControl]="rateFrom"
+            [min]="0"
             [minFractionDigits]="0"
-            [maxFractionDigits]="2"
+            [maxFractionDigits]="5"
           ></p-inputNumber>
         </div>
         <div class="field col-span-2">
@@ -146,8 +147,9 @@
             class="rate"
             placeholder="To"
             [formControl]="rateTo"
+            [min]="0"
             [minFractionDigits]="0"
-            [maxFractionDigits]="2"
+            [maxFractionDigits]="5"
           ></p-inputNumber>
         </div>
         <div class="field col-span-3">
@@ -185,7 +187,7 @@
         <div class="top">
           <label class="label">Cooperation Status</label>
         </div>
-        <p-select
+        <p-multiSelect
           styleClass="w-full"
           placeholder="Select Status"
           [options]="dropdown.statuses"

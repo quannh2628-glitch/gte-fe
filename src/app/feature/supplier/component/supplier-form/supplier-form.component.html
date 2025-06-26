@@ -15,7 +15,7 @@
             <label class="label require">Full name/Company Name</label>
             <p class="message">This field is required</p>
           </div>
-          <input pInputText class="w-full" placeholder="Type name" [formControl]="fullName" />
+          <input pInputText class="w-full" placeholder="Type name" [formControl]="fullName" (blur)="onGetShortName()" />
         </div>
         <div class="col-span-1 grid grid-cols-1">
           <div class="field col-span-1" [class.error]="submitted && shortName.errors?.['required']">
@@ -39,7 +39,13 @@
             <label class="label require">OB Date</label>
             <p class="message">This field is required</p>
           </div>
-          <p-datePicker appendTo="body" [showIcon]="true" styleClass="w-full" [formControl]="onboardingDate"></p-datePicker>
+          <p-datePicker
+            appendTo="body"
+            [showIcon]="true"
+            styleClass="w-full"
+            [formControl]="onboardingDate"
+            [dateFormat]="pDateFormat"
+          ></p-datePicker>
         </div>
       </div>
       <div class="grid grid-cols-4 gap-8 mb-4">

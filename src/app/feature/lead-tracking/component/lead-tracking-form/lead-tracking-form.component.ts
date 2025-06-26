@@ -219,14 +219,6 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       type: 'application/octet-stream',
       lastModified: new Date().getTime(),
     });
-
-    const fileInput = document.querySelector('.file-upload') as HTMLElement;
-    if (fileInput) {
-      const fileNameElement = fileInput.querySelector('.file-success');
-      if (fileNameElement) {
-        fileNameElement.textContent = proofData.name;
-      }
-    }
   }
 
   isMKT(): boolean {
@@ -282,13 +274,6 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
 
   removeContactGroup(index: number): void {
     this.contact.removeAt(index);
-  }
-
-  onProofSelect(event: any) {
-    if (event.files && event.files.length > 0) {
-      this.proofFile = event.files[0];
-      this.hasProofFile = true;
-    }
   }
 
   onSave() {
@@ -440,16 +425,6 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
 
   private formatDate(date: any): string {
     return DatetimeHelper.dateToDateStr(date) || '';
-  }
-
-  onFileSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
-      const file = input.files[0];
-
-      this.proofFile = file;
-      this.hasProofFile = true;
-    }
   }
 
   onApprove(isApproved: boolean): void {

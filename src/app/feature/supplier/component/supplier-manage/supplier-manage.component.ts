@@ -32,6 +32,7 @@ export class SupplierManageComponent implements OnInit, AfterContentInit {
   showSupplierForm = false;
   showEditForm = false;
   availabilityEnum = AvailabilityEnum;
+  permissionEnum = PermissionEnum;
 
   @ViewChild('fullName', { static: true }) fullNameTemplate!: TemplateRef<any>;
 
@@ -108,8 +109,6 @@ export class SupplierManageComponent implements OnInit, AfterContentInit {
     this.getByPage(null, '', event);
   }
 
-  protected readonly permissionEnum = PermissionEnum;
-
   onEditSupplier() {
     this.showEditForm = true;
   }
@@ -122,5 +121,10 @@ export class SupplierManageComponent implements OnInit, AfterContentInit {
       return u.label;
     }
     return '';
+  }
+
+  onSelectFullName(row: any) {
+    this.selectedItem = row;
+    this.showEditForm = true;
   }
 }

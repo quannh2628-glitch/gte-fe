@@ -17,13 +17,13 @@
         >
           <ng-template appTemplate="action" let-row>
             <div class="w-[150px] table-action">
-              <div class="line flex items-center gap-3" (click)="onEditSupplier()">
+              <div *hasPermission="permissionEnum.VENDOR_SUP_EDT" class="line flex items-center gap-3" (click)="onEditSupplier()">
                 <span class="label">Edit Supplier</span>
               </div>
-              <div class="line flex items-center gap-3" (click)="onEditSupplier()">
+              <div *hasPermission="permissionEnum.VENDOR_SUP_VIEW" class="line flex items-center gap-3" (click)="onEditSupplier()">
                 <span class="label">View Details</span>
               </div>
-              <div class="line flex items-center gap-3" (click)="onActivateAccount()">
+              <div *hasPermission="permissionEnum.VENDOR_SUP_APR" class="line flex items-center gap-3" (click)="onActivateAccount()">
                 <span class="label">Activate Account</span>
               </div>
               <div class="line flex items-center gap-3" (click)="onActivateAccount()">
@@ -34,14 +34,24 @@
         </app-table>
       </div>
       <div class="footer">
-        <app-button icon="plus-circle" label="Add Supplier" (click)="onAdd()"></app-button>
-        <app-button icon="send-01" label="Send Email" [type]="buttonType.Secondary"></app-button>
+        <app-button *hasPermission="permissionEnum.VENDOR_SUP_CRE" icon="plus-circle" label="Add Supplier" (click)="onAdd()"></app-button>
+        <app-button
+          *hasPermission="permissionEnum.VENDOR_SUP_MAIL"
+          icon="send-01"
+          label="Send Email"
+          [type]="buttonType.Secondary"
+        ></app-button>
       </div>
     </div>
   </div>
 </div>
 <ng-template #fullName let-row>
   <div class="flex gap-2">
+    @if (row.isisApproved) {
+      <app-icon svgIcon="brand-tick" />
+    } @else {
+      <div class="w-[24px] h-[24px]"></div>
+    }
     @switch (getAvailabilityStr(row.availability)) {
       @case (availabilityEnum.OneMember) {
         <app-icon svgIcon="user-01" [pTooltip]="availabilityEnum.OneMember" tooltipPosition="top" />
@@ -62,7 +72,7 @@
         <app-icon svgIcon="user-01" [pTooltip]="availabilityEnum.InHouse" tooltipPosition="top" />
       }
     }
-    <label class="fullname">{{ row.fullName }}</label>
+    <label class="full-name" (click)="onSelectFullName(row)">{{ row.fullName }}</label>
   </div>
 </ng-template>
 <app-supplier-form *ngIf="showSupplierForm" [(visible)]="showSupplierForm" [item]="selectedItem" (reload)="getByPage()" />

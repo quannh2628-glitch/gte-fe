@@ -6,6 +6,7 @@ import { ApiResponseModel } from '@model/base/api-response.model';
 import { OptionModel } from '@model/base/option.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
+import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { CreateDropdownService } from '../../service/create-dropdown.service';
 import { SupplierService } from '../../service/supplier.service';
@@ -29,7 +30,7 @@ export class SupplierFormComponent {
     { ...ActBtnSave, command: () => this.onSave() },
     { ...ActBtnCancel, command: () => this.onClose() },
   ];
-
+  pDateFormat = DatetimeHelper.P_DATE_FORMAT;
   constructor(
     private fb: FormBuilder,
     private supplierService: SupplierService,
@@ -115,6 +116,10 @@ export class SupplierFormComponent {
   }
 
   onActivate() {}
+
+  onGetShortName() {
+    this.shortName.setValue(CommonHelper.generateShortName(this.fullName.value));
+  }
 
   get fullName() {
     return this.mForm.get('fullName') as FormControl;

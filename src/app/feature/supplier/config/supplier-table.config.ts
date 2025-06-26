@@ -10,7 +10,7 @@ export const SupplierTableColumns: TableColumModel[] = [
   { field: 'level', label: 'Level', type: ColumnType.Text, width: '80px' },
   { field: 'status', label: 'Coop. Status', type: ColumnType.Text, width: '100px' },
   { field: 'nativeLanguage', label: 'Native Language', type: ColumnType.Text, width: '150px' },
-  { field: 'location', label: 'Location', type: ColumnType.Text, width: '50px' },
+  { field: 'location', label: 'Location', type: ColumnType.Text, width: '80px' },
   { field: 'vmIncharge', label: 'VM In Charge', type: ColumnType.Text, width: '150px' },
   { field: 'lastAssignedDate', label: 'Last Assigned Date', type: ColumnType.Text, width: '200px' },
   { field: 'onboardingDate', label: 'OB Date', type: ColumnType.Text, minWidth: '200px' },
