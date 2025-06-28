@@ -4,7 +4,7 @@ import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { Observable } from 'rxjs';
 import { ITableLayoutComponent } from '../../../../../shared/component/itable-layout.component';
-import { PerformanceTestResultTableColumns } from '../../../config/performance-test-result.config';
+import { PerformanceTestResultTableColumns } from '../../../config/per-test-result.config';
 import { PerTestResultModel } from '../../../model/view-performance.model';
 import { SupplierProductionInfoService } from '../../../service/supplier-production-info.service';
 

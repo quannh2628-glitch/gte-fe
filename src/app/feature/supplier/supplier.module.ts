@@ -17,6 +17,8 @@ import { PerTestResultComponent } from './component/view-performance/per-test-re
 import { PerVmNoteComponent } from './component/view-performance/per-vm-note/per-vm-note.component';
 import { PerformanceTableComponent } from './component/view-performance/performance-table/performance-table.component';
 import { ViewPerformanceComponent } from './component/view-performance/view-performance.component';
+import { ProSelfClaimComponent } from './component/view-production-info/pro-self-claim/pro-self-claim.component';
+import { ProServiceRateComponent } from './component/view-production-info/pro-service-rate/pro-service-rate.component';
 import { ViewProductionInfoComponent } from './component/view-production-info/view-production-info.component';
 import { CreateDropdownResolver } from './service/create-dropdown.resolver';
 import { EditDropdownResolver } from './service/edit-dropdown.resolver';
@@ -53,6 +55,8 @@ import { FilterDropdownResolver } from './service/filter-dropdown.resolver';
     ViewPerformanceComponent,
     PerformanceTableComponent,
     ViewProductionInfoComponent,
+    ProServiceRateComponent,
+    ProSelfClaimComponent,
     ViewGeneralInfoComponent,
     ViewAbsenceNoticeComponent,
   ],

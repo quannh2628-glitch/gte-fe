@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ButtonType } from '@enum/button.type';
 
 @Component({
   selector: 'app-view-production-info',
@@ -9,4 +10,5 @@ export class ViewProductionInfoComponent {
   @Input() item: any;
   @Output() visibleChange = new EventEmitter();
   @Output() reload = new EventEmitter();
+  protected readonly buttonType = ButtonType;
 }
