@@ -7,8 +7,13 @@ import { ProductionInfoComponent } from './component/production-info/production-
 import { SupplierEditComponent } from './component/supplier-edit/supplier-edit.component';
 import { SupplierFormComponent } from './component/supplier-form/supplier-form.component';
 import { SupplierManageComponent } from './component/supplier-manage/supplier-manage.component';
+import { SupplierViewComponent } from './component/supplier-view/supplier-view.component';
 import { TestResultFormComponent } from './component/test-result-form/test-result-form.component';
 import { TestResultComponent } from './component/test-result/test-result.component';
+import { ViewAbsenceNoticeComponent } from './component/view-absence-notice/view-absence-notice.component';
+import { ViewGeneralInfoComponent } from './component/view-general-info/view-general-info.component';
+import { ViewPerformanceComponent } from './component/view-performance/view-performance.component';
+import { ViewProductionInfoComponent } from './component/view-production-info/view-production-info.component';
 import { CreateDropdownResolver } from './service/create-dropdown.resolver';
 import { EditDropdownResolver } from './service/edit-dropdown.resolver';
 import { FilterDropdownResolver } from './service/filter-dropdown.resolver';
@@ -37,6 +42,11 @@ import { FilterDropdownResolver } from './service/filter-dropdown.resolver';
     ProductionInfoFormComponent,
     TestResultComponent,
     TestResultFormComponent,
+    SupplierViewComponent,
+    ViewPerformanceComponent,
+    ViewProductionInfoComponent,
+    ViewGeneralInfoComponent,
+    ViewAbsenceNoticeComponent,
   ],
 })
 export class SupplierModule {}

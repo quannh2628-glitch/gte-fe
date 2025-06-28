@@ -20,7 +20,7 @@
               <div *hasPermission="permissionEnum.VENDOR_SUP_EDT" class="line flex items-center gap-3" (click)="onEditSupplier()">
                 <span class="label">Edit Supplier</span>
               </div>
-              <div *hasPermission="permissionEnum.VENDOR_SUP_VIEW" class="line flex items-center gap-3" (click)="onEditSupplier()">
+              <div *hasPermission="permissionEnum.VENDOR_SUP_VIEW" class="line flex items-center gap-3" (click)="onViewSupplier(row)">
                 <span class="label">View Details</span>
               </div>
               <div *hasPermission="permissionEnum.VENDOR_SUP_APR" class="line flex items-center gap-3" (click)="onActivateAccount()">
@@ -77,3 +77,4 @@
 </ng-template>
 <app-supplier-form *ngIf="showSupplierForm" [(visible)]="showSupplierForm" [item]="selectedItem" (reload)="getByPage()" />
 <app-supplier-edit *ngIf="showEditForm" [(visible)]="showEditForm" [item]="selectedItem" />
+<app-supplier-view *ngIf="showViewForm" [(visible)]="showViewForm" [item]="selectedItem" />

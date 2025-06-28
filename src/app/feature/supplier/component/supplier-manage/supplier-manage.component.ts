@@ -31,6 +31,7 @@ export class SupplierManageComponent implements OnInit, AfterContentInit {
   buttonType = ButtonType;
   showSupplierForm = false;
   showEditForm = false;
+  showViewForm = false;
   availabilityEnum = AvailabilityEnum;
   permissionEnum = PermissionEnum;
 
@@ -125,6 +126,11 @@ export class SupplierManageComponent implements OnInit, AfterContentInit {
 
   onSelectFullName(row: any) {
     this.selectedItem = row;
-    this.showEditForm = true;
+    this.showViewForm = true;
+  }
+
+  onViewSupplier(row: any) {
+    this.selectedItem = row;
+    this.showViewForm = true;
   }
 }
