@@ -33,26 +33,26 @@
                   background: white;
 
                   &.selected {
-                    background: $brand-100;
+                    background: $brand-50;
 
                     .frozen-column {
-                      background: $brand-100;
+                      background: $brand-50;
                     }
 
                     .action {
-                      background: $brand-100;
+                      background: $brand-50;
                     }
                   }
 
                   &:hover {
-                    background: $brand-100;
+                    background: $brand-50;
 
                     .frozen-column {
-                      background: $brand-100;
+                      background: $brand-50;
                     }
 
                     .action {
-                      background: $brand-100;
+                      background: $brand-50;
                     }
                   }
                 }

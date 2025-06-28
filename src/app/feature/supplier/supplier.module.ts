@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { FullCalendarModule } from '@fullcalendar/angular';
 import { SharedModule } from '../../shared/shared.module';
 import { ManageFilterComponent } from './component/manage-filter/manage-filter.component';
 import { ProductionInfoFormComponent } from './component/supplier-edit/production-info-form/production-info-form.component';
@@ -38,6 +39,7 @@ import { FilterDropdownResolver } from './service/filter-dropdown.resolver';
       },
     ]),
     SharedModule,
+    FullCalendarModule,
   ],
   declarations: [
     SupplierManageComponent,
