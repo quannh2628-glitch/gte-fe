@@ -4,7 +4,7 @@
   pageTitle="Business Report"
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
-  layoutWidth="80%"
+  [layoutWidth]="dialogSize.LG"
 >
   <ng-template appTemplate="content">
     <h1>TBD</h1>

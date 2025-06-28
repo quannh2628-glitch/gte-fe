@@ -20,7 +20,7 @@
             <label class="label">Service type</label>
           </div>
           <div class="col-span-4">
-            <p-dropdown
+            <p-select
               [options]="businessDataService.serviceTypes"
               class="w-full"
               optionLabel="label"
@@ -28,7 +28,7 @@
               appendTo="body"
               [formControl]="serviceTypeId"
               placeholder="Select type"
-            ></p-dropdown>
+            ></p-select>
           </div>
         </div>
         <div class="field col-span-1">
@@ -36,7 +36,7 @@
             <label class="label col-span-2">Service</label>
           </div>
           <div class="col-span-4">
-            <p-dropdown
+            <p-select
               [options]="businessDataService.services"
               class="w-full"
               optionLabel="label"
@@ -44,7 +44,7 @@
               appendTo="body"
               [formControl]="serviceId"
               placeholder="Select service"
-            ></p-dropdown>
+            ></p-select>
           </div>
         </div>
       </div>
@@ -53,7 +53,7 @@
           <div class="top">
             <label class="label">Domain</label>
           </div>
-          <p-dropdown
+          <p-select
             [options]="businessDataService.expertises"
             class="w-full"
             optionLabel="label"
@@ -61,14 +61,14 @@
             appendTo="body"
             [formControl]="expertiseId"
             placeholder="Select domain"
-          ></p-dropdown>
+          ></p-select>
         </div>
         <div class="field col-span-1" [class.error]="submitted && sourceLanguage.errors?.['required']">
           <div class="top">
             <label class="label require">Source Language</label>
             <p class="message">This field is required</p>
           </div>
-          <p-dropdown
+          <p-select
             [options]="businessDataService.languages"
             class="w-full"
             optionLabel="label"
@@ -76,14 +76,14 @@
             appendTo="body"
             [formControl]="sourceLanguage"
             placeholder="Select language"
-          ></p-dropdown>
+          ></p-select>
         </div>
         <div class="field col-span-1" [class.error]="submitted && targetLanguage.errors?.['required']">
           <div class="top">
             <label class="label require">Target Language</label>
             <p class="message">This field is required</p>
           </div>
-          <p-dropdown
+          <p-select
             [options]="businessDataService.languages"
             class="w-full"
             optionLabel="label"
@@ -91,7 +91,7 @@
             appendTo="body"
             [formControl]="targetLanguage"
             placeholder="Select language"
-          ></p-dropdown>
+          ></p-select>
         </div>
       </div>
       <div class="grid grid-cols-3 gap-8 mb-4">
@@ -99,7 +99,7 @@
           <div class="top">
             <label class="label">Unit</label>
           </div>
-          <p-dropdown
+          <p-select
             [options]="businessDataService.units"
             class="w-full"
             optionLabel="label"
@@ -107,7 +107,7 @@
             appendTo="body"
             [formControl]="unit"
             placeholder="Select unit"
-          ></p-dropdown>
+          ></p-select>
         </div>
         <div class="field col-span-1" [class.error]="submitted && unitPrice.errors?.['required']">
           <div class="top">
@@ -122,7 +122,7 @@
           <div class="top">
             <label class="label">Price Status</label>
           </div>
-          <p-dropdown
+          <p-select
             [options]="businessDataService.priceStatus"
             class="w-full"
             optionLabel="label"
@@ -130,7 +130,7 @@
             appendTo="body"
             [formControl]="priceStatus"
             placeholder="Select status"
-          ></p-dropdown>
+          ></p-select>
         </div>
         <div class="field col-span-1">
           <div class="top">

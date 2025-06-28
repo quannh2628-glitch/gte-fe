@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { DialogSize } from '@enum/dialog.size';
+import { DialogSize } from '@enum/dialog.enum';
 import { ActBtnCancel, ActBtnSave } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { OptionModel } from '@model/base/option.model';

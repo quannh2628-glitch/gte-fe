@@ -23,6 +23,9 @@
   }
 
   &.sm {
+    height: 28px;
+    min-width: 28px;
+    border-radius: $border-sm;
   }
 
   &.md {

@@ -16,7 +16,7 @@
   [scrollable]="true"
   scrollHeight="flex"
   [paginatorDropdownAppendTo]="'body'"
-  styleClass="{{ className }}"
+  styleClass="{{ className }} {{ tableMode }}"
 >
   <ng-template pTemplate="header" let-columns>
     <tr>

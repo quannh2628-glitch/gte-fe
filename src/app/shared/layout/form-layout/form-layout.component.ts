@@ -1,4 +1,5 @@
 import { AfterContentInit, Component, ContentChildren, EventEmitter, Input, OnInit, Output, QueryList, TemplateRef } from '@angular/core';
+import { DialogSize, DialogMode } from '@enum/dialog.enum';
 import { ActBtnCancel, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
 import { LoadingService } from '@service/loading.service';
 import { Observable } from 'rxjs';
@@ -16,7 +17,8 @@ export class FormLayoutComponent implements OnInit, AfterContentInit {
   @Input() className = '';
   @Input() backLabel = 'Cancel';
   @Input() saveLabel = 'Save';
-  @Input() layoutWidth = '92%';
+  @Input() layoutWidth: DialogSize = DialogSize.MD;
+  @Input() dialogMode: DialogMode = DialogMode.White;
   @Input() isAction = true;
   @Input() actionList: ActionButtonModel[] = [
     { ...ActBtnSave, command: () => this.onSave() },

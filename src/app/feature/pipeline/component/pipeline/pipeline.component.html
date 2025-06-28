@@ -2,7 +2,7 @@
   <div class="pipeline-header">
     <div class="left">
       <app-search-input (onSearch)="onSearch($event)" />
-      <p-dropdown
+      <p-select
         [options]="staffUnderList"
         [showClear]="true"
         optionLabel="label"
@@ -10,27 +10,27 @@
         placeholder="Select Staff"
         [(ngModel)]="selectedStaff"
         (ngModelChange)="onChangeDropdownValue()"
-      ></p-dropdown>
+      ></p-select>
       <div class="month-select">
         <app-icon className="calendar-icon" svgIcon="calendar" [size]="sizeEnum.MD"></app-icon>
-        <p-dropdown
+        <p-select
           [options]="monthOptions"
           [(ngModel)]="selectedMonth"
           styleClass="month-picker w-full"
           optionLabel="label"
           optionValue="value"
           (ngModelChange)="onChangeDropdownValue()"
-        ></p-dropdown>
+        ></p-select>
       </div>
       <div class="year-select">
-        <p-dropdown
+        <p-select
           [options]="yearOptions"
           [(ngModel)]="selectedYear"
           styleClass="year-picker"
           optionLabel="label"
           optionValue="value"
           (ngModelChange)="onChangeDropdownValue()"
-        ></p-dropdown>
+        ></p-select>
       </div>
     </div>
     <div class="right">

@@ -1,7 +1,7 @@
 import { Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
-import { DialogSize } from '@enum/dialog.size';
+import { DialogSize } from '@enum/dialog.enum';
 import { PermissionEnum } from '@enum/permission.enum';
 import { ActBtnApprove, ActBtnCancel, ActBtnCreateLeadQuote, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';

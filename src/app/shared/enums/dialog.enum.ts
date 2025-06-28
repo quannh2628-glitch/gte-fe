@@ -5,3 +5,8 @@ export enum DialogSize {
   XL = '1280PX',
   XXL = '1440PX',
 }
+
+export enum DialogMode {
+  White = 'white',
+  Gray = 'gray',
+}

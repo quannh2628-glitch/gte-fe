@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { SizeEnum } from '@enum/size.enum';
 import { TableColumModel } from '@model/base/table-colum.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
@@ -17,7 +18,6 @@ export class ProductionInfoComponent extends ITableLayoutComponent<ProductionInf
   columns: TableColumModel[] = ProductionInfoTableColumns;
   deleteConfirmMessage = '';
   override deleteSuccessMessage = 'Production Info is deleted!';
-
   constructor(productionInfoService: SupplierProductionInfoService, toastService: ToastService, confirmService: ConfirmDialogService) {
     super(productionInfoService, toastService, confirmService);
   }

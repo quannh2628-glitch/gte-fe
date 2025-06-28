@@ -1,5 +1,5 @@
 import { AfterContentInit, Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, TemplateRef, ViewChild } from '@angular/core';
-import { DialogSize } from '@enum/dialog.size';
+import { DialogSize } from '@enum/dialog.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { TaskTypeService } from '@service/task-type.service';
 import { ToastService } from '@service/toast.service';

@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { DialogSize } from '@enum/dialog.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ProfileModel } from '@model/profile.model';
 import { ToastService } from '@service/toast.service';
@@ -19,8 +20,7 @@ export class ProfileComponent implements OnInit {
   avatarUrl = '';
   image?: any;
   imagePreview: any;
-  quillEditor: any;
-
+  dialogSize = DialogSize;
   get emailPassword() {
     return this.mForm.get('emailPassword') as FormControl;
   }

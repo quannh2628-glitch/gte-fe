@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { DialogSize } from '@enum/dialog.size';
+import { DialogSize } from '@enum/dialog.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ClientTableModel } from '@model/client/client.model';
 import { ClientService } from '@service/client.service';

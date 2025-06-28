@@ -4,6 +4,9 @@
     border: unset;
     max-width: 92% !important;
     overflow: hidden;
+    &.gray {
+      background: $gray-100;
+    }
 
     &.dialog-table-only {
       .p-dialog-content {
@@ -31,7 +34,7 @@
 
     .p-dialog-header {
       height: 48px;
-      padding: 0 $space-md 0 $space-lg;
+      padding: 0 0 0 $space-md-p;
       background: $brand-500;
       border-top-left-radius: $border-md-p;
       border-top-right-radius: $border-md-p;
@@ -52,23 +55,23 @@
     }
 
     .p-dialog-content {
-      padding-top: $space-lg;
+      padding: $space-lg;
     }
 
     .p-dialog-footer {
       display: flex;
       justify-content: end;
       gap: $space-lg;
-      padding: $space-lg $space-d-sm;
+      padding: $space-lg;
       position: relative;
 
       &::before {
         content: '';
         position: absolute;
-        width: calc(100% - #{$space-d-sm} * 2);
+        width: calc(100% - #{$space-lg} * 2);
         height: 1px;
         background: $gray-200;
-        left: $space-d-sm;
+        left: $space-lg;
         top: 0;
       }
     }

@@ -98,7 +98,7 @@
       <div *ngFor="let exchange of testimonial.controls; index as idx" [formGroupName]="idx">
         <div class="grid grid-cols-10 gap-4 mt-3">
           <div class="col-span-4">
-            <p-dropdown [options]="businessDataService.testimonial" class="w-full" formControlName="platform"></p-dropdown>
+            <p-select [options]="businessDataService.testimonial" class="w-full" formControlName="platform"></p-select>
           </div>
           <div class="col-span-4">
             <input pInputText class="w-full" formControlName="link" />

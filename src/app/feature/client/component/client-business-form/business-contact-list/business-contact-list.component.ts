@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { DialogSize } from '@enum/dialog.enum';
 import { ActBtnCancel, ActionButtonModel } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ParamModel } from '@model/base/filter.model';
@@ -23,7 +24,7 @@ export class BusinessContactListComponent implements OnInit {
   pageSize = 10;
   first = this.pageSize;
   totalRecords = 0;
-
+  dialogSize = DialogSize;
   constructor(
     private clientService: ClientService,
     private toastService: ToastService,

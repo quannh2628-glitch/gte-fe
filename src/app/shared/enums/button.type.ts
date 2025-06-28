@@ -6,3 +6,8 @@ export enum ButtonType {
   OutlineSuccess = 'outline-success',
   OutlinePrimary = 'outline-primary',
 }
+
+export enum ButtonSize {
+  SM = 'sm',
+  Md = 'md',
+}

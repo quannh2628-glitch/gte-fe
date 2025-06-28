@@ -4,7 +4,7 @@
   pageTitle="Client Project KPI"
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
-  layoutWidth="80%"
+  [layoutWidth]="dialogSize.LG"
   className="dialog-table-only"
 >
   <ng-template appTemplate="content">

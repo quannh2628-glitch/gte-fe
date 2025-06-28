@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { DialogSize } from '@enum/dialog.size';
+import { DialogSize } from '@enum/dialog.enum';
 import { PermissionEnum } from '@enum/permission.enum';
 import { ClientTableModel } from '@model/client/client.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';

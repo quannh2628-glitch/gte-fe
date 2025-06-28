@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
+import { DialogSize } from '@enum/dialog.enum';
 import { BusinessPortalSystemModel } from '@model/client/business-portal-system.model';
 
 @Component({
@@ -13,7 +14,7 @@ export class ProductionResourceFormComponent {
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() reload = new EventEmitter();
   mForm: FormGroup;
-
+  dialogSize = DialogSize;
   constructor(private fb: FormBuilder) {
     this.mForm = this.fb.group({});
   }

@@ -5,7 +5,7 @@
   [isAction]="isAction"
   (close)="onClose()"
   (save)="onSave()"
-  layoutWidth="900px"
+  [layoutWidth]="dialogSize.LG"
 >
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">

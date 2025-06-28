@@ -87,21 +87,21 @@
             <label class="label require">Deal Owner</label>
             <p class="message">This field is required.</p>
           </div>
-          <p-dropdown
+          <p-select
             styleClass="w-full"
             [options]="pipelineDataService.dealOwners"
             [formControl]="ownerId"
             optionLabel="label"
             optionValue="value"
             placeholder="Select owner"
-          ></p-dropdown>
+          ></p-select>
         </div>
         <div class="field col-span-1" [class.error]="submitted && priority.errors?.['required']">
           <div class="top">
             <label class="label require">Priority</label>
             <p class="message">This field is required.</p>
           </div>
-          <p-dropdown
+          <p-select
             styleClass="w-full"
             [options]="pipelineDataService.priorities"
             [formControl]="priority"
@@ -115,7 +115,7 @@
                 <span>{{ item.label }}</span>
               </div>
             </ng-template>
-          </p-dropdown>
+          </p-select>
         </div>
       </div>
       <div class="grid grid-cols-3 gap-8 mb-4">
@@ -130,14 +130,14 @@
             <p-inputNumber class="w-full amount" [formControl]="amount"></p-inputNumber>
           </div>
           <div class="flex field col-span-2 items-center" [class.error]="submitted && currencyId.errors?.['required']">
-            <p-dropdown
+            <p-select
               styleClass="w-full"
               [options]="pipelineDataService.currencies"
               [formControl]="currencyId"
               placeholder="Currency"
               optionLabel="label"
               optionValue="value"
-            ></p-dropdown>
+            ></p-select>
           </div>
         </div>
         <div class="field col-span-1" [class.error]="submitted && type.errors?.['required']">
@@ -145,7 +145,7 @@
             <label class="label require">Deal Stage</label>
             <p class="message">This field is required.</p>
           </div>
-          <p-dropdown
+          <p-select
             styleClass="w-full"
             [options]="pipelineDataService.dealStages"
             [formControl]="type"

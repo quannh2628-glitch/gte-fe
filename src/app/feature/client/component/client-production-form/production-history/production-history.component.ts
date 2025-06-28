@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { DialogSize } from '@enum/dialog.enum';
 import { ActBtnCancel, ActionButtonModel } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { TableColumModel } from '@model/base/table-colum.model';
@@ -24,6 +25,7 @@ export class ProductionHistoryComponent implements OnChanges {
   pageSize = 10;
   totalRecords = 0;
   actionList: ActionButtonModel[] = [{ ...ActBtnCancel, command: () => this.onClose() }];
+  dialogSize = DialogSize;
 
   constructor(
     private clientService: ClientService,

@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { DialogSize } from '@enum/dialog.size';
+import { DialogSize } from '@enum/dialog.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { RoleModel } from '@model/company-data/role.model';
 import { StaffModel } from '@model/company-data/staff.model';

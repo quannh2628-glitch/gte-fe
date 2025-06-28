@@ -4,7 +4,7 @@
   (visibleChange)="visibleChange.emit($event)"
   (close)="onClose()"
   (save)="onSave()"
-  layoutWidth="900px"
+  [layoutWidth]="dialogSize.LG"
 >
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
@@ -12,13 +12,13 @@
         <div class="col-span-6 grid grid-cols-6">
           <label class="label col-span-2">Name</label>
           <div class="col-span-4">
-            <p-dropdown class="w-full" />
+            <p-select class="w-full" />
           </div>
         </div>
         <div class="col-span-6 grid grid-cols-6">
           <label class="label col-span-2">Inhouse/Freelancer</label>
           <div class="col-span-4">
-            <p-dropdown class="w-full"></p-dropdown>
+            <p-select class="w-full"></p-select>
           </div>
         </div>
       </div>
@@ -26,13 +26,13 @@
         <div class="col-span-6 grid grid-cols-6">
           <label class="label col-span-2">Source Language</label>
           <div class="col-span-4">
-            <p-dropdown class="w-full" />
+            <p-select class="w-full" />
           </div>
         </div>
         <div class="col-span-6 grid grid-cols-6">
           <label class="label col-span-2">Target Language</label>
           <div class="col-span-4">
-            <p-dropdown class="w-full"></p-dropdown>
+            <p-select class="w-full"></p-select>
           </div>
         </div>
       </div>
@@ -46,13 +46,13 @@
         <div class="col-span-6 grid grid-cols-6">
           <label class="label col-span-2">Role</label>
           <div class="col-span-4">
-            <p-dropdown class="w-full" />
+            <p-select class="w-full" />
           </div>
         </div>
         <div class="col-span-6 grid grid-cols-6">
           <label class="label col-span-2">Remark</label>
           <div class="col-span-4">
-            <p-dropdown class="w-full"></p-dropdown>
+            <p-select class="w-full"></p-select>
           </div>
         </div>
       </div>

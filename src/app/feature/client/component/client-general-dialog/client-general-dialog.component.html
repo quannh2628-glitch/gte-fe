@@ -51,7 +51,7 @@
           <div class="top">
             <label class="label">Main Location</label>
           </div>
-          <p-dropdown
+          <p-select
             class="w-full"
             [formControl]="country"
             [options]="clientDataService.countries"
@@ -72,7 +72,7 @@
             <label class="label require">Entity</label>
             <p class="message">This field is required</p>
           </div>
-          <p-dropdown
+          <p-select
             class="w-full"
             [formControl]="entityId"
             [options]="clientDataService.entities"
@@ -85,7 +85,7 @@
             <label class="label require">Industry</label>
             <p class="message">This field is required</p>
           </div>
-          <p-dropdown
+          <p-select
             class="w-full"
             [formControl]="industryId"
             [options]="clientDataService.industries"
@@ -97,7 +97,7 @@
           <div class="top">
             <label class="label">Lead Source</label>
           </div>
-          <p-dropdown
+          <p-select
             class="w-full"
             [formControl]="leadSource"
             [options]="clientDataService.leadSourceTypes"
@@ -112,7 +112,7 @@
             <label class="label require">Currency</label>
             <p class="message">This field is required</p>
           </div>
-          <p-dropdown
+          <p-select
             class="w-full"
             [formControl]="currencyId"
             [options]="clientDataService.currencies"
@@ -125,19 +125,13 @@
             <div class="top">
               <label class="label">Status</label>
             </div>
-            <p-dropdown
-              class="w-full"
-              [formControl]="status"
-              [options]="clientDataService.status"
-              optionLabel="label"
-              optionValue="value"
-            />
+            <p-select class="w-full" [formControl]="status" [options]="clientDataService.status" optionLabel="label" optionValue="value" />
           </div>
           <div class="field col-span-1">
             <div class="top">
               <label class="label">Account Stage</label>
             </div>
-            <p-dropdown
+            <p-select
               class="w-full"
               [formControl]="stage"
               [options]="clientDataService.accountStages"
@@ -151,7 +145,7 @@
             <label class="label require">Account size</label>
             <p class="message">This field is required</p>
           </div>
-          <p-dropdown
+          <p-select
             class="w-full"
             [formControl]="size"
             [options]="clientDataService.accountSizes"
@@ -167,7 +161,7 @@
             <label class="label require">Client Facing 1</label>
             <p class="message">This field is required</p>
           </div>
-          <p-dropdown
+          <p-select
             class="w-full"
             [formControl]="facingStaff1"
             [options]="clientDataService.clientFacings"
@@ -179,7 +173,7 @@
           <div class="top">
             <label class="label">Client Facing 2</label>
           </div>
-          <p-dropdown
+          <p-select
             class="w-full"
             [formControl]="facingStaff2"
             [options]="clientDataService.clientFacings"
@@ -191,7 +185,7 @@
           <div class="top">
             <label class="label">Client Facing 3</label>
           </div>
-          <p-dropdown
+          <p-select
             class="w-full"
             [formControl]="facingStaff3"
             [options]="clientDataService.clientFacings"
@@ -218,7 +212,7 @@
           <div class="top">
             <label class="label">AM</label>
           </div>
-          <p-dropdown
+          <p-select
             class="w-full"
             [formControl]="am"
             [options]="clientDataService.saleAMNAs"

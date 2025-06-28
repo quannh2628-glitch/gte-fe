@@ -157,3 +157,14 @@
     height: 24px;
   }
 }
+
+.section {
+  background: $gray-25;
+  padding: $space-lg;
+  border-radius: $space-md;
+
+  .header {
+    color: $gray-700;
+    font-weight: $bold;
+  }
+}

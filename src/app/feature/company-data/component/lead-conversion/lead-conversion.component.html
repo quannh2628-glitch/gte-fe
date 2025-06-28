@@ -1,6 +1,6 @@
 <app-table-layout>
   <ng-template appTemplate="header_left">
-    <p-dropdown [options]="years" [(ngModel)]="selectedYear" optionLabel="label" optionValue="value" (ngModelChange)="loadData()" />
+    <p-select [options]="years" [(ngModel)]="selectedYear" optionLabel="label" optionValue="value" (ngModelChange)="loadData()" />
   </ng-template>
   <ng-template appTemplate="header_right">
     <app-button label="Save target" icon="save-01" [type]="buttonType.Primary" (click)="onSave()" />

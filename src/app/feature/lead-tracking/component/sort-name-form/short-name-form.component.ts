@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
+import { DialogSize } from '@enum/dialog.enum';
 import { ActBtnCancel, ActBtnSave } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
@@ -22,6 +23,7 @@ export class ShortNameFormComponent implements OnChanges {
   @Output() saveShortName = new EventEmitter<string>();
   mForm: FormGroup;
   submitted = false;
+  dialogSize = DialogSize;
   actionList = [
     { ...ActBtnSave, command: () => this.onSave(), placeHolder: 'Save shortname & create client' },
     { ...ActBtnCancel, command: () => this.onClose() },

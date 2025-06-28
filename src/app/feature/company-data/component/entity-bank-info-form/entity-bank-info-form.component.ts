@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
-import { DialogSize } from '@enum/dialog.size';
+import { DialogSize } from '@enum/dialog.enum';
 import { OptionModel } from '@model/base/option.model';
 import { BankAccountModel } from '@model/company-data/bank-account.model';
 import { EntityModel } from '@model/company-data/entity.model';

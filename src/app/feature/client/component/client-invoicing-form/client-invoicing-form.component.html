@@ -47,7 +47,7 @@
             <p-inputNumber class="w-full payment-term" [formControl]="paymentTerm"></p-inputNumber>
           </div>
           <div class="col-span-4">
-            <p-dropdown class="w-full" [options]="invoicingDataService.paymentTermDayTypes" [formControl]="dayType" />
+            <p-select class="w-full" [options]="invoicingDataService.paymentTermDayTypes" [formControl]="dayType" />
           </div>
         </div>
       </div>
@@ -57,7 +57,7 @@
           <p class="message">This field is required</p>
         </div>
         <div class="col-span-1">
-          <p-dropdown class="w-full" [options]="invoicingDataService.paymentMethods" [formControl]="paymentMethodId" />
+          <p-select class="w-full" [options]="invoicingDataService.paymentMethods" [formControl]="paymentMethodId" />
         </div>
       </div>
     </div>

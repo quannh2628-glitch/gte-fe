@@ -23,7 +23,7 @@
       <div *ngIf="message" class="text-red-500">{{ message }}</div>
       <div class="relative w-full">
         <app-button [label]="logging ? 'Logging ...' : 'Login'" (click)="onLogin()" class="login-btn"></app-button>
-        <i *ngIf="logging" class="pi pi-spin pi-spinner loading" style="font-size: 2rem"></i>
+        <i *ngIf="logging" class="pi pi-spin pi-spinner loading"></i>
       </div>
     </div>
   </div>

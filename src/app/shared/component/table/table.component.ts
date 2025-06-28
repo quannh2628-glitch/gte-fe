@@ -15,6 +15,7 @@ import {
 } from '@angular/core';
 import { ColumnType, FilterTypeEnum } from '@enum/column.type';
 import { SizeEnum } from '@enum/size.enum';
+import { TableMode } from '@enum/table.enum';
 import { TableColumModel } from '@model/base/table-colum.model';
 import { ColumnFilter, Table } from 'primeng/table';
 import { AppTemplate } from '../../directive/app-template';
@@ -37,6 +38,7 @@ export class TableComponent implements OnChanges, OnInit, AfterContentInit {
   @Input() selection = true;
   @Input() selectedRow: any;
   @Input() className = '';
+  @Input() tableMode = TableMode.Gray;
   @Output() onLoad = new EventEmitter();
   @Output() selectedRowChange = new EventEmitter();
   @Output() filter = new EventEmitter();

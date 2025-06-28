@@ -5,7 +5,7 @@
   [style]="getFormStyle"
   [class.full-mode]="full"
   (visibleChange)="visibleChange.emit($event)"
-  styleClass="{{ className }}"
+  styleClass="{{ className }} {{ dialogMode }}"
 >
   <ng-template pTemplate="header">
     @if (headerTemplate) {

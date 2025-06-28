@@ -1,8 +1,9 @@
 import { Directive } from '@angular/core';
 import { ButtonType } from '@enum/button.type';
-import { DialogSize } from '@enum/dialog.size';
+import { DialogSize } from '@enum/dialog.enum';
 import { PermissionEnum } from '@enum/permission.enum';
 import { SizeEnum } from '@enum/size.enum';
+import { TableMode } from '@enum/table.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ParamModel } from '@model/base/filter.model';
 import { TableColumModel } from '@model/base/table-colum.model';
@@ -30,7 +31,7 @@ export abstract class ITableLayoutComponent<T> {
   buttonType = ButtonType;
   permissionEnum = PermissionEnum;
   dialogSize = DialogSize;
-
+  tableMode = TableMode;
   abstract identify(): any;
 
   abstract getByPage$(param: any): Observable<any>;

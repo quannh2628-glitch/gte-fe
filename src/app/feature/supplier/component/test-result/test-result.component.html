@@ -1,7 +1,17 @@
 <div class="test-result">
-  <div>
-    <app-table [columns]="columns" [data]="data" [first]="first" [pageSize]="pageSize" [totalRecords]="totalRecords"></app-table>
+  <div class="w-full flex justify-between">
+    <div class="font-bold">Test Results</div>
+    <app-button icon="green-plus" (click)="onAdd()" [size]="sizeEnum.SM" [type]="buttonType.OutlineSuccess" />
   </div>
-  <app-button label="add" (click)="onAdd()" />
+  <div>
+    <app-table
+      [columns]="columns"
+      [data]="data"
+      [first]="first"
+      [pageSize]="pageSize"
+      [totalRecords]="totalRecords"
+      [tableMode]="tableMode.White"
+    ></app-table>
+  </div>
 </div>
 <app-test-result-form *ngIf="showForm" [(visible)]="showForm" [item]="selectedItem" />

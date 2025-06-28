@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
-import { DialogSize } from '@enum/dialog.size';
+import { DialogSize } from '@enum/dialog.enum';
 import { ActBtnCancel, ActionButtonModel } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { OptionModel } from '@model/base/option.model';
@@ -23,7 +23,7 @@ export class DealActivityComponent implements OnChanges, OnInit {
   messageList: ActivityMessageModel[] = [];
   tagableUser: OptionModel[] = [];
   actionList: ActionButtonModel[] = [{ ...ActBtnCancel, command: () => this.onClose() }];
-
+  dialogSize = DialogSize;
   constructor(
     private toastService: ToastService,
     private pipelineService: PipelineService,
@@ -43,8 +43,6 @@ export class DealActivityComponent implements OnChanges, OnInit {
       this.getData();
     }
   }
-
-  protected readonly dialogSize = DialogSize;
 
   private toMessage(data: any): ActivityMessageModel[] {
     const sortData = _.orderBy(

@@ -67,7 +67,7 @@
                   <label class="label require">Lead Category</label>
                   <p class="message">This field is required.</p>
                 </div>
-                <p-dropdown
+                <p-select
                   [options]="leadTrackingDataService.leadCategories"
                   [formControl]="leadCategory"
                   optionLabel="label"
@@ -76,7 +76,7 @@
                   styleClass="w-full"
                   appendTo="body"
                 >
-                </p-dropdown>
+                </p-select>
               </div>
               <div class="field flex flex-col" [class.error]="submitted && onboardingDate.errors?.['required']">
                 <div class="top">
@@ -99,7 +99,7 @@
                   <label class="label require">Handled by</label>
                   <p class="message">This field is required.</p>
                 </div>
-                <p-dropdown
+                <p-select
                   [options]="leadTrackingDataService.saleAMs"
                   [formControl]="handledById"
                   optionLabel="label"
@@ -108,7 +108,7 @@
                   styleClass="w-full"
                   appendTo="body"
                 >
-                </p-dropdown>
+                </p-select>
               </div>
             </div>
 
@@ -119,7 +119,7 @@
                   <label class="label require">Lead Country</label>
                   <p class="message">This field is required.</p>
                 </div>
-                <p-dropdown
+                <p-select
                   [options]="leadTrackingDataService.countries"
                   [formControl]="country"
                   optionLabel="label"
@@ -128,7 +128,7 @@
                   styleClass="w-full"
                   appendTo="body"
                 >
-                </p-dropdown>
+                </p-select>
               </div>
               <div class="field flex flex-col" [class.error]="submitted && stageCity.errors?.['required']">
                 <div class="top">
@@ -160,7 +160,7 @@
                   <label class="label require">Industry</label>
                   <p class="message">This field is required.</p>
                 </div>
-                <p-dropdown
+                <p-select
                   [options]="leadTrackingDataService.industries"
                   [formControl]="industryId"
                   optionLabel="label"
@@ -169,14 +169,14 @@
                   styleClass="w-full"
                   appendTo="body"
                 >
-                </p-dropdown>
+                </p-select>
               </div>
               <div class="field flex flex-col" [class.error]="submitted && companySizeId.errors?.['required']">
                 <div class="top">
                   <label class="label require">Company Size</label>
                   <p class="message">This field is required.</p>
                 </div>
-                <p-dropdown
+                <p-select
                   [options]="leadTrackingDataService.companySizes"
                   [formControl]="companySizeId"
                   optionLabel="label"
@@ -185,7 +185,7 @@
                   appendTo="body"
                   placeholder="Select Company Size"
                 >
-                </p-dropdown>
+                </p-select>
               </div>
               <div class="col-span-2"></div>
             </div>
@@ -227,7 +227,7 @@
                   <label class="label require">Lead Stage</label>
                   <p class="message">This field is required.</p>
                 </div>
-                <p-dropdown
+                <p-select
                   [options]="leadTrackingDataService.leadStages"
                   [formControl]="leadStageId"
                   optionLabel="label"
@@ -236,14 +236,14 @@
                   styleClass="w-full"
                   appendTo="body"
                 >
-                </p-dropdown>
+                </p-select>
               </div>
               <div class="field flex flex-col" [class.error]="submitted && leadScore.errors?.['required']">
                 <div class="top">
                   <label class="label require">Lead Score</label>
                   <p class="message">This field is required.</p>
                 </div>
-                <p-dropdown
+                <p-select
                   [options]="leadTrackingDataService.leadScores"
                   [formControl]="leadScore"
                   optionLabel="label"
@@ -252,14 +252,14 @@
                   styleClass="w-full"
                   appendTo="body"
                 >
-                </p-dropdown>
+                </p-select>
               </div>
               <div class="field flex flex-col" [class.error]="submitted && entityId.errors?.['required']">
                 <div class="top">
                   <label class="label require">Entity</label>
                   <p class="message">This field is required.</p>
                 </div>
-                <p-dropdown
+                <p-select
                   [options]="leadTrackingDataService.entities"
                   [formControl]="entityId"
                   optionLabel="label"
@@ -268,14 +268,14 @@
                   styleClass="w-full"
                   appendTo="body"
                 >
-                </p-dropdown>
+                </p-select>
               </div>
               <div class="field flex flex-col" [class.error]="submitted && currencyId.errors?.['required']">
                 <div class="top">
                   <label class="label require">Currency</label>
                   <p class="message">This field is required.</p>
                 </div>
-                <p-dropdown
+                <p-select
                   [options]="leadTrackingDataService.currencies"
                   [formControl]="currencyId"
                   optionLabel="label"
@@ -284,7 +284,7 @@
                   styleClass="w-full"
                   appendTo="body"
                 >
-                </p-dropdown>
+                </p-select>
               </div>
             </div>
 
@@ -312,7 +312,7 @@
                         <div class="top">
                           <p class="message error">This field is required.</p>
                         </div>
-                        <p-dropdown
+                        <p-select
                           *ngIf="isMKT()"
                           [options]="leadTrackingDataService.leadSourcesMKT"
                           [formControl]="leadSourceId"
@@ -321,7 +321,7 @@
                           placeholder="Select channel"
                           styleClass="w-full"
                           appendTo="body"
-                        ></p-dropdown>
+                        ></p-select>
                       </div>
                       <div class="field absolute-message col-span-4" [class.error]="isMKT() && submitted && !isLeadSourceNoteValid()">
                         <div class="top">
@@ -350,7 +350,7 @@
                         <div class="top">
                           <p class="message error">This field is required.</p>
                         </div>
-                        <p-dropdown
+                        <p-select
                           *ngIf="isSales()"
                           [options]="leadTrackingDataService.leadSourcesSale"
                           [formControl]="leadSourceId"
@@ -359,13 +359,13 @@
                           placeholder="Select channel"
                           styleClass="w-full"
                           appendTo="body"
-                        ></p-dropdown>
+                        ></p-select>
                       </div>
                       <div class="field absolute-message col-span-4" [class.error]="isSales() && submitted && !isLeadSourceOeIdValid()">
                         <div class="top">
                           <p class="message error">This field is required.</p>
                         </div>
-                        <p-dropdown
+                        <p-select
                           *ngIf="isSales()"
                           [options]="leadTrackingDataService.sales"
                           [formControl]="leadSourceOeId"
@@ -374,7 +374,7 @@
                           placeholder="Select OE"
                           styleClass="w-full"
                           appendTo="body"
-                        ></p-dropdown>
+                        ></p-select>
                       </div>
                     </div>
                     <div class="grid grid-cols-7 h-[36px] gap-4">
