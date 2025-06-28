@@ -4,10 +4,10 @@ import { TableColumModel } from '@model/base/table-colum.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { Observable } from 'rxjs';
-import { ITableLayoutComponent } from '../../../../shared/component/itable-layout.component';
-import { ProductionInfoTableColumns } from '../../config/production-info.config';
-import { ProductionInfoTableModel } from '../../model/production-info-table.model';
-import { SupplierProductionInfoService } from '../../service/supplier-production-info.service';
+import { ITableLayoutComponent } from '../../../../../shared/component/itable-layout.component';
+import { ProductionInfoTableColumns } from '../../../config/production-info.config';
+import { ProductionInfoTableModel } from '../../../model/production-info-table.model';
+import { SupplierProductionInfoService } from '../../../service/supplier-production-info.service';
 
 @Component({
   selector: 'app-production-info',

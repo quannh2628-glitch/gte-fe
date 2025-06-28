@@ -2,9 +2,9 @@ import { Component } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
-import { IFormLayoutComponent } from '../../../../shared/component/iform-layout.component';
-import { ProductionInfoTableModel } from '../../model/production-info-table.model';
-import { SupplierProductionInfoService } from '../../service/supplier-production-info.service';
+import { IFormLayoutComponent } from '../../../../../shared/component/iform-layout.component';
+import { ProductionInfoTableModel } from '../../../model/production-info-table.model';
+import { SupplierProductionInfoService } from '../../../service/supplier-production-info.service';
 
 @Component({
   selector: 'app-production-info-form',

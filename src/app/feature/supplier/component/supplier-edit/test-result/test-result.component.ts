@@ -3,10 +3,10 @@ import { TableColumModel } from '@model/base/table-colum.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { Observable } from 'rxjs';
-import { ITableLayoutComponent } from '../../../../shared/component/itable-layout.component';
-import { TestResultTableColumns } from '../../config/test-result.config';
-import { TestResultTableModel } from '../../model/test-result-table.model';
-import { SupplierTestResultService } from '../../service/supplier-test-result.service';
+import { ITableLayoutComponent } from '../../../../../shared/component/itable-layout.component';
+import { TestResultTableColumns } from '../../../config/test-result.config';
+import { TestResultTableModel } from '../../../model/test-result-table.model';
+import { SupplierTestResultService } from '../../../service/supplier-test-result.service';
 
 @Component({
   selector: 'app-test-result',

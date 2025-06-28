@@ -1,1 +1,14 @@
-<p>view-performance works!</p>
+<div class="performance">
+  <div class="mb-4">
+    <app-per-test-result />
+  </div>
+  <div class="mb-4">
+    <app-per-vm-note />
+  </div>
+  <div class="mb-4">
+    <app-per-am-pm-notes />
+  </div>
+  <div class="flex justify-end">
+    <app-button label="Close" [type]="buttonType.Secondary" />
+  </div>
+</div>

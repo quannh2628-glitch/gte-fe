@@ -2,16 +2,20 @@ import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { SharedModule } from '../../shared/shared.module';
 import { ManageFilterComponent } from './component/manage-filter/manage-filter.component';
-import { ProductionInfoFormComponent } from './component/production-info-form/production-info-form.component';
-import { ProductionInfoComponent } from './component/production-info/production-info.component';
+import { ProductionInfoFormComponent } from './component/supplier-edit/production-info-form/production-info-form.component';
+import { ProductionInfoComponent } from './component/supplier-edit/production-info/production-info.component';
 import { SupplierEditComponent } from './component/supplier-edit/supplier-edit.component';
+import { TestResultFormComponent } from './component/supplier-edit/test-result-form/test-result-form.component';
+import { TestResultComponent } from './component/supplier-edit/test-result/test-result.component';
 import { SupplierFormComponent } from './component/supplier-form/supplier-form.component';
 import { SupplierManageComponent } from './component/supplier-manage/supplier-manage.component';
 import { SupplierViewComponent } from './component/supplier-view/supplier-view.component';
-import { TestResultFormComponent } from './component/test-result-form/test-result-form.component';
-import { TestResultComponent } from './component/test-result/test-result.component';
 import { ViewAbsenceNoticeComponent } from './component/view-absence-notice/view-absence-notice.component';
 import { ViewGeneralInfoComponent } from './component/view-general-info/view-general-info.component';
+import { PerAmPmNotesComponent } from './component/view-performance/per-am-pm-notes/per-am-pm-notes.component';
+import { PerTestResultComponent } from './component/view-performance/per-test-result/per-test-result.component';
+import { PerVmNoteComponent } from './component/view-performance/per-vm-note/per-vm-note.component';
+import { PerformanceTableComponent } from './component/view-performance/performance-table/performance-table.component';
 import { ViewPerformanceComponent } from './component/view-performance/view-performance.component';
 import { ViewProductionInfoComponent } from './component/view-production-info/view-production-info.component';
 import { CreateDropdownResolver } from './service/create-dropdown.resolver';
@@ -40,10 +44,14 @@ import { FilterDropdownResolver } from './service/filter-dropdown.resolver';
     SupplierEditComponent,
     ProductionInfoComponent,
     ProductionInfoFormComponent,
+    PerVmNoteComponent,
+    PerAmPmNotesComponent,
+    PerTestResultComponent,
     TestResultComponent,
     TestResultFormComponent,
     SupplierViewComponent,
     ViewPerformanceComponent,
+    PerformanceTableComponent,
     ViewProductionInfoComponent,
     ViewGeneralInfoComponent,
     ViewAbsenceNoticeComponent,

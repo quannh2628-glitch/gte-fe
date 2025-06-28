@@ -2,10 +2,10 @@ import { Component } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
-import { IFormLayoutComponent } from '../../../../shared/component/iform-layout.component';
-import { ProductionInfoTableModel } from '../../model/production-info-table.model';
-import { TestResultTableModel } from '../../model/test-result-table.model';
-import { SupplierTestResultService } from '../../service/supplier-test-result.service';
+import { IFormLayoutComponent } from '../../../../../shared/component/iform-layout.component';
+import { ProductionInfoTableModel } from '../../../model/production-info-table.model';
+import { TestResultTableModel } from '../../../model/test-result-table.model';
+import { SupplierTestResultService } from '../../../service/supplier-test-result.service';
 
 @Component({
   selector: 'app-test-result-form',

@@ -1,0 +1,51 @@
+@import 'variables';
+
+:host::ng-deep {
+  .top {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+
+    .icon-wrapper {
+      &.show {
+        .app-icon {
+          &.expand-icon {
+            transform: rotate(0);
+          }
+        }
+      }
+
+      .app-icon {
+        transition: all 0.5s ease;
+
+        &.expand-icon {
+          transform: rotate(90deg);
+
+          svg {
+            path {
+              stroke: $brand-500;
+            }
+          }
+        }
+      }
+    }
+
+    .score {
+      margin-left: $space-lg;
+      background: $brand-500;
+      padding: $space-xs $space-md;
+      border-radius: $space-sm;
+    }
+  }
+}
+
+.performance-table {
+  &.section {
+    &.show-table {
+      padding-bottom: 0;
+    }
+  }
+
+  padding-top: $space-lg;
+  padding-bottom: $space-lg;
+}

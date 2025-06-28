@@ -7,19 +7,19 @@
   (visibleChange)="onClose()"
 >
   <ng-template appTemplate="content">
-    <p-tabs #tab class="tab-{{ selectedTab }}">
+    <p-tabs [(value)]="selectedTab" class="tab-{{ selectedTab }}">
       <p-tablist>
         <ng-container *ngIf="hasPermission(permissionEnum.CRM_CLI_VIEW_GEN)">
-          <p-tab [value]="1" (click)="onChangeTab($event, 1)">General Info</p-tab>
+          <p-tab [value]="1" (click)="onChangeTab($event, 1)">Performance</p-tab>
         </ng-container>
         <ng-container *ngIf="hasPermission(permissionEnum.CRM_CLI_VIEW_BP)">
-          <p-tab [value]="2" (click)="onChangeTab($event, 2)">Business Profile</p-tab>
+          <p-tab [value]="2" (click)="onChangeTab($event, 2)">Production Info</p-tab>
         </ng-container>
         <ng-container *ngIf="hasPermission(permissionEnum.CRM_CLI_VIEW_PP)">
-          <p-tab [value]="3" (click)="onChangeTab($event, 3)">Production Profile</p-tab>
+          <p-tab [value]="3" (click)="onChangeTab($event, 3)">General Info</p-tab>
         </ng-container>
         <ng-container *ngIf="hasPermission(permissionEnum.CRM_CLI_VIEW_IP)">
-          <p-tab [value]="4" (click)="onChangeTab($event, 4)">Invoicing Profile</p-tab>
+          <p-tab [value]="4" (click)="onChangeTab($event, 4)">Absence Notice</p-tab>
         </ng-container>
       </p-tablist>
       <p-tabpanels>

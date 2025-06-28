@@ -1,0 +1,19 @@
+<div class="performance-table section" [class.show-table]="showTable">
+  <div class="top" (click)="onToggleTable()">
+    <div class="flex justify-between w-[300px] items-center">
+      <div class="flex gap-2 items-center">
+        <span class="font-bold">{{ title }}</span>
+        <div class="icon-wrapper" [class.show]="showTable">
+          <app-icon svgIcon="nav-arrow-down" className="expand-icon" />
+        </div>
+      </div>
+      <span>{{ description }}</span>
+    </div>
+    <div class="score">
+      {{ score }}
+    </div>
+  </div>
+  <div class="content" *ngIf="showTable">
+    <ng-container *ngTemplateOutlet="tableTemplate" />
+  </div>
+</div>

@@ -1,0 +1,12 @@
+<app-performance-table [title]="'VM Notes'" [description]="'No. of Notes'" score="3">
+  <ng-template appTemplate="table">
+    <app-table
+      [data]="data"
+      [columns]="columns"
+      [first]="first"
+      [pageSize]="pageSize"
+      [totalRecords]="totalRecords"
+      [tableMode]="tableMode.White"
+    />
+  </ng-template>
+</app-performance-table>
