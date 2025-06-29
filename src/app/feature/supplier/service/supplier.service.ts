@@ -1,3 +1,4 @@
+import { HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { CrudService } from '@service/crud-service';
 import { HttpService } from '@service/http.service';
@@ -45,8 +46,16 @@ export class SupplierService implements CrudService {
     return this.http.get('supplier/dropdown-items-for-edit');
   }
 
+  getDropdownTestResult() {
+    return this.http.get('supplier/dropdown-items-for-test-result');
+  }
+
   quickSearch(query: string) {
-    return this.http.get(`supplier/quick-search?SearchText=${query}`);
+    return this.http.get(`supplier/quick-search?SearchText=${query}`, {
+      headers: new HttpHeaders({
+        'X-Ignore-Loader': 'true',
+      }),
+    });
   }
 
   getList(body: any): Observable<any> {

@@ -7,28 +7,35 @@
   [layoutWidth]="dialogSize.LG"
 >
   <ng-template appTemplate="content">
-    <div class="form">
+    <div class="form" [formGroup]="mForm">
       <div class="grid grid-cols-3 gap-8 mb-4">
         <div class="field col-span-1">
           <div class="top">
             <label class="label require">Created Date</label>
             <p class="message">This field is required</p>
           </div>
-          <p-select appendTo="body" styleClass="w-full"></p-select>
+          <p-datePicker appendTo="body" styleClass="w-full" [formControl]="createdDate" [showIcon]="true"></p-datePicker>
         </div>
         <div class="field col-span-1">
           <div class="top">
             <label class="label require">Created By</label>
             <p class="message">This field is required</p>
           </div>
-          <p-select appendTo="body" styleClass="w-full"></p-select>
+          <input pInputText class="w-full" [formControl]="translatorId" />
         </div>
         <div class="field col-span-1">
           <div class="top">
             <label class="label require">Service </label>
             <p class="message">This field is required</p>
           </div>
-          <p-select appendTo="body" styleClass="w-full"></p-select>
+          <p-select
+            [formControl]="serviceId"
+            [options]="dropdown.services"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+            styleClass="w-full"
+          ></p-select>
         </div>
       </div>
       <div class="grid grid-cols-3 gap-8 mb-4">
@@ -37,21 +44,48 @@
             <label class="label require">Source Language</label>
             <p class="message">This field is required</p>
           </div>
-          <p-select appendTo="body" styleClass="w-full"></p-select>
+          <p-select
+            [formControl]="sourceLanguageId"
+            [options]="dropdown.languages"
+            [virtualScroll]="true"
+            [virtualScrollItemSize]="30"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+            styleClass="w-full"
+          ></p-select>
         </div>
         <div class="field col-span-1">
           <div class="top">
             <label class="label require">Target Language</label>
             <p class="message">This field is required</p>
           </div>
-          <p-select appendTo="body" styleClass="w-full"></p-select>
+          <p-select
+            [formControl]="targetLanguageId"
+            [options]="dropdown.languages"
+            [virtualScroll]="true"
+            [virtualScrollItemSize]="30"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+            styleClass="w-full"
+          ></p-select>
         </div>
         <div class="field col-span-1">
           <div class="top">
             <label class="label require">Domain</label>
             <p class="message">This field is required</p>
           </div>
-          <p-select appendTo="body" styleClass="w-full"></p-select>
+          <p-multiSelect
+            [formControl]="domainIds"
+            [options]="dropdown.domains"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+            styleClass="w-full"
+            [virtualScroll]="true"
+            [virtualScrollItemSize]="30"
+          ></p-multiSelect>
         </div>
       </div>
       <div class="grid grid-cols-3 gap-8 mb-4">
@@ -61,9 +95,16 @@
             <p class="message">This field is required</p>
           </div>
           <div class="flex">
-            <p-inputNumber></p-inputNumber>
+            <p-inputNumber [formControl]="score" [min]="0" [minFractionDigits]="0" [maxFractionDigits]="3"></p-inputNumber>
             <span>-</span>
-            <p-select appendTo="body" styleClass="w-full"></p-select>
+            <p-select
+              [options]="dropdown.testResults"
+              [formControl]="result"
+              optionLabel="label"
+              optionValue="value"
+              appendTo="body"
+              styleClass="w-full"
+            ></p-select>
           </div>
         </div>
         <div class="field col-span-1">
@@ -71,7 +112,31 @@
             <label class="label require">LQAer</label>
             <p class="message">This field is required</p>
           </div>
-          <p-select appendTo="body" styleClass="w-full"></p-select>
+          <div class="any-search">
+            <p-autoComplete
+              placeholder="Enter supplier name or ID"
+              optionLabel="fullName"
+              [minLength]="2"
+              [(ngModel)]="selectedQuickSupplier"
+              (ngModelChange)="onQuickSearchChange()"
+              [suggestions]="quickSupplierList"
+              [showEmptyMessage]="true"
+              (completeMethod)="onSearchSupplier($event)"
+              [ngModelOptions]="{ standalone: true }"
+              appendTo="body"
+            >
+              <ng-template let-supplier pTemplate="item">
+                <div class="quick-search-result">
+                  <div class="font-medium">{{ supplier.code }} - {{ supplier.shortName }}</div>
+                  <div>
+                    <span class="font-medium">{{ supplier.fullName }}</span
+                    >&nbsp;<span class="font-normal">{{ supplier.email }}</span>
+                  </div>
+                </div>
+              </ng-template>
+            </p-autoComplete>
+            <div *ngIf="isQuickSearching && quickSupplierList.length == 0" class="no-record">No records found</div>
+          </div>
         </div>
         <div class="field col-span-1">
           <div class="top">

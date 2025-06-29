@@ -31,6 +31,13 @@ export class AuthInterceptor implements HttpInterceptor {
     if (req.url.startsWith('assets/icon')) {
       return next.handle(req);
     }
+
+    const ignoreLoader = req.headers.get('X-Ignore-Loader') === 'true';
+
+    req = req.clone({
+      headers: req.headers.delete('X-Ignore-Loader'),
+    });
+
     const token = this.localStorageService.getJWTToken();
     if (!token) {
       this.router.navigate(['/auth/login']);
@@ -42,16 +49,20 @@ export class AuthInterceptor implements HttpInterceptor {
     req = req.clone({
       setHeaders: requestHeader,
     });
-    this.loader.show();
-    this.totalRequests++;
+    if (!ignoreLoader) {
+      this.loader.show();
+      this.totalRequests++;
+    }
     return next.handle(req).pipe(
       catchError((x) => this.handleAuthError(req, x)),
       finalize(() => {
-        this.completeRequests++;
-        if (this.completeRequests === this.totalRequests) {
-          setTimeout(() => this.loader.hide(), 200);
-          this.totalRequests = 0;
-          this.completeRequests = 0;
+        if (!ignoreLoader) {
+          this.completeRequests++;
+          if (this.completeRequests === this.totalRequests) {
+            setTimeout(() => this.loader.hide(), 200);
+            this.totalRequests = 0;
+            this.completeRequests = 0;
+          }
         }
       }),
     );

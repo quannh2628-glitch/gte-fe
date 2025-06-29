@@ -3,6 +3,7 @@ import { RouterModule } from '@angular/router';
 import { FullCalendarModule } from '@fullcalendar/angular';
 import { SharedModule } from '../../shared/shared.module';
 import { ManageFilterComponent } from './component/manage-filter/manage-filter.component';
+import { SupplierActivateComponent } from './component/supplier-activate/supplier-activate.component';
 import { ProductionInfoFormComponent } from './component/supplier-edit/production-info-form/production-info-form.component';
 import { ProductionInfoComponent } from './component/supplier-edit/production-info/production-info.component';
 import { SupplierEditComponent } from './component/supplier-edit/supplier-edit.component';
@@ -24,6 +25,7 @@ import { ViewProductionInfoComponent } from './component/view-production-info/vi
 import { CreateDropdownResolver } from './service/create-dropdown.resolver';
 import { EditDropdownResolver } from './service/edit-dropdown.resolver';
 import { FilterDropdownResolver } from './service/filter-dropdown.resolver';
+import { TestResultDropdownResolve } from './service/test-result-dropdown.resolve';
 
 @NgModule({
   imports: [
@@ -35,6 +37,7 @@ import { FilterDropdownResolver } from './service/filter-dropdown.resolver';
           filterDropdown: FilterDropdownResolver,
           createDropdown: CreateDropdownResolver,
           editDropdown: EditDropdownResolver,
+          testResultDropdown: TestResultDropdownResolve,
         },
       },
     ]),
@@ -61,6 +64,7 @@ import { FilterDropdownResolver } from './service/filter-dropdown.resolver';
     ProSelfClaimComponent,
     ViewGeneralInfoComponent,
     ViewAbsenceNoticeComponent,
+    SupplierActivateComponent,
   ],
 })
 export class SupplierModule {}

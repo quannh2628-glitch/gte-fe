@@ -13,12 +13,13 @@ import { CreateDropdownService } from '../../service/create-dropdown.service';
 import { EditDropdownService } from '../../service/edit-dropdown.service';
 import { FilterDropdownService } from '../../service/filter-dropdown.service';
 import { SupplierService } from '../../service/supplier.service';
+import { TestResultDropdownService } from '../../service/test-result-dropdown.service';
 
 @Component({
   selector: 'app-supplier-manage',
   templateUrl: './supplier-manage.component.html',
   styleUrl: './supplier-manage.component.scss',
-  providers: [FilterDropdownService, CreateDropdownService, EditDropdownService],
+  providers: [FilterDropdownService, CreateDropdownService, EditDropdownService, TestResultDropdownService],
 })
 export class SupplierManageComponent implements OnInit, AfterContentInit {
   columns: TableColumModel[] = SupplierTableColumns;
@@ -31,6 +32,7 @@ export class SupplierManageComponent implements OnInit, AfterContentInit {
   buttonType = ButtonType;
   showSupplierForm = false;
   showEditForm = false;
+  showActivateForm = false;
   showViewForm = false;
   availabilityEnum = AvailabilityEnum;
   permissionEnum = PermissionEnum;
@@ -45,6 +47,7 @@ export class SupplierManageComponent implements OnInit, AfterContentInit {
     public filterDropdownService: FilterDropdownService,
     public createDropdownService: CreateDropdownService,
     public editDropdownService: EditDropdownService,
+    public testResultDropdownService: TestResultDropdownService,
   ) {
     const filterDropdown = this.activatedRoute.snapshot.data['filterDropdown'];
     this.filterDropdownService.setFilter(filterDropdown);
@@ -52,6 +55,8 @@ export class SupplierManageComponent implements OnInit, AfterContentInit {
     this.createDropdownService.setFilter(createDropdown);
     const editDropdown = this.activatedRoute.snapshot.data['editDropdown'];
     this.editDropdownService.setFilter(editDropdown);
+    const testResultDropdown = this.activatedRoute.snapshot.data['testResultDropdown'];
+    this.testResultDropdownService.setFilter(testResultDropdown);
   }
 
   ngAfterContentInit(): void {
@@ -110,11 +115,15 @@ export class SupplierManageComponent implements OnInit, AfterContentInit {
     this.getByPage(null, '', event);
   }
 
-  onEditSupplier() {
+  onEditSupplier(row: SupplierTableModel) {
+    this.selectedItem = row;
     this.showEditForm = true;
   }
 
-  onActivateAccount() {}
+  onActivateAccount(row: SupplierTableModel) {
+    this.selectedItem = row;
+    this.showActivateForm = true;
+  }
 
   getAvailabilityStr(num: number): string {
     const u = ProductAvailability.find((item) => item.value == num);

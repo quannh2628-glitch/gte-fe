@@ -17,16 +17,16 @@
         >
           <ng-template appTemplate="action" let-row>
             <div class="w-[150px] table-action">
-              <div *hasPermission="permissionEnum.VENDOR_SUP_EDT" class="line flex items-center gap-3" (click)="onEditSupplier()">
+              <div *hasPermission="permissionEnum.VENDOR_SUP_EDT" class="line flex items-center gap-3" (click)="onEditSupplier(row)">
                 <span class="label">Edit Supplier</span>
               </div>
               <div *hasPermission="permissionEnum.VENDOR_SUP_VIEW" class="line flex items-center gap-3" (click)="onViewSupplier(row)">
                 <span class="label">View Details</span>
               </div>
-              <div *hasPermission="permissionEnum.VENDOR_SUP_APR" class="line flex items-center gap-3" (click)="onActivateAccount()">
+              <div *hasPermission="permissionEnum.VENDOR_SUP_APR" class="line flex items-center gap-3" (click)="onActivateAccount(row)">
                 <span class="label">Activate Account</span>
               </div>
-              <div class="line flex items-center gap-3" (click)="onActivateAccount()">
+              <div class="line flex items-center gap-3" (click)="onActivateAccount(row)">
                 <span class="label">Add Feedback</span>
               </div>
             </div>
@@ -78,3 +78,4 @@
 <app-supplier-form *ngIf="showSupplierForm" [(visible)]="showSupplierForm" [item]="selectedItem" (reload)="getByPage()" />
 <app-supplier-edit *ngIf="showEditForm" [(visible)]="showEditForm" [item]="selectedItem" />
 <app-supplier-view *ngIf="showViewForm" [(visible)]="showViewForm" [item]="selectedItem" />
+<app-supplier-activate *ngIf="showActivateForm" [(visible)]="showActivateForm" [item]="selectedItem" />

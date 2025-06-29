@@ -35,4 +35,8 @@ export class FileUploadComponent implements OnChanges {
   onDownload() {
     this.download.emit();
   }
+
+  choose(event: any, callback: any): void {
+    callback();
+  }
 }

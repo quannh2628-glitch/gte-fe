@@ -1,17 +1,19 @@
 import { Injectable } from '@angular/core';
+import { ParamModel } from '@model/base/filter.model';
 import { CrudService } from '@service/crud-service';
+import { HttpService } from '@service/http.service';
 import { Observable } from 'rxjs';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable()
 export class SupplierTestResultService implements CrudService {
+  constructor(private http: HttpService) {}
+
   getAll(): Observable<any> {
     throw new Error('Method not implemented.');
   }
 
-  getPage(body: any): Observable<any> {
-    throw new Error('Method not implemented.');
+  getPage(param: any): Observable<any> {
+    return this.http.get(`supplier/test-result-by-supplier/${param.supplierId}?PageNumber=${param.pageNumber}&PageSize=${param.pageSize}`);
   }
 
   getById(id: string | number): Observable<any> {

@@ -1,0 +1,26 @@
+<app-form-layout
+  [visible]="visible"
+  pageTitle="Activate Account - {{ item?.fullName }} [{{ item?.code }}]"
+  [actionList]="actionList"
+  (visibleChange)="onClose()"
+  (close)="onClose()"
+  (save)="onActivate()"
+  [layoutWidth]="dialogSize.SM"
+>
+  <ng-template appTemplate="content">
+    <div>
+      <div>
+        Do you want to <span class="font-bold">activate</span> this account and <span class="font-bold">send</span> the new account
+        information to the <span class="font-bold">Supplier</span>?
+      </div>
+      <div>
+        <span class="font-bold">Supplier Name:</span>
+        <span>{{ item?.fullName }}</span>
+      </div>
+      <div>
+        <span class="font-bold">Supplier Email:</span>
+        <span>{{ item?.fullName }}</span>
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>

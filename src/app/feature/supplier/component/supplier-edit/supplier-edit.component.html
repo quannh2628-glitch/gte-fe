@@ -235,47 +235,61 @@
         <div class="grid grid-cols-4 gap-8 mb-4">
           <div class="field col-span-1">
             <div class="top">
-              <label class="label">Latest CV/Business Profile</label>
+              <label class="label">Latest CV</label>
             </div>
-            <input pInputText class="w-full" />
+            <app-file-upload />
           </div>
           <div class="field col-span-1">
             <div class="top">
-              <label class="label whitespace-nowrap">Passport/Scanned ID/Scanned Business License</label>
+              <label class="label">Latest Business Profile</label>
             </div>
-            <input pInputText class="w-full" />
+            <app-file-upload />
           </div>
           <div class="field col-span-1">
             <div class="top">
-              <label class="label">Signed Contract</label>
+              <label class="label whitespace-nowrap">Passport/Scanned ID</label>
             </div>
-            <input pInputText class="w-full" />
+            <app-file-upload />
           </div>
           <div class="field col-span-1">
             <div class="top">
-              <label class="label">Signed NDA</label>
+              <label class="label whitespace-nowrap">Scanned Business License</label>
             </div>
-            <input pInputText class="w-full" />
+            <app-file-upload />
           </div>
         </div>
         <div class="grid grid-cols-4 gap-8 mb-4">
           <div class="field col-span-1">
             <div class="top">
+              <label class="label">Signed Contract</label>
+            </div>
+            <app-file-upload />
+          </div>
+          <div class="field col-span-1">
+            <div class="top">
+              <label class="label">Signed NDA</label>
+            </div>
+            <app-file-upload />
+          </div>
+          <div class="field col-span-1">
+            <div class="top">
               <label class="label">Signed SLA</label>
             </div>
-            <input pInputText class="w-full" />
+            <app-file-upload />
           </div>
           <div class="field col-span-1">
             <div class="top">
               <label class="label">Degree/Certificates</label>
             </div>
-            <input pInputText class="w-full" />
+            <app-file-upload />
           </div>
+        </div>
+        <div class="grid grid-cols-4 gap-8 mb-4">
           <div class="field col-span-1">
             <div class="top">
               <label class="label">Blind CV</label>
             </div>
-            <input pInputText class="w-full" />
+            <app-file-upload />
           </div>
         </div>
       </div>
@@ -295,7 +309,7 @@
       </div>
       <div class="section">
         <div>
-          <app-test-result />
+          <app-test-result [supplier]="item!" />
         </div>
       </div>
     </div>
