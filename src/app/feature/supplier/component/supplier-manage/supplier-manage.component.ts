@@ -12,6 +12,7 @@ import { SupplierTableModel } from '../../model/supplier-table.model';
 import { CreateDropdownService } from '../../service/create-dropdown.service';
 import { EditDropdownService } from '../../service/edit-dropdown.service';
 import { FilterDropdownService } from '../../service/filter-dropdown.service';
+import { ProductionDropdownService } from '../../service/production-dropdown.service';
 import { SupplierService } from '../../service/supplier.service';
 import { TestResultDropdownService } from '../../service/test-result-dropdown.service';
 
@@ -19,7 +20,7 @@ import { TestResultDropdownService } from '../../service/test-result-dropdown.se
   selector: 'app-supplier-manage',
   templateUrl: './supplier-manage.component.html',
   styleUrl: './supplier-manage.component.scss',
-  providers: [FilterDropdownService, CreateDropdownService, EditDropdownService, TestResultDropdownService],
+  providers: [FilterDropdownService, CreateDropdownService, EditDropdownService, TestResultDropdownService, ProductionDropdownService],
 })
 export class SupplierManageComponent implements OnInit, AfterContentInit {
   columns: TableColumModel[] = SupplierTableColumns;
@@ -48,6 +49,7 @@ export class SupplierManageComponent implements OnInit, AfterContentInit {
     public createDropdownService: CreateDropdownService,
     public editDropdownService: EditDropdownService,
     public testResultDropdownService: TestResultDropdownService,
+    public productionDropdownService: ProductionDropdownService,
   ) {
     const filterDropdown = this.activatedRoute.snapshot.data['filterDropdown'];
     this.filterDropdownService.setFilter(filterDropdown);
@@ -57,6 +59,8 @@ export class SupplierManageComponent implements OnInit, AfterContentInit {
     this.editDropdownService.setFilter(editDropdown);
     const testResultDropdown = this.activatedRoute.snapshot.data['testResultDropdown'];
     this.testResultDropdownService.setFilter(testResultDropdown);
+    const productionDropdown = this.activatedRoute.snapshot.data['productionDropdown'];
+    this.productionDropdownService.setDropdown(productionDropdown);
   }
 
   ngAfterContentInit(): void {

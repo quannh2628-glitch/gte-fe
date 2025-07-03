@@ -24,7 +24,7 @@
       position: absolute;
       top: 38px;
       left: 0;
-      right: 26px;
+      right: 0;
       height: 64px;
       z-index: 1;
       display: flex;
@@ -37,6 +37,11 @@
       border-bottom-right-radius: $border-md;
       padding-left: $space-lg;
       font-weight: $medium;
+    }
+  }
+  .score {
+    .p-inputtext {
+      width: 150px;
     }
   }
 }

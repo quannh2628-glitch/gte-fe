@@ -6,8 +6,11 @@ import { SizeEnum } from '@enum/size.enum';
 import { ActBtnCancel, ActBtnSave } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ToastService } from '@service/toast.service';
+import { CommonHelper } from '../../../../shared/helper/common.helper';
+import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { SupplierDetailModel } from '../../model/supplier-detail.model';
 import { SupplierTableModel } from '../../model/supplier-table.model';
+import { EditDropdownService } from '../../service/edit-dropdown.service';
 import { SupplierService } from '../../service/supplier.service';
 
 @Component({
@@ -39,13 +42,14 @@ export class SupplierEditComponent implements OnChanges {
     private fb: FormBuilder,
     private supplierService: SupplierService,
     private toastService: ToastService,
+    public dropdown: EditDropdownService,
   ) {
     this.mForm = this.fb.group({
       fullName: ['', Validators.required],
       shortName: [{ value: '', disabled: true }],
       code: [{ value: '', disabled: true }],
       dob: [''],
-      gender: [''],
+      gender: [CommonHelper.defaultValue(this.dropdown.genders)],
       contactPoint: [''],
       location: [''],
       address: [''],
@@ -64,8 +68,8 @@ export class SupplierEditComponent implements OnChanges {
       phoneNumber: [''],
       instantMessengers: this.fb.array([]),
       catToolIds: [''],
-      paymentTerm: ['', Validators.required],
-      dayType: ['', Validators.required],
+      paymentTerm: [60, Validators.required],
+      dayType: [CommonHelper.defaultValue(this.dropdown.paymentTerms), Validators.required],
       lastestBusiness: [],
       businessLicense: [],
       passport: [],
@@ -76,12 +80,6 @@ export class SupplierEditComponent implements OnChanges {
       blindcv: [],
       degreeCertificates: [],
     });
-    (this.mForm.get('instantMessengers') as FormArray).push(
-      this.fb.group({
-        instant: [''],
-        detail: [''],
-      }),
-    );
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -102,7 +100,7 @@ export class SupplierEditComponent implements OnChanges {
     this.fullName.setValue(this.detail?.fullName);
     this.shortName.setValue(this.detail?.shortName);
     this.code.setValue(this.detail?.code);
-    this.dob.setValue(this.detail?.dob);
+    this.dob.setValue(this.detail?.dob ? DatetimeHelper.dateStrToDate(this.detail!.dob) : null);
     this.gender.setValue(this.detail?.gender);
     this.contactPoint.setValue(this.detail?.contactPoint);
     this.location.setValue(this.detail?.location);
@@ -111,10 +109,10 @@ export class SupplierEditComponent implements OnChanges {
     this.nativeLanguageId.setValue(this.detail?.nativeLanguageId);
     this.taxCode.setValue(this.detail?.taxCode);
     this.idNumber.setValue(this.detail?.idNumber);
-    this.onboardingDate.setValue(this.detail?.onboardingDate);
+    this.onboardingDate.setValue(this.detail?.onboardingDate ? DatetimeHelper.dateStrToDate(this.detail.onboardingDate) : null);
     this.vmInchargeId.setValue(this.detail?.vmInchargeId);
     this.availability.setValue(this.detail?.availability);
-    this.level.setValue(this.detail?.level);
+    this.level.setValue([this.detail?.level]);
     this.status.setValue(this.detail?.status);
     this.currencyId.setValue(this.detail?.currencyId);
     this.email.setValue(this.detail?.email);
@@ -125,19 +123,24 @@ export class SupplierEditComponent implements OnChanges {
     this.dayType.setValue(this.detail?.dayType);
 
     // Clear existing messenger controls
-    while (this.messenger.length) {
-      this.messenger.removeAt(0);
+    if (this.detail?.instantMessengers?.length !== 0) {
+      this.instantMessengers.removeAt(0);
+      this.detail?.instantMessengers?.forEach((messenger) => {
+        this.instantMessengers.push(
+          this.fb.group({
+            contactType: [messenger.contactType],
+            contactContent: [messenger.contactContent],
+          }),
+        );
+      });
+    } else {
+      this.instantMessengers.push(
+        this.fb.group({
+          contactType: [''],
+          contactContent: [''],
+        }),
+      );
     }
-
-    // Add messenger controls from detail
-    // this.detail?.instantMessengers?.forEach(messenger => {
-    //   this.messenger.push(
-    //     this.fb.group({
-    //       instant: [messenger.instant],
-    //       detail: [messenger.detail]
-    //     })
-    //   );
-    // });
   }
 
   onClose() {
@@ -145,21 +148,41 @@ export class SupplierEditComponent implements OnChanges {
   }
 
   onSave() {
-    this.visibleChange.emit(false);
+    this.submitted = true;
+    if (!this.mForm.valid) {
+      return;
+    }
+    const instantMessenger = this.instantMessengers.getRawValue();
+    const body = {
+      ...this.mForm.value,
+      level: this.level.value[0],
+      dob: this.dob.value ? DatetimeHelper.dateToDateStr(this.dob.value) : null,
+      onboardingDate: this.onboardingDate.value ? DatetimeHelper.dateToDateStr(this.onboardingDate.value) : null,
+      instantMessenger,
+    };
+    this.supplierService.update(this.detail!.id, body).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.toastService.success('Supplier is updated!');
+        this.visibleChange.emit(false);
+        this.reload.emit();
+        return;
+      }
+      this.toastService.responseError(res);
+    });
   }
 
   onAddMessenger(idx: number) {
-    this.messenger.insert(
+    this.instantMessengers.insert(
       idx,
       this.fb.group({
-        instant: [''],
-        detail: [''],
+        contactType: [''],
+        contactContent: [''],
       }),
     );
   }
 
   onRemoveMessenger(idx: number) {
-    this.messenger.removeAt(idx);
+    this.instantMessengers.removeAt(idx);
   }
 
   get fullName() {
@@ -217,6 +240,7 @@ export class SupplierEditComponent implements OnChanges {
   get vmInchargeId() {
     return this.mForm.get('vmInchargeId') as FormControl;
   }
+
   get availability() {
     return this.mForm.get('availability') as FormControl;
   }
@@ -257,7 +281,11 @@ export class SupplierEditComponent implements OnChanges {
     return this.mForm.get('dayType') as FormControl;
   }
 
-  get messenger() {
+  get instantMessengers() {
     return this.mForm.get('instantMessengers') as FormArray;
+  }
+
+  onChangeLevel(value: any) {
+    this.level.setValue([value]);
   }
 }

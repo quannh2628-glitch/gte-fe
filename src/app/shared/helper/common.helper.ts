@@ -1,3 +1,4 @@
+import { OptionModel } from '@model/base/option.model';
 import { USER } from '@service/local-storage.service';
 
 export class CommonHelper {
@@ -57,5 +58,12 @@ export class CommonHelper {
       .replace(/[\u0300-\u036f]/g, '')
       .replace(/đ/g, 'd')
       .replace(/Đ/g, 'D');
+  }
+
+  static defaultValue(list: OptionModel[]) {
+    if (list?.length > 0) {
+      return list[0].value;
+    }
+    return null;
   }
 }

@@ -1,3 +1,5 @@
+import { FileModel } from '@model/file.model';
+
 export interface SupplierDetailModel {
   id: string;
   isApproved: boolean;
@@ -26,15 +28,15 @@ export interface SupplierDetailModel {
   catToolIds: string[];
   paymentTerm: number;
   dayType: number;
-  lastestBusiness: string;
-  businessLicense: string;
-  passport: string;
-  signedContract: string;
-  signedNda: string;
-  signedLda: string;
-  lastestCv: string;
-  blindcv: string;
-  degreeCertificates: string;
+  lastestBusiness?: FileModel;
+  businessLicense?: FileModel;
+  passport?: FileModel;
+  signedContract?: FileModel;
+  signedNda?: FileModel;
+  signedLda?: FileModel;
+  lastestCv?: FileModel;
+  blindcv?: FileModel;
+  degreeCertificates?: FileModel;
 }
 
 export interface SupplierInstantModel {

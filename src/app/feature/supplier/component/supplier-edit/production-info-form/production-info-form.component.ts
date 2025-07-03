@@ -1,9 +1,15 @@
-import { Component } from '@angular/core';
-import { FormBuilder } from '@angular/forms';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { FormBuilder, FormControl, Validators } from '@angular/forms';
+import { OptionModel } from '@model/base/option.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
+import * as _ from 'lodash';
 import { IFormLayoutComponent } from '../../../../../shared/component/iform-layout.component';
+import { CommonHelper } from '../../../../../shared/helper/common.helper';
 import { ProductionInfoTableModel } from '../../../model/production-info-table.model';
+import { SupplierDetailModel } from '../../../model/supplier-detail.model';
+import { EditDropdownService } from '../../../service/edit-dropdown.service';
+import { ProductionDropdownService } from '../../../service/production-dropdown.service';
 import { SupplierProductionInfoService } from '../../../service/supplier-production-info.service';
 
 @Component({
@@ -11,38 +17,138 @@ import { SupplierProductionInfoService } from '../../../service/supplier-product
   templateUrl: './production-info-form.component.html',
   styleUrl: './production-info-form.component.scss',
 })
-export class ProductionInfoFormComponent extends IFormLayoutComponent<ProductionInfoTableModel> {
+export class ProductionInfoFormComponent extends IFormLayoutComponent<ProductionInfoTableModel> implements OnChanges {
+  @Input() supplier?: SupplierDetailModel;
   needDetail = true;
   needReload = true;
   createdMessage = 'Production Info is created!';
   updatedMessage = 'Production Info is updated!';
+  currency?: OptionModel;
 
   constructor(
-    productionInfoService: SupplierProductionInfoService,
+    protected productionInfoService: SupplierProductionInfoService,
     fb: FormBuilder,
-    toastService: ToastService,
-    confirmService: ConfirmDialogService,
+    protected override toastService: ToastService,
+    protected override confirmService: ConfirmDialogService,
+    public dropdown: ProductionDropdownService,
+    public editDropdown: EditDropdownService,
   ) {
     super(productionInfoService, fb, toastService, confirmService);
   }
 
   override initForm(): void {
-    this.mForm = this.fb.group({});
+    this.mForm = this.fb.group({
+      id: [''],
+      sourceLanguageId: ['', Validators.required],
+      targetLanguageId: ['', Validators.required],
+      taskTypeId: ['', Validators.required],
+      priceUnitId: ['', Validators.required],
+      currencyId: [{ value: '', disabled: true }, Validators.required],
+      rate: ['', Validators.required],
+      status: [null, Validators.required],
+      domainIds: [[], Validators.required],
+    });
   }
 
-  override identify(): string | number {
-    return 'id';
+  override ngOnChanges(changes: SimpleChanges): void {
+    super.ngOnChanges(changes);
+    const { supplier } = changes;
+    if (supplier && supplier.currentValue) {
+      this.status.setValue(this._defaultValue(this.dropdown.statuses));
+      this.currency = this.editDropdown.currencies.find((e: any) => e.value === this.supplier?.currencyId);
+      if (!this.currency) {
+        this.toastService.error('Currency not found!');
+        return;
+      }
+      this.currencyId.setValue(this.currency.label);
+    }
   }
 
-  override toModel(data: any): ProductionInfoTableModel {
+  identify(): string | number {
+    return this.item.id;
+  }
+
+  toModel(data: any): ProductionInfoTableModel {
     return data as ProductionInfoTableModel;
   }
 
-  override onGetDetailSuccess(data?: any): void {}
+  onGetDetailSuccess(data?: any): void {
+    this.mForm.patchValue({
+      ...this.detail,
+      taskTypeId: this.detail.serviceId,
+      currencyId: this.currency?.label,
+    });
+  }
 
-  override onSave(): void {}
+  onSave(): void {
+    this.submitted = true;
+    if (!this.mForm.valid) {
+      return;
+    }
+    const body = {
+      ...this.mForm.value,
+      currencyId: this.currency?.value,
+      supplierId: this.supplier?.id,
+    };
+    if (!this.item) {
+      this.create(body);
+      return;
+    }
+    this.update(body);
+  }
 
-  override isChanged(): boolean {
+  isChanged(): boolean {
+    if (!this.detail && CommonHelper.deepCleanObject(this.mForm.value)) {
+      return false;
+    }
+    if (!_.isEqual(this.detail, this._getBody())) {
+      return false;
+    }
     return true;
+  }
+
+  _getBody(): any {
+    return {
+      ...this.mForm.value,
+    };
+  }
+
+  private _defaultValue(list: OptionModel[]) {
+    if (list?.length > 0) {
+      return list[0].value;
+    }
+    return null;
+  }
+
+  get sourceLanguageId() {
+    return this.mForm.get('sourceLanguageId') as FormControl;
+  }
+
+  get targetLanguageId() {
+    return this.mForm.get('targetLanguageId') as FormControl;
+  }
+
+  get taskTypeId() {
+    return this.mForm.get('taskTypeId') as FormControl;
+  }
+
+  get priceUnitId() {
+    return this.mForm.get('priceUnitId') as FormControl;
+  }
+
+  get currencyId() {
+    return this.mForm.get('currencyId') as FormControl;
+  }
+
+  get rate() {
+    return this.mForm.get('rate') as FormControl;
+  }
+
+  get status() {
+    return this.mForm.get('status') as FormControl;
+  }
+
+  get domainIds() {
+    return this.mForm.get('domainIds') as FormControl;
   }
 }

@@ -16,12 +16,12 @@ export class SupplierTestResultService implements CrudService {
     return this.http.get(`supplier/test-result-by-supplier/${param.supplierId}?PageNumber=${param.pageNumber}&PageSize=${param.pageSize}`);
   }
 
-  getById(id: string | number): Observable<any> {
-    throw new Error('Method not implemented.');
+  getById(testId: string | number): Observable<any> {
+    return this.http.get(`supplier/test-result/${testId}`);
   }
 
   create(body: any, opt?: any): Observable<any> {
-    throw new Error('Method not implemented.');
+    return this.http.post('supplier/test-result', body);
   }
 
   update(id: string | number, item: any): Observable<any> {

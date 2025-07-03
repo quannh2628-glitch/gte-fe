@@ -323,6 +323,10 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
             return;
           }
           this.toastService.success('Lead is created!');
+          const lead = response.data as LeadTrackingModel;
+          this.leadId.setValue(lead.code);
+          this.createdBy.setValue(lead.createdBy);
+          this.shortName.setValue(lead.shortName);
           this.customActionList = [
             { ...ActBtnCreateLeadQuote, command: () => this.onApprove(this.isApproved) },
             { ...ActBtnCancel, command: () => this.onClose() },

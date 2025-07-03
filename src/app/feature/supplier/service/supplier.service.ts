@@ -26,8 +26,8 @@ export class SupplierService implements CrudService {
     return this.http.post(`supplier`, body, opt);
   }
 
-  update(id: string | number, item: any): Observable<any> {
-    throw new Error('Method not implemented.');
+  update(id: string | number, body: any): Observable<any> {
+    return this.http.put(`supplier/${id}`, body);
   }
 
   delete(id: string): Observable<any> {
@@ -48,6 +48,9 @@ export class SupplierService implements CrudService {
 
   getDropdownTestResult() {
     return this.http.get('supplier/dropdown-items-for-test-result');
+  }
+  getDropdownProduction() {
+    return this.http.get('supplier/dropdown-items-for-translator-production');
   }
 
   quickSearch(query: string) {

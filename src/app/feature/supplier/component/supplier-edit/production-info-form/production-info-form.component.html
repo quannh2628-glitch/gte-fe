@@ -7,21 +7,39 @@
   [layoutWidth]="dialogSize.MD"
 >
   <ng-template appTemplate="content">
-    <div class="form">
+    <div class="form" [formGroup]="mForm">
       <div class="grid grid-cols-2 gap-8 mb-4">
         <div class="field col-span-1">
           <div class="top">
             <label class="label require">Source Language</label>
             <p class="message">This field is required</p>
           </div>
-          <p-select appendTo="body" styleClass="w-full"></p-select>
+          <p-select
+            [formControl]="sourceLanguageId"
+            [options]="dropdown.sourceLanguages"
+            [virtualScroll]="true"
+            [virtualScrollItemSize]="30"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+            styleClass="w-full"
+          ></p-select>
         </div>
         <div class="field col-span-1">
           <div class="top">
             <label class="label require">Target Language</label>
             <p class="message">This field is required</p>
           </div>
-          <p-select appendTo="body" styleClass="w-full"></p-select>
+          <p-select
+            [formControl]="targetLanguageId"
+            [options]="dropdown.targetLanguages"
+            [virtualScroll]="true"
+            [virtualScrollItemSize]="30"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+            styleClass="w-full"
+          ></p-select>
         </div>
       </div>
       <div class="grid grid-cols-2 gap-8 mb-4">
@@ -30,14 +48,30 @@
             <label class="label require">Service</label>
             <p class="message">This field is required</p>
           </div>
-          <p-select appendTo="body" styleClass="w-full"></p-select>
+          <p-select
+            [formControl]="taskTypeId"
+            [options]="dropdown.services"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+            styleClass="w-full"
+          ></p-select>
         </div>
         <div class="field col-span-1">
           <div class="top">
             <label class="label require">Domain</label>
             <p class="message">This field is required</p>
           </div>
-          <p-select appendTo="body" styleClass="w-full"></p-select>
+          <p-multiSelect
+            [formControl]="domainIds"
+            [options]="dropdown.domains"
+            [virtualScroll]="true"
+            [virtualScrollItemSize]="30"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+            styleClass="w-full"
+          ></p-multiSelect>
         </div>
       </div>
       <div class="grid grid-cols-2 gap-8 mb-4">
@@ -46,30 +80,43 @@
             <label class="label require">Unit</label>
             <p class="message">This field is required</p>
           </div>
-          <p-select appendTo="body" styleClass="w-full"></p-select>
+          <p-select
+            [formControl]="priceUnitId"
+            [options]="dropdown.units"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+            styleClass="w-full"
+          ></p-select>
         </div>
         <div class="field col-span-1">
           <div class="top">
             <label class="label require">Rate</label>
             <p class="message">This field is required</p>
           </div>
-          <input pInputText class="w-full" />
+          <p-inputNumber class="w-full" [formControl]="rate"></p-inputNumber>
         </div>
       </div>
       <div class="grid grid-cols-2 gap-8 mb-4">
         <div class="field col-span-1">
           <div class="top">
-            <label class="label require">Currency</label>
-            <p class="message">This field is required</p>
+            <label class="label">Currency</label>
           </div>
-          <p-select appendTo="body" styleClass="w-full"></p-select>
+          <input pInputText class="w-full" [formControl]="currencyId" />
         </div>
         <div class="field col-span-1">
           <div class="top">
             <label class="label require">Status</label>
             <p class="message">This field is required</p>
           </div>
-          <p-select appendTo="body" styleClass="w-full"></p-select>
+          <p-select
+            [formControl]="status"
+            [options]="dropdown.statuses"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+            styleClass="w-full"
+          ></p-select>
         </div>
       </div>
     </div>

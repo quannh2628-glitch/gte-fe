@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, effect, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, effect, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { UserModel } from '@model/base/user.model';
@@ -6,8 +6,10 @@ import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { IFormLayoutComponent } from '../../../../../shared/component/iform-layout.component';
+import { DatetimeHelper } from '../../../../../shared/helper/datetime.helper';
 import { AppState } from '../../../../../shared/state/app.state';
 import { QuickSupplierModel } from '../../../model/quick-supplier.model';
+import { SupplierTableModel } from '../../../model/supplier-table.model';
 import { TestResultTableModel } from '../../../model/test-result.model';
 import { SupplierTestResultService } from '../../../service/supplier-test-result.service';
 import { SupplierService } from '../../../service/supplier.service';
@@ -17,9 +19,9 @@ import { TestResultDropdownService } from '../../../service/test-result-dropdown
   selector: 'app-test-result-form',
   templateUrl: './test-result-form.component.html',
   styleUrl: './test-result-form.component.scss',
-  providers: [TestResultDropdownService],
 })
 export class TestResultFormComponent extends IFormLayoutComponent<TestResultTableModel> implements OnInit {
+  @Input() supplier?: SupplierTableModel;
   needDetail = true;
   needReload = true;
   createdMessage = 'Test Result is created!';
@@ -28,6 +30,7 @@ export class TestResultFormComponent extends IFormLayoutComponent<TestResultTabl
   selectedQuickSupplier: any = '';
   quickSupplierList: QuickSupplierModel[] = [];
   isQuickSearching = false;
+  lqaFile: File | null = null;
 
   constructor(
     testResultService: SupplierTestResultService,
@@ -41,7 +44,7 @@ export class TestResultFormComponent extends IFormLayoutComponent<TestResultTabl
   ) {
     effect(() => {
       this.user = this.appState.profile()!;
-      this.translatorId.setValue(this.user.engName);
+      this.username.setValue(this.user.engName);
     });
     super(testResultService, fb, toastService, confirmService);
   }
@@ -51,7 +54,7 @@ export class TestResultFormComponent extends IFormLayoutComponent<TestResultTabl
   override initForm(): void {
     this.mForm = this.fb.group({
       createdDate: [{ value: new Date(), disabled: true }],
-      translatorId: [{ value: '', disabled: true }],
+      username: [{ value: '', disabled: true }],
       sourceLanguageId: [null, Validators.required],
       targetLanguageId: [null, Validators.required],
       serviceId: [null, Validators.required],
@@ -65,7 +68,7 @@ export class TestResultFormComponent extends IFormLayoutComponent<TestResultTabl
   }
 
   override identify(): string | number {
-    return 'id';
+    return this.item.id;
   }
 
   override toModel(data: any): TestResultTableModel {
@@ -74,7 +77,38 @@ export class TestResultFormComponent extends IFormLayoutComponent<TestResultTabl
 
   override onGetDetailSuccess(data?: any): void {}
 
-  override onSave(): void {}
+  override onSave(): void {
+    this.submitted = true;
+    if (!this.mForm.valid) {
+      return;
+    }
+    const formData = new FormData();
+    const formValue = this.mForm.value;
+    formData.append('translatorId', this.supplier!.id);
+    Object.keys(formValue).forEach((key) => {
+      if (formValue[key] !== null && formValue[key] !== undefined) {
+        if (key === 'createdDate') {
+          formData.append(key, `${DatetimeHelper.dateToDateStr(formValue[key]!)}`);
+        } else if (key === 'domainIds') {
+          (this.domainIds.value || []).forEach((domainId: string) => {
+            formData.append(key, domainId);
+          });
+        } else {
+          formData.append(key, formValue[key]);
+        }
+      }
+    });
+    if (this.selectedQuickSupplier && typeof this.selectedQuickSupplier !== 'string') {
+      formData.append('lqaId', this.selectedQuickSupplier.id);
+    }
+    if (this.lqaFile) {
+      formData.append('lqaForm', this.lqaFile);
+    }
+    if (this.item) {
+      return this.update(formData);
+    }
+    return this.create(formData);
+  }
 
   override isChanged(): boolean {
     return true;
@@ -103,8 +137,14 @@ export class TestResultFormComponent extends IFormLayoutComponent<TestResultTabl
     });
   }
 
+  onDownload() {}
+
   get createdDate() {
     return this.mForm.controls['createdDate'] as FormControl;
+  }
+
+  get username() {
+    return this.mForm.controls['username'] as FormControl;
   }
 
   get translatorId() {
@@ -144,6 +184,6 @@ export class TestResultFormComponent extends IFormLayoutComponent<TestResultTabl
   }
 
   get domainIds() {
-    return this.mForm.get('domainId') as FormControl;
+    return this.mForm.get('domainIds') as FormControl;
   }
 }

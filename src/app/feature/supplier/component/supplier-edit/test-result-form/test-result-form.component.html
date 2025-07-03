@@ -4,28 +4,26 @@
   (visibleChange)="onClose()"
   (close)="onClose()"
   (save)="onSave()"
-  [layoutWidth]="dialogSize.LG"
+  [layoutWidth]="dialogSize.XL"
 >
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
       <div class="grid grid-cols-3 gap-8 mb-4">
         <div class="field col-span-1">
           <div class="top">
-            <label class="label require">Created Date</label>
-            <p class="message">This field is required</p>
+            <label class="label">Created Date</label>
           </div>
           <p-datePicker appendTo="body" styleClass="w-full" [formControl]="createdDate" [showIcon]="true"></p-datePicker>
         </div>
         <div class="field col-span-1">
           <div class="top">
             <label class="label require">Created By</label>
-            <p class="message">This field is required</p>
           </div>
-          <input pInputText class="w-full" [formControl]="translatorId" />
+          <input pInputText class="w-full" [formControl]="username" />
         </div>
         <div class="field col-span-1">
           <div class="top">
-            <label class="label require">Service </label>
+            <label class="label require">Service</label>
             <p class="message">This field is required</p>
           </div>
           <p-select
@@ -35,6 +33,7 @@
             optionValue="value"
             appendTo="body"
             styleClass="w-full"
+            placeholder="Select Service"
           ></p-select>
         </div>
       </div>
@@ -53,6 +52,7 @@
             optionValue="value"
             appendTo="body"
             styleClass="w-full"
+            placeholder="Select Language"
           ></p-select>
         </div>
         <div class="field col-span-1">
@@ -69,6 +69,7 @@
             optionValue="value"
             appendTo="body"
             styleClass="w-full"
+            placeholder="Select Language"
           ></p-select>
         </div>
         <div class="field col-span-1">
@@ -85,18 +86,26 @@
             styleClass="w-full"
             [virtualScroll]="true"
             [virtualScrollItemSize]="30"
+            placeholder="Select Domain"
           ></p-multiSelect>
         </div>
       </div>
       <div class="grid grid-cols-3 gap-8 mb-4">
         <div class="field col-span-1">
           <div class="top">
-            <label class="label require">Source Language</label>
+            <label class="label require">Result</label>
             <p class="message">This field is required</p>
           </div>
-          <div class="flex">
-            <p-inputNumber [formControl]="score" [min]="0" [minFractionDigits]="0" [maxFractionDigits]="3"></p-inputNumber>
-            <span>-</span>
+          <div class="flex items-center">
+            <p-inputNumber
+              class="score"
+              [formControl]="score"
+              [min]="0"
+              [minFractionDigits]="0"
+              [maxFractionDigits]="2"
+              placeholder="Enter Score"
+            ></p-inputNumber>
+            <div class="px-3">-</div>
             <p-select
               [options]="dropdown.testResults"
               [formControl]="result"
@@ -104,13 +113,13 @@
               optionValue="value"
               appendTo="body"
               styleClass="w-full"
+              placeholder="Select Result"
             ></p-select>
           </div>
         </div>
         <div class="field col-span-1">
           <div class="top">
-            <label class="label require">LQAer</label>
-            <p class="message">This field is required</p>
+            <label class="label">LQAer</label>
           </div>
           <div class="any-search">
             <p-autoComplete
@@ -140,17 +149,16 @@
         </div>
         <div class="field col-span-1">
           <div class="top">
-            <label class="label require">LQA Form</label>
-            <p class="message">This field is required</p>
+            <label class="label">LQA Form</label>
           </div>
-          <p-select appendTo="body" styleClass="w-full"></p-select>
+          <app-file-upload [(inputFile)]="lqaFile" [canDownload]="!!item" (download)="onDownload()" />
         </div>
       </div>
       <div class="field">
         <div class="top">
-          <label class="label require">VM’s Notes</label>
+          <label class="label">VM’s Notes</label>
         </div>
-        <textarea pTextarea rows="3" class="w-full"></textarea>
+        <textarea pTextarea rows="3" class="w-full" placeholder="Enter notes" [formControl]="vmNote"></textarea>
       </div>
     </div>
   </ng-template>

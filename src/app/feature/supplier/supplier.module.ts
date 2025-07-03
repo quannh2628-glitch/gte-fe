@@ -25,6 +25,7 @@ import { ViewProductionInfoComponent } from './component/view-production-info/vi
 import { CreateDropdownResolver } from './service/create-dropdown.resolver';
 import { EditDropdownResolver } from './service/edit-dropdown.resolver';
 import { FilterDropdownResolver } from './service/filter-dropdown.resolver';
+import { ProductionDropdownResolver } from './service/production-dropdown.resolver';
 import { TestResultDropdownResolve } from './service/test-result-dropdown.resolve';
 
 @NgModule({
@@ -38,6 +39,7 @@ import { TestResultDropdownResolve } from './service/test-result-dropdown.resolv
           createDropdown: CreateDropdownResolver,
           editDropdown: EditDropdownResolver,
           testResultDropdown: TestResultDropdownResolve,
+          productionDropdown: ProductionDropdownResolver,
         },
       },
     ]),

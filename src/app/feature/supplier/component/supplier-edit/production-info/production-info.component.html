@@ -10,6 +10,15 @@
     [pageSize]="pageSize"
     [totalRecords]="totalRecords"
     [tableMode]="tableMode.White"
-  ></app-table>
+    (onLoad)="getByPage($event)"
+  >
+    <ng-template appTemplate="action" let-row>
+      <div class="w-[60px] table-action">
+        <div *hasPermission="permissionEnum.SYS_VPA_EDT" class="line flex items-center gap-3" (click)="onEdit(row)">
+          <span class="label">Edit</span>
+        </div>
+      </div>
+    </ng-template>
+  </app-table>
 </div>
-<app-production-info-form *ngIf="showForm" [(visible)]="showForm" [item]="selectedItem" />
+<app-production-info-form *ngIf="showForm" [(visible)]="showForm" [item]="selectedItem" [supplier]="supplier" (reload)="getByPage()" />

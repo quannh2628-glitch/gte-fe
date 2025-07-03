@@ -49,4 +49,9 @@ export class TestResultComponent extends ITableLayoutComponent<TestResultTableMo
     this.selectedItem = undefined;
     this.showForm = true;
   }
+
+  onEdit(row: TestResultTableModel) {
+    this.selectedItem = row;
+    this.showForm = true;
+  }
 }
