@@ -1,8 +1,8 @@
-import { Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
 import { DialogSize } from '@enum/dialog.enum';
-import { PermissionEnum } from '@enum/permission.enum';
+import { PermissionEnum, RoleEnum } from '@enum/permission.enum';
 import { ActBtnApprove, ActBtnCancel, ActBtnCreateLeadQuote, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { OptionModel } from '@model/base/option.model';
@@ -19,6 +19,7 @@ import * as _ from 'lodash';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { DownloadHelper } from '../../../../shared/helper/download.helper';
+import { AppState } from '../../../../shared/state/app.state';
 import { LeadTrackingDataService } from '../../service/lead-tracking-data.service';
 
 @Component({
@@ -33,7 +34,6 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
 
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() reload = new EventEmitter<void>();
-  @ViewChild('fileInput') fileInput!: ElementRef;
   isApproved: boolean = false;
   form: FormGroup;
   submitted = false;
@@ -52,6 +52,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
   selectedTab = 0;
   canApprove: boolean = false;
   noteHistory: string[] = [];
+  roles: string[] = [];
 
   ngOnChanges(changes: SimpleChanges): void {
     const { item } = changes;
@@ -103,15 +104,17 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     private staffService: StaffService,
     private toastService: ToastService,
     private confirmService: ConfirmDialogService,
+    private appState: AppState,
   ) {
     this.canApprove = CommonHelper.hasPermission([PermissionEnum.CRM_LEAD_APR]);
-
+    const user = this.appState.profile()!;
+    this.roles = user.roles;
     this.form = this.fb.group({
       leadId: [{ value: '', disabled: true }],
       createdBy: [{ value: this.currentUser?.userName, disabled: true }],
       createDate: [{ value: new Date(), disabled: true }],
       shortName: [{ value: '', disabled: true }],
-      companyName: ['', Validators.required],
+      companyName: [{ value: '', disabled: this.isEditable('companyName') }, Validators.required],
       leadCategory: [this._defaultValue(this.leadTrackingDataService.leadCategories), Validators.required],
       onboardingDate: [new Date(), Validators.required],
       handledById: [this._defaultValue(this.leadTrackingDataService.saleAMs), Validators.required],
@@ -188,6 +191,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       shortName: this.detail!.shortName,
     });
 
+    this.checkControlEditable();
     this.contact.reset();
     if (this.detail!.leadContacts && this.detail!.leadContacts.length > 0) {
       this.detail!.leadContacts.forEach((contact: any) => {
@@ -208,6 +212,27 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     this.mktChecked = this.detail!.leadSourceType === 1;
     this.salesChecked = this.detail!.leadSourceType === 2;
     this.compChecked = this.detail!.leadSourceType === 3;
+  }
+
+  checkControlEditable() {
+    this.isEditable('companyName') ? this.companyName.enable() : this.companyName.disable();
+    this.isEditable('leadCategory') ? this.leadCategory.enable() : this.leadCategory.disable();
+    this.isEditable('onboardingDate') ? this.onboardingDate.enable() : this.onboardingDate.disable();
+    this.isEditable('handledById') ? this.handledById.enable() : this.handledById.disable();
+    this.isEditable('country') ? this.country.enable() : this.country.disable();
+    this.isEditable('stageCity') ? this.stageCity.enable() : this.stageCity.disable();
+    this.isEditable('website') ? this.website.enable() : this.website.disable();
+    this.isEditable('emailDomain') ? this.emailDomain.enable() : this.emailDomain.disable();
+    this.isEditable('industryId') ? this.industryId.enable() : this.industryId.disable();
+    this.isEditable('companySizeId') ? this.companySizeId.enable() : this.companySizeId.disable();
+    this.isEditable('contact') ? this.contact.enable() : this.contact.disable();
+    this.isEditable('leadStageId') ? this.leadStageId.enable() : this.leadStageId.disable();
+    this.isEditable('leadScore') ? this.leadScore.enable() : this.leadScore.disable();
+    this.isEditable('entityId') ? this.entityId.enable() : this.entityId.disable();
+    this.isEditable('currencyId') ? this.currencyId.enable() : this.currencyId.disable();
+    this.isEditable('leadSourceId') ? this.leadSourceId.enable() : this.leadSourceId.disable();
+    this.isEditable('leadSourceNote') ? this.leadSourceNote.enable() : this.leadSourceNote.disable();
+    this.isEditable('leadSourceOeId') ? this.leadSourceOeId.enable() : this.leadSourceOeId.disable();
   }
 
   checkProof() {
@@ -441,6 +466,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       if (response && response.succeeded) {
         this.isApproved = !isApproved;
         this.updateActionList();
+        this.checkControlEditable();
         this.toastService.success(!isApproved ? 'Lead is approved!' : 'Lead is unapproved!');
         this.reload.emit();
       } else {
@@ -477,6 +503,31 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       return true;
     }
     return !!this.leadSourceOeId.value;
+  }
+
+  isEditable(field: string) {
+    if (!this.item) {
+      return true;
+    }
+    if (!this.isApproved) {
+      if (this.roles.includes(RoleEnum.ADMIN) || this.roles.includes(RoleEnum.MKT)) {
+        return true;
+      }
+      if (this.roles.includes(RoleEnum.SALES) || this.roles.includes(RoleEnum.AM) || this.roles.includes(RoleEnum.BOM)) {
+        return field !== 'onboardingDate';
+      }
+    }
+    if (this.isApproved) {
+      return (
+        field !== 'onboardingDate' &&
+        field !== 'industryId' &&
+        field !== 'leadSourceType' &&
+        field !== 'leadSourceId' &&
+        field !== 'leadSourceNote' &&
+        field !== 'leadSourceOeId'
+      );
+    }
+    return false;
   }
 
   private _defaultValue(list: OptionModel[]) {

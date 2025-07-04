@@ -2,7 +2,7 @@
   [visible]="visible"
   [actionList]="actionList"
   pageTitle="Client General Info"
-  (visibleChange)="visibleChange.emit($event)"
+  (visibleChange)="onClose()"
   (close)="onClose()"
   (save)="onSave()"
   [layoutWidth]="dialogSize.XL"

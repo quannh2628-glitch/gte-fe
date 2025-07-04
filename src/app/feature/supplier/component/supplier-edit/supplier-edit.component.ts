@@ -37,7 +37,7 @@ export class SupplierEditComponent implements OnChanges {
   detail?: SupplierDetailModel;
   buttonType = ButtonType;
   sizeEnum = SizeEnum;
-
+  pDateFormat = DatetimeHelper.P_DATE_FORMAT;
   constructor(
     private fb: FormBuilder,
     private supplierService: SupplierService,
@@ -152,13 +152,16 @@ export class SupplierEditComponent implements OnChanges {
     if (!this.mForm.valid) {
       return;
     }
-    const instantMessenger = this.instantMessengers.getRawValue();
+    const instantMessengers = this.instantMessengers.getRawValue().filter((item: any) => {
+      return item.contactType && item.contactContent;
+    });
+
     const body = {
       ...this.mForm.value,
       level: this.level.value[0],
-      dob: this.dob.value ? DatetimeHelper.dateToDateStr(this.dob.value) : null,
+      dateOfBirth: this.dob.value ? DatetimeHelper.dateToDateStr(this.dob.value) : null,
       onboardingDate: this.onboardingDate.value ? DatetimeHelper.dateToDateStr(this.onboardingDate.value) : null,
-      instantMessenger,
+      instantMessengers,
     };
     this.supplierService.update(this.detail!.id, body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
@@ -173,7 +176,7 @@ export class SupplierEditComponent implements OnChanges {
 
   onAddMessenger(idx: number) {
     this.instantMessengers.insert(
-      idx,
+      idx + 1,
       this.fb.group({
         contactType: [''],
         contactContent: [''],

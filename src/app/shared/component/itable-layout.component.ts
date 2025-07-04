@@ -16,7 +16,7 @@ import { Observable } from 'rxjs';
 export abstract class ITableLayoutComponent<T> {
   protected data: T[] = [];
   abstract columns: TableColumModel[];
-  abstract deleteConfirmMessage: string;
+  abstract deleteConfirmMessage: string | undefined;
   abstract deleteSuccessMessage: string;
 
   protected pageSize = 10;
@@ -68,7 +68,7 @@ export abstract class ITableLayoutComponent<T> {
 
   onDelete(item: any) {
     this.selectedItem = item;
-    this.confirmService.confirmDelete(this.deleteConfirmMessage).subscribe((confirmed: boolean) => {
+    this.confirmService.confirmDelete().subscribe((confirmed: boolean) => {
       if (confirmed) {
         this.accept();
         return;

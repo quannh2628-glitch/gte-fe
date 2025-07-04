@@ -66,4 +66,11 @@ export class CommonHelper {
     }
     return null;
   }
+
+  static dropdownToOptionModels(data: any[]): OptionModel[] {
+    return (data || []).map((item) => ({
+      value: item.value,
+      label: item.text,
+    }));
+  }
 }

@@ -41,7 +41,7 @@ export class ProductionInfoFormComponent extends IFormLayoutComponent<Production
       id: [''],
       sourceLanguageId: ['', Validators.required],
       targetLanguageId: ['', Validators.required],
-      taskTypeId: ['', Validators.required],
+      serviceId: ['', Validators.required],
       priceUnitId: ['', Validators.required],
       currencyId: [{ value: '', disabled: true }, Validators.required],
       rate: ['', Validators.required],
@@ -75,7 +75,6 @@ export class ProductionInfoFormComponent extends IFormLayoutComponent<Production
   onGetDetailSuccess(data?: any): void {
     this.mForm.patchValue({
       ...this.detail,
-      taskTypeId: this.detail.serviceId,
       currencyId: this.currency?.label,
     });
   }
@@ -101,10 +100,7 @@ export class ProductionInfoFormComponent extends IFormLayoutComponent<Production
     if (!this.detail && CommonHelper.deepCleanObject(this.mForm.value)) {
       return false;
     }
-    if (!_.isEqual(this.detail, this._getBody())) {
-      return false;
-    }
-    return true;
+    return !_.isEqual(this.detail, this._getBody());
   }
 
   _getBody(): any {
@@ -128,8 +124,8 @@ export class ProductionInfoFormComponent extends IFormLayoutComponent<Production
     return this.mForm.get('targetLanguageId') as FormControl;
   }
 
-  get taskTypeId() {
-    return this.mForm.get('taskTypeId') as FormControl;
+  get serviceId() {
+    return this.mForm.get('serviceId') as FormControl;
   }
 
   get priceUnitId() {

@@ -24,7 +24,7 @@ export class TestResultFormComponent extends IFormLayoutComponent<TestResultTabl
   @Input() supplier?: SupplierTableModel;
   needDetail = true;
   needReload = true;
-  createdMessage = 'Test Result is created!';
+  createdMessage = 'Test Result is added!';
   updatedMessage = 'Test Result is updated!';
   user!: UserModel;
   selectedQuickSupplier: any = '';
@@ -47,6 +47,7 @@ export class TestResultFormComponent extends IFormLayoutComponent<TestResultTabl
       this.username.setValue(this.user.engName);
     });
     super(testResultService, fb, toastService, confirmService);
+    console.log(this.appState.profile());
   }
 
   ngOnInit(): void {}

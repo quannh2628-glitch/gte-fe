@@ -29,6 +29,6 @@ export class SupplierTestResultService implements CrudService {
   }
 
   delete(id: string): Observable<any> {
-    throw new Error('Method not implemented.');
+    return this.http.delete(`supplier/test-result/${id}`);
   }
 }

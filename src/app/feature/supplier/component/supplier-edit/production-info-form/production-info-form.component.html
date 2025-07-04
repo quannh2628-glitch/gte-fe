@@ -9,7 +9,7 @@
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
       <div class="grid grid-cols-2 gap-8 mb-4">
-        <div class="field col-span-1">
+        <div class="field col-span-1" [class.error]="submitted && sourceLanguageId.errors?.['required']">
           <div class="top">
             <label class="label require">Source Language</label>
             <p class="message">This field is required</p>
@@ -23,9 +23,10 @@
             optionValue="value"
             appendTo="body"
             styleClass="w-full"
+            placeholder="Select Language"
           ></p-select>
         </div>
-        <div class="field col-span-1">
+        <div class="field col-span-1" [class.error]="submitted && targetLanguageId.errors?.['required']">
           <div class="top">
             <label class="label require">Target Language</label>
             <p class="message">This field is required</p>
@@ -39,25 +40,27 @@
             optionValue="value"
             appendTo="body"
             styleClass="w-full"
+            placeholder="Select Language"
           ></p-select>
         </div>
       </div>
       <div class="grid grid-cols-2 gap-8 mb-4">
-        <div class="field col-span-1">
+        <div class="field col-span-1" [class.error]="submitted && serviceId.errors?.['required']">
           <div class="top">
             <label class="label require">Service</label>
             <p class="message">This field is required</p>
           </div>
           <p-select
-            [formControl]="taskTypeId"
+            [formControl]="serviceId"
             [options]="dropdown.services"
             optionLabel="label"
             optionValue="value"
             appendTo="body"
             styleClass="w-full"
+            placeholder="Select Service"
           ></p-select>
         </div>
-        <div class="field col-span-1">
+        <div class="field col-span-1" [class.error]="submitted && domainIds.errors?.['required']">
           <div class="top">
             <label class="label require">Domain</label>
             <p class="message">This field is required</p>
@@ -71,11 +74,12 @@
             optionValue="value"
             appendTo="body"
             styleClass="w-full"
+            placeholder="Select Domain"
           ></p-multiSelect>
         </div>
       </div>
       <div class="grid grid-cols-2 gap-8 mb-4">
-        <div class="field col-span-1">
+        <div class="field col-span-1" [class.error]="submitted && priceUnitId.errors?.['required']">
           <div class="top">
             <label class="label require">Unit</label>
             <p class="message">This field is required</p>
@@ -87,14 +91,15 @@
             optionValue="value"
             appendTo="body"
             styleClass="w-full"
+            placeholder="Select Unit"
           ></p-select>
         </div>
-        <div class="field col-span-1">
+        <div class="field col-span-1" [class.error]="submitted && rate.errors?.['required']">
           <div class="top">
             <label class="label require">Rate</label>
             <p class="message">This field is required</p>
           </div>
-          <p-inputNumber class="w-full" [formControl]="rate"></p-inputNumber>
+          <p-inputNumber class="w-full" [formControl]="rate" placeholder="Enter Rate" [min]="0" [maxFractionDigits]="5"></p-inputNumber>
         </div>
       </div>
       <div class="grid grid-cols-2 gap-8 mb-4">
@@ -104,7 +109,7 @@
           </div>
           <input pInputText class="w-full" [formControl]="currencyId" />
         </div>
-        <div class="field col-span-1">
+        <div class="field col-span-1" [class.error]="submitted && status.errors?.['required']">
           <div class="top">
             <label class="label require">Status</label>
             <p class="message">This field is required</p>

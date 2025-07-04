@@ -18,7 +18,7 @@ import { SupplierTestResultService } from '../../../service/supplier-test-result
 export class TestResultComponent extends ITableLayoutComponent<TestResultTableModel> {
   @Input() supplier!: SupplierTableModel;
   columns: TableColumModel[] = TestResultTableColumns;
-  deleteConfirmMessage = 'Test Result is deleted!';
+  deleteConfirmMessage = '';
   deleteSuccessMessage = 'Test Result is deleted!';
 
   constructor(

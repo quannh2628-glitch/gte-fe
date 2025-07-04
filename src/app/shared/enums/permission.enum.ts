@@ -130,3 +130,16 @@ export enum PermissionEnum {
   SYS_VPA_DEL = 'SYS_VPA_DEL',
   SYS_LOG_VIEW = 'SYS_LOG_VIEW',
 }
+
+export enum RoleEnum {
+  ADMIN = 'ADMIN',
+  AM = 'AM',
+  ACC = 'ACC',
+  BOM = 'BOM',
+  HR = 'HR',
+  IH = 'IH',
+  MKT = 'MKT',
+  PC = 'PC',
+  PM = 'PM',
+  SALES = 'SALES',
+}

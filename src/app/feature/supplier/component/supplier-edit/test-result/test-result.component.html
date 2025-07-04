@@ -18,6 +18,9 @@
           <div *hasPermission="permissionEnum.SYS_VPA_EDT" class="line flex items-center gap-3" (click)="onEdit(row)">
             <span class="label">Edit</span>
           </div>
+          <div *hasPermission="permissionEnum.SYS_VPA_EDT" class="line flex items-center gap-3" (click)="onDelete(row)">
+            <span class="label">Delete</span>
+          </div>
         </div>
       </ng-template>
     </app-table>

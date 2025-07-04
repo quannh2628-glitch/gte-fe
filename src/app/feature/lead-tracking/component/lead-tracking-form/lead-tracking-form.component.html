@@ -305,6 +305,7 @@
                           (onChange)="onLeadSourceTypeChange(1, $event)"
                           [binary]="true"
                           [ngModelOptions]="{ standalone: true }"
+                          [disabled]="!isEditable('leadSourceType')"
                         ></p-checkbox>
                         <label>MKT</label>
                       </div>
@@ -343,6 +344,7 @@
                           (onChange)="onLeadSourceTypeChange(2, $event)"
                           [binary]="true"
                           [ngModelOptions]="{ standalone: true }"
+                          [disabled]="!isEditable('leadSourceType')"
                         ></p-checkbox>
                         <label>Sales</label>
                       </div>
@@ -384,6 +386,7 @@
                           (onChange)="onLeadSourceTypeChange(3, $event)"
                           [binary]="true"
                           [ngModelOptions]="{ standalone: true }"
+                          [disabled]="!isEditable('leadSourceType')"
                         ></p-checkbox>
                         <label>Comp</label>
                       </div>
