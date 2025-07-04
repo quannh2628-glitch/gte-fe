@@ -11,9 +11,9 @@
   </div>
   <div class="filter-bottom flex justify-between pt-4">
     <div class="flex items-center">
-      <input pInputText value="{{ dateFromStr }}" class="w-[120px]" />
+      <div class="date-label">{{ dateFromStr }}</div>
       <span class="px-3">-</span>
-      <input pInputText value="{{ dateToStr }}" class="w-[120px]" />
+      <div class="date-label">{{ dateToStr }}</div>
     </div>
     <div class="flex justify-end gap-4">
       <app-button label="Filter" icon="" [type]="buttonType.Primary" (click)="onFilter()"></app-button>

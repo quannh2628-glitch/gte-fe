@@ -54,7 +54,12 @@ export class CurrencyLogComponent implements OnChanges, AfterContentInit {
     };
     this.currencyService.currencyLog(this.item!.id, params).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
-        this.data = res.data as CurrencyLogModel[];
+        this.data = (res.data as CurrencyLogModel[]).map((item: CurrencyLogModel) => {
+          return {
+            ...item,
+            logs: item.log.split('\n'),
+          } as CurrencyLogModel;
+        });
         this.totalRecords = res.total!;
         return;
       }

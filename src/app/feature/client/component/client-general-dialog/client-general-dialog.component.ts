@@ -7,6 +7,7 @@ import { OptionModel } from '@model/base/option.model';
 import { ClientModel, ClientTableModel } from '@model/client/client.model';
 import { LeadTrackingModel } from '@model/lead-tracking/lead-tracking.model';
 import { ClientService } from '@service/client.service';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { ClientDataService } from '../../service/client-data.service';
@@ -38,6 +39,7 @@ export class ClientGeneralDialogComponent implements OnChanges {
     private fb: FormBuilder,
     private toastService: ToastService,
     private clientService: ClientService,
+    private confirmService: ConfirmDialogService,
   ) {
     this.mForm = this.fb.group({
       clientName: ['', [Validators.required]],
@@ -117,7 +119,6 @@ export class ClientGeneralDialogComponent implements OnChanges {
   private processLeadData(lead: LeadTrackingModel) {
     this.clientName.setValue(lead.companyName);
     this.mForm.controls['shortName'].setValue(lead.shortName);
-    this.mForm.controls['id'].setValue(lead.code);
     this.website.setValue(lead.website);
     this.currencyId.setValue(lead.currencyId);
     this.country.setValue(lead.country);
@@ -129,7 +130,20 @@ export class ClientGeneralDialogComponent implements OnChanges {
   }
 
   onClose() {
-    this.visibleChange.emit(false);
+    if (this.isChanged()) {
+      this.confirmService.confirmUnsave()?.subscribe((confirmed: boolean) => {
+        if (confirmed) {
+          this.visibleChange.emit(false);
+          return;
+        }
+      });
+    } else {
+      this.visibleChange.emit(false);
+    }
+  }
+
+  isChanged() {
+    return true;
   }
 
   onSave() {

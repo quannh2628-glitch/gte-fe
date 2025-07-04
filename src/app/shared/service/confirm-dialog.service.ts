@@ -58,7 +58,7 @@ export class ConfirmDialogService {
     return this.ref?.onClose;
   }
 
-  confirmLogout(message = 'Are you sure to you want to logout?', title = 'Warning') {
+  confirmLogout(message = 'Are you sure you want to logout?', title = 'Warning') {
     this.ref = this.dialogService.open(ConfirmDialogComponent, {
       showHeader: false,
       width: '400px',

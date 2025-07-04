@@ -24,3 +24,11 @@
     box-shadow: unset;
   }
 }
+
+.date-label {
+  width: 120px;
+  height: 36px;
+  border: 1px solid $gray-300;
+  border-radius: $border-md;
+  padding: $space-md;
+}
