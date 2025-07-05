@@ -1,3 +1,5 @@
+import { FileModel } from '@model/file.model';
+
 export interface TestResultTableModel {
   id: string;
   index: 0;
@@ -9,7 +11,7 @@ export interface TestResultTableModel {
   domain: string;
   result: string;
   lqaer: string;
-  lqaForm: string;
+  lqaForm: FileModel | null;
   vmNote: string;
 }
 

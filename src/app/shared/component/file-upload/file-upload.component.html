@@ -7,12 +7,12 @@
   mode="advanced"
 >
   <ng-template pTemplate="content" let-chooseCallback="chooseCallback">
-    <div class="cursor-pointer" (click)="choose($event, chooseCallback)">
+    <div class="cursor-pointer">
       @if (!file) {
-        <div class="no-file">Upload or Drag file here.</div>
+        <div class="no-file" (click)="choose($event, chooseCallback)">Upload or Drag file here.</div>
       } @else {
         <div class="w-full flex justify-between">
-          <div>{{ file.name }}</div>
+          <div (click)="choose($event, chooseCallback)">{{ file.name }}</div>
           <app-icon *ngIf="canDownload" svgIcon="download-01" (click)="onDownload()" />
         </div>
       }

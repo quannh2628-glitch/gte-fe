@@ -54,7 +54,7 @@
               appendTo="body"
               [showIcon]="true"
               styleClass="w-full"
-              [formControl]="dob"
+              [formControl]="dateOfBirth"
             ></p-datePicker>
           </div>
           <div class="field col-span-1">
@@ -273,7 +273,8 @@
                   <label class="label">&nbsp;</label>
                 </div>
                 <div class="flex gap-3 items-center mt-[10px]">
-                  <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" [size]="sizeEnum.SM" (click)="onAddMessenger(idx)">
+                  <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" [size]="sizeEnum.SM"
+                              (click)="onAddMessenger(idx)">
                   </app-button>
                   <app-button
                     *ngIf="idx !== 0 && instantMessengers.controls!.length > 1"
@@ -309,25 +310,37 @@
             <div class="top">
               <label class="label">Latest CV</label>
             </div>
-            <app-file-upload />
+            <app-file-upload
+              [inputFile]="supplierFiles.LastestCV"
+              (inputFileChange)="onUploadFile($event, supplierFileEnum.LastestCV)"
+            />
           </div>
           <div class="field col-span-1">
             <div class="top">
               <label class="label">Latest Business Profile</label>
             </div>
-            <app-file-upload />
+            <app-file-upload
+              [inputFile]="supplierFiles.LastestBusiness"
+              (inputFileChange)="onUploadFile($event, supplierFileEnum.LastestBusiness)"
+            />
           </div>
           <div class="field col-span-1">
             <div class="top">
               <label class="label whitespace-nowrap">Passport/Scanned ID</label>
             </div>
-            <app-file-upload />
+            <app-file-upload
+              [inputFile]="supplierFiles.Passport"
+              (inputFileChange)="onUploadFile($event, supplierFileEnum.Passport)"
+            />
           </div>
           <div class="field col-span-1">
             <div class="top">
               <label class="label whitespace-nowrap">Scanned Business License</label>
             </div>
-            <app-file-upload />
+            <app-file-upload
+              [inputFile]="supplierFiles.BusinessLicense"
+              (inputFileChange)="onUploadFile($event, supplierFileEnum.BusinessLicense)"
+            />
           </div>
         </div>
         <div class="grid grid-cols-4 gap-8 mb-4">
@@ -335,25 +348,37 @@
             <div class="top">
               <label class="label">Signed Contract</label>
             </div>
-            <app-file-upload />
+            <app-file-upload
+              [inputFile]="supplierFiles.SignedContract"
+              (inputFileChange)="onUploadFile($event, supplierFileEnum.SignedContract)"
+            />
           </div>
           <div class="field col-span-1">
             <div class="top">
               <label class="label">Signed NDA</label>
             </div>
-            <app-file-upload />
+            <app-file-upload
+              [inputFile]="supplierFiles.SignedNDA"
+              (inputFileChange)="onUploadFile($event, supplierFileEnum.SignedNDA)"
+            />
           </div>
           <div class="field col-span-1">
             <div class="top">
               <label class="label">Signed SLA</label>
             </div>
-            <app-file-upload />
+            <app-file-upload
+              [inputFile]="supplierFiles.SignedSLA"
+              (inputFileChange)="onUploadFile($event, supplierFileEnum.SignedSLA)"
+            />
           </div>
           <div class="field col-span-1">
             <div class="top">
               <label class="label">Degree/Certificates</label>
             </div>
-            <app-file-upload />
+            <app-file-upload
+              [inputFile]="supplierFiles.DegreeCertificates"
+              (inputFileChange)="onUploadFile($event, supplierFileEnum.DegreeCertificates)"
+            />
           </div>
         </div>
         <div class="grid grid-cols-4 gap-8 mb-4">
@@ -361,29 +386,40 @@
             <div class="top">
               <label class="label">Blind CV</label>
             </div>
-            <app-file-upload />
+            <app-file-upload
+              [inputFile]="supplierFiles.BlindCV"
+              (inputFileChange)="onUploadFile($event, supplierFileEnum.BlindCV)"
+            />
           </div>
         </div>
       </div>
       <div class="section mb-4">
         <div class="header mb-3">Payment Details</div>
-        <div class="grid grid-cols-4 gap-8 mb-4">
-          <div class="field payment-term col-span-1 flex items-center gap-4" [class.error]="submitted && paymentTerm.errors?.['required']">
-            <div class="top">
-              <label class="label require">Payment Term</label>
-              <p class="message">This field is required</p>
+        <div class="grid gap-8 mb-4">
+          <div class="field payment-term" [class.error]="submitted && paymentTerm.errors?.['required']">
+            <div class="grid grid-cols-4 gap-8">
+              <div class="col-span-2 top">
+                <label class="label require">Payment Term</label>
+                <p class="message">This field is required</p>
+              </div>
             </div>
-            <p-inputNumber [formControl]="paymentTerm"></p-inputNumber>
-          </div>
-          <div class="field col-span-1">
-            <p-select
-              [options]="dropdown.paymentTerms"
-              optionLabel="label"
-              optionValue="value"
-              appendTo="body"
-              styleClass="w-full"
-              [formControl]="dayType"
-            ></p-select>
+            <div class="grid grid-cols-4 gap-8">
+              <div class="col-span-1">
+                <p-inputNumber class="w-full" [formControl]="paymentTerm"></p-inputNumber>
+              </div>
+              <div class="col-span-1">
+                <div class="field col-span-1">
+                  <p-select
+                    [options]="dropdown.paymentTerms"
+                    optionLabel="label"
+                    optionValue="value"
+                    appendTo="body"
+                    styleClass="w-full"
+                    [formControl]="dayType"
+                  ></p-select>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

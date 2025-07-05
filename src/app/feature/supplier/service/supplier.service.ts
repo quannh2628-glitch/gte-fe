@@ -49,6 +49,7 @@ export class SupplierService implements CrudService {
   getDropdownTestResult() {
     return this.http.get('supplier/dropdown-items-for-test-result');
   }
+
   getDropdownProduction() {
     return this.http.get('supplier/dropdown-items-for-translator-production');
   }
@@ -63,5 +64,9 @@ export class SupplierService implements CrudService {
 
   getList(body: any): Observable<any> {
     return this.http.post(`supplier/get-list`, body);
+  }
+
+  uploadFile(supplierId: string, formData: FormData) {
+    return this.http.put(`supplier/upload-supplier-file/${supplierId}`, formData);
   }
 }

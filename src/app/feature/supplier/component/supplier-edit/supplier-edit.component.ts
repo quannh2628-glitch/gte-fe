@@ -8,6 +8,7 @@ import { ApiResponseModel } from '@model/base/api-response.model';
 import { ToastService } from '@service/toast.service';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
+import { SupplierFileEnum } from '../../enum/supplier.enum';
 import { SupplierDetailModel } from '../../model/supplier-detail.model';
 import { SupplierTableModel } from '../../model/supplier-table.model';
 import { EditDropdownService } from '../../service/edit-dropdown.service';
@@ -38,6 +39,20 @@ export class SupplierEditComponent implements OnChanges {
   buttonType = ButtonType;
   sizeEnum = SizeEnum;
   pDateFormat = DatetimeHelper.P_DATE_FORMAT;
+  supplierFiles: any = {
+    [SupplierFileEnum.LastestCV]: null,
+    [SupplierFileEnum.LastestBusiness]: null,
+    [SupplierFileEnum.Passport]: null,
+    [SupplierFileEnum.BusinessLicense]: null,
+    [SupplierFileEnum.SignedContract]: null,
+    [SupplierFileEnum.SignedNDA]: null,
+    [SupplierFileEnum.SignedSLA]: null,
+    [SupplierFileEnum.DegreeCertificates]: null,
+    [SupplierFileEnum.BlindCV]: null,
+  }
+
+  supplierFileEnum = SupplierFileEnum;
+
   constructor(
     private fb: FormBuilder,
     private supplierService: SupplierService,
@@ -48,7 +63,7 @@ export class SupplierEditComponent implements OnChanges {
       fullName: ['', Validators.required],
       shortName: [{ value: '', disabled: true }],
       code: [{ value: '', disabled: true }],
-      dob: [''],
+      dateOfBirth: [''],
       gender: [CommonHelper.defaultValue(this.dropdown.genders)],
       contactPoint: [''],
       location: [''],
@@ -100,7 +115,7 @@ export class SupplierEditComponent implements OnChanges {
     this.fullName.setValue(this.detail?.fullName);
     this.shortName.setValue(this.detail?.shortName);
     this.code.setValue(this.detail?.code);
-    this.dob.setValue(this.detail?.dob ? DatetimeHelper.dateStrToDate(this.detail!.dob) : null);
+    this.dateOfBirth.setValue(this.detail?.dob ? DatetimeHelper.dateStrToDate(this.detail!.dob) : null);
     this.gender.setValue(this.detail?.gender);
     this.contactPoint.setValue(this.detail?.contactPoint);
     this.location.setValue(this.detail?.location);
@@ -119,8 +134,8 @@ export class SupplierEditComponent implements OnChanges {
     this.secondEmail.setValue(this.detail?.secondEmail);
     this.phoneNumber.setValue(this.detail?.phoneNumber);
     this.catToolIds.setValue(this.detail?.catToolIds);
-    this.paymentTerm.setValue(this.detail?.paymentTerm);
-    this.dayType.setValue(this.detail?.dayType);
+    this.paymentTerm.setValue(this.detail?.paymentTerm || 60);
+    this.dayType.setValue(this.detail?.dayType || CommonHelper.defaultValue(this.dropdown.paymentTerms));
 
     // Clear existing messenger controls
     if (this.detail?.instantMessengers?.length !== 0) {
@@ -159,7 +174,7 @@ export class SupplierEditComponent implements OnChanges {
     const body = {
       ...this.mForm.value,
       level: this.level.value[0],
-      dateOfBirth: this.dob.value ? DatetimeHelper.dateToDateStr(this.dob.value) : null,
+      dateOfBirth: this.dateOfBirth.value ? DatetimeHelper.dateToDateStr(this.dateOfBirth.value) : null,
       onboardingDate: this.onboardingDate.value ? DatetimeHelper.dateToDateStr(this.onboardingDate.value) : null,
       instantMessengers,
     };
@@ -188,6 +203,24 @@ export class SupplierEditComponent implements OnChanges {
     this.instantMessengers.removeAt(idx);
   }
 
+  onChangeLevel(value: any) {
+    this.level.setValue([value]);
+  }
+
+  onUploadFile(file: File | null, fileType: SupplierFileEnum) {
+    const formData = new FormData();
+    formData.append('type', fileType);
+    formData.append('supplierFile', file!)
+    this.supplierService.uploadFile(this.item!.id, formData).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded && this.supplierFiles[fileType]) {
+        this.supplierFiles[fileType] = new File([], res.data.supplierFile, {
+          type: 'application/octet-stream',
+          lastModified: new Date().getTime(),
+        });
+      }
+    })
+  }
+
   get fullName() {
     return this.mForm.get('fullName') as FormControl;
   }
@@ -200,8 +233,8 @@ export class SupplierEditComponent implements OnChanges {
     return this.mForm.get('code') as FormControl;
   }
 
-  get dob() {
-    return this.mForm.get('dob') as FormControl;
+  get dateOfBirth() {
+    return this.mForm.get('dateOfBirth') as FormControl;
   }
 
   get gender() {
@@ -286,9 +319,5 @@ export class SupplierEditComponent implements OnChanges {
 
   get instantMessengers() {
     return this.mForm.get('instantMessengers') as FormArray;
-  }
-
-  onChangeLevel(value: any) {
-    this.level.setValue([value]);
   }
 }

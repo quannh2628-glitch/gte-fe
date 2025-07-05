@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, effect, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, effect, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { UserModel } from '@model/base/user.model';
@@ -7,6 +7,7 @@ import { ToastService } from '@service/toast.service';
 import { AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { IFormLayoutComponent } from '../../../../../shared/component/iform-layout.component';
 import { DatetimeHelper } from '../../../../../shared/helper/datetime.helper';
+import { DownloadHelper } from '../../../../../shared/helper/download.helper';
 import { AppState } from '../../../../../shared/state/app.state';
 import { QuickSupplierModel } from '../../../model/quick-supplier.model';
 import { SupplierTableModel } from '../../../model/supplier-table.model';
@@ -31,9 +32,10 @@ export class TestResultFormComponent extends IFormLayoutComponent<TestResultTabl
   quickSupplierList: QuickSupplierModel[] = [];
   isQuickSearching = false;
   lqaFile: File | null = null;
+  @ViewChild('lqaForm', { static: true }) lqaFormTemplate!: TemplateRef<any>;
 
   constructor(
-    testResultService: SupplierTestResultService,
+    private testResultService: SupplierTestResultService,
     fb: FormBuilder,
     toastService: ToastService,
     confirmService: ConfirmDialogService,
@@ -76,7 +78,23 @@ export class TestResultFormComponent extends IFormLayoutComponent<TestResultTabl
     return data as TestResultTableModel;
   }
 
-  override onGetDetailSuccess(data?: any): void {}
+  override onGetDetailSuccess(data?: any): void {
+    if (this.detail.lqaForm) {
+      this.lqaFile = new File([], this.detail.lqaForm.fileName, {
+        type: 'application/octet-stream',
+        lastModified: new Date().getTime(),
+      });
+    }
+    if (this.detail.lqaId) {
+    }
+    this.serviceId.setValue(this.detail.serviceId);
+    this.sourceLanguageId.setValue(this.detail.sourceLanguageId);
+    this.targetLanguageId.setValue(this.detail.targetLanguageId);
+    this.domainIds.setValue(this.detail.domainIds);
+    this.score.setValue(this.detail.score);
+    this.result.setValue(this.detail.result);
+    this.vmNote.setValue(this.detail.vmNote);
+  }
 
   override onSave(): void {
     this.submitted = true;
@@ -85,7 +103,7 @@ export class TestResultFormComponent extends IFormLayoutComponent<TestResultTabl
     }
     const formData = new FormData();
     const formValue = this.mForm.value;
-    formData.append('translatorId', this.supplier!.id);
+    formData.append('supplierId', this.supplier!.id);
     Object.keys(formValue).forEach((key) => {
       if (formValue[key] !== null && formValue[key] !== undefined) {
         if (key === 'createdDate') {
@@ -112,7 +130,13 @@ export class TestResultFormComponent extends IFormLayoutComponent<TestResultTabl
   }
 
   override isChanged(): boolean {
-    return true;
+    const compareFields = ['serviceId', 'sourceLanguageId', 'targetLanguageId', 'domainIds', 'score', 'result', 'vmNote'];
+    for (let field of compareFields) {
+      if (this.detail[field] !== this.mForm.get(field)?.value) {
+        return true;
+      }
+    }
+    return false;
   }
 
   onQuickSearchChange() {
@@ -138,7 +162,14 @@ export class TestResultFormComponent extends IFormLayoutComponent<TestResultTabl
     });
   }
 
-  onDownload() {}
+  onDownload(): void {
+    if (!this.detail.lqaForm) {
+      return;
+    }
+    this.testResultService.download(this.detail.lqaForm.id).subscribe((blob: Blob) => {
+      DownloadHelper.downloadFile(blob, this.detail.lqaForm.fileName);
+    });
+  }
 
   get createdDate() {
     return this.mForm.controls['createdDate'] as FormControl;
@@ -148,16 +179,16 @@ export class TestResultFormComponent extends IFormLayoutComponent<TestResultTabl
     return this.mForm.controls['username'] as FormControl;
   }
 
-  get translatorId() {
-    return this.mForm.get('translatorId') as FormControl;
-  }
-
   get sourceLanguageId() {
     return this.mForm.get('sourceLanguageId') as FormControl;
   }
 
   get targetLanguageId() {
     return this.mForm.get('targetLanguageId') as FormControl;
+  }
+
+  get domainIds() {
+    return this.mForm.get('domainIds') as FormControl;
   }
 
   get serviceId() {
@@ -182,9 +213,5 @@ export class TestResultFormComponent extends IFormLayoutComponent<TestResultTabl
 
   get vmNote() {
     return this.mForm.get('vmNote') as FormControl;
-  }
-
-  get domainIds() {
-    return this.mForm.get('domainIds') as FormControl;
   }
 }

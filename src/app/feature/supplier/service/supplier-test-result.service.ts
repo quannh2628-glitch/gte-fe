@@ -31,4 +31,10 @@ export class SupplierTestResultService implements CrudService {
   delete(id: string): Observable<any> {
     return this.http.delete(`supplier/test-result/${id}`);
   }
+
+  download(id: string) {
+    return this.http.get(`files/download/${id}`, {
+      responseType: 'blob',
+    });
+  }
 }
