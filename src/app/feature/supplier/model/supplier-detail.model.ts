@@ -33,7 +33,7 @@ export interface SupplierDetailModel {
   passport?: FileModel;
   signedContract?: FileModel;
   signedNda?: FileModel;
-  signedLda?: FileModel;
+  signedSla?: FileModel;
   lastestCv?: FileModel;
   blindcv?: FileModel;
   degreeCertificates?: FileModel;

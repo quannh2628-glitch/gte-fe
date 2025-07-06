@@ -5,9 +5,11 @@ import { DialogMode, DialogSize } from '@enum/dialog.enum';
 import { SizeEnum } from '@enum/size.enum';
 import { ActBtnCancel, ActBtnSave } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
+import { FileModel } from '@model/file.model';
 import { ToastService } from '@service/toast.service';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
+import { DownloadHelper } from '../../../../shared/helper/download.helper';
 import { SupplierFileEnum } from '../../enum/supplier.enum';
 import { SupplierDetailModel } from '../../model/supplier-detail.model';
 import { SupplierTableModel } from '../../model/supplier-table.model';
@@ -49,7 +51,7 @@ export class SupplierEditComponent implements OnChanges {
     [SupplierFileEnum.SignedSLA]: null,
     [SupplierFileEnum.DegreeCertificates]: null,
     [SupplierFileEnum.BlindCV]: null,
-  }
+  };
 
   supplierFileEnum = SupplierFileEnum;
 
@@ -156,6 +158,60 @@ export class SupplierEditComponent implements OnChanges {
         }),
       );
     }
+    if (this.detail?.lastestCv) {
+      this.supplierFiles[SupplierFileEnum.LastestCV] = new File([], this.detail.lastestCv.fileName, {
+        type: 'application/octet-stream',
+        lastModified: new Date().getTime(),
+      });
+    }
+    if (this.detail?.lastestBusiness) {
+      this.supplierFiles[SupplierFileEnum.LastestBusiness] = new File([], this.detail.lastestBusiness.fileName, {
+        type: 'application/octet-stream',
+        lastModified: new Date().getTime(),
+      });
+    }
+    if (this.detail?.businessLicense) {
+      this.supplierFiles[SupplierFileEnum.BusinessLicense] = new File([], this.detail.businessLicense.fileName, {
+        type: 'application/octet-stream',
+        lastModified: new Date().getTime(),
+      });
+    }
+    if (this.detail?.passport) {
+      this.supplierFiles[SupplierFileEnum.Passport] = new File([], this.detail.passport.fileName, {
+        type: 'application/octet-stream',
+        lastModified: new Date().getTime(),
+      });
+    }
+    if (this.detail?.signedContract) {
+      this.supplierFiles[SupplierFileEnum.SignedContract] = new File([], this.detail.signedContract.fileName, {
+        type: 'application/octet-stream',
+        lastModified: new Date().getTime(),
+      });
+    }
+    if (this.detail?.signedNda) {
+      this.supplierFiles[SupplierFileEnum.SignedNDA] = new File([], this.detail.signedNda.fileName, {
+        type: 'application/octet-stream',
+        lastModified: new Date().getTime(),
+      });
+    }
+    if (this.detail?.signedSla) {
+      this.supplierFiles[SupplierFileEnum.SignedSLA] = new File([], this.detail.signedSla.fileName, {
+        type: 'application/octet-stream',
+        lastModified: new Date().getTime(),
+      });
+    }
+    if (this.detail?.degreeCertificates) {
+      this.supplierFiles[SupplierFileEnum.DegreeCertificates] = new File([], this.detail.degreeCertificates.fileName, {
+        type: 'application/octet-stream',
+        lastModified: new Date().getTime(),
+      });
+    }
+    if (this.detail?.blindcv) {
+      this.supplierFiles[SupplierFileEnum.BlindCV] = new File([], this.detail.blindcv.fileName, {
+        type: 'application/octet-stream',
+        lastModified: new Date().getTime(),
+      });
+    }
   }
 
   onClose() {
@@ -210,7 +266,7 @@ export class SupplierEditComponent implements OnChanges {
   onUploadFile(file: File | null, fileType: SupplierFileEnum) {
     const formData = new FormData();
     formData.append('type', fileType);
-    formData.append('supplierFile', file!)
+    formData.append('supplierFile', file!);
     this.supplierService.uploadFile(this.item!.id, formData).subscribe((res: ApiResponseModel) => {
       if (res.succeeded && this.supplierFiles[fileType]) {
         this.supplierFiles[fileType] = new File([], res.data.supplierFile, {
@@ -218,7 +274,16 @@ export class SupplierEditComponent implements OnChanges {
           lastModified: new Date().getTime(),
         });
       }
-    })
+    });
+  }
+
+  onDownloadFile(file: FileModel | undefined) {
+    if (!file) {
+      return;
+    }
+    this.supplierService.download(file.id).subscribe((blob: Blob) => {
+      DownloadHelper.downloadFile(blob, file.fileName);
+    });
   }
 
   get fullName() {

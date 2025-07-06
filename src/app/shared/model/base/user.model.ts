@@ -1,4 +1,5 @@
 export interface UserModel {
+  id: string;
   userName: string;
   avatarUrl: string;
   jwToken: string;

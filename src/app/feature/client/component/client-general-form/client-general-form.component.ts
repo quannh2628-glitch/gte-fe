@@ -1,16 +1,17 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
-import { PermissionEnum } from '@enum/permission.enum';
+import { PermissionEnum, RoleEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
+import { UserModel } from '@model/base/user.model';
 import { ClientModel, ClientTableModel } from '@model/client/client.model';
-import { LeadTrackingModel } from '@model/lead-tracking/lead-tracking.model';
 import { ClientService } from '@service/client.service';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import * as _ from 'lodash';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
+import { AppState } from '../../../../shared/state/app.state';
 import { ClientDataService } from '../../service/client-data.service';
 
 @Component({
@@ -21,9 +22,9 @@ import { ClientDataService } from '../../service/client-data.service';
 export class ClientGeneralFormComponent implements OnChanges {
   @Input() visible = false;
   @Input() item?: ClientTableModel;
-  @Input() leadId?: string;
   @Output() reload = new EventEmitter();
   @Output() visibleChange = new EventEmitter();
+  @Output() generalDetail = new EventEmitter<ClientModel>();
 
   mForm: FormGroup;
   submitted = false;
@@ -31,6 +32,7 @@ export class ClientGeneralFormComponent implements OnChanges {
   pDateFormat = DatetimeHelper.P_DATE_FORMAT;
   buttonType = ButtonType;
   canEdit = false;
+  user!: UserModel;
 
   constructor(
     public clientDataService: ClientDataService,
@@ -38,8 +40,9 @@ export class ClientGeneralFormComponent implements OnChanges {
     private toastService: ToastService,
     private clientService: ClientService,
     private confirmService: ConfirmDialogService,
+    private appState: AppState,
   ) {
-    this.canEdit = CommonHelper.hasPermission([PermissionEnum.CRM_CLI_EDT_GEN]);
+    this.user = this.appState.profile()!;
     this.mForm = this.fb.group({
       clientName: ['', [Validators.required]],
       shortName: [{ value: '', disabled: true }],
@@ -64,26 +67,17 @@ export class ClientGeneralFormComponent implements OnChanges {
       email: ['', [Validators.required]],
       cfHistory: [{ value: '', disabled: true }],
     });
-    !this.canEdit && this.mForm.disable();
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    const { leadId, item } = changes;
-    if (leadId && leadId.currentValue) {
-      this.clientService.getLeadById(this.leadId!).subscribe((res: ApiResponseModel) => {
-        if (res.succeeded) {
-          const lead = res.data as LeadTrackingModel;
-          this.processLeadData(lead);
-          return;
-        }
-        this.toastService.responseError(res);
-      });
-    }
+    const { item } = changes;
     if (item && item.currentValue) {
       this.clientService.getClientById(this.item!.id).subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
           this.detail = res.data as ClientModel;
+          this.generalDetail.emit(this.detail);
           this.processClientData();
+          this._checkPermission();
           return;
         }
         this.toastService.responseError(res);
@@ -114,20 +108,6 @@ export class ClientGeneralFormComponent implements OnChanges {
     this.pms.setValue(this.detail!.pMs);
     this.email.setValue(this.detail!.email);
     this.cfHistory.setValue(this.detail!.facingHistory);
-  }
-
-  private processLeadData(lead: LeadTrackingModel) {
-    this.clientName.setValue(lead.companyName);
-    this.mForm.controls['shortName'].setValue(lead.shortName);
-    this.mForm.controls['id'].setValue(lead.code);
-    this.website.setValue(lead.website);
-    this.currencyId.setValue(lead.currencyId);
-    this.country.setValue(lead.country);
-    this.entityId.setValue(lead.entityId);
-    this.onboardingDate.setValue(new Date());
-    this.industryId.setValue(lead.industryId);
-    this.leadSource.setValue(lead.leadSourceType);
-    this.sales.setValue([lead.handledById]);
   }
 
   onClose() {
@@ -223,6 +203,28 @@ export class ClientGeneralFormComponent implements OnChanges {
         }
         this.toastService.responseError(res);
       });
+  }
+
+  private _checkPermission() {
+    this.canEdit = CommonHelper.hasPermission([PermissionEnum.CRM_CLI_EDT_GEN]);
+    if (!this.canEdit) {
+      this.mForm.disable();
+      return;
+    }
+    const roles = this.user.roles || [];
+    let canEdit = true;
+    if (roles.includes(RoleEnum.MKT) || roles.includes(RoleEnum.ACC)) {
+      canEdit = false;
+    }
+    if (roles.includes(RoleEnum.SALES) || roles.includes(RoleEnum.AM) || roles.includes(RoleEnum.PM)) {
+      if (this.user.id !== this.detail?.facingStaff1) {
+        canEdit = false;
+      }
+    }
+    if (!canEdit) {
+      this.canEdit = false;
+      this.mForm.disable();
+    }
   }
 
   get clientName() {

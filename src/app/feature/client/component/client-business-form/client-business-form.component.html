@@ -1,6 +1,6 @@
 <div class="grid grid-cols-6 mb-4">
   <div class="col-span-3 txt-gray-700">
-    <span class="font-semibold text-xl">{{ client.clientName }}</span>
+    <span class="font-semibold text-xl">{{ detail?.clientName }}</span>
   </div>
   <div class="col-span-3 flex justify-end gap-4">
     <app-button icon="list" label="Show report" [type]="buttonType.OutlinePrimary" (click)="onShowBusinessReport()" />

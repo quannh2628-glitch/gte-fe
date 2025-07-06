@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { ParamModel } from '@model/base/filter.model';
 import { CrudService } from '@service/crud-service';
 import { HttpService } from '@service/http.service';
 import { Observable } from 'rxjs';
@@ -24,8 +23,8 @@ export class SupplierTestResultService implements CrudService {
     return this.http.post('supplier/test-result', body);
   }
 
-  update(id: string | number, item: any): Observable<any> {
-    throw new Error('Method not implemented.');
+  update(id: string | number, body: any): Observable<any> {
+    return this.http.put(`supplier/test-result?id=${id}`, body);
   }
 
   delete(id: string): Observable<any> {

@@ -1,10 +1,12 @@
 import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { DialogSize } from '@enum/dialog.enum';
-import { PermissionEnum } from '@enum/permission.enum';
-import { ClientTableModel } from '@model/client/client.model';
+import { PermissionEnum, RoleEnum } from '@enum/permission.enum';
+import { UserModel } from '@model/base/user.model';
+import { ClientModel, ClientTableModel } from '@model/client/client.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { Tab } from 'primeng/tabs';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
+import { AppState } from '../../../../shared/state/app.state';
 import { ClientBusinessFormComponent } from '../client-business-form/client-business-form.component';
 import { ClientGeneralFormComponent } from '../client-general-form/client-general-form.component';
 import { ClientInvoicingFormComponent } from '../client-invoicing-form/client-invoicing-form.component';
@@ -30,8 +32,16 @@ export class ClientFormComponent implements OnInit, AfterViewInit {
   dialogSize = DialogSize;
   selectedTab = 1;
   permissionEnum = PermissionEnum;
+  generalDetail?: ClientModel;
+  user!: UserModel;
+  canView = false;
 
-  constructor(private confirmService: ConfirmDialogService) {}
+  constructor(
+    private confirmService: ConfirmDialogService,
+    private appState: AppState,
+  ) {
+    this.user = this.appState.profile()!;
+  }
 
   ngAfterViewInit(): void {
     this.tab && this.tab.value.set(1);
@@ -170,5 +180,35 @@ export class ClientFormComponent implements OnInit, AfterViewInit {
   closeAndReload() {
     this.reload.emit(true);
     this.visibleChange.emit(false);
+  }
+
+  onSetGeneralDetail(event: ClientModel) {
+    this.generalDetail = event;
+    this._checkTabPermission();
+  }
+
+  private _checkTabPermission() {
+    const roles = this.user?.roles || [];
+    const userId = this.user.id;
+
+    if (roles.includes(RoleEnum.SALES)) {
+      this.canView = !(
+        userId !== this.generalDetail!.facingStaff1 &&
+        userId !== this.generalDetail!.facingStaff2 &&
+        userId !== this.generalDetail!.facingStaff3
+      );
+    }
+    if (roles.includes(RoleEnum.AM) || roles.includes(RoleEnum.PM)) {
+      this.canView = !(
+        userId !== this.generalDetail!.facingStaff1 &&
+        userId !== this.generalDetail!.facingStaff2 &&
+        userId !== this.generalDetail!.facingStaff3 &&
+        userId !== this.generalDetail!.am &&
+        !this.generalDetail!.pMs.includes(userId)
+      );
+    }
+    if (roles.includes(RoleEnum.BOM) || roles.includes(RoleEnum.ADMIN)) {
+      this.canView = true;
+    }
   }
 }

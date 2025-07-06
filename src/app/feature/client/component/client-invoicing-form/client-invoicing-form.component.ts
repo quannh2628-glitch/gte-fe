@@ -2,15 +2,17 @@ import { Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, 
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
 import { FormType } from '@enum/layout.type';
-import { PermissionEnum } from '@enum/permission.enum';
+import { PermissionEnum, RoleEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
+import { UserModel } from '@model/base/user.model';
 import { ClientInvoicingModel } from '@model/client/client-invoicing.model';
-import { ClientTableModel } from '@model/client/client.model';
+import { ClientModel, ClientTableModel } from '@model/client/client.model';
 import { ClientService } from '@service/client.service';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { CKEditorConfig } from '../../../../shared/constant/constant';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
+import { AppState } from '../../../../shared/state/app.state';
 import { InvoicingDataService } from '../../service/invoicing-data.service';
 
 @Component({
@@ -24,6 +26,7 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
   @Input() item!: ClientTableModel;
   @Input() leadId?: string;
   @Input() formType = FormType.Create;
+  @Input() generalDetail?: ClientModel;
   @Output() reload = new EventEmitter();
   @Output() visibleChange = new EventEmitter();
   mForm: FormGroup;
@@ -35,7 +38,8 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
   detail?: ClientInvoicingModel;
   selectedField = -1;
   canEdit = false;
-  ckEditorConfig = CKEditorConfig;
+  ckEditorConfig: any = { ...CKEditorConfig };
+  user?: UserModel;
 
   constructor(
     private fb: FormBuilder,
@@ -44,9 +48,9 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
     private toastService: ToastService,
     public invoicingDataService: InvoicingDataService,
     public confirmService: ConfirmDialogService,
+    private appState: AppState,
   ) {
-    this.canEdit = CommonHelper.hasPermission([PermissionEnum.CRM_CLI_EDT_IP]);
-
+    this.user = this.appState.profile()!;
     this.mForm = this.fb.group({
       paymentProcedure: ['', [Validators.required]],
       paymentTerm: ['', [Validators.required]],
@@ -54,20 +58,19 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
       paymentMethodId: ['', [Validators.required]],
       note: [''],
     });
-    !this.canEdit && this.mForm.disable();
+    this._checkPermission();
   }
 
   ngOnChanges(changes: SimpleChanges) {
     const { item } = changes;
-    if (!item || !item.currentValue) {
-      return;
+    if (item && item.currentValue) {
+      this.clientService.getClientIP(this.item.id).subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          this.detail = res.data as ClientInvoicingModel;
+          this.processData();
+        }
+      });
     }
-    this.clientService.getClientIP(this.item.id).subscribe((res: ApiResponseModel) => {
-      if (res.succeeded) {
-        this.detail = res.data as ClientInvoicingModel;
-        this.processData();
-      }
-    });
   }
 
   ngOnInit() {
@@ -199,5 +202,24 @@ export class ClientInvoicingFormComponent implements OnChanges, OnInit {
 
   onSavedRating(event: number) {
     this.detail!.creditRating = event;
+  }
+
+  private _checkPermission() {
+    let canEdit = CommonHelper.hasPermission([PermissionEnum.CRM_CLI_EDT_IP]);
+    const roles = this.user!.roles || [];
+    if (!roles.includes(RoleEnum.ACC) && !roles.includes(RoleEnum.BOM) && !roles.includes(RoleEnum.ADMIN)) {
+      canEdit = false;
+    } else {
+      canEdit = true;
+    }
+    this.canEdit = canEdit;
+    if (!canEdit) {
+      this.canEdit = false;
+      this.mForm.disable();
+      this.ckEditorConfig = {
+        ...CKEditorConfig,
+        readOnly: true,
+      };
+    }
   }
 }

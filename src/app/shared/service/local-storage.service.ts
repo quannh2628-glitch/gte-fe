@@ -56,4 +56,12 @@ export class LocalStorageService {
       this.setUser(user);
     }
   }
+
+  setId(id: string) {
+    const user = this.getUser();
+    if (user) {
+      user.id = id;
+      this.setUser(user);
+    }
+  }
 }

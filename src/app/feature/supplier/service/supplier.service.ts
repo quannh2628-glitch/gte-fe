@@ -69,4 +69,10 @@ export class SupplierService implements CrudService {
   uploadFile(supplierId: string, formData: FormData) {
     return this.http.put(`supplier/upload-supplier-file/${supplierId}`, formData);
   }
+
+  download(id: string) {
+    return this.http.get(`files/download/${id}`, {
+      responseType: 'blob',
+    });
+  }
 }

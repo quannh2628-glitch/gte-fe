@@ -2,15 +2,17 @@ import { Component, ElementRef, EventEmitter, Input, OnChanges, Output, SimpleCh
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
 import { FormType } from '@enum/layout.type';
-import { PermissionEnum } from '@enum/permission.enum';
+import { PermissionEnum, RoleEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
+import { UserModel } from '@model/base/user.model';
 import { ClientProductionModel } from '@model/client/client-production.model';
-import { ClientTableModel } from '@model/client/client.model';
+import { ClientModel, ClientTableModel } from '@model/client/client.model';
 import { ClientService } from '@service/client.service';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { CKEditorConfig } from '../../../../shared/constant/constant';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
+import { AppState } from '../../../../shared/state/app.state';
 
 @Component({
   selector: 'app-client-production-form',
@@ -22,6 +24,7 @@ export class ClientProductionFormComponent implements OnChanges {
   @Input() item?: ClientTableModel;
   @Input() leadId?: string;
   @Input() formType = FormType.Create;
+  @Input() generalDetail?: ClientModel;
   @Output() reload = new EventEmitter();
   @Output() visibleChange = new EventEmitter();
 
@@ -32,7 +35,8 @@ export class ClientProductionFormComponent implements OnChanges {
   detail: ClientProductionModel | null = null;
   selectedField = -1;
   canEdit = false;
-  ckEditorConfig = CKEditorConfig;
+  ckEditorConfig: any = { ...CKEditorConfig };
+  user?: UserModel;
 
   constructor(
     private fb: FormBuilder,
@@ -40,9 +44,9 @@ export class ClientProductionFormComponent implements OnChanges {
     private toastService: ToastService,
     private elRef: ElementRef,
     private confirmService: ConfirmDialogService,
+    private appState: AppState,
   ) {
-    this.canEdit = CommonHelper.hasPermission([PermissionEnum.CRM_CLI_EDT_PP]);
-
+    this.user = this.appState.profile()!;
     this.mForm = this.fb.group({
       overview: ['', [Validators.required]],
       scopeOfWork: ['', [Validators.required]],
@@ -57,20 +61,22 @@ export class ClientProductionFormComponent implements OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    const { item } = changes;
-    if (!item || !item.currentValue) {
-      return;
+    const { item, generalDetail } = changes;
+    if (item && item.currentValue) {
+      this.clientService.getClientProductionProfile(this.item!.id).subscribe((res: ApiResponseModel) => {
+        if (!res.succeeded) {
+          this.toastService.responseError(res);
+          return;
+        }
+        this.detail = res.data ? (res.data as ClientProductionModel) : null;
+        if (this.detail) {
+          this.bindFormData();
+        }
+      });
     }
-    this.clientService.getClientProductionProfile(this.item!.id).subscribe((res: ApiResponseModel) => {
-      if (!res.succeeded) {
-        this.toastService.responseError(res);
-        return;
-      }
-      this.detail = res.data ? (res.data as ClientProductionModel) : null;
-      if (this.detail) {
-        this.bindFormData();
-      }
-    });
+    if (generalDetail && generalDetail.currentValue) {
+      this._checkPermission();
+    }
   }
 
   onClose() {
@@ -86,28 +92,28 @@ export class ClientProductionFormComponent implements OnChanges {
   }
 
   _isChanged() {
-    if ((this.detail?.overview || '') != this.overview.value) {
+    if (this.detail?.overview != this.overview.value) {
       return true;
     }
-    if ((this.detail?.scopeOfWork || '') !== this.scopeOfWork.value) {
+    if (this.detail?.scopeOfWork !== this.scopeOfWork.value) {
       return true;
     }
-    if ((this.detail?.handOffProcess || '') !== this.handOffProcess.value) {
+    if (this.detail?.handOffProcess !== this.handOffProcess.value) {
       return true;
     }
-    if ((this.detail?.handBackProcess || '') !== this.handBackProcess.value) {
+    if (this.detail?.handBackProcess !== this.handBackProcess.value) {
       return true;
     }
-    if ((this.detail?.referenceMaterials || '') !== this.referenceMaterials.value) {
+    if (this.detail?.referenceMaterials !== this.referenceMaterials.value) {
       return true;
     }
-    if ((this.detail?.linguisticQueryManagement || '') !== this.linguisticQueryManagement.value) {
+    if (this.detail?.linguisticQueryManagement !== this.linguisticQueryManagement.value) {
       return true;
     }
-    if ((this.detail?.technicalSupport || '') !== this.technicalSupport.value) {
+    if (this.detail?.technicalSupport !== this.technicalSupport.value) {
       return true;
     }
-    if ((this.detail?.note || '') !== this.note.value) {
+    if (this.detail?.note !== this.note.value) {
       return true;
     }
     return false;
@@ -198,5 +204,48 @@ export class ClientProductionFormComponent implements OnChanges {
       top: field.offsetTop - 64 - 72,
       behavior: 'smooth',
     });
+  }
+
+  private _checkPermission() {
+    let canEdit = CommonHelper.hasPermission([PermissionEnum.CRM_CLI_EDT_PP]);
+    const userId = this.user!.id;
+    const roles = this.user!.roles || [];
+
+    if (roles.includes(RoleEnum.SALES)) {
+      if (
+        !(
+          userId !== this.generalDetail!.facingStaff1 &&
+          userId !== this.generalDetail!.facingStaff2 &&
+          userId !== this.generalDetail!.facingStaff3
+        )
+      ) {
+        canEdit = false;
+      }
+    } else if (roles.includes(RoleEnum.AM) || roles.includes(RoleEnum.PM)) {
+      if (
+        !(
+          userId !== this.generalDetail!.facingStaff1 &&
+          userId !== this.generalDetail!.facingStaff2 &&
+          userId !== this.generalDetail!.facingStaff3 &&
+          userId !== this.generalDetail!.am &&
+          !this.generalDetail!.pMs.includes(userId)
+        )
+      ) {
+        canEdit = false;
+      }
+    } else if (roles.includes(RoleEnum.BOM) || roles.includes(RoleEnum.ADMIN)) {
+      canEdit = true;
+    } else {
+      canEdit = false;
+    }
+    this.canEdit = canEdit;
+    if (!canEdit) {
+      this.canEdit = false;
+      this.ckEditorConfig = {
+        ...CKEditorConfig,
+        readOnly: true,
+      };
+      this.mForm.disable();
+    }
   }
 }

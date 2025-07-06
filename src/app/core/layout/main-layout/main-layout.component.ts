@@ -50,6 +50,7 @@ export class MainLayoutComponent implements OnInit {
           if (res.succeeded) {
             const profile = res.data as ProfileModel;
             this.localStorageService.setUser({
+              id: profile.id,
               userName: profile.email,
               jwToken: token,
               avatarUrl: profile.avatarUrl,

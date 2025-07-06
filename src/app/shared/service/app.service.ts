@@ -28,16 +28,6 @@ export class AppService {
     });
   }
 
-  getCategoryTypeList() {
-    if (this.categoryTypeList.length == 0) {
-      this.http.get('category/type').subscribe((res: ApiResponseModel) => {
-        if (res.succeeded) {
-          this.categoryTypeList$.next((res.data || []).map((i: any) => ({ label: i.name, value: i.id })));
-        }
-      });
-    }
-  }
-
   getCurrencyList() {
     if (this.currencyList.length == 0) {
       this.http.get('currency').subscribe((res: ApiResponseModel) => {
@@ -59,6 +49,7 @@ export class AppService {
         this.localstorageService.setEngName(userProfile.engName);
         this.localstorageService.setPermissions((userProfile.permissions || []).map((item) => item.code));
         this.localstorageService.setAvatar(userProfile.avatarUrl);
+        this.localstorageService.setId(userProfile.id);
         const user = this.localstorageService.getUser();
         if (user) {
           this.appState.setProfile(user);

@@ -273,8 +273,7 @@
                   <label class="label">&nbsp;</label>
                 </div>
                 <div class="flex gap-3 items-center mt-[10px]">
-                  <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" [size]="sizeEnum.SM"
-                              (click)="onAddMessenger(idx)">
+                  <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" [size]="sizeEnum.SM" (click)="onAddMessenger(idx)">
                   </app-button>
                   <app-button
                     *ngIf="idx !== 0 && instantMessengers.controls!.length > 1"
@@ -312,7 +311,9 @@
             </div>
             <app-file-upload
               [inputFile]="supplierFiles.LastestCV"
+              [canDownload]="!!detail?.lastestCv"
               (inputFileChange)="onUploadFile($event, supplierFileEnum.LastestCV)"
+              (download)="onDownloadFile(detail?.lastestCv)"
             />
           </div>
           <div class="field col-span-1">
@@ -321,7 +322,9 @@
             </div>
             <app-file-upload
               [inputFile]="supplierFiles.LastestBusiness"
+              [canDownload]="!!detail?.lastestBusiness"
               (inputFileChange)="onUploadFile($event, supplierFileEnum.LastestBusiness)"
+              (download)="onDownloadFile(detail?.lastestBusiness)"
             />
           </div>
           <div class="field col-span-1">
@@ -330,7 +333,9 @@
             </div>
             <app-file-upload
               [inputFile]="supplierFiles.Passport"
+              [canDownload]="!!detail?.passport"
               (inputFileChange)="onUploadFile($event, supplierFileEnum.Passport)"
+              (download)="onDownloadFile(detail?.passport)"
             />
           </div>
           <div class="field col-span-1">
@@ -339,7 +344,9 @@
             </div>
             <app-file-upload
               [inputFile]="supplierFiles.BusinessLicense"
+              [canDownload]="!!detail?.businessLicense"
               (inputFileChange)="onUploadFile($event, supplierFileEnum.BusinessLicense)"
+              (download)="onDownloadFile(detail?.businessLicense)"
             />
           </div>
         </div>
@@ -350,7 +357,9 @@
             </div>
             <app-file-upload
               [inputFile]="supplierFiles.SignedContract"
+              [canDownload]="!!detail?.signedContract"
               (inputFileChange)="onUploadFile($event, supplierFileEnum.SignedContract)"
+              (download)="onDownloadFile(detail?.signedContract)"
             />
           </div>
           <div class="field col-span-1">
@@ -359,7 +368,9 @@
             </div>
             <app-file-upload
               [inputFile]="supplierFiles.SignedNDA"
+              [canDownload]="!!detail?.signedNda"
               (inputFileChange)="onUploadFile($event, supplierFileEnum.SignedNDA)"
+              (download)="onDownloadFile(detail?.signedNda)"
             />
           </div>
           <div class="field col-span-1">
@@ -368,7 +379,9 @@
             </div>
             <app-file-upload
               [inputFile]="supplierFiles.SignedSLA"
+              [canDownload]="!!detail?.signedSla"
               (inputFileChange)="onUploadFile($event, supplierFileEnum.SignedSLA)"
+              (download)="onDownloadFile(detail?.signedSla)"
             />
           </div>
           <div class="field col-span-1">
@@ -377,7 +390,9 @@
             </div>
             <app-file-upload
               [inputFile]="supplierFiles.DegreeCertificates"
+              [canDownload]="!!detail?.degreeCertificates"
               (inputFileChange)="onUploadFile($event, supplierFileEnum.DegreeCertificates)"
+              (download)="onDownloadFile(detail?.degreeCertificates)"
             />
           </div>
         </div>
@@ -388,7 +403,9 @@
             </div>
             <app-file-upload
               [inputFile]="supplierFiles.BlindCV"
+              [canDownload]="!!detail?.blindcv"
               (inputFileChange)="onUploadFile($event, supplierFileEnum.BlindCV)"
+              (download)="onDownloadFile(detail?.blindcv)"
             />
           </div>
         </div>

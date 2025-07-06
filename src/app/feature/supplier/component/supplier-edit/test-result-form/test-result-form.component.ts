@@ -86,6 +86,10 @@ export class TestResultFormComponent extends IFormLayoutComponent<TestResultTabl
       });
     }
     if (this.detail.lqaId) {
+      this.selectedQuickSupplier = {
+        id: this.detail.lqaId,
+        fullName: this.detail.lqaName,
+      };
     }
     this.serviceId.setValue(this.detail.serviceId);
     this.sourceLanguageId.setValue(this.detail.sourceLanguageId);

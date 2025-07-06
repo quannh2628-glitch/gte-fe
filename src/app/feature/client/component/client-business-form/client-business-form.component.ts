@@ -1,10 +1,11 @@
 import { Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
-import { PermissionEnum } from '@enum/permission.enum';
+import { PermissionEnum, RoleEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
+import { UserModel } from '@model/base/user.model';
 import { ClientBusinessModel } from '@model/client/client-business.model';
-import { ClientTableModel } from '@model/client/client.model';
+import { ClientModel, ClientTableModel } from '@model/client/client.model';
 import { ClientService } from '@service/client.service';
 import { ClientBpProductLineService } from '@service/client/client-bp-product-line.service';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
@@ -12,6 +13,7 @@ import { ToastService } from '@service/toast.service';
 import * as _ from 'lodash';
 import { CKEditorConfig } from '../../../../shared/constant/constant';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
+import { AppState } from '../../../../shared/state/app.state';
 import { BusinessDataService } from '../../service/business-data.service';
 
 @Component({
@@ -22,9 +24,12 @@ import { BusinessDataService } from '../../service/business-data.service';
 })
 export class ClientBusinessFormComponent implements OnChanges, OnInit {
   @Input() visible = false;
+  @Input() client!: ClientTableModel;
+  @Input() generalDetail?: ClientModel;
+
   @Output() reload = new EventEmitter();
   @Output() visibleChange = new EventEmitter();
-  @Input() client!: ClientTableModel;
+
   detail?: ClientBusinessModel;
   mForm: FormGroup;
   submitted = false;
@@ -35,7 +40,8 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
   buttonType = ButtonType;
   selectedField = -1;
   canEdit = false;
-  ckEditorConfig = CKEditorConfig;
+  ckEditorConfig: any = { ...CKEditorConfig };
+  user?: UserModel;
 
   constructor(
     private fb: FormBuilder,
@@ -45,8 +51,9 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
     protected businessDataService: BusinessDataService,
     private clientBpProductLineService: ClientBpProductLineService,
     private confirmService: ConfirmDialogService,
+    private appState: AppState,
   ) {
-    this.canEdit = CommonHelper.hasPermission([PermissionEnum.CRM_CLI_EDT_BP]);
+    this.user = this.appState.profile()!;
     this.mForm = this.fb.group({
       overview: ['', [Validators.required]],
       businessIntelligence: ['', [Validators.required]],
@@ -58,22 +65,23 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
       testimonial: this.fb.array([]),
     });
     this.addTestimonial();
-    !this.canEdit && this.mForm.disable();
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    const { client } = changes;
-    if (!client || !client.currentValue) {
-      return;
+    const { client, generalDetail } = changes;
+    if (client && client.currentValue) {
+      this.clientService.getClientBP(this.client!.id).subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          this.detail = res.data as ClientBusinessModel;
+          this.processData();
+          return;
+        }
+        this.toastService.responseError(res);
+      });
     }
-    this.clientService.getClientBP(this.client!.id).subscribe((res: ApiResponseModel) => {
-      if (res.succeeded) {
-        this.detail = res.data as ClientBusinessModel;
-        this.processData();
-        return;
-      }
-      this.toastService.responseError(res);
-    });
+    if (generalDetail && generalDetail.currentValue) {
+      this._checkPermission();
+    }
   }
 
   ngOnInit(): void {
@@ -149,7 +157,7 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
     if (this.detail?.scopeOfWork !== this.scopeOfWork.value) {
       return true;
     }
-    if (this.detail?.handOffProcess !== this.handBackProcess.value) {
+    if (this.detail?.handOffProcess !== this.handOffProcess.value) {
       return true;
     }
     if (this.detail?.handBackProcess !== this.handBackProcess.value) {
@@ -171,7 +179,9 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
       return;
     }
 
-    const testimonial = this.testimonial.getRawValue();
+    const testimonial = this.testimonial.getRawValue().filter((item: any) => {
+      return item.link || item.platform;
+    });
 
     const body = {
       clientId: this.client.id,
@@ -278,5 +288,33 @@ export class ClientBusinessFormComponent implements OnChanges, OnInit {
       }
       this.toastService.responseError(res);
     });
+  }
+
+  private _checkPermission() {
+    let canEdit = CommonHelper.hasPermission([PermissionEnum.CRM_CLI_EDT_BP]);
+    const userId = this.user!.id;
+    const roles = this.user?.roles || [];
+    if (roles.includes(RoleEnum.SALES)) {
+      if (userId !== this.generalDetail?.facingStaff1) {
+        canEdit = false;
+      }
+    } else if (roles.includes(RoleEnum.AM) || roles.includes(RoleEnum.PM)) {
+      if (userId !== this.generalDetail?.facingStaff1) {
+        canEdit = false;
+      }
+    } else if (roles.includes(RoleEnum.BOM) || roles.includes(RoleEnum.ADMIN)) {
+      canEdit = true;
+    } else {
+      canEdit = false;
+    }
+    this.canEdit = canEdit;
+    if (!canEdit) {
+      this.canEdit = false;
+      this.mForm.disable();
+      this.ckEditorConfig = {
+        ...CKEditorConfig,
+        readOnly: true,
+      };
+    }
   }
 }
