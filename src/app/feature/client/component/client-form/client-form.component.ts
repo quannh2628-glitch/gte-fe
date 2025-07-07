@@ -35,7 +35,7 @@ export class ClientFormComponent implements OnInit, AfterViewInit {
   generalDetail?: ClientModel;
   user!: UserModel;
   canView = false;
-
+  canViewInvoicing = false;
   constructor(
     private confirmService: ConfirmDialogService,
     private appState: AppState,
@@ -192,14 +192,14 @@ export class ClientFormComponent implements OnInit, AfterViewInit {
     const userId = this.user.id;
 
     if (roles.includes(RoleEnum.SALES)) {
-      this.canView = !(
+      this.canView = this.canViewInvoicing = !(
         userId !== this.generalDetail!.facingStaff1 &&
         userId !== this.generalDetail!.facingStaff2 &&
         userId !== this.generalDetail!.facingStaff3
       );
     }
     if (roles.includes(RoleEnum.AM) || roles.includes(RoleEnum.PM)) {
-      this.canView = !(
+      this.canView = this.canViewInvoicing = !(
         userId !== this.generalDetail!.facingStaff1 &&
         userId !== this.generalDetail!.facingStaff2 &&
         userId !== this.generalDetail!.facingStaff3 &&
@@ -208,7 +208,10 @@ export class ClientFormComponent implements OnInit, AfterViewInit {
       );
     }
     if (roles.includes(RoleEnum.BOM) || roles.includes(RoleEnum.ADMIN)) {
-      this.canView = true;
+      this.canView = this.canViewInvoicing = true;
+    }
+    if (roles.includes(RoleEnum.ACC)) {
+      this.canViewInvoicing = true;
     }
   }
 }

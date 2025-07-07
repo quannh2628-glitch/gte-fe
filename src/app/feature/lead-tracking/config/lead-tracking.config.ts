@@ -47,7 +47,7 @@ export const LeadTrackingTableColumns: TableColumModel[] = [
     field: 'entity',
     label: 'Entity',
     type: ColumnType.Text,
-    width: '200px',
+    width: '100px',
     filterable: true,
     filterType: FilterTypeEnum.Dropdown,
     filterData: [],

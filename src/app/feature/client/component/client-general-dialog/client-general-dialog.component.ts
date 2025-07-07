@@ -163,7 +163,7 @@ export class ClientGeneralDialogComponent implements OnChanges {
         if (res.succeeded) {
           this.toastService.success('Client is created!');
           this.reload.emit(true);
-          this.onClose();
+          this.visibleChange.emit(false);
           return;
         }
         this.toastService.responseError(res);

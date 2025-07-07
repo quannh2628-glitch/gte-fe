@@ -22,7 +22,6 @@ import { ClientDataService } from '../../service/client-data.service';
 export class ClientGeneralFormComponent implements OnChanges {
   @Input() visible = false;
   @Input() item?: ClientTableModel;
-  @Output() reload = new EventEmitter();
   @Output() visibleChange = new EventEmitter();
   @Output() generalDetail = new EventEmitter<ClientModel>();
 

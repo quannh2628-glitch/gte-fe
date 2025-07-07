@@ -114,12 +114,12 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       createdBy: [{ value: this.currentUser?.userName, disabled: true }],
       createDate: [{ value: new Date(), disabled: true }],
       shortName: [{ value: '', disabled: true }],
-      companyName: [{ value: '', disabled: this.isEditable('companyName') }, Validators.required],
+      companyName: [{ value: '', disabled: !this.isEditable('companyName') }, Validators.required],
       leadCategory: [this._defaultValue(this.leadTrackingDataService.leadCategories), Validators.required],
       onboardingDate: [new Date(), Validators.required],
       handledById: [this._defaultValue(this.leadTrackingDataService.saleAMs), Validators.required],
       country: [this._defaultValue(this.leadTrackingDataService.countries), Validators.required],
-      city: [''],
+      city: [null],
       website: ['', Validators.required],
       emailDomain: ['', Validators.required],
       industryId: [this._defaultValue(this.leadTrackingDataService.industries), Validators.required],
@@ -129,10 +129,10 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       leadStageId: [this._defaultValue(this.leadTrackingDataService.leadStages), Validators.required],
       leadScore: [this._defaultValue(this.leadTrackingDataService.leadScores), Validators.required],
       leadSourceType: [null],
-      leadSourceId: [''],
-      leadSourceNote: [''],
-      leadSourceOeId: [''],
-      note: [''],
+      leadSourceId: [null],
+      leadSourceNote: [null],
+      leadSourceOeId: [null],
+      note: [null],
       contact: this.fb.array([]),
     });
 
@@ -352,6 +352,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
           this.leadId.setValue(lead.code);
           this.createdBy.setValue(lead.createdBy);
           this.shortName.setValue(lead.shortName);
+          this.detail = lead;
           this.customActionList = [
             { ...ActBtnCreateLeadQuote, command: () => this.onApprove(this.isApproved) },
             { ...ActBtnCancel, command: () => this.onClose() },
@@ -436,16 +437,24 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     }
     const detailContact = this.detail?.leadContacts.map((item: LeadContactModel) => {
       return {
-        id: item.id,
         name: item.name,
         email: item.email,
         title: item.title,
         phone: item.phoneNumber,
       };
     });
-    const formContact = (this.contact.value || []).filter((item: any) => {
-      return item.email || item.name || item.phone || item.title;
-    });
+    const formContact = (this.contact.value || [])
+      .filter((item: any) => {
+        return item.email || item.name || item.phone || item.title;
+      })
+      .map((item: any) => {
+        return {
+          name: item.name,
+          email: item.email,
+          title: item.title,
+          phone: item.phone,
+        };
+      });
     if (!_.isEqual(formContact, detailContact)) {
       return true;
     }

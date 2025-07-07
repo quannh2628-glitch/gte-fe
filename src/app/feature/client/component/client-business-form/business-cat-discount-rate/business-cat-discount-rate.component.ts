@@ -17,7 +17,7 @@ import { BusinessCatDiscountRateTableColumns } from '../../../config/business-ca
 })
 export class BusinessCatDiscountRateComponent extends ITableLayoutComponent<BusinessCatDiscountRateModel> {
   deleteConfirmMessage = 'Are you sure you want to delete this item?';
-  deleteSuccessMessage = 'Delete successfully';
+  deleteSuccessMessage = 'Item is deleted!';
 
   @Input() client!: ClientTableModel;
   @Input() selected: boolean = false;

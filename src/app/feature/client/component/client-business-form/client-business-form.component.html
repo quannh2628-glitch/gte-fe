@@ -98,10 +98,15 @@
       <div *ngFor="let exchange of testimonial.controls; index as idx" [formGroupName]="idx">
         <div class="grid grid-cols-10 gap-4 mt-3">
           <div class="col-span-4">
-            <p-select [options]="businessDataService.testimonial" class="w-full" formControlName="platform"></p-select>
+            <p-select
+              [options]="businessDataService.testimonial"
+              class="w-full"
+              formControlName="platform"
+              placeholder="Platform Name"
+            ></p-select>
           </div>
           <div class="col-span-4">
-            <input pInputText class="w-full" formControlName="link" />
+            <input pInputText class="w-full" formControlName="link" placeholder="Insert Link" />
           </div>
           <div *ngIf="canEdit" class="col-span-2 flex justify-end gap-4">
             <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="addTestimonial()"></app-button>

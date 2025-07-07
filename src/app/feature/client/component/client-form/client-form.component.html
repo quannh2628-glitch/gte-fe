@@ -18,49 +18,29 @@
         <ng-container *ngIf="canView && hasPermission(permissionEnum.CRM_CLI_VIEW_PP)">
           <p-tab [value]="3" (click)="onChangeTab($event, 3)">Production Profile</p-tab>
         </ng-container>
-        <ng-container *ngIf="canView && hasPermission(permissionEnum.CRM_CLI_VIEW_IP)">
+        <ng-container *ngIf="canViewInvoicing && hasPermission(permissionEnum.CRM_CLI_VIEW_IP)">
           <p-tab [value]="4" (click)="onChangeTab($event, 4)">Invoicing Profile</p-tab>
         </ng-container>
       </p-tablist>
       <p-tabpanels>
         <ng-container *ngIf="hasPermission(permissionEnum.CRM_CLI_VIEW_GEN)">
           <p-tabpanel [value]="1" *ngIf="selectedTab == 1">
-            <app-client-general-form
-              [item]="item"
-              (visibleChange)="visibleChange.emit($event)"
-              (reload)="reload.emit()"
-              (generalDetail)="onSetGeneralDetail($event)"
-            />
+            <app-client-general-form [item]="item" (visibleChange)="onClose()" (generalDetail)="onSetGeneralDetail($event)" />
           </p-tabpanel>
         </ng-container>
         <ng-container *ngIf="canView && hasPermission(permissionEnum.CRM_CLI_VIEW_BP)">
           <p-tabpanel [value]="2" *ngIf="selectedTab == 2">
-            <app-client-business-form
-              [client]="item!"
-              [generalDetail]="generalDetail"
-              (visibleChange)="visibleChange.emit($event)"
-              (reload)="reload.emit()"
-            />
+            <app-client-business-form [client]="item!" [generalDetail]="generalDetail" (visibleChange)="onClose()" />
           </p-tabpanel>
         </ng-container>
         <ng-container *ngIf="canView && hasPermission(permissionEnum.CRM_CLI_VIEW_PP)">
           <p-tabpanel [value]="3" *ngIf="selectedTab == 3">
-            <app-client-production-form
-              [item]="item"
-              [generalDetail]="generalDetail"
-              (visibleChange)="visibleChange.emit($event)"
-              (reload)="reload.emit()"
-            />
+            <app-client-production-form [item]="item" [generalDetail]="generalDetail" (visibleChange)="onClose()" />
           </p-tabpanel>
         </ng-container>
-        <ng-container *ngIf="canView && hasPermission(permissionEnum.CRM_CLI_VIEW_IP)">
+        <ng-container *ngIf="canViewInvoicing && hasPermission(permissionEnum.CRM_CLI_VIEW_IP)">
           <p-tabpanel [value]="4" *ngIf="selectedTab == 4">
-            <app-client-invoicing-form
-              [item]="item!"
-              [generalDetail]="generalDetail"
-              (visibleChange)="visibleChange.emit($event)"
-              (reload)="reload.emit()"
-            />
+            <app-client-invoicing-form [item]="item!" [generalDetail]="generalDetail" (visibleChange)="onClose()" />
           </p-tabpanel>
         </ng-container>
       </p-tabpanels>
