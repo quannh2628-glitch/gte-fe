@@ -1,0 +1,61 @@
+<app-form-layout
+  [visible]="visible"
+  pageTitle="Send Email"
+  [actionList]="actionList"
+  (visibleChange)="onClose()"
+  (close)="onClose()"
+  (save)="onSave()"
+  [layoutWidth]="dialogSize.XXL"
+  [dialogMode]="dialogMode.Gray"
+>
+  <ng-template appTemplate="content">
+    <div class="form" [formGroup]="mForm">
+      <div class="field mb-4" [class.error]="submitted && sender.errors?.['required']">
+        <div class="top">
+          <label class="label require">Sender</label>
+          <p class="message">This field is required</p>
+        </div>
+        <p-select class="w-full" [formControl]="sender" [options]="senderList" optionLabel="label" optionValue="value"></p-select>
+      </div>
+      <div class="field mb-4">
+        <div class="top">
+          <label class="label">To</label>
+        </div>
+        <p-multiSelect class="w-full" [formControl]="to"></p-multiSelect>
+      </div>
+      <div class="field mb-4">
+        <div class="top">
+          <label class="label">CC</label>
+        </div>
+        <p-multiSelect class="w-full" [formControl]="cc"></p-multiSelect>
+      </div>
+      <div class="field mb-4">
+        <div class="top">
+          <label class="label">BCC</label>
+        </div>
+        <p-multiSelect class="w-full" [formControl]="bcc"></p-multiSelect>
+      </div>
+      <div class="selected-bcc mb-4"></div>
+      <div class="field mb-4">
+        <div class="top">
+          <label class="label require">Subject</label>
+          <p class="message">This field is required</p>
+        </div>
+        <input pInputText class="w-full" [formControl]="subject" />
+      </div>
+      <div class="field mb-4">
+        <div class="top">
+          <label class="label require">Body</label>
+          <p class="message">This field is required</p>
+        </div>
+        <ckeditor class="w-full" [formControl]="content"></ckeditor>
+      </div>
+      <div class="field mb-4">
+        <div class="top">
+          <label class="label">Attachments(if any)</label>
+        </div>
+        <p-multiSelect class="w-full" [formControl]="attachments"></p-multiSelect>
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>

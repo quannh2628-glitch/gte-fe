@@ -289,6 +289,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
 
   addContactGroup(): void {
     const newGroup = this.fb.group({
+      id: [null],
       name: ['', Validators.required],
       email: ['', [Validators.required]],
       title: [''],

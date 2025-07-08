@@ -21,7 +21,7 @@ export class BusinessEndClientPriceComponent extends ITableLayoutComponent<Busin
   columns: TableColumModel[] = [...BusinessEndClientPriceTableColumns];
 
   deleteConfirmMessage = 'Are you sure you want to delete this item?';
-  deleteSuccessMessage = 'Delete successfully';
+  deleteSuccessMessage = 'Item is deleted!';
 
   constructor(
     private clientBpProductLineService: ClientBpProductLineService,

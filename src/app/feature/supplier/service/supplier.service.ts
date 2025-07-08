@@ -75,4 +75,8 @@ export class SupplierService implements CrudService {
       responseType: 'blob',
     });
   }
+
+  approve(id: string, isApprove: boolean) {
+    return this.http.put(`supplier/approve/${id}?isApprove=${isApprove}`);
+  }
 }

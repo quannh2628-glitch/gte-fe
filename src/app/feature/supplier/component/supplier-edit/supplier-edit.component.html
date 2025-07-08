@@ -14,7 +14,7 @@
         {{ item ? 'Update Supplier' : 'Add new Supplier' }}
       </div>
       <div>
-        <span *ngIf="item" class="approve-status">{{ detail?.isApproved ? 'Approved' : 'Disapproved' }}</span>
+        <span *ngIf="item" class="approve-status">{{ detail?.isApproved ? 'Approved' : 'Unapproved' }}</span>
       </div>
     </div>
   </ng-template>

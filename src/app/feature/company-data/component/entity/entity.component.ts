@@ -15,7 +15,7 @@ import { EntityTableColumns } from '../../config/entity.config';
 })
 export class EntityComponent extends ITableLayoutComponent<EntityModel> implements OnInit {
   deleteConfirmMessage = 'Are you sure you want to delete this item?';
-  deleteSuccessMessage = 'Delete successfully';
+  deleteSuccessMessage = '';
 
   getByPage$(param: any): Observable<any> {
     return this.entityService.getPage(param);

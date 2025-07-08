@@ -142,4 +142,7 @@ export enum RoleEnum {
   PC = 'PC',
   PM = 'PM',
   SALES = 'SALES',
+  SYSTEM = 'SYSTEM',
+  TECH = 'TECH',
+  VM = 'VM',
 }

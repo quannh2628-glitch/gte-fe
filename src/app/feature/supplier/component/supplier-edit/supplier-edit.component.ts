@@ -2,14 +2,17 @@ import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
 import { DialogMode, DialogSize } from '@enum/dialog.enum';
+import { RoleEnum } from '@enum/permission.enum';
 import { SizeEnum } from '@enum/size.enum';
-import { ActBtnCancel, ActBtnSave } from '@model/base/action-button.model';
+import { ActBtnApprove, ActBtnCancel, ActBtnSave } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
+import { UserModel } from '@model/base/user.model';
 import { FileModel } from '@model/file.model';
 import { ToastService } from '@service/toast.service';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { DownloadHelper } from '../../../../shared/helper/download.helper';
+import { AppState } from '../../../../shared/state/app.state';
 import { SupplierFileEnum } from '../../enum/supplier.enum';
 import { SupplierDetailModel } from '../../model/supplier-detail.model';
 import { SupplierTableModel } from '../../model/supplier-table.model';
@@ -54,13 +57,16 @@ export class SupplierEditComponent implements OnChanges {
   };
 
   supplierFileEnum = SupplierFileEnum;
+  user: UserModel;
 
   constructor(
     private fb: FormBuilder,
     private supplierService: SupplierService,
     private toastService: ToastService,
     public dropdown: EditDropdownService,
+    private appState: AppState,
   ) {
+    this.user = this.appState.profile()!;
     this.mForm = this.fb.group({
       fullName: ['', Validators.required],
       shortName: [{ value: '', disabled: true }],
@@ -210,6 +216,13 @@ export class SupplierEditComponent implements OnChanges {
       this.supplierFiles[SupplierFileEnum.BlindCV] = new File([], this.detail.blindcv.fileName, {
         type: 'application/octet-stream',
         lastModified: new Date().getTime(),
+      });
+    }
+    if (this._canApprove()) {
+      this.actionList.unshift({
+        ...ActBtnApprove,
+        label: this.detail?.isApproved ? 'Unapprove' : 'Approve',
+        command: () => this.onApprove(),
       });
     }
   }
@@ -384,5 +397,30 @@ export class SupplierEditComponent implements OnChanges {
 
   get instantMessengers() {
     return this.mForm.get('instantMessengers') as FormArray;
+  }
+
+  private onApprove() {
+    if (!this.detail) {
+      return;
+    }
+    this.supplierService.approve(this.detail!.id, !this.detail!.isApproved).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.detail!.isApproved = !this.detail!.isApproved;
+        this.toastService.success(`Supplier Profile is ${this.detail!.isApproved ? 'approved' : 'unapproved'}!`);
+        this.actionList.shift();
+        this.actionList.unshift({
+          ...ActBtnApprove,
+          label: this.detail!.isApproved ? 'Unapprove' : 'Approve',
+          command: () => this.onApprove(),
+        });
+        return;
+      }
+      this.toastService.responseError(res);
+    });
+  }
+
+  private _canApprove() {
+    const roles = this.user?.roles || [];
+    return roles.includes(RoleEnum.ADMIN) || roles.includes(RoleEnum.BOM) || roles.includes(RoleEnum.VM);
   }
 }

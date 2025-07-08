@@ -15,7 +15,7 @@ import { VPAnnouncementTableColumns } from '../../config/vp-announcement.config'
 })
 export class VpAnnouncementManageComponent extends ITableLayoutComponent<VpAnnouncementTableModel> {
   deleteConfirmMessage = 'Are you sure you want to delete this item?';
-  deleteSuccessMessage = 'Delete successfully';
+  deleteSuccessMessage = '';
 
   columns = [...VPAnnouncementTableColumns];
   selectedRow?: VpAnnouncementTableModel;

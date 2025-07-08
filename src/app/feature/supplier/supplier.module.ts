@@ -2,7 +2,9 @@ import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { FullCalendarModule } from '@fullcalendar/angular';
 import { SharedModule } from '../../shared/shared.module';
+import { ManageFeedbackComponent } from './component/manage-feedback/manage-feedback.component';
 import { ManageFilterComponent } from './component/manage-filter/manage-filter.component';
+import { SendEmailComponent } from './component/send-email/send-email.component';
 import { SupplierActivateComponent } from './component/supplier-activate/supplier-activate.component';
 import { ProductionInfoFormComponent } from './component/supplier-edit/production-info-form/production-info-form.component';
 import { ProductionInfoComponent } from './component/supplier-edit/production-info/production-info.component';
@@ -67,6 +69,8 @@ import { TestResultDropdownResolve } from './service/test-result-dropdown.resolv
     ViewGeneralInfoComponent,
     ViewAbsenceNoticeComponent,
     SupplierActivateComponent,
+    SendEmailComponent,
+    ManageFeedbackComponent,
   ],
 })
 export class SupplierModule {}

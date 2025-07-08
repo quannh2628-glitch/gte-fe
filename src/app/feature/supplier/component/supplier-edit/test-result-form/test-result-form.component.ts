@@ -136,7 +136,7 @@ export class TestResultFormComponent extends IFormLayoutComponent<TestResultTabl
   override isChanged(): boolean {
     const compareFields = ['serviceId', 'sourceLanguageId', 'targetLanguageId', 'domainIds', 'score', 'result', 'vmNote'];
     for (let field of compareFields) {
-      if (this.detail[field] !== this.mForm.get(field)?.value) {
+      if (this.detail?.[field] !== this.mForm.get(field)?.value) {
         return true;
       }
     }

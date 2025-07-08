@@ -15,7 +15,7 @@ import { CurrencyTableColumns } from '../../config/currency.config';
 })
 export class CurrencyManageComponent extends ITableLayoutComponent<CurrencyModel> implements OnInit {
   deleteConfirmMessage = 'Are you sure you want to delete this item?';
-  deleteSuccessMessage = 'Delete successfully';
+  deleteSuccessMessage = '';
 
   columns = [...CurrencyTableColumns];
 

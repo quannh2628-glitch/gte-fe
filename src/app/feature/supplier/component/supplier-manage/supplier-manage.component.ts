@@ -2,11 +2,14 @@ import { AfterContentInit, Component, OnInit, TemplateRef, ViewChild } from '@an
 import { ActivatedRoute } from '@angular/router';
 import { AvailabilityEnum, ProductAvailability } from '@enum/availability.enum';
 import { ButtonType } from '@enum/button.type';
-import { PermissionEnum } from '@enum/permission.enum';
+import { PermissionEnum, RoleEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { TableColumModel } from '@model/base/table-colum.model';
+import { UserModel } from '@model/base/user.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
+import { CommonHelper } from '../../../../shared/helper/common.helper';
+import { AppState } from '../../../../shared/state/app.state';
 import { SupplierTableColumns } from '../../config/supplier-table.config';
 import { SupplierTableModel } from '../../model/supplier-table.model';
 import { CreateDropdownService } from '../../service/create-dropdown.service';
@@ -35,9 +38,12 @@ export class SupplierManageComponent implements OnInit, AfterContentInit {
   showEditForm = false;
   showActivateForm = false;
   showViewForm = false;
+  showFeedback = false;
+  showSendEmail = false;
   availabilityEnum = AvailabilityEnum;
   permissionEnum = PermissionEnum;
 
+  user?: UserModel;
   @ViewChild('fullName', { static: true }) fullNameTemplate!: TemplateRef<any>;
 
   constructor(
@@ -50,7 +56,9 @@ export class SupplierManageComponent implements OnInit, AfterContentInit {
     public editDropdownService: EditDropdownService,
     public testResultDropdownService: TestResultDropdownService,
     public productionDropdownService: ProductionDropdownService,
+    private appState: AppState,
   ) {
+    this.user = this.appState.profile()!;
     const filterDropdown = this.activatedRoute.snapshot.data['filterDropdown'];
     this.filterDropdownService.setFilter(filterDropdown);
     const createDropdown = this.activatedRoute.snapshot.data['createDropdown'];
@@ -145,5 +153,53 @@ export class SupplierManageComponent implements OnInit, AfterContentInit {
   onViewSupplier(row: any) {
     this.selectedItem = row;
     this.showViewForm = true;
+  }
+
+  onSendEmail() {
+    this.showSendEmail = true;
+  }
+
+  get canEditSupplier() {
+    const hasPermission = CommonHelper.hasPermission([PermissionEnum.VENDOR_SUP_EDT]);
+    if (!hasPermission) {
+      return false;
+    }
+    const roles = this.user?.roles || [];
+    return roles.includes(RoleEnum.ADMIN) || roles.includes(RoleEnum.BOM) || roles.includes(RoleEnum.VM);
+  }
+
+  get canActiveAccount() {
+    const roles = this.user?.roles || [];
+    return roles.includes(RoleEnum.ADMIN) || roles.includes(RoleEnum.BOM) || roles.includes(RoleEnum.VM);
+  }
+
+  get canAddFeedback() {
+    const hasPermission = CommonHelper.hasPermission([PermissionEnum.VENDOR_FBK_VIEW]);
+    if (!hasPermission) {
+      return false;
+    }
+    const roles = this.user?.roles || [];
+    return roles.includes(RoleEnum.VM) || roles.includes(RoleEnum.AM) || roles.includes(RoleEnum.PM);
+  }
+
+  get canViewDetail() {
+    const hasPermission = CommonHelper.hasPermission([PermissionEnum.VENDOR_SUP_VIEW]);
+    if (!hasPermission) {
+      return false;
+    }
+    const roles = this.user?.roles || [];
+    return (
+      roles.includes(RoleEnum.ADMIN) ||
+      roles.includes(RoleEnum.BOM) ||
+      roles.includes(RoleEnum.VM) ||
+      roles.includes(RoleEnum.AM) ||
+      roles.includes(RoleEnum.PM) ||
+      roles.includes(RoleEnum.SALES) ||
+      roles.includes(RoleEnum.ACC)
+    );
+  }
+
+  onAddFeedback(row: any) {
+    this.showFeedback = true;
   }
 }

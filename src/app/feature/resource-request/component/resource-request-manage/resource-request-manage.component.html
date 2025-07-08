@@ -1,1 +1,13 @@
-<p>resource-request-manage works!</p>
+<app-table-layout>
+  <ng-template appTemplate="header_right"></ng-template>
+  <ng-template appTemplate="content">
+    <app-table
+      [columns]="columns"
+      [data]="data"
+      [first]="first"
+      [pageSize]="pageSize"
+      [totalRecords]="totalRecords"
+      (onLoad)="getByPage($event)"
+    ></app-table>
+  </ng-template>
+</app-table-layout>
