@@ -1,0 +1,12 @@
+@import 'variables';
+.tag-input {
+  .hashtag {
+    display: flex;
+    align-items: center;
+    padding: $space-sm $space-md-p;
+    border-radius: $space-md;
+    background: white;
+    color: $black;
+    border: 1px solid $gray-300;
+  }
+}

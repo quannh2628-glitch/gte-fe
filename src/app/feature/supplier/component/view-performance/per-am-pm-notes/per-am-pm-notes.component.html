@@ -1,4 +1,4 @@
-<app-performance-table [title]="'AM/PM Notes'" [description]="'No. of Notes'" score="3">
+<app-performance-table [title]="'AM/PM Notes'" [description]="'No. of Notes'" score="{{ totalRecords }}">
   <ng-template appTemplate="table">
     <app-table
       [data]="data"
@@ -7,6 +7,7 @@
       [pageSize]="pageSize"
       [totalRecords]="totalRecords"
       [tableMode]="tableMode.White"
+      (onLoad)="getByPage($event)"
     />
   </ng-template>
 </app-performance-table>

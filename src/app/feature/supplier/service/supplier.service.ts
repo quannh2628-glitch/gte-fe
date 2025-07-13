@@ -79,4 +79,30 @@ export class SupplierService implements CrudService {
   approve(id: string, isApprove: boolean) {
     return this.http.put(`supplier/approve/${id}?isApprove=${isApprove}`);
   }
+
+  getSupplierSendEmail(body: any) {
+    return this.http.post(`supplier/send-email/get-data`, body);
+  }
+
+  sendEmail(form: any, files: any) {
+    const formData = new FormData();
+    const senderId = form.get('sender').value;
+    formData.append('SenderId', senderId);
+    form.get('to').value.forEach((i: any) => formData.append(`ToEmails`, i));
+    form.get('cc').value.forEach((i: any) => formData.append(`CcEmails`, i));
+    form.get('bcc').value.forEach((i: any) => formData.append(`BccEmails`, i));
+    form.get('filteredBcc').value.forEach((i: any) => formData.append(`BccEmails`, i));
+    const subject = form.get('subject').value;
+    const content = form.get('content').value;
+    formData.append('Subject', subject);
+    formData.append('Content', content);
+    files.forEach((f: any) => {
+      formData.append('Attachments', f);
+    });
+    return this.http.post(`supplier/send-email`, formData);
+  }
+
+  getPerformance(id: string) {
+    return this.http.get(`supplier/view-details/${id}`);
+  }
 }

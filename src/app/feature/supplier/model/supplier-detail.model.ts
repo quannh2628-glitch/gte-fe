@@ -43,3 +43,40 @@ export interface SupplierInstantModel {
   contactType: string;
   contactContent: string;
 }
+
+export interface PerformanceServiceModel {
+  chartData: [
+    {
+      rating: number;
+      averageRating: number;
+    },
+  ];
+  averageRating: number;
+}
+
+export interface PerformanceQualityModel {
+  chartData: [
+    {
+      rating: number;
+      averageRating: number;
+    },
+  ];
+  averageRating: number;
+}
+
+export interface PerformanceTestResultModel {
+  latestScore: string;
+  latestResult: string;
+}
+
+export interface PerformanceCompletedTasksModel {
+  totalTasks: number;
+  timelyDeliveryScore: number;
+}
+
+export interface SupplierPerformanceModel {
+  service: PerformanceServiceModel;
+  quality: PerformanceQualityModel;
+  testResult: PerformanceTestResultModel;
+  completedTasks: PerformanceCompletedTasksModel;
+}

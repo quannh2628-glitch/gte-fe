@@ -17,6 +17,14 @@ export const ActBtnSave: ActionButtonModel = {
   command: () => {},
 };
 
+export const ActBtnEmail: ActionButtonModel = {
+  icon: 'send-01',
+  label: 'Send',
+  class: 'p-button-info',
+  type: ButtonType.Primary,
+  command: () => {},
+};
+
 export const ActBtnCancel: ActionButtonModel = {
   icon: '',
   label: 'Close',

@@ -9,36 +9,36 @@
   <ng-template appTemplate="content">
     <p-tabs [(value)]="selectedTab" class="tab-{{ selectedTab }}">
       <p-tablist>
-        <ng-container *ngIf="hasPermission(permissionEnum.CRM_CLI_VIEW_GEN)">
+        <ng-container>
           <p-tab [value]="1" (click)="onChangeTab($event, 1)">Performance</p-tab>
         </ng-container>
-        <ng-container *ngIf="hasPermission(permissionEnum.CRM_CLI_VIEW_BP)">
+        <ng-container>
           <p-tab [value]="2" (click)="onChangeTab($event, 2)">Production Info</p-tab>
         </ng-container>
-        <ng-container *ngIf="hasPermission(permissionEnum.CRM_CLI_VIEW_PP)">
+        <ng-container>
           <p-tab [value]="3" (click)="onChangeTab($event, 3)">General Info</p-tab>
         </ng-container>
-        <ng-container *ngIf="hasPermission(permissionEnum.CRM_CLI_VIEW_IP)">
+        <ng-container>
           <p-tab [value]="4" (click)="onChangeTab($event, 4)">Absence Notice</p-tab>
         </ng-container>
       </p-tablist>
       <p-tabpanels>
-        <ng-container *ngIf="hasPermission(permissionEnum.CRM_CLI_VIEW_GEN)">
+        <ng-container>
           <p-tabpanel [value]="1" *ngIf="selectedTab == 1">
             <app-view-performance [item]="item" (visibleChange)="visibleChange.emit($event)" (reload)="reload.emit()" />
           </p-tabpanel>
         </ng-container>
-        <ng-container *ngIf="hasPermission(permissionEnum.CRM_CLI_VIEW_BP)">
+        <ng-container>
           <p-tabpanel [value]="2" *ngIf="selectedTab == 2">
             <app-view-production-info [item]="item!" (visibleChange)="visibleChange.emit($event)" (reload)="reload.emit()" />
           </p-tabpanel>
         </ng-container>
-        <ng-container *ngIf="hasPermission(permissionEnum.CRM_CLI_VIEW_PP)">
+        <ng-container>
           <p-tabpanel [value]="3" *ngIf="selectedTab == 3">
             <app-view-general-info [item]="item" (visibleChange)="visibleChange.emit($event)" (reload)="reload.emit()" />
           </p-tabpanel>
         </ng-container>
-        <ng-container *ngIf="hasPermission(permissionEnum.CRM_CLI_VIEW_IP)">
+        <ng-container>
           <p-tabpanel [value]="4" *ngIf="selectedTab == 4">
             <app-view-absence-notice [item]="item!" (visibleChange)="visibleChange.emit($event)" (reload)="reload.emit()" />
           </p-tabpanel>

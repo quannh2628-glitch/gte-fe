@@ -1,0 +1,59 @@
+@import 'variables';
+
+.selected-bcc {
+  background: white;
+  padding: $space-md $space-lg;
+  border-radius: $border-md;
+}
+
+:host::ng-deep {
+  .p-fileupload {
+    .p-fileupload-header {
+      padding: $space-md;
+    }
+
+    .p-fileupload-choose-button {
+      border-radius: $border-md;
+      padding: $space-sm-p $space-md-p;
+    }
+
+    .p-fileupload-upload-button {
+      display: none;
+    }
+
+    .p-fileupload-cancel-button {
+      display: none;
+    }
+
+    .p-fileupload-content {
+      padding: $space-md;
+      gap: 0;
+      border: 1px dashed $gray-300;
+
+      .p-progressbar {
+        display: none;
+      }
+
+      .no-file {
+        color: $gray-500;
+        padding: $space-md;
+      }
+
+      .p-fileupload-file-list {
+        display: none;
+      }
+    }
+  }
+  .file-list {
+    display: flex;
+    gap: $space-md;
+    .file-wrapper {
+      display: flex;
+      gap: $space-md;
+      padding: $space-md $space-md-p;
+      border: 1px dashed $gray-300;
+      width: fit-content;
+      border-radius: $border-md;
+    }
+  }
+}

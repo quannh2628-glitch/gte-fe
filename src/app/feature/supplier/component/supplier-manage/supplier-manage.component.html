@@ -48,11 +48,6 @@
 </div>
 <ng-template #fullName let-row>
   <div class="flex gap-2">
-    @if (row.isisApproved) {
-      <app-icon svgIcon="brand-tick" />
-    } @else {
-      <div class="w-[24px] h-[24px]"></div>
-    }
     @switch (getAvailabilityStr(row.availability)) {
       @case (availabilityEnum.OneMember) {
         <app-icon svgIcon="user-01" [pTooltip]="availabilityEnum.OneMember" tooltipPosition="top" />
@@ -73,6 +68,11 @@
         <app-icon svgIcon="user-01" [pTooltip]="availabilityEnum.InHouse" tooltipPosition="top" />
       }
     }
+    @if (row.isApproved) {
+      <app-icon svgIcon="brand-tick" />
+    } @else {
+      <div></div>
+    }
     <label class="full-name" (click)="onSelectFullName(row)">{{ row.fullName }}</label>
   </div>
 </ng-template>
@@ -81,4 +81,4 @@
 <app-supplier-view *ngIf="showViewForm" [(visible)]="showViewForm" [item]="selectedItem" />
 <app-supplier-activate *ngIf="showActivateForm" [(visible)]="showActivateForm" [item]="selectedItem" />
 <app-manage-feedback *ngIf="showFeedback" [(visible)]="showFeedback" [item]="selectedItem" />
-<app-send-email *ngIf="showSendEmail" [(visible)]="showSendEmail" [item]="selectedItem" />
+<app-send-email *ngIf="showSendEmail" [(visible)]="showSendEmail" [item]="selectedItem" [filter]="body" />

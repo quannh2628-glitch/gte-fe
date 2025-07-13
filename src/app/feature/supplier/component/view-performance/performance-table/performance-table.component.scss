@@ -49,3 +49,11 @@
   padding-top: $space-lg;
   padding-bottom: $space-lg;
 }
+
+.content {
+  display: none;
+
+  &.show {
+    display: block;
+  }
+}

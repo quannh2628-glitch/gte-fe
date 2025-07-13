@@ -14,16 +14,25 @@ import { SupplierTableColumns } from '../../config/supplier-table.config';
 import { SupplierTableModel } from '../../model/supplier-table.model';
 import { CreateDropdownService } from '../../service/create-dropdown.service';
 import { EditDropdownService } from '../../service/edit-dropdown.service';
+import { FeedbackDropdownService } from '../../service/feedback-dropdown.service';
 import { FilterDropdownService } from '../../service/filter-dropdown.service';
 import { ProductionDropdownService } from '../../service/production-dropdown.service';
 import { SupplierService } from '../../service/supplier.service';
 import { TestResultDropdownService } from '../../service/test-result-dropdown.service';
+import { ManageFilterComponent } from '../manage-filter/manage-filter.component';
 
 @Component({
   selector: 'app-supplier-manage',
   templateUrl: './supplier-manage.component.html',
   styleUrl: './supplier-manage.component.scss',
-  providers: [FilterDropdownService, CreateDropdownService, EditDropdownService, TestResultDropdownService, ProductionDropdownService],
+  providers: [
+    FilterDropdownService,
+    CreateDropdownService,
+    EditDropdownService,
+    TestResultDropdownService,
+    ProductionDropdownService,
+    FeedbackDropdownService,
+  ],
 })
 export class SupplierManageComponent implements OnInit, AfterContentInit {
   columns: TableColumModel[] = SupplierTableColumns;
@@ -44,7 +53,9 @@ export class SupplierManageComponent implements OnInit, AfterContentInit {
   permissionEnum = PermissionEnum;
 
   user?: UserModel;
+  body: any = {};
   @ViewChild('fullName', { static: true }) fullNameTemplate!: TemplateRef<any>;
+  @ViewChild(ManageFilterComponent) filterComponent?: ManageFilterComponent;
 
   constructor(
     private supplierService: SupplierService,
@@ -56,6 +67,7 @@ export class SupplierManageComponent implements OnInit, AfterContentInit {
     public editDropdownService: EditDropdownService,
     public testResultDropdownService: TestResultDropdownService,
     public productionDropdownService: ProductionDropdownService,
+    public feedbackDropdownService: FeedbackDropdownService,
     private appState: AppState,
   ) {
     this.user = this.appState.profile()!;
@@ -69,6 +81,8 @@ export class SupplierManageComponent implements OnInit, AfterContentInit {
     this.testResultDropdownService.setFilter(testResultDropdown);
     const productionDropdown = this.activatedRoute.snapshot.data['productionDropdown'];
     this.productionDropdownService.setDropdown(productionDropdown);
+    const feedbackDropdown = this.activatedRoute.snapshot.data['feedbackDropdown'];
+    this.feedbackDropdownService.setFilter(feedbackDropdown);
   }
 
   ngAfterContentInit(): void {
@@ -101,9 +115,9 @@ export class SupplierManageComponent implements OnInit, AfterContentInit {
       this.pageSize = event.rows;
       pageIndex = event.first / event.rows + 1;
     }
+    this.body = body;
     body['pageNumber'] = pageIndex;
     body['pageSize'] = this.pageSize;
-
     this.supplierService.getPage(body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
         this.data = res.data as SupplierTableModel[];
@@ -200,6 +214,7 @@ export class SupplierManageComponent implements OnInit, AfterContentInit {
   }
 
   onAddFeedback(row: any) {
+    this.selectedItem = row;
     this.showFeedback = true;
   }
 }

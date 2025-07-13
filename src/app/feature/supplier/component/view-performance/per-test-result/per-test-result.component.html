@@ -1,12 +1,18 @@
-<app-performance-table [title]="'Service'" [description]="'Average Service Rating'" score="4.75">
+<app-performance-table
+  [title]="'Test Result'"
+  [description]="'Latest Test Result'"
+  score="{{ testResult?.latestScore || '0' }}/10 - {{ testResult?.latestResult }}"
+>
   <ng-template appTemplate="table">
     <app-table
       [data]="data"
       [columns]="columns"
       [first]="first"
       [pageSize]="pageSize"
+      [action]="false"
       [totalRecords]="totalRecords"
       [tableMode]="tableMode.White"
+      (onLoad)="getByPage($event)"
     />
   </ng-template>
 </app-performance-table>

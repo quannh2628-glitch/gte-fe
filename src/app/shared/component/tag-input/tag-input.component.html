@@ -1,11 +1,12 @@
-<div class="border-b border-gray-300 p-2 flex flex-wrap items-center gap-2">
+<div class="tag-input p-2 flex flex-wrap items-center gap-2">
   <div class="flex flex-wrap gap-2">
-    <span class="bg-gray-700 text-white px-3 py-1 rounded-full flex items-center" *ngFor="let tag of tags; let i = index">
+    <span class="hashtag" *ngFor="let tag of tags; let i = index">
       {{ tag }}
-      <button type="button" class="ml-2 text-white font-bold hover:text-red-400" (click)="removeTag(i)">×</button>
+      <button type="button" class="ml-2 hover:text-red-400" (click)="removeTag(i)">×</button>
     </span>
   </div>
   <input
+    *ngIf="canAdd"
     type="text"
     [(ngModel)]="newTag"
     (keydown.enter)="addTag()"

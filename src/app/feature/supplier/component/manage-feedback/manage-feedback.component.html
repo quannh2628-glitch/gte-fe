@@ -4,19 +4,18 @@
   [actionList]="actionList"
   (visibleChange)="onClose()"
   (close)="onClose()"
-  (save)="onSave()"
   [layoutWidth]="dialogSize.XXL"
   [dialogMode]="dialogMode.Gray"
 >
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
       <div formArrayName="feedbacks">
-        <div *ngFor="let item of feedbacks.controls; index as idx">
-          <div [formGroupName]="idx" class="bg-white p-4 rounded-lg">
+        <div *ngFor="let item of feedbackControls; index as idx">
+          <div [formGroupName]="idx" class="bg-white p-4 rounded-lg mb-4">
             <div class="grid grid-cols-6 gap-8 mb-3">
               <div class="field col-span-1">
                 <div class="top">
-                  <label class="label">VM</label>
+                  <label class="label">{{ authorLabel }}</label>
                 </div>
                 <input pInputText class="w-full" [formControlName]="'vm'" />
               </div>
@@ -24,54 +23,66 @@
                 <div class="top">
                   <label class="label">Date Created</label>
                 </div>
-                <p-calendar [showIcon]="true" appendTo="body" styleClass="w-full" [formControlName]="'dateCreated'"></p-calendar>
+                <p-calendar
+                  [showIcon]="true"
+                  appendTo="body"
+                  styleClass="w-full"
+                  [formControlName]="'dateCreated'"
+                  [dateFormat]="dateFormat"
+                ></p-calendar>
               </div>
-              <div class="field col-span-1">
+              <div class="field col-span-1" [class.error]="submitted[idx] && item.get('sourceLanguage')?.errors?.['required']">
                 <div class="top">
                   <label class="label require">Source Language</label>
                 </div>
                 <p-select
-                  [formControlName]="'sourceLanguageId'"
+                  [formControlName]="'sourceLanguage'"
+                  [options]="dropdown.languages"
                   [virtualScroll]="true"
                   [virtualScrollItemSize]="30"
                   optionLabel="label"
                   optionValue="value"
                   appendTo="body"
                   styleClass="w-full"
+                  placeholder="Select Language"
                 />
               </div>
-              <div class="field col-span-1">
+              <div class="field col-span-1" [class.error]="submitted[idx] && item.get('targetLanguage')?.errors?.['required']">
                 <div class="top">
                   <label class="label require">Target Language</label>
                 </div>
                 <p-select
-                  [formControlName]="'targetLanguageId'"
+                  [formControlName]="'targetLanguage'"
+                  [options]="dropdown.languages"
                   [virtualScroll]="true"
                   [virtualScrollItemSize]="30"
                   optionLabel="label"
                   optionValue="value"
                   appendTo="body"
                   styleClass="w-full"
+                  placeholder="Select Language"
                 />
               </div>
               <div class="field col-span-1">
                 <div class="top">
                   <label class="label">Domain</label>
                 </div>
-                <p-select
-                  [formControlName]="'domainId'"
+                <p-multiSelect
+                  [formControlName]="'domainIds'"
+                  [options]="dropdown.domains"
                   [virtualScroll]="true"
                   [virtualScrollItemSize]="30"
                   optionLabel="label"
                   optionValue="value"
                   appendTo="body"
                   styleClass="w-full"
+                  placeholder="Select Domain"
                 />
               </div>
               <div class="action flex justify-end items-center gap-3">
-                <app-icon svgIcon="save-green" />
-                <app-button icon="plus" [type]="buttonType.OutlineSuccess" />
-                <app-button icon="red-minus" [type]="buttonType.Danger" />
+                <app-icon svgIcon="save-green" (click)="onSave(idx)" />
+                <app-button icon="plus" [type]="buttonType.OutlineSuccess" (click)="onAdd(idx)" />
+                <app-button icon="red-minus" [type]="buttonType.Danger" (click)="onRemove(idx)" />
               </div>
             </div>
             <div class="grid grid-cols-6 gap-8">
@@ -79,7 +90,7 @@
                 <div class="top">
                   <label class="label">Content</label>
                 </div>
-                <p-editor class="w-full" [formControlName]="'content'" />
+                <p-editor class="w-full" [formControlName]="'content'" placeholder="Enter notes" />
               </div>
             </div>
           </div>

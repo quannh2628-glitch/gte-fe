@@ -21,21 +21,29 @@
         <div class="top">
           <label class="label">To</label>
         </div>
-        <p-multiSelect class="w-full" [formControl]="to"></p-multiSelect>
+        <div class="bg-white rounded-lg">
+          <app-tag-input class="w-full" [formControl]="to"></app-tag-input>
+        </div>
       </div>
       <div class="field mb-4">
         <div class="top">
           <label class="label">CC</label>
         </div>
-        <p-multiSelect class="w-full" [formControl]="cc"></p-multiSelect>
+        <div class="bg-white rounded-lg">
+          <app-tag-input class="w-full" [formControl]="cc"></app-tag-input>
+        </div>
       </div>
       <div class="field mb-4">
         <div class="top">
           <label class="label">BCC</label>
         </div>
-        <p-multiSelect class="w-full" [formControl]="bcc"></p-multiSelect>
+        <div class="bg-white rounded-lg">
+          <app-tag-input class="w-full" [formControl]="bcc"></app-tag-input>
+        </div>
       </div>
-      <div class="selected-bcc mb-4"></div>
+      <div class="selected-bcc mb-4">
+        <app-tag-input [formControl]="filteredBcc" [canAdd]="false"></app-tag-input>
+      </div>
       <div class="field mb-4">
         <div class="top">
           <label class="label require">Subject</label>
@@ -48,13 +56,32 @@
           <label class="label require">Body</label>
           <p class="message">This field is required</p>
         </div>
-        <ckeditor class="w-full" [formControl]="content"></ckeditor>
+        <ckeditor class="w-full" [formControl]="emailContent"></ckeditor>
       </div>
       <div class="field mb-4">
         <div class="top">
           <label class="label">Attachments(if any)</label>
         </div>
-        <p-multiSelect class="w-full" [formControl]="attachments"></p-multiSelect>
+        <p-fileupload
+          name="demo[]"
+          [multiple]="true"
+          accept="image/*"
+          maxFileSize="1000000"
+          mode="advanced"
+          (onSelect)="onSelectFile($event)"
+        >
+          <ng-template #content>
+            @if (uploadingFiles.length === 0) {
+              <div class="no-file">Drag and drop files to here to upload.</div>
+            } @else {
+              <div class="file-list">
+                <div class="file-wrapper" *ngFor="let file of uploadingFiles; index as idx">
+                  <span>{{ file.name }}</span> <app-icon svgIcon="close" (click)="onRemoveFile(idx)" />
+                </div>
+              </div>
+            }
+          </ng-template>
+        </p-fileupload>
       </div>
     </div>
   </ng-template>

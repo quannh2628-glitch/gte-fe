@@ -26,6 +26,7 @@ import { ProServiceRateComponent } from './component/view-production-info/pro-se
 import { ViewProductionInfoComponent } from './component/view-production-info/view-production-info.component';
 import { CreateDropdownResolver } from './service/create-dropdown.resolver';
 import { EditDropdownResolver } from './service/edit-dropdown.resolver';
+import { FeedbackDropdownResolver } from './service/feedback-dropdown.resolver';
 import { FilterDropdownResolver } from './service/filter-dropdown.resolver';
 import { ProductionDropdownResolver } from './service/production-dropdown.resolver';
 import { TestResultDropdownResolve } from './service/test-result-dropdown.resolve';
@@ -42,6 +43,7 @@ import { TestResultDropdownResolve } from './service/test-result-dropdown.resolv
           editDropdown: EditDropdownResolver,
           testResultDropdown: TestResultDropdownResolve,
           productionDropdown: ProductionDropdownResolver,
+          feedbackDropdown: FeedbackDropdownResolver,
         },
       },
     ]),
