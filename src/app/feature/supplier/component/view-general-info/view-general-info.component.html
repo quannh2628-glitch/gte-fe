@@ -1,1 +1,232 @@
-<p>view-general-info works!</p>
+<div class="general-info">
+  <div class="grid grid-cols-2 gap-4 mb-4">
+    <div class="section col-span-1">
+      <div class="header mb-3">Personal Info</div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Full name/Company Name</div>
+        <div class="col-span-1">{{ detail?.personalInfo?.fullName }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Supplier ID</div>
+        <div class="col-span-1">{{ detail?.personalInfo?.code }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">ID/Passport/Comp Registration No.</div>
+        <div class="col-span-1">{{ detail?.personalInfo?.idNumber }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Tax Code</div>
+        <div class="col-span-1">{{ detail?.personalInfo?.taxCode }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Native Language</div>
+        <div class="col-span-1">{{ detail?.personalInfo?.nativeLanguage }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Location</div>
+        <div class="col-span-1">{{ detail?.personalInfo?.address }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Nationality</div>
+        <div class="col-span-1">{{ detail?.personalInfo?.nationality }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Gender</div>
+        <div class="col-span-1">{{ detail?.personalInfo?.gender }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Level</div>
+        <div class="col-span-1">{{ detail?.personalInfo?.level }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Status</div>
+        <div class="col-span-1">{{ detail?.personalInfo?.status }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Availability</div>
+        <div class="col-span-1">{{ detail?.personalInfo?.availability }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Phone</div>
+        <div class="col-span-1">{{ detail?.personalInfo?.phone }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Email</div>
+        <div class="col-span-1">{{ detail?.personalInfo?.email }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Instant Messenger</div>
+        <div class="col-span-1">{{ detail?.personalInfo?.instantMessengers }}</div>
+      </div>
+    </div>
+    <div class="section col-span-1">
+      <div class="header mb-3">Payment Info</div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Legal Status</div>
+        <div class="col-span-1">{{ detail?.paymentInfo?.legalStatus }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Payment Method</div>
+        <div class="col-span-1">{{ detail?.paymentInfo?.paymentMethod }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Bank Name</div>
+        <div class="col-span-1">{{ detail?.paymentInfo?.bankName }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Bank Branch</div>
+        <div class="col-span-1">{{ detail?.paymentInfo?.bankBranch }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Bank Account Number</div>
+        <div class="col-span-1">{{ detail?.paymentInfo?.bankAccountNumber }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Bank SWIFT Code</div>
+        <div class="col-span-1">{{ detail?.paymentInfo?.bankSwiftCode }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Bank IBAN/ Routing Number</div>
+        <div class="col-span-1">{{ detail?.paymentInfo?.bankIban }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Bank Address</div>
+        <div class="col-span-1">{{ detail?.paymentInfo?.bankAddress }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Bank Account Holder Name</div>
+        <div class="col-span-1">{{ detail?.paymentInfo?.bankAccountHolderName }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Bank Intermediary Name</div>
+        <div class="col-span-1">{{ detail?.paymentInfo?.bankIntermediaryName }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Bank Intermediary SWIFT Code</div>
+        <div class="col-span-1">{{ detail?.paymentInfo?.bankIntermediarySwift }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Bank Intermediary Address</div>
+        <div class="col-span-1">{{ detail?.paymentInfo?.bankIntermediaryAddress }}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1 font-semibold mb-1">Paypal Account Number</div>
+        <div class="col-span-1">{{ detail?.paymentInfo?.paypalAccountNumber }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="section col-span-1">
+    <div class="header mb-3">Supporting Documents</div>
+    <div class="grid grid-cols-9 gap-4 mb-2">
+      <div class="col-span-3 semibold">Latest CV/Business Profile</div>
+      <div class="col-span-5">
+        {{
+          detail?.supportingDocuments?.lastestCvBusiness
+            ? detail?.supportingDocuments?.lastestCvBusiness?.fileName
+            : 'No Latest CV/Business Profile'
+        }}
+      </div>
+      <div class="col-span-1 flex justify-end">
+        <div
+          class="download-btn"
+          *ngIf="detail?.supportingDocuments?.lastestCvBusiness"
+          (click)="downloadFile(detail?.supportingDocuments?.lastestCvBusiness)"
+        >
+          <app-icon svgIcon="download-01" />
+          <span>Download</span>
+        </div>
+      </div>
+    </div>
+    <div class="grid grid-cols-9 gap-4 mb-2">
+      <div class="col-span-3 semibold">Passport/Scanned ID/Scanned Business License</div>
+      <div class="col-span-5">
+        {{
+          detail?.supportingDocuments?.passportBusinessLicense
+            ? detail?.supportingDocuments?.passportBusinessLicense?.fileName
+            : 'No Passport/Scanned ID/Scanned Business License'
+        }}
+      </div>
+      <div class="col-span-1 flex justify-end">
+        <div
+          class="download-btn"
+          *ngIf="detail?.supportingDocuments?.passportBusinessLicense"
+          (click)="downloadFile(detail?.supportingDocuments?.passportBusinessLicense)"
+        >
+          <app-icon svgIcon="download-01" />
+          <span>Download</span>
+        </div>
+      </div>
+    </div>
+    <div class="grid grid-cols-9 gap-4 mb-2">
+      <div class="col-span-3 semibold">Signed Contract</div>
+      <div class="col-span-5">
+        {{ detail?.supportingDocuments?.signedContract ? detail?.supportingDocuments?.signedContract?.fileName : 'No Signed Contract' }}
+      </div>
+      <div class="col-span-1 flex justify-end">
+        <div
+          class="download-btn"
+          *ngIf="detail?.supportingDocuments?.signedContract"
+          (click)="downloadFile(detail?.supportingDocuments?.signedContract)"
+        >
+          <app-icon svgIcon="download-01" />
+          <span>Download</span>
+        </div>
+      </div>
+    </div>
+    <div class="grid grid-cols-9 gap-4 mb-2">
+      <div class="col-span-3 semibold">Signed NDA</div>
+      <div class="col-span-5">
+        {{ detail?.supportingDocuments?.signedNda ? detail?.supportingDocuments?.signedNda?.fileName : 'No Signed NDA' }}
+      </div>
+      <div class="col-span-1 flex justify-end">
+        <div
+          class="download-btn"
+          *ngIf="detail?.supportingDocuments?.signedNda"
+          (click)="downloadFile(detail?.supportingDocuments?.signedNda)"
+        >
+          <app-icon svgIcon="download-01" />
+          <span>Download</span>
+        </div>
+      </div>
+    </div>
+    <div class="grid grid-cols-9 gap-4 mb-2">
+      <div class="col-span-3 semibold">Signed SLA</div>
+      <div class="col-span-5">
+        {{ detail?.supportingDocuments?.signedSla ? detail?.supportingDocuments?.signedSla?.fileName : 'No Signed SLA' }}
+      </div>
+      <div class="col-span-1 flex justify-end">
+        <div
+          class="download-btn"
+          *ngIf="detail?.supportingDocuments?.signedSla"
+          (click)="downloadFile(detail?.supportingDocuments?.signedSla)"
+        >
+          <app-icon svgIcon="download-01" />
+          <span>Download</span>
+        </div>
+      </div>
+    </div>
+    <div class="grid grid-cols-9 gap-4 mb-2">
+      <div class="col-span-3 semibold">Degree/Certificates</div>
+      <div class="col-span-5">
+        {{
+          detail?.supportingDocuments?.degreeCertificates
+            ? detail?.supportingDocuments?.degreeCertificates?.fileName
+            : 'No Degree/Certificates'
+        }}
+      </div>
+      <div class="col-span-1 flex justify-end">
+        <div
+          class="download-btn"
+          *ngIf="detail?.supportingDocuments?.degreeCertificates"
+          (click)="downloadFile(detail?.supportingDocuments?.degreeCertificates)"
+        >
+          <app-icon svgIcon="download-01" />
+          <span>Download</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="flex justify-end pt-4">
+  <app-button label="Close" [type]="buttonType.Secondary" />
+</div>

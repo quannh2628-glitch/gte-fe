@@ -33,7 +33,9 @@ export class PipelineService {
   }
 
   getDealRevenue(staff: string, closedMonth: number, closedYear: number, searchText: string) {
-    return this.http.get(`pipeline/deal-revenue?staff=${staff}&closed=${closedMonth}&closedYear=${closedYear}&searchText=${searchText}`);
+    return this.http.get(
+      `pipeline/deal-revenue?staff=${staff}&closedMonth=${closedMonth}&closedYear=${closedYear}&searchText=${searchText}`,
+    );
   }
 
   update(id: string, body: any) {

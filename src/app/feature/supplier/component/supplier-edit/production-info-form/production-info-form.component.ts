@@ -6,6 +6,7 @@ import { ToastService } from '@service/toast.service';
 import * as _ from 'lodash';
 import { IFormLayoutComponent } from '../../../../../shared/component/iform-layout.component';
 import { CommonHelper } from '../../../../../shared/helper/common.helper';
+import { ObjectHelper } from '../../../../../shared/helper/object.helper';
 import { ProductionInfoTableModel } from '../../../model/production-info-table.model';
 import { SupplierDetailModel } from '../../../model/supplier-detail.model';
 import { EditDropdownService } from '../../../service/edit-dropdown.service';
@@ -97,7 +98,7 @@ export class ProductionInfoFormComponent extends IFormLayoutComponent<Production
   }
 
   isChanged(): boolean {
-    if (!this.detail && CommonHelper.deepCleanObject(this.mForm.value)) {
+    if (!this.detail && ObjectHelper.isTrulyEmpty(this.mForm.value)) {
       return false;
     }
     return !_.isEqual(this.detail, this._getBody());

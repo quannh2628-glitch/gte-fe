@@ -5,7 +5,9 @@ import { ClientTableModel } from '@model/client/client.model';
 import { ClientBpCatDiscountRateService } from '@service/client/client-bp-cat-discount-rate.service';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
+import * as _ from 'lodash';
 import { IFormLayoutComponent } from '../../../../../shared/component/iform-layout.component';
+import { ObjectHelper } from '../../../../../shared/helper/object.helper';
 
 @Component({
   selector: 'app-cat-discount-rate',
@@ -13,10 +15,6 @@ import { IFormLayoutComponent } from '../../../../../shared/component/iform-layo
   styleUrl: './cat-discount-rate.component.scss',
 })
 export class CatDiscountRateComponent extends IFormLayoutComponent<BusinessCatDiscountRateModel> implements OnChanges {
-  override isChanged(): boolean {
-    return false;
-  }
-
   createdMessage = 'New record is created.';
   updatedMessage = 'Record is updated!';
   needDetail = true;
@@ -66,6 +64,22 @@ export class CatDiscountRateComponent extends IFormLayoutComponent<BusinessCatDi
       ...this.mForm.value,
     };
     this.item ? this.update(body) : this.create(body);
+  }
+
+  override isChanged() {
+    if (!this.item) {
+      return !ObjectHelper.isTrulyEmpty(this.mForm.value);
+    }
+
+    if (
+      _.isEqual(this.detail, {
+        id: this.detail.id,
+        ...this.mForm.value,
+      })
+    ) {
+      return false;
+    }
+    return true;
   }
 
   get taskUnit() {

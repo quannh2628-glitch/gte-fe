@@ -34,4 +34,8 @@ export class ViewPerformanceComponent implements OnChanges {
       });
     }
   }
+
+  onClose() {
+    this.visibleChange.emit(false);
+  }
 }

@@ -1,3 +1,6 @@
 <div class="absence">
-  <full-calendar [options]="calendarOptions"></full-calendar>
+  <full-calendar #fullCalendar [options]="calendarOptions"></full-calendar>
+</div>
+<div class="flex justify-end pt-4">
+  <app-button label="Close" [type]="buttonType.Secondary" (click)="onClose()" />
 </div>

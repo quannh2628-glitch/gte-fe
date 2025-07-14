@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { CrudService } from '@service/crud-service';
 import { HttpService } from '@service/http.service';
 import { Observable } from 'rxjs';
+import { DatetimeHelper } from '../../../shared/helper/datetime.helper';
 
 @Injectable({
   providedIn: 'root',
@@ -20,6 +21,10 @@ export class SupplierService implements CrudService {
 
   getById(id: string | number): Observable<any> {
     return this.http.get(`supplier/${id}`);
+  }
+
+  generalInfo(id: string | number): Observable<any> {
+    return this.http.get(`supplier/general-info/${id}`);
   }
 
   create(body: any, opt?: any): Observable<any> {
@@ -104,5 +109,14 @@ export class SupplierService implements CrudService {
 
   getPerformance(id: string) {
     return this.http.get(`supplier/view-details/${id}`);
+  }
+
+  getAbsenceNotice(supplierId: string, start: Date, end: Date) {
+    return this.http.get(`supplier/absence-notice/${supplierId}`, {
+      params: {
+        DateFrom: DatetimeHelper.dateToDateStr(start),
+        DateTo: DatetimeHelper.dateToDateStr(end),
+      },
+    });
   }
 }

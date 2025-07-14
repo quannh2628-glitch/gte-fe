@@ -80,3 +80,49 @@ export interface SupplierPerformanceModel {
   testResult: PerformanceTestResultModel;
   completedTasks: PerformanceCompletedTasksModel;
 }
+
+export interface GeneralPersonalInfoModel {
+  fullName: 'string';
+  code: 'string';
+  idNumber: 'string';
+  taxCode: 'string';
+  address: 'string';
+  gender: 0;
+  phone: 'string';
+  email: 'string';
+  nativeLanguage: 'string';
+  nationality: 'string';
+  level: 'string';
+  status: 'string';
+  availability: 'string';
+  instantMessengers: { contactType: 'string'; contactContent: 'string' }[];
+}
+
+export interface GeneralPaymentInfoModel {
+  legalStatus: 'string';
+  paymentMethod: 'string';
+  bankName: 'string';
+  bankBranch: 'string';
+  bankAccountNumber: 'string';
+  bankSwiftCode: 'string';
+  bankIban: 'string';
+  bankAddress: 'string';
+  bankAccountHolderName: 'string';
+  bankIntermediaryName: 'string';
+  bankIntermediarySwift: 'string';
+  bankIntermediaryAddress: 'string';
+  paypalAccountNumber: 'string';
+}
+
+export interface SupplierGeneralInfoModel {
+  personalInfo: GeneralPersonalInfoModel;
+  paymentInfo: GeneralPaymentInfoModel;
+  supportingDocuments: {
+    lastestCvBusiness: FileModel;
+    passportBusinessLicense: FileModel;
+    signedContract: FileModel;
+    signedNda: FileModel;
+    signedSla: FileModel;
+    degreeCertificates: FileModel;
+  };
+}

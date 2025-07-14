@@ -198,6 +198,7 @@ export class ClientGeneralFormComponent implements OnChanges {
         if (res.succeeded) {
           this.toastService.success('Client is updated!');
           this.detail = res.data;
+          this.cfHistory.setValue(this.detail!.facingHistory);
           return;
         }
         this.toastService.responseError(res);
@@ -215,7 +216,12 @@ export class ClientGeneralFormComponent implements OnChanges {
     if (roles.includes(RoleEnum.MKT) || roles.includes(RoleEnum.ACC)) {
       canEdit = false;
     }
-    if (roles.includes(RoleEnum.SALES) || roles.includes(RoleEnum.AM) || roles.includes(RoleEnum.PM)) {
+    if (roles.includes(RoleEnum.SALES)) {
+      if (this.user.id !== this.detail?.facingStaff1 && !(this.detail?.sales || []).includes(this.user.id)) {
+        canEdit = false;
+      }
+    }
+    if (roles.includes(RoleEnum.AM) || roles.includes(RoleEnum.PM)) {
       if (this.user.id !== this.detail?.facingStaff1) {
         canEdit = false;
       }

@@ -1,0 +1,26 @@
+@import 'variables';
+
+:host {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  .general-info {
+    flex: 1;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.download-btn {
+  width: fit-content;
+  display: flex;
+  justify-content: flex-end;
+  gap: $space-sm;
+  padding: $space-sm $space-md;
+  border-radius: $border-sm;
+  border: 1px dashed $gray-300;
+  cursor: pointer;
+}
