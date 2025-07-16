@@ -1,3 +1,4 @@
+@import 'variables';
 :host {
   flex: 1;
   overflow: hidden;
@@ -8,5 +9,42 @@
     overflow: auto;
     display: flex;
     flex-direction: column;
+  }
+  ::ng-deep {
+    .fc-theme-standard {
+      .fc-header-toolbar {
+        .fc-toolbar-chunk {
+          display: flex;
+          .fc-today-button {
+            background: white;
+            border: 1px solid $brand-500;
+            color: $black;
+            border-radius: $border-md;
+            box-shadow: unset;
+          }
+          .fc-button-group {
+            display: flex;
+            gap: $space-sm;
+
+            .fc-prev-button,
+            .fc-next-button {
+              width: 36px;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              background: white;
+              border: 1px solid $brand-500;
+              color: $black;
+              border-radius: $border-lg;
+              box-shadow: unset;
+            }
+          }
+          .fc-toolbar-title {
+            font-size: $text-xl;
+            font-weight: $semibold;
+          }
+        }
+      }
+    }
   }
 }

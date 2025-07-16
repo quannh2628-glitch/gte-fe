@@ -35,7 +35,7 @@
         </ng-container>
         <ng-container>
           <p-tabpanel [value]="3" *ngIf="selectedTab == 3">
-            <app-view-general-info [item]="item" (visibleChange)="visibleChange.emit($event)" (reload)="reload.emit()" />
+            <app-view-general-info [item]="item!" (visibleChange)="visibleChange.emit($event)" (reload)="reload.emit()" />
           </p-tabpanel>
         </ng-container>
         <ng-container>
