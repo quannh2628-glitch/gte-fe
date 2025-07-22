@@ -1,0 +1,21 @@
+:host::ng-deep {
+  .lead-tracking {
+    &.p-component {
+      &.p-dialog {
+        .p-dialog-content {
+          padding: 0;
+
+          .p-tabs {
+            .p-tablist .p-tablist-content .p-tablist-tab-list {
+              background: white;
+            }
+
+            .p-tabpanels {
+              background: white;
+            }
+          }
+        }
+      }
+    }
+  }
+}

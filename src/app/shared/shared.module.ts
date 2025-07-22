@@ -42,6 +42,7 @@ import { TableComponent } from './component/table/table.component';
 import { TagInputComponent } from './component/tag-input/tag-input.component';
 import { AppTemplate } from './directive/app-template';
 import { HasPermissionDirective } from './directive/has-permission';
+import { OnlyNumberDirective } from './directive/only-number.directive';
 import { FormLayoutComponent } from './layout/form-layout/form-layout.component';
 import { HeaderComponent } from './layout/header/header.component';
 import { ProfileComponent } from './layout/header/profile/profile.component';
@@ -68,6 +69,7 @@ const components = [
   ConfirmDeleteComponent,
   ConfirmDialogComponent,
   FileUploadComponent,
+  OnlyNumberDirective,
 ];
 
 const primengModules = [

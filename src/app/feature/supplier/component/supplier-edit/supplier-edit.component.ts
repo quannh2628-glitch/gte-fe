@@ -86,8 +86,8 @@ export class SupplierEditComponent implements OnChanges {
       level: ['', Validators.required],
       status: ['', Validators.required],
       currencyId: ['', Validators.required],
-      email: ['', Validators.required],
-      secondEmail: [''],
+      email: ['', [Validators.required, Validators.email]],
+      secondEmail: ['', [Validators.email]],
       phoneNumber: [''],
       instantMessengers: this.fb.array([]),
       catToolIds: [''],
@@ -250,7 +250,6 @@ export class SupplierEditComponent implements OnChanges {
     this.supplierService.update(this.detail!.id, body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
         this.toastService.success('Supplier is updated!');
-        this.visibleChange.emit(false);
         this.reload.emit();
         return;
       }

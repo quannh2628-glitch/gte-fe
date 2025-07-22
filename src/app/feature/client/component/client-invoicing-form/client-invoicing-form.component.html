@@ -22,7 +22,7 @@
     <div class="field mt-4 field-1">
       <div class="flex justify-start items-center gap-4">
         <span class="label semibold" [class.selected]="selectedField == 1">Credit Rating:</span>
-        <p-rating [stars]="3" [ngModel]="detail?.creditRating"></p-rating>
+        <p-rating [stars]="3" [ngModel]="detail?.creditRating" [readonly]="true"></p-rating>
         <app-button icon="file-02" label="Rating history" [type]="buttonType.OutlinePrimary" (click)="onShowRatingHistory()" />
       </div>
     </div>

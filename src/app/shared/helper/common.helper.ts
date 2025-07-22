@@ -73,4 +73,26 @@ export class CommonHelper {
       label: item.text,
     }));
   }
+
+  static trimObject(obj: any): any {
+    if (typeof obj === 'string') {
+      return obj.trim();
+    }
+
+    if (Array.isArray(obj)) {
+      return obj.map((item) => this.trimObject(item));
+    }
+
+    if (obj !== null && typeof obj === 'object') {
+      const trimmed: any = {};
+      for (const key in obj) {
+        if (obj.hasOwnProperty(key)) {
+          trimmed[key] = this.trimObject(obj[key]);
+        }
+      }
+      return trimmed;
+    }
+
+    return obj; // number, boolean, null, undefined
+  }
 }

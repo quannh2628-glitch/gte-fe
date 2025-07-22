@@ -32,6 +32,7 @@ export class TestResultFormComponent extends IFormLayoutComponent<TestResultTabl
   quickSupplierList: QuickSupplierModel[] = [];
   isQuickSearching = false;
   lqaFile: File | null = null;
+  override closeAfterCreate = false;
   @ViewChild('lqaForm', { static: true }) lqaFormTemplate!: TemplateRef<any>;
 
   constructor(
@@ -52,7 +53,11 @@ export class TestResultFormComponent extends IFormLayoutComponent<TestResultTabl
     console.log(this.appState.profile());
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.created$.subscribe(() => {
+      this.cdr.detectChanges();
+    });
+  }
 
   override initForm(): void {
     this.mForm = this.fb.group({

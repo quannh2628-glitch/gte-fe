@@ -1,1 +1,192 @@
-<p>request-form works!</p>
+<app-form-layout
+  [visible]="visible"
+  pageTitle="{{ item ? 'Update Lead' : 'Add new Lead' }}"
+  (visibleChange)="onClose()"
+  [actionList]="actionList"
+  [layoutWidth]="dialogSize.XXL"
+  className="lead-tracking dialog-table-only"
+>
+  <ng-template appTemplate="content">
+    <p-tabs [(value)]="selectedTab">
+      <p-tablist>
+        <p-tab [value]="0">New Request</p-tab>
+        <p-tab [value]="1" *ngIf="item">Contact List</p-tab>
+      </p-tablist>
+      <p-tabpanels>
+        <p-tabpanel [value]="0" *ngIf="selectedTab == 0">
+          <div class="lead-tracking form" [formGroup]="mForm">
+            <div class="grid grid-cols-4 gap-8 mb-4">
+              <div class="field col-span-1">
+                <div class="top">
+                  <label class="label">Request ID</label>
+                </div>
+                <input pInputText class="w-full" [formControl]="requestId" />
+              </div>
+              <div class="field col-span-1">
+                <div class="top">
+                  <label class="label">Date of Request</label>
+                </div>
+                <p-datePicker [showIcon]="true" styleClass="w-full" [formControl]="dateOfRequest"></p-datePicker>
+              </div>
+              <div class="field col-span-1">
+                <div class="top">
+                  <label class="label">Created By</label>
+                </div>
+                <input pInputText class="w-full" [formControl]="createdBy" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-8 mb-4">
+              <div class="field col-span-1">
+                <div class="top">
+                  <label class="label">Request Type</label>
+                </div>
+                <p-select class="w-full" [options]="dropdown.requestTypeList" [formControl]="requestType"></p-select>
+              </div>
+              <div class="field col-span-1">
+                <div class="top">
+                  <label class="label">Deadline</label>
+                </div>
+                <p-datePicker [showIcon]="true" styleClass="w-full" [formControl]="deadline"></p-datePicker>
+              </div>
+              <div class="field col-span-1">
+                <div class="top">
+                  <label class="label">Client/Lead</label>
+                </div>
+                <p-autoComplete />
+              </div>
+              <div class="field col-span-1">
+                <div class="top">
+                  <label class="label">Lead Score</label>
+                </div>
+                <input pInputText class="w-full" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-8 mb-4">
+              <div class="field col-span-1">
+                <div class="top">
+                  <label class="label">Project Status</label>
+                </div>
+                <p-select class="w-full" [options]="dropdown.statusList" [formControl]="projectStatus"></p-select>
+              </div>
+              <div class="field col-span-1">
+                <div class="top">
+                  <label class="label">Source Language</label>
+                </div>
+                <p-select class="w-full" [options]="dropdown.projectList" [formControl]="sourceLanguage"></p-select>
+              </div>
+              <div class="field col-span-1">
+                <div class="top">
+                  <label class="label">Target Language</label>
+                </div>
+                <p-select class="w-full" [options]="dropdown.projectList" [formControl]="targetLanguage"></p-select>
+              </div>
+              <div class="field col-span-1">
+                <div class="top">
+                  <label class="label">Domain</label>
+                </div>
+                <p-select class="w-full" [options]="dropdown.projectList" [formControl]="domain"></p-select>
+              </div>
+            </div>
+
+            <div formArrayName="priceList">
+              <div class="grid grid-cols-4 gap-8 mb-4" *ngFor="let item of priceList.controls; let i = index" [formGroupName]="i">
+                <div class="field col-span-1 grid grid-cols-2 gap-4">
+                  <div class="field col-span-1">
+                    <div class="top">
+                      <label class="label">Service</label>
+                    </div>
+                    <p-select styleClass="w-full" [formControlName]="'service'"></p-select>
+                  </div>
+                  <div class="field col-span-1">
+                    <div class="top">
+                      <label class="label">No. of Resources</label>
+                    </div>
+                    <p-inputNumber styleClass="w-full" [formControlName]="'noOfResources'"></p-inputNumber>
+                  </div>
+                </div>
+
+                <div class="field col-span-1 grid grid-cols-2 gap-4">
+                  <div class="field col-span-1">
+                    <div class="top">
+                      <label class="label">Currency</label>
+                    </div>
+                    <p-select styleClass="w-full" [formControlName]="'currency'"></p-select>
+                  </div>
+                  <div class="field col-span-1">
+                    <div class="top">
+                      <label class="label">Rate Unit</label>
+                    </div>
+                    <p-inputNumber styleClass="w-full" [formControlName]="'rateUnit'"></p-inputNumber>
+                  </div>
+                </div>
+
+                <div class="field col-span-1 grid grid-cols-2 gap-4">
+                  <div class="field col-span-1">
+                    <div class="top">
+                      <label class="label">Preferred Buying Rate</label>
+                    </div>
+                    <p-inputNumber styleClass="w-full" [formControlName]="'preferred'"></p-inputNumber>
+                  </div>
+                  <div class="field col-span-1">
+                    <div class="top">
+                      <label class="label">Max. Buying Rate</label>
+                    </div>
+                    <p-inputNumber styleClass="w-full" [formControlName]="'max'"></p-inputNumber>
+                  </div>
+                </div>
+                <div class="field col-span-1">
+                  <div class="top">
+                    <label class="label">&nbsp;</label>
+                  </div>
+                  <div>
+                    <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="addPrice(i)"></app-button>
+                    <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger" (click)="removePrice(i)"></app-button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-8 mb-4">
+              <div class="field col-span-1">
+                <div class="top">
+                  <label class="label">Daily Volume</label>
+                </div>
+                <input pInputText class="w-full" [formControl]="dailyVolume" />
+              </div>
+              <div class="field col-span-1">
+                <div class="top">
+                  <label class="label">Total Volume</label>
+                </div>
+                <input pInputText class="w-full" [formControl]="totalVolume" />
+              </div>
+              <div class="field col-span-1">
+                <div class="top">
+                  <label class="label">CAT Tools</label>
+                </div>
+                <p-select class="w-full" [formControl]="catTools" />
+              </div>
+              <div class="field col-span-1">
+                <div class="top">
+                  <label class="label">Other Tools</label>
+                </div>
+                <input pInputText class="w-full" [formControl]="otherTools" />
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="top">
+                <label class="label">Project information/Other notes</label>
+              </div>
+              <p-editor class="w-full" [formControl]="notes"></p-editor>
+            </div>
+          </div>
+        </p-tabpanel>
+        <p-tabpanel [value]="1" *ngIf="item && selectedTab == 1">
+          <app-request-result />
+        </p-tabpanel>
+      </p-tabpanels>
+    </p-tabs>
+  </ng-template>
+</app-form-layout>

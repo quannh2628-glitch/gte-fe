@@ -213,23 +213,19 @@ export class ClientProductionFormComponent implements OnChanges {
 
     if (roles.includes(RoleEnum.SALES)) {
       if (
-        !(
-          userId !== this.generalDetail!.facingStaff1 &&
-          userId !== this.generalDetail!.facingStaff2 &&
-          userId !== this.generalDetail!.facingStaff3
-        )
+        userId !== this.generalDetail!.facingStaff1 &&
+        userId !== this.generalDetail!.facingStaff2 &&
+        userId !== this.generalDetail!.facingStaff3
       ) {
         canEdit = false;
       }
     } else if (roles.includes(RoleEnum.AM) || roles.includes(RoleEnum.PM)) {
       if (
-        !(
-          userId !== this.generalDetail!.facingStaff1 &&
-          userId !== this.generalDetail!.facingStaff2 &&
-          userId !== this.generalDetail!.facingStaff3 &&
-          userId !== this.generalDetail!.am &&
-          !this.generalDetail!.pMs.includes(userId)
-        )
+        userId !== this.generalDetail!.facingStaff1 &&
+        userId !== this.generalDetail!.facingStaff2 &&
+        userId !== this.generalDetail!.facingStaff3 &&
+        userId !== this.generalDetail!.am &&
+        !this.generalDetail!.pMs.includes(userId)
       ) {
         canEdit = false;
       }

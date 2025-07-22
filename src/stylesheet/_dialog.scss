@@ -80,6 +80,32 @@
     }
 
     &.client {
+      height: 100vh;
+      max-height: unset;
+      position: relative;
+
+      > .p-dialog-content {
+        padding: 0;
+        position: relative;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+
+        .body {
+          flex: 1;
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+        }
+      }
+
+      > .p-dialog-footer {
+        display: none;
+      }
+    }
+    &.supplier {
+      height: 90vh;
+      max-height: unset;
       position: relative;
 
       > .p-dialog-content {

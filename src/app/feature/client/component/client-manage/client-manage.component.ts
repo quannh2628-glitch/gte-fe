@@ -12,6 +12,7 @@ import { ClientService } from '@service/client.service';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { AutoCompleteCompleteEvent } from 'primeng/autocomplete';
+import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { DownloadHelper } from '../../../../shared/helper/download.helper';
 import { ClientTableColumns } from '../../config/client.config';
@@ -236,5 +237,17 @@ export class ClientManageComponent implements OnInit {
       id,
       filter,
     };
+  }
+
+  get canViewClientInfo() {
+    return (
+      CommonHelper.hasPermission([PermissionEnum.CRM_CLI_VIEW]) &&
+      CommonHelper.hasPermission([
+        PermissionEnum.CRM_CLI_VIEW_GEN,
+        PermissionEnum.CRM_CLI_VIEW_BP,
+        PermissionEnum.CRM_CLI_VIEW_PP,
+        PermissionEnum.CRM_CLI_VIEW_IP,
+      ])
+    );
   }
 }

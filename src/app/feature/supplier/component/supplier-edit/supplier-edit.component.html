@@ -55,6 +55,7 @@
               [showIcon]="true"
               styleClass="w-full"
               [formControl]="dateOfBirth"
+              placeholder="Select Date of Birth"
             ></p-datePicker>
           </div>
           <div class="field col-span-1">
@@ -89,13 +90,14 @@
               appendTo="body"
               styleClass="w-full"
               [formControl]="location"
+              placeholder="Select Country"
             ></p-select>
           </div>
           <div class="field col-span-2">
             <div class="top">
               <label class="label">Address</label>
             </div>
-            <input pInputText class="w-full" placeholder="Contact name" [formControl]="address" />
+            <input pInputText class="w-full" placeholder="Enter address" [formControl]="address" />
           </div>
         </div>
         <div class="grid grid-cols-4 gap-8 mb-4">
@@ -110,6 +112,7 @@
               appendTo="body"
               styleClass="w-full"
               [formControl]="nationality"
+              placeholder="Select Nationality"
             ></p-select>
           </div>
           <div class="field col-span-1">
@@ -123,19 +126,20 @@
               appendTo="body"
               styleClass="w-full"
               [formControl]="nativeLanguageId"
+              placeholder="Select Language"
             ></p-select>
           </div>
           <div class="field col-span-1">
             <div class="top">
               <label class="label">Tax Code</label>
             </div>
-            <input pInputText class="w-full" [formControl]="taxCode" />
+            <input pInputText class="w-full" [formControl]="taxCode" placeholder="Enter tax code" />
           </div>
           <div class="field col-span-1">
             <div class="top">
               <label class="label">ID/Passport/Comp Register No.</label>
             </div>
-            <input pInputText class="w-full" [formControl]="idNumber" />
+            <input pInputText class="w-full" [formControl]="idNumber" placeholder="Enter ID/Passport/Comp Register No." />
           </div>
         </div>
         <div class="grid grid-cols-4 gap-8 mb-4">
@@ -224,28 +228,31 @@
               appendTo="body"
               styleClass="w-full"
               [formControl]="currencyId"
+              placeholder="Select Currency"
             ></p-select>
           </div>
         </div>
         <div class="grid grid-cols-4 gap-8 mb-4">
-          <div class="field col-span-1" [class.error]="submitted && email.errors?.['required']">
+          <div class="field col-span-1" [class.error]="submitted && (email.errors?.['required'] || email.errors?.['email'])">
             <div class="top">
               <label class="label require">Primary Email</label>
-              <p class="message">This field is required</p>
+              <p class="message" *ngIf="email.errors?.['required']">This field is required</p>
+              <p class="message" *ngIf="email.errors?.['email']">Email address is invalid</p>
             </div>
-            <input pInputText class="w-full" [formControl]="email" />
+            <input pInputText class="w-full" [formControl]="email" placeholder="Enter Email Address" />
           </div>
-          <div class="field col-span-1">
+          <div class="field col-span-1" [class.error]="submitted && secondEmail.errors?.['email']">
             <div class="top">
               <label class="label">Secondary Email</label>
+              <p class="message">Email address is invalid</p>
             </div>
-            <input pInputText class="w-full" [formControl]="secondEmail" />
+            <input pInputText class="w-full" [formControl]="secondEmail" placeholder="Enter Secondary Email Address" />
           </div>
           <div class="field col-span-1">
             <div class="top">
               <label class="label">Phone</label>
             </div>
-            <input pInputText class="w-full" [formControl]="phoneNumber" />
+            <input onlyNumber pInputText class="w-full" [formControl]="phoneNumber" placeholder="Enter Phone Number" />
           </div>
         </div>
         <div formArrayName="instantMessengers">

@@ -119,4 +119,8 @@ export class SupplierService implements CrudService {
       },
     });
   }
+
+  activateAccount(id: string) {
+    return this.http.put(`supplier/active-account/${id}`);
+  }
 }

@@ -81,7 +81,7 @@ export class SupplierFormComponent {
     }
     this.supplierService
       .create({
-        ...this.mForm.value,
+        ...CommonHelper.trimObject(this.mForm.value),
         onboardingDate: DatetimeHelper.dateToDateStr(this.onboardingDate.value),
         level: this.level.value[0],
       })

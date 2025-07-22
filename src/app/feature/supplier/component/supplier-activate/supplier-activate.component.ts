@@ -1,7 +1,10 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { DialogSize } from '@enum/dialog.enum';
 import { ActBtnCancel, ActBtnSave } from '@model/base/action-button.model';
+import { ApiResponseModel } from '@model/base/api-response.model';
+import { ToastService } from '@service/toast.service';
 import { SupplierTableModel } from '../../model/supplier-table.model';
+import { SupplierService } from '../../service/supplier.service';
 
 @Component({
   selector: 'app-supplier-activate',
@@ -18,8 +21,21 @@ export class SupplierActivateComponent {
     { ...ActBtnSave, label: 'Activate & Send info', command: () => this.onActivate() },
     { ...ActBtnCancel, command: () => this.onClose() },
   ];
-
-  onActivate() {}
+  constructor(
+    private supplierService: SupplierService,
+    private toastService: ToastService,
+  ) {}
+  onActivate() {
+    this.supplierService.activateAccount(this.item!.id).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.toastService.success('Account is activated and sent to the Supplier!');
+        this.onClose();
+        this.reload.emit();
+        return;
+      }
+      this.toastService.responseError(res);
+    });
+  }
 
   onClose() {
     this.visibleChange.emit(false);

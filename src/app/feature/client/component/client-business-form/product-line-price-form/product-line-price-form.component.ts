@@ -36,16 +36,16 @@ export class ProductLinePriceFormComponent extends IFormLayoutComponent<Business
 
   initForm(): void {
     this.mForm = this.fb.group({
-      productLine: [''],
-      serviceTypeId: [''],
-      serviceId: [''],
-      expertiseId: [''],
+      productLine: [null],
+      serviceTypeId: [null],
+      serviceId: [null],
+      expertiseId: [null],
       sourceLanguage: [null, [Validators.required]],
-      targetLanguage: ['', [Validators.required]],
-      unit: [''],
+      targetLanguage: [null, [Validators.required]],
+      unit: [null],
       unitPrice: [null, [Validators.required]],
-      priceStatus: [''],
-      effectiveDate: [''],
+      priceStatus: [null],
+      effectiveDate: [null],
       note: [''],
     });
   }

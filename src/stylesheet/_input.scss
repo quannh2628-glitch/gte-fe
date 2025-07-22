@@ -27,6 +27,12 @@
     }
   }
 
+  .p-inputnumber {
+    .p-inputnumber-input {
+      width: 100%;
+    }
+  }
+
   &.p-autocomplete {
     .p-inputtext {
       border: 1px solid transparent;
@@ -67,6 +73,7 @@
       font-size: $text-md;
     }
   }
+
   &.p-multiselect {
     .p-multiselect-label-container {
       height: 36px;

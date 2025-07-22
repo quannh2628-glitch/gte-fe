@@ -1,0 +1,17 @@
+<app-form-layout
+  [visible]="visible"
+  pageTitle="  Cancel Resource Request"
+  (visibleChange)="onClose()"
+  (close)="onClose()"
+  (save)="onSave()"
+  [layoutWidth]="dialogSize.XS"
+>
+  <ng-template appTemplate="content">
+    <div class="grid grid-cols-2">
+      <div class="col-span-1">Assign this request to</div>
+      <div class="col-span-1">
+        <p-select />
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>

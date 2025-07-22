@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ButtonType } from '@enum/button.type';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ParamModel } from '@model/base/filter.model';
 import { TableColumModel } from '@model/base/table-colum.model';
@@ -18,11 +19,13 @@ import { ResourceRequestService } from '../../service/resource-request.service';
 export class ResourceRequestManageComponent {
   columns: TableColumModel[] = ResourceRequestTableColumns;
   data: ResourceRequestTableModel[] = [];
+  selectedItem?: ResourceRequestTableModel;
   pageSize = 10;
   first = 0;
   totalRecords = 0;
   user: UserModel;
-
+  buttonType = ButtonType;
+  showForm = false;
   constructor(
     private appState: AppState,
     private toastService: ToastService,
@@ -51,5 +54,9 @@ export class ResourceRequestManageComponent {
       }
       this.toastService.responseError(res);
     });
+  }
+
+  onCreate() {
+    this.showForm = true;
   }
 }

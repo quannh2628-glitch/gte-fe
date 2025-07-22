@@ -22,8 +22,8 @@ export class ProductionInfoFormComponent extends IFormLayoutComponent<Production
   @Input() supplier?: SupplierDetailModel;
   needDetail = true;
   needReload = true;
-  createdMessage = 'Production Info is created!';
-  updatedMessage = 'Production Info is updated!';
+  createdMessage = 'Service & Rate are added!';
+  updatedMessage = 'Service & Rate are added!';
   currency?: OptionModel;
 
   constructor(
@@ -101,7 +101,10 @@ export class ProductionInfoFormComponent extends IFormLayoutComponent<Production
     if (!this.detail && ObjectHelper.isTrulyEmpty(this.mForm.value)) {
       return false;
     }
-    return !_.isEqual(this.detail, this._getBody());
+    return !_.isEqual(this.detail, {
+      ...this._getBody(),
+      currencyId: this.detail!.currencyId,
+    });
   }
 
   _getBody(): any {

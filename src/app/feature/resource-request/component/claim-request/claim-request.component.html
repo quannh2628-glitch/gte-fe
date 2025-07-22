@@ -1,0 +1,12 @@
+<app-form-layout
+  [visible]="visible"
+  pageTitle="Claim Resource Request"
+  (visibleChange)="onClose()"
+  (close)="onClose()"
+  (save)="onSave()"
+  [layoutWidth]="dialogSize.XS"
+>
+  <ng-template appTemplate="content">
+    <div>Do you want to claim and process this resource request?</div>
+  </ng-template>
+</app-form-layout>

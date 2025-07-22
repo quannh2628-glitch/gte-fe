@@ -57,6 +57,7 @@ export class ManageFilterComponent {
     if (typeof this.selectedQuickSupplier == 'string') {
       return;
     }
+    this.isSearched = true;
     this.quickFilter.emit(this.selectedQuickSupplier.id);
   }
 

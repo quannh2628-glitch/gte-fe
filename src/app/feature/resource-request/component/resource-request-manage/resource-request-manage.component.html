@@ -1,5 +1,7 @@
 <app-table-layout>
-  <ng-template appTemplate="header_right"></ng-template>
+  <ng-template appTemplate="header_right">
+    <app-button [icon]="'plus-circle'" [label]="'Add Request'" [type]="buttonType.Primary" (click)="onCreate()" />
+  </ng-template>
   <ng-template appTemplate="content">
     <app-table
       [columns]="columns"
@@ -7,7 +9,9 @@
       [first]="first"
       [pageSize]="pageSize"
       [totalRecords]="totalRecords"
+      [(selectedRow)]="selectedItem"
       (onLoad)="getByPage($event)"
     ></app-table>
   </ng-template>
 </app-table-layout>
+<app-request-form *ngIf="showForm" [(visible)]="showForm" [item]="selectedItem" />

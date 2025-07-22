@@ -1,4 +1,5 @@
 export enum DialogSize {
+  XS = '480PX',
   SM = '640PX',
   MD = '768PX',
   LG = '1024PX',
