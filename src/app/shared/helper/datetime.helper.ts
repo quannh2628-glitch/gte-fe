@@ -37,6 +37,18 @@ export class DatetimeHelper {
     return moment(dateWithoutTz).format(format);
   }
 
+  static datetimeToStr(date: Date, format: string = this.DATETIME_FORMAT, toUTC = false) {
+    if (!date) {
+      return null;
+    }
+    if (!toUTC) {
+      return moment(date).format(format);
+    }
+    const userTz = date.getTimezoneOffset() * 60000;
+    const dateWithoutTz = new Date(date.getTime() + userTz);
+    return moment(dateWithoutTz).format(format);
+  }
+
   static toUTCDate(date: Date) {
     const userTz = date.getTimezoneOffset() * 60000;
     return new Date(date.getTime() + userTz);
@@ -75,5 +87,9 @@ export class DatetimeHelper {
     }
     const date = moment(arr[0], this.DATETIME_FORMAT).toDate();
     return date.getTime();
+  }
+
+  static firstOfDay(date: Date) {
+    return moment(date).startOf('day').toDate();
   }
 }

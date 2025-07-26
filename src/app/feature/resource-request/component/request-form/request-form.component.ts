@@ -35,7 +35,7 @@ export class RequestFormComponent {
     { ...ActBtnSave, label: 'Save', type: ButtonType.OutlinePrimary, command: () => this.onSave() },
     { ...ActBtnCancel, command: () => this.onClose() },
   ];
-
+  pDateFormat = DatetimeHelper.P_DATE_FORMAT;
   mForm: FormGroup;
   submitted = false;
   selectedQuickItem?: any;
@@ -44,7 +44,7 @@ export class RequestFormComponent {
   user: UserModel;
   isQuickSearching = false;
   uploadingFiles: any[] = [];
-
+  deadlineDate: Date = DatetimeHelper.firstOfDay(new Date());
   constructor(
     private fb: FormBuilder,
     private appState: AppState,
@@ -53,15 +53,15 @@ export class RequestFormComponent {
     public dropdown: CreateDropdownService,
   ) {
     this.user = this.appState.profile()!;
-    console.log(this.dropdown);
     this.mForm = this.fb.group({
       requestId: [{ value: '', disabled: true }],
       dateOfRequest: [{ value: new Date(), disabled: true }],
       timezoneOfReq: [{ value: CommonHelper.defaultValue(dropdown.timeZones), disabled: true }],
       createdBy: [{ value: this.user.engName, disabled: true }],
       requestType: ['', [Validators.required]],
-      deadline: ['', [Validators.required]],
+      deadline: [this.deadlineDate, [Validators.required]],
       deadlineTimezone: ['', [Validators.required]],
+      leadScore: [{ value: '', disabled: true }],
       projectStatus: ['', [Validators.required]],
       sourceLanguage: ['', [Validators.required]],
       targetLanguage: ['', [Validators.required]],
@@ -114,7 +114,7 @@ export class RequestFormComponent {
     }));
     return {
       ...this.mForm.value,
-      deadline: DatetimeHelper.dateToDateStr(this.mForm.value.deadline),
+      deadline: DatetimeHelper.datetimeToStr(this.mForm.value.deadline),
       resourceRequestServices: priceList,
       isSubmit,
       clientOrLeadId: this.selectedQuickItem.id,
@@ -160,6 +160,7 @@ export class RequestFormComponent {
     if (typeof this.selectedQuickItem == 'string') {
       return;
     }
+    this.leadScore.setValue(this.selectedQuickItem.leadScore);
   }
 
   onSelectFile(event: FileSelectEvent) {
@@ -196,6 +197,10 @@ export class RequestFormComponent {
 
   get deadlineTimezone() {
     return this.mForm.get('deadlineTimezone') as FormControl;
+  }
+
+  get leadScore() {
+    return this.mForm.get('leadScore') as FormControl;
   }
 
   get projectStatus() {

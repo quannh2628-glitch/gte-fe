@@ -28,7 +28,13 @@
                 </div>
                 <div class="w-full grid grid-cols-5 gap-2">
                   <div class="col-span-3">
-                    <p-datePicker [showIcon]="true" styleClass="w-full" [formControl]="dateOfRequest"></p-datePicker>
+                    <p-datePicker
+                      [showIcon]="true"
+                      styleClass="w-full"
+                      [formControl]="dateOfRequest"
+                      [dateFormat]="pDateFormat"
+                      appendTo="body"
+                    ></p-datePicker>
                   </div>
                   <div class="col-span-2">
                     <p-select
@@ -56,7 +62,7 @@
                   <label class="label require">Request Type</label>
                   <p class="message">This field is required</p>
                 </div>
-                <p-select class="w-full" [options]="dropdown.requestTypes" [formControl]="requestType"></p-select>
+                <p-select class="w-full" [options]="dropdown.requestTypes" [formControl]="requestType" placeholder="Select Type"></p-select>
               </div>
               <div class="field col-span-1" [class.error]="submitted && deadline.errors?.['required']">
                 <div class="top">
@@ -65,7 +71,16 @@
                 </div>
                 <div class="w-full grid grid-cols-5 gap-2">
                   <div class="col-span-3">
-                    <p-datePicker [showIcon]="true" styleClass="w-full" [formControl]="deadline"></p-datePicker>
+                    <p-datePicker
+                      [showIcon]="true"
+                      styleClass="w-full"
+                      [formControl]="deadline"
+                      [dateFormat]="pDateFormat"
+                      [showTime]="true"
+                      appendTo="body"
+                      placeholder="Select Date & Time"
+                      stepMinute="30"
+                    ></p-datePicker>
                   </div>
                   <div class="col-span-2">
                     <p-select
@@ -75,6 +90,7 @@
                       optionValue="value"
                       styleClass="w-full"
                       appendTo="body"
+                      placeholder="Select Timezone"
                     ></p-select>
                   </div>
                 </div>
@@ -113,7 +129,7 @@
                 <div class="top">
                   <label class="label">Lead Score</label>
                 </div>
-                <input pInputText class="w-full" />
+                <input pInputText class="w-full" [formControl]="leadScore" placeholder="Lead Score" />
               </div>
             </div>
 
@@ -123,28 +139,48 @@
                   <label class="label require">Project Status</label>
                   <p class="message">This field is required</p>
                 </div>
-                <p-select class="w-full" [options]="dropdown.projectStatus" [formControl]="projectStatus"></p-select>
+                <p-select
+                  class="w-full"
+                  [options]="dropdown.projectStatus"
+                  [formControl]="projectStatus"
+                  placeholder="Select Status"
+                ></p-select>
               </div>
               <div class="field col-span-1" [class.error]="submitted && sourceLanguage.errors?.['required']">
                 <div class="top">
                   <label class="label require">Source Language</label>
                   <p class="message">This field is required</p>
                 </div>
-                <p-select class="w-full" [options]="dropdown.languages" [formControl]="sourceLanguage"></p-select>
+                <p-select
+                  class="w-full"
+                  [options]="dropdown.languages"
+                  [formControl]="sourceLanguage"
+                  placeholder="Select Language"
+                ></p-select>
               </div>
               <div class="field col-span-1" [class.error]="submitted && targetLanguage.errors?.['required']">
                 <div class="top">
                   <label class="label">Target Language</label>
                   <p class="message">This field is required</p>
                 </div>
-                <p-select class="w-full" [options]="dropdown.languages" [formControl]="targetLanguage"></p-select>
+                <p-select
+                  class="w-full"
+                  [options]="dropdown.languages"
+                  [formControl]="targetLanguage"
+                  placeholder="Select Language"
+                ></p-select>
               </div>
               <div class="field col-span-1" [class.error]="submitted && domainIds.errors?.['required']">
                 <div class="top">
                   <label class="label require">Domain</label>
                   <p class="message">This field is required</p>
                 </div>
-                <p-multiSelect class="w-full" [options]="dropdown.domains" [formControl]="domainIds"></p-multiSelect>
+                <p-multiSelect
+                  class="w-full"
+                  [options]="dropdown.domains"
+                  [formControl]="domainIds"
+                  placeholder="Select Domain"
+                ></p-multiSelect>
               </div>
             </div>
 
@@ -163,13 +199,14 @@
                       [formControlName]="'taskTypeId'"
                       [options]="dropdown.services"
                       [appendTo]="'body'"
+                      placeholder="Select Service"
                     ></p-select>
                   </div>
                   <div class="field col-span-1" [class.error]="submitted && item.get('numberOfResource')?.errors?.['required']">
                     <div class="top">
                       <label class="label require">No. of Resources</label>
                     </div>
-                    <p-inputNumber styleClass="w-full" [formControlName]="'numberOfResource'"></p-inputNumber>
+                    <p-inputNumber styleClass="w-full" [formControlName]="'numberOfResource'" placeholder="Enter Number"></p-inputNumber>
                   </div>
                 </div>
 
@@ -183,13 +220,20 @@
                       [formControlName]="'currencyId'"
                       [options]="dropdown.currencies"
                       [appendTo]="'body'"
+                      placeholder="Select Currency"
                     ></p-select>
                   </div>
                   <div class="field col-span-1">
                     <div class="top">
                       <label class="label">Rate Unit</label>
                     </div>
-                    <p-inputNumber styleClass="w-full" [formControlName]="'rateUnit'"></p-inputNumber>
+                    <p-select
+                      [options]="dropdown.rateUnits"
+                      [appendTo]="'body'"
+                      styleClass="w-full"
+                      [formControlName]="'rateUnit'"
+                      placeholder="Select Unit"
+                    ></p-select>
                   </div>
                 </div>
 
@@ -198,13 +242,13 @@
                     <div class="top">
                       <label class="label">Preferred Buying Rate</label>
                     </div>
-                    <p-inputNumber styleClass="w-full" [formControlName]="'preferredBuyingRate'"></p-inputNumber>
+                    <p-inputNumber styleClass="w-full" [formControlName]="'preferredBuyingRate'" placeholder="Enter Rate"></p-inputNumber>
                   </div>
                   <div class="field col-span-1">
                     <div class="top">
                       <label class="label">Max. Buying Rate</label>
                     </div>
-                    <p-inputNumber styleClass="w-full" [formControlName]="'maximumBuyingRate'"></p-inputNumber>
+                    <p-inputNumber styleClass="w-full" [formControlName]="'maximumBuyingRate'" placeholder="Enter Rate"></p-inputNumber>
                   </div>
                 </div>
                 <div class="field col-span-1">
@@ -224,25 +268,25 @@
                 <div class="top">
                   <label class="label">Daily Volume</label>
                 </div>
-                <input pInputText class="w-full" [formControl]="dailyVolume" />
+                <input pInputText class="w-full" [formControl]="dailyVolume" placeholder="Enter Daily Volume" />
               </div>
               <div class="field col-span-1">
                 <div class="top">
                   <label class="label">Total Volume</label>
                 </div>
-                <input pInputText class="w-full" [formControl]="totalVolume" />
+                <input pInputText class="w-full" [formControl]="totalVolume" placeholder="Enter Total Volume" />
               </div>
               <div class="field col-span-1">
                 <div class="top">
                   <label class="label">CAT Tools</label>
                 </div>
-                <p-select class="w-full" [formControl]="catTools" />
+                <p-select class="w-full" [formControl]="catTools" [options]="dropdown.catTools" placeholder="Select CAT Tools"></p-select>
               </div>
               <div class="field col-span-1">
                 <div class="top">
                   <label class="label">Other Tools</label>
                 </div>
-                <input pInputText class="w-full" [formControl]="otherTools" />
+                <input pInputText class="w-full" [formControl]="otherTools" placeholder="Enter Other Tools" />
               </div>
             </div>
 
@@ -250,7 +294,12 @@
               <div class="top">
                 <label class="label">Project information/Other notes</label>
               </div>
-              <p-editor class="w-full" [style]="{ height: '150px' }" [formControl]="otherNotes"></p-editor>
+              <p-editor
+                class="w-full"
+                [style]="{ height: '150px' }"
+                [formControl]="otherNotes"
+                placeholder="Enter Project information or notes…"
+              ></p-editor>
             </div>
             <div class="field mb-4">
               <div class="top">
@@ -270,7 +319,8 @@
                   } @else {
                     <div class="file-list">
                       <div class="file-wrapper" *ngFor="let file of uploadingFiles; index as idx">
-                        <span>{{ file.name }}</span> <app-icon svgIcon="close" (click)="onRemoveFile(idx)" />
+                        <span>{{ file.name }}</span>
+                        <app-icon svgIcon="close" (click)="onRemoveFile(idx)" />
                       </div>
                     </div>
                   }
