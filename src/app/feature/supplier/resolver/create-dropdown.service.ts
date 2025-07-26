@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { OptionModel } from '@model/base/option.model';
+import { CommonHelper } from '../../../shared/helper/common.helper';
 
 @Injectable()
 export class CreateDropdownService {
@@ -17,7 +18,7 @@ export class CreateDropdownService {
   }
 
   setVMInCharges(data: any) {
-    this.vmInCharges = this.toOptionModels(data.vmInCharges);
+    this.vmInCharges = CommonHelper.dropdownToOptionModels(data.vmInCharges);
   }
 
   setAvailabilities(data: any) {

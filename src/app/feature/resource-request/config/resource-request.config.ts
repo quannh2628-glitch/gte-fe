@@ -1,23 +1,130 @@
-import { ColumnType } from '@enum/column.type';
+import { ColumnType, FilterTypeEnum } from '@enum/column.type';
 import { TableColumModel } from '@model/base/table-colum.model';
 
 export const ResourceRequestTableColumns: TableColumModel[] = [
-  { field: 'requestId', label: 'Request ID', type: ColumnType.Text, width: '150px' },
-  { field: 'requestId', label: 'Status', type: ColumnType.Text, width: '100px' },
+  {
+    field: 'requestID',
+    label: 'Request ID',
+    type: ColumnType.Text,
+    width: '150px',
+    filterable: true,
+    filterType: FilterTypeEnum.Contains,
+  },
+  {
+    field: 'status',
+    label: 'Status',
+    type: ColumnType.Text,
+    width: '150px',
+    filterable: true,
+    filterType: FilterTypeEnum.Dropdown,
+    filterData: [],
+  },
 
-  { field: 'requestId', label: 'VM', type: ColumnType.Text, width: '150px' },
+  {
+    field: 'vm',
+    label: 'VM',
+    type: ColumnType.Text,
+    minWidth: '100px',
+    filterable: true,
+    filterType: FilterTypeEnum.Dropdown,
+    filterData: [],
+  },
 
-  { field: 'requestId', label: 'Requestor', type: ColumnType.Text, width: '150px' },
+  {
+    field: 'requestor',
+    label: 'Requestor',
+    type: ColumnType.Text,
+    width: '150px',
+    filterable: true,
+    filterType: FilterTypeEnum.Dropdown,
+    filterData: [],
+  },
 
-  { field: 'requestId', label: 'Source', type: ColumnType.Text, width: '100px' },
+  {
+    field: 'sourceLanguage',
+    label: 'Source',
+    type: ColumnType.Text,
+    width: '100px',
+    filterable: true,
+    filterType: FilterTypeEnum.Dropdown,
+    filterData: [],
+  },
 
-  { field: 'requestId', label: 'Target', type: ColumnType.Text, width: '100px' },
+  {
+    field: 'targetLanguage',
+    label: 'Target',
+    type: ColumnType.Text,
+    width: '100px',
+    filterable: true,
+    filterType: FilterTypeEnum.Dropdown,
+    filterData: [],
+  },
 
-  { field: 'requestId', label: 'Service', type: ColumnType.Text, width: '150px' },
+  {
+    field: 'service',
+    label: 'Service',
+    type: ColumnType.Text,
+    width: '150px',
+    filterable: true,
+    filterType: FilterTypeEnum.Dropdown,
+    filterData: [],
+  },
 
-  { field: 'requestId', label: 'Date of Req', type: ColumnType.Text, width: '150px' },
+  {
+    field: 'dateOfRequestString',
+    label: 'Date of Req',
+    type: ColumnType.Text,
+    width: '200px',
+    filterable: true,
+    filterType: FilterTypeEnum.FromTo,
+  },
 
-  { field: 'requestId', label: 'Deadline', type: ColumnType.Text, width: '150px' },
+  {
+    field: 'deadlineString',
+    label: 'Deadline',
+    type: ColumnType.Text,
+    width: '200px',
+    filterable: true,
+    filterType: FilterTypeEnum.FromTo,
+  },
 
-  { field: 'requestId', label: 'Request Type', type: ColumnType.Text, width: '100px' },
+  {
+    field: 'requestType',
+    label: 'Request Type',
+    type: ColumnType.Text,
+    width: '150px',
+    filterable: true,
+    filterType: FilterTypeEnum.Dropdown,
+    filterData: [],
+  },
 ];
+
+export const StatusDraft = 'Draft';
+export const StatusConfirmationPending = 'Confirmation Pending';
+export const StatusInProgress = 'In Progress';
+export const StatusCancelled = 'Cancelled';
+export const StatusPartiallyDeliver = 'Partially Deliver';
+export const StatusFullDeliver = 'Full Deliver';
+export const StatusNoResources = 'No Resources';
+export const StatusCompleted = 'Completed';
+export const ActionDuplicate = 'Duplicate';
+export const ActionCancel = 'Cancel';
+export const ActionClaim = 'Claim';
+export const ActionAssign = 'Assign';
+export const ActionComplete = 'Complete';
+export const ActionRules = {
+  [ActionDuplicate]: [
+    StatusCancelled,
+    StatusDraft,
+    StatusConfirmationPending,
+    StatusInProgress,
+    StatusPartiallyDeliver,
+    StatusFullDeliver,
+    StatusNoResources,
+    StatusCompleted,
+  ],
+  [ActionCancel]: [StatusDraft, StatusConfirmationPending, StatusInProgress],
+  [ActionClaim]: [StatusConfirmationPending],
+  [ActionAssign]: [StatusConfirmationPending],
+  [ActionComplete]: [StatusPartiallyDeliver, StatusFullDeliver, StatusNoResources, StatusCompleted],
+};

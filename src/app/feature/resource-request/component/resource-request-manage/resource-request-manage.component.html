@@ -11,7 +11,32 @@
       [totalRecords]="totalRecords"
       [(selectedRow)]="selectedItem"
       (onLoad)="getByPage($event)"
-    ></app-table>
+    >
+      <ng-template appTemplate="action" let-row>
+        <div class="w-[150px] table-action">
+          <div class="line flex items-center gap-3" (click)="onEdit(row)">
+            <span class="label">Edit Request</span>
+          </div>
+          <div *ngIf="canCancel(row)" class="line flex items-center gap-3" (click)="onCancel(row)">
+            <span class="label">Cancel Request</span>
+          </div>
+          <div *ngIf="canDuplicate(row)" class="line flex items-center gap-3" (click)="onDuplicate(row)">
+            <span class="label">Duplicate Request</span>
+          </div>
+          <div *ngIf="canClaim(row)" class="line flex items-center gap-3" (click)="onClaim(row)">
+            <span class="label">Claim Request</span>
+          </div>
+          <div *ngIf="canAssign(row)" class="line flex items-center gap-3" (click)="onEdit(row)">
+            <span class="label">Assign Request</span>
+          </div>
+          <div *ngIf="canComplete(row)" class="line flex items-center gap-3" (click)="onEdit(row)">
+            <span class="label">Complete Request</span>
+          </div>
+        </div>
+      </ng-template>
+    </app-table>
   </ng-template>
 </app-table-layout>
 <app-request-form *ngIf="showForm" [(visible)]="showForm" [item]="selectedItem" />
+<app-cancel-request *ngIf="showCancelForm" [(visible)]="showCancelForm" [item]="selectedItem" (reload)="getByPage()" />
+<app-claim-request *ngIf="showClaimForm" [(visible)]="showClaimForm" [item]="selectedItem" (reload)="getByPage()" />

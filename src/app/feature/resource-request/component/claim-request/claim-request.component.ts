@@ -1,6 +1,9 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { DialogSize } from '@enum/dialog.enum';
+import { ApiResponseModel } from '@model/base/api-response.model';
+import { ToastService } from '@service/toast.service';
 import { ResourceRequestTableModel } from '../../model/resource-request.model';
+import { ResourceRequestService } from '../../service/resource-request.service';
 
 @Component({
   selector: 'app-claim-request',
@@ -15,7 +18,24 @@ export class ClaimRequestComponent {
   @Output() reload = new EventEmitter<void>();
   dialogSize = DialogSize;
 
-  onClose() {}
+  constructor(
+    private resourceRequestService: ResourceRequestService,
+    private toastService: ToastService,
+  ) {}
 
-  onSave() {}
+  onClose() {
+    this.visibleChange.emit(false);
+  }
+
+  onSave() {
+    this.resourceRequestService.claim(this.item!.id).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.toastService.success('Resource Request is claimed and processed!');
+        this.visibleChange.emit(false);
+        this.reload.emit();
+        return;
+      }
+      this.toastService.responseError(res);
+    });
+  }
 }

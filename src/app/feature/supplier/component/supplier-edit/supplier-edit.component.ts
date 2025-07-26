@@ -16,7 +16,7 @@ import { AppState } from '../../../../shared/state/app.state';
 import { SupplierFileEnum } from '../../enum/supplier.enum';
 import { SupplierDetailModel } from '../../model/supplier-detail.model';
 import { SupplierTableModel } from '../../model/supplier-table.model';
-import { EditDropdownService } from '../../service/edit-dropdown.service';
+import { EditDropdownService } from '../../resolver/edit-dropdown.service';
 import { SupplierService } from '../../service/supplier.service';
 
 @Component({

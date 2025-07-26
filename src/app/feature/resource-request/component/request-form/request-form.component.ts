@@ -1,9 +1,20 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
 import { DialogSize } from '@enum/dialog.enum';
 import { ActBtnCancel, ActBtnSave } from '@model/base/action-button.model';
+import { ApiResponseModel } from '@model/base/api-response.model';
+import { UserModel } from '@model/base/user.model';
+import { ToastService } from '@service/toast.service';
+import { AutoCompleteCompleteEvent } from 'primeng/autocomplete';
+import { FileSelectEvent } from 'primeng/fileupload';
+import { CommonHelper } from '../../../../shared/helper/common.helper';
+import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
+import { AppState } from '../../../../shared/state/app.state';
+import { QuickSupplierModel } from '../../../supplier/model/quick-supplier.model';
 import { ResourceRequestTableModel } from '../../model/resource-request.model';
+import { CreateDropdownService } from '../../resolver/create-dropdown.service';
+import { ResourceRequestService } from '../../service/resource-request.service';
 
 @Component({
   selector: 'app-request-form',
@@ -24,36 +35,52 @@ export class RequestFormComponent {
     { ...ActBtnSave, label: 'Save', type: ButtonType.OutlinePrimary, command: () => this.onSave() },
     { ...ActBtnCancel, command: () => this.onClose() },
   ];
-  dropdown: any = {};
-  mForm: FormGroup;
-  selectedTab = 0;
 
-  constructor(private fb: FormBuilder) {
+  mForm: FormGroup;
+  submitted = false;
+  selectedQuickItem?: any;
+  quickSearchList: QuickSupplierModel[] = [];
+  selectedTab = 0;
+  user: UserModel;
+  isQuickSearching = false;
+  uploadingFiles: any[] = [];
+
+  constructor(
+    private fb: FormBuilder,
+    private appState: AppState,
+    private resourceRequestService: ResourceRequestService,
+    private toastService: ToastService,
+    public dropdown: CreateDropdownService,
+  ) {
+    this.user = this.appState.profile()!;
+    console.log(this.dropdown);
     this.mForm = this.fb.group({
-      requestId: [''],
-      dateOfRequest: [''],
-      createdBy: [''],
-      requestType: [''],
-      deadline: [''],
-      projectStatus: [''],
-      sourceLanguage: [''],
-      targetLanguage: [''],
-      domain: [''],
+      requestId: [{ value: '', disabled: true }],
+      dateOfRequest: [{ value: new Date(), disabled: true }],
+      timezoneOfReq: [{ value: CommonHelper.defaultValue(dropdown.timeZones), disabled: true }],
+      createdBy: [{ value: this.user.engName, disabled: true }],
+      requestType: ['', [Validators.required]],
+      deadline: ['', [Validators.required]],
+      deadlineTimezone: ['', [Validators.required]],
+      projectStatus: ['', [Validators.required]],
+      sourceLanguage: ['', [Validators.required]],
+      targetLanguage: ['', [Validators.required]],
+      domainIds: [[], [Validators.required]],
       priceList: this.fb.array([]),
       dailyVolume: [''],
       totalVolume: [''],
-      catTools: [''],
+      catTools: [[]],
       otherTools: [''],
-      notes: [''],
+      otherNotes: [''],
     });
     (this.mForm.get('priceList') as FormArray)?.push(
       this.fb.group({
-        service: [''],
-        noOfResources: [''],
-        currency: [''],
+        taskTypeId: ['', [Validators.required]],
+        numberOfResource: ['', [Validators.required]],
+        currencyId: [''],
         rateUnit: [''],
-        preferred: [''],
-        max: [''],
+        preferredBuyingRate: [''],
+        maximumBuyingRate: [''],
       }),
     );
   }
@@ -62,13 +89,86 @@ export class RequestFormComponent {
     this.visibleChange.emit(false);
   }
 
-  onSave() {}
+  onSave() {
+    this.submitted = true;
+    if (!this.mForm.valid) {
+      return;
+    }
+    const body = this.getBody(false);
+    this.resourceRequestService.create(body).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.toastService.success('Save successfully');
+        this.visibleChange.emit(false);
+        this.reload.emit();
+        return;
+      }
+      this.toastService.responseError(res);
+    });
+  }
 
   onSubmit() {}
 
-  addPrice(idx: number) {}
+  getBody(isSubmit: boolean) {
+    const priceList = this.priceList.getRawValue().map((i: any) => ({
+      ...i,
+    }));
+    return {
+      ...this.mForm.value,
+      deadline: DatetimeHelper.dateToDateStr(this.mForm.value.deadline),
+      resourceRequestServices: priceList,
+      isSubmit,
+      clientOrLeadId: this.selectedQuickItem.id,
+      leadScore: this.selectedQuickItem.leadScore,
+    };
+  }
 
-  removePrice(i: number) {}
+  addPrice(idx: number) {
+    this.priceList.insert(
+      idx + 1,
+      this.fb.group({
+        taskTypeId: ['', [Validators.required]],
+        numberOfResource: ['', [Validators.required]],
+        currencyId: [''],
+        rateUnit: [''],
+        preferredBuyingRate: [''],
+        maximumBuyingRate: [''],
+      }),
+    );
+  }
+
+  removePrice(i: number) {
+    this.priceList.removeAt(i);
+  }
+
+  onSearch(event: AutoCompleteCompleteEvent) {
+    this.isQuickSearching = false;
+    if (!event.query || event.query.length < 2) {
+      return;
+    }
+    this.resourceRequestService.quickSearch(event.query).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.isQuickSearching = true;
+        this.quickSearchList = (res.data || []) as QuickSupplierModel[];
+        return;
+      }
+      this.toastService.responseError(res);
+    });
+  }
+
+  onQuickSearchChange() {
+    this.isQuickSearching = false;
+    if (typeof this.selectedQuickItem == 'string') {
+      return;
+    }
+  }
+
+  onSelectFile(event: FileSelectEvent) {
+    this.uploadingFiles = event.currentFiles;
+  }
+
+  onRemoveFile(idx: number) {
+    this.uploadingFiles.splice(idx, 1);
+  }
 
   get requestId() {
     return this.mForm.get('requestId') as FormControl;
@@ -76,6 +176,10 @@ export class RequestFormComponent {
 
   get dateOfRequest() {
     return this.mForm.get('dateOfRequest') as FormControl;
+  }
+
+  get timezoneOfReq() {
+    return this.mForm.get('timezoneOfReq') as FormControl;
   }
 
   get createdBy() {
@@ -90,6 +194,10 @@ export class RequestFormComponent {
     return this.mForm.get('deadline') as FormControl;
   }
 
+  get deadlineTimezone() {
+    return this.mForm.get('deadlineTimezone') as FormControl;
+  }
+
   get projectStatus() {
     return this.mForm.get('projectStatus') as FormControl;
   }
@@ -102,8 +210,8 @@ export class RequestFormComponent {
     return this.mForm.get('targetLanguage') as FormControl;
   }
 
-  get domain() {
-    return this.mForm.get('domain') as FormControl;
+  get domainIds() {
+    return this.mForm.get('domainIds') as FormControl;
   }
 
   get priceList() {
@@ -126,7 +234,7 @@ export class RequestFormComponent {
     return this.mForm.get('otherTools') as FormControl;
   }
 
-  get notes() {
-    return this.mForm.get('notes') as FormControl;
+  get otherNotes() {
+    return this.mForm.get('otherNotes') as FormControl;
   }
 }

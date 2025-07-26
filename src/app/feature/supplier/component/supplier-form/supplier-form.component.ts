@@ -8,7 +8,7 @@ import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
-import { CreateDropdownService } from '../../service/create-dropdown.service';
+import { CreateDropdownService } from '../../resolver/create-dropdown.service';
 import { SupplierService } from '../../service/supplier.service';
 
 @Component({

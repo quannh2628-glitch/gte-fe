@@ -24,10 +24,10 @@ import { ViewPerformanceComponent } from './component/view-performance/view-perf
 import { ProSelfClaimComponent } from './component/view-production-info/pro-self-claim/pro-self-claim.component';
 import { ProServiceRateComponent } from './component/view-production-info/pro-service-rate/pro-service-rate.component';
 import { ViewProductionInfoComponent } from './component/view-production-info/view-production-info.component';
-import { CreateDropdownResolver } from './service/create-dropdown.resolver';
-import { EditDropdownResolver } from './service/edit-dropdown.resolver';
-import { FeedbackDropdownResolver } from './service/feedback-dropdown.resolver';
-import { FilterDropdownResolver } from './service/filter-dropdown.resolver';
+import { CreateDropdownResolver } from './resolver/create-dropdown.resolver';
+import { EditDropdownResolver } from './resolver/edit-dropdown.resolver';
+import { FeedbackDropdownResolver } from './resolver/feedback-dropdown.resolver';
+import { FilterDropdownResolver } from './resolver/filter-dropdown.resolver';
 import { ProductionDropdownResolver } from './service/production-dropdown.resolver';
 import { TestResultDropdownResolve } from './service/test-result-dropdown.resolve';
 

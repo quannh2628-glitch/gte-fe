@@ -8,9 +8,23 @@ import { RequestFormComponent } from './component/request-form/request-form.comp
 import { RequestResultFormComponent } from './component/request-result-form/request-result-form.component';
 import { RequestResultComponent } from './component/request-result/request-result.component';
 import { ResourceRequestManageComponent } from './component/resource-request-manage/resource-request-manage.component';
+import { CreateDropdownResolver } from './resolver/create-dropdown.resolver';
+import { FilterDropdownResolver } from './resolver/filter-dropdown.resolver';
 
 @NgModule({
-  imports: [RouterModule.forChild([{ path: '', component: ResourceRequestManageComponent }]), SharedModule],
+  imports: [
+    RouterModule.forChild([
+      {
+        path: '',
+        component: ResourceRequestManageComponent,
+        resolve: {
+          filterDropdown: FilterDropdownResolver,
+          createDropdown: CreateDropdownResolver,
+        },
+      },
+    ]),
+    SharedModule,
+  ],
   declarations: [
     ResourceRequestManageComponent,
     RequestFormComponent,

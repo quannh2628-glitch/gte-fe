@@ -9,7 +9,7 @@ import { CommonHelper } from '../../../../../shared/helper/common.helper';
 import { ObjectHelper } from '../../../../../shared/helper/object.helper';
 import { ProductionInfoTableModel } from '../../../model/production-info-table.model';
 import { SupplierDetailModel } from '../../../model/supplier-detail.model';
-import { EditDropdownService } from '../../../service/edit-dropdown.service';
+import { EditDropdownService } from '../../../resolver/edit-dropdown.service';
 import { ProductionDropdownService } from '../../../service/production-dropdown.service';
 import { SupplierProductionInfoService } from '../../../service/supplier-production-info.service';
 

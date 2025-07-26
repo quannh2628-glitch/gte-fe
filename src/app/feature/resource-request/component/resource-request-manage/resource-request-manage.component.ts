@@ -1,22 +1,37 @@
-import { Component } from '@angular/core';
+import { AfterContentInit, Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { ButtonType } from '@enum/button.type';
+import { PermissionEnum, RoleEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
-import { ParamModel } from '@model/base/filter.model';
 import { TableColumModel } from '@model/base/table-colum.model';
 import { UserModel } from '@model/base/user.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
+import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { AppState } from '../../../../shared/state/app.state';
-import { ResourceRequestTableColumns } from '../../config/resource-request.config';
+import {
+  ActionAssign,
+  ActionCancel,
+  ActionClaim,
+  ActionComplete,
+  ActionDuplicate,
+  ActionRules,
+  ResourceRequestTableColumns,
+  StatusCancelled,
+  StatusDraft,
+} from '../../config/resource-request.config';
 import { ResourceRequestTableModel } from '../../model/resource-request.model';
+import { CreateDropdownService } from '../../resolver/create-dropdown.service';
+import { FilterDropdownService } from '../../resolver/filter-dropdown.service';
 import { ResourceRequestService } from '../../service/resource-request.service';
 
 @Component({
   selector: 'app-resource-request-manage',
   templateUrl: './resource-request-manage.component.html',
   styleUrl: './resource-request-manage.component.scss',
+  providers: [FilterDropdownService, CreateDropdownService],
 })
-export class ResourceRequestManageComponent {
+export class ResourceRequestManageComponent implements AfterContentInit {
   columns: TableColumModel[] = ResourceRequestTableColumns;
   data: ResourceRequestTableModel[] = [];
   selectedItem?: ResourceRequestTableModel;
@@ -24,15 +39,54 @@ export class ResourceRequestManageComponent {
   first = 0;
   totalRecords = 0;
   user: UserModel;
+  roles: string[] = [];
   buttonType = ButtonType;
   showForm = false;
+  showCancelForm = false;
+  showClaimForm = false;
+  permissionEnum = PermissionEnum;
+
   constructor(
     private appState: AppState,
     private toastService: ToastService,
     private confirmService: ConfirmDialogService,
     private service: ResourceRequestService,
+    private activatedRoute: ActivatedRoute,
+    private filterDropdownService: FilterDropdownService,
+    private createDropdownService: CreateDropdownService,
   ) {
+    const filterDropdown = this.activatedRoute.snapshot.data['filterDropdown'];
+    this.filterDropdownService.setFilter(filterDropdown);
+    const createDropdown = this.activatedRoute.snapshot.data['createDropdown'];
+    this.createDropdownService.setFilter(createDropdown);
     this.user = this.appState.profile()!;
+    this.roles = this.user.roles;
+  }
+
+  ngAfterContentInit(): void {
+    this.columns.forEach((column) => {
+      if (column.field === 'status') {
+        column.filterData = CommonHelper.toDropdownFilterModel(this.filterDropdownService.statuses);
+      }
+      if (column.field === 'vm') {
+        column.filterData = CommonHelper.toDropdownFilterModel(this.filterDropdownService.vms);
+      }
+      if (column.field === 'requestor') {
+        column.filterData = CommonHelper.toDropdownFilterModel(this.filterDropdownService.requestors);
+      }
+      if (column.field === 'sourceLanguage') {
+        column.filterData = CommonHelper.toDropdownFilterModel(this.filterDropdownService.languages);
+      }
+      if (column.field === 'targetLanguage') {
+        column.filterData = CommonHelper.toDropdownFilterModel(this.filterDropdownService.languages);
+      }
+      if (column.field === 'service') {
+        column.filterData = CommonHelper.toDropdownFilterModel(this.filterDropdownService.services);
+      }
+      if (column.field === 'requestType') {
+        column.filterData = CommonHelper.toDropdownFilterModel(this.filterDropdownService.requestTypes);
+      }
+    });
   }
 
   getByPage(event: any = null) {
@@ -42,11 +96,11 @@ export class ResourceRequestManageComponent {
       this.pageSize = event.rows;
       pageIndex = event.first / event.rows + 1;
     }
-    const params: ParamModel = {
+    const body: any = {
       pageNumber: pageIndex,
       pageSize: this.pageSize,
     };
-    this.service.getByPage(params).subscribe((res: ApiResponseModel) => {
+    this.service.getPage(body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
         this.data = res.data as ResourceRequestTableModel[];
         this.totalRecords = res.total!;
@@ -58,5 +112,101 @@ export class ResourceRequestManageComponent {
 
   onCreate() {
     this.showForm = true;
+  }
+
+  onEdit(row: any) {
+    this.selectedItem = row;
+    this.showForm = true;
+  }
+
+  onCancel(row: ResourceRequestTableModel) {
+    this.selectedItem = row;
+    this.showCancelForm = true;
+  }
+
+  onDuplicate(row: ResourceRequestTableModel) {
+    this.confirmService.confirmProcess()?.subscribe((confirm: boolean) => {
+      if (confirm) {
+        this.service.duplicate(row.id).subscribe((res: ApiResponseModel) => {
+          if (res.succeeded) {
+            this.toastService.success('Resource Request is duplicated!');
+            this.getByPage();
+            return;
+          }
+          this.toastService.responseError(res);
+        });
+      }
+    });
+  }
+
+  onClaim(row: ResourceRequestTableModel) {
+    this.selectedItem = row;
+    this.showClaimForm = true;
+  }
+
+  canCancel(row: ResourceRequestTableModel) {
+    if (!ActionRules[ActionCancel].includes(row.status)) {
+      return false;
+    }
+    if (this.roles.includes(RoleEnum.ADMIN) || this.roles.includes(RoleEnum.BOM)) {
+      return true;
+    }
+    if (this.roles.includes(RoleEnum.SALES) || this.roles.includes(RoleEnum.AM) || this.roles.includes(RoleEnum.PM)) {
+      return this.isOwner(row);
+    }
+    return false;
+  }
+
+  canDuplicate(row: ResourceRequestTableModel) {
+    if (!ActionRules[ActionDuplicate].includes(row.status)) {
+      return false;
+    }
+    if (this.roles.includes(RoleEnum.ADMIN) || this.roles.includes(RoleEnum.BOM)) {
+      return true;
+    }
+    if (this.roles.includes(RoleEnum.SALES) || this.roles.includes(RoleEnum.AM) || this.roles.includes(RoleEnum.PM)) {
+      if (row.status === StatusDraft || row.status === StatusCancelled) {
+        return this.isOwner(row);
+      }
+      return true;
+    }
+    return false;
+  }
+
+  canClaim(row: ResourceRequestTableModel) {
+    if (!ActionRules[ActionClaim].includes(row.status)) {
+      return false;
+    }
+    if (!this.roles.includes(RoleEnum.VM)) {
+      return true;
+    }
+    return false;
+  }
+
+  canAssign(row: ResourceRequestTableModel) {
+    if (!ActionRules[ActionAssign].includes(row.status)) {
+      return false;
+    }
+    if (!this.roles.includes(RoleEnum.VM)) {
+      return true;
+    }
+    return false;
+  }
+
+  canComplete(row: ResourceRequestTableModel) {
+    if (!ActionRules[ActionComplete].includes(row.status)) {
+      return false;
+    }
+    if (this.roles.includes(RoleEnum.ADMIN) || this.roles.includes(RoleEnum.BOM)) {
+      return true;
+    }
+    if (this.roles.includes(RoleEnum.SALES) || this.roles.includes(RoleEnum.AM) || this.roles.includes(RoleEnum.PM)) {
+      return this.isOwner(row);
+    }
+    return false;
+  }
+
+  isOwner(row: ResourceRequestTableModel) {
+    return this.user.id === row.requestorId;
   }
 }

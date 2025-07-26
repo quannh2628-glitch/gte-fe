@@ -1,7 +1,40 @@
 export interface ResourceRequestTableModel {
   id: string;
+  requestID: string;
+  status: string;
+  vm: string;
+  requestor: string;
+  requestorId: string;
+  sourceLanguage: string;
+  targetLanguage: string;
+  service: string;
+  dateOfRequestString: string;
+  deadlineString: string;
+  requestType: string;
 }
-
+export interface ResourceRequestServiceModel {
+  taskTypeId: string;
+  numberOfResource: number;
+  currencyId: string;
+  rateUnit: number;
+  preferredBuyingRate: number;
+  maximumBuyingRate: number;
+}
 export interface ResourceRequestModel {
-  id: string;
+  requestType: number;
+  deadline: string;
+  deadlineTimezone: string;
+  clientOrLeadId: string;
+  leadScore: number;
+  projectStatus: number;
+  sourceLanguage: number;
+  targetLanguage: number;
+  domainIds: string[];
+  dailyVolume: string;
+  totalVolume: string;
+  otherTools: string;
+  otherNotes: string;
+  isSubmit: boolean;
+  catToolIds: string[];
+  resourceRequestServices: ResourceRequestServiceModel[];
 }

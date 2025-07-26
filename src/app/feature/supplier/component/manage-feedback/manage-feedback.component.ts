@@ -11,7 +11,7 @@ import { ToastService } from '@service/toast.service';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { AppState } from '../../../../shared/state/app.state';
 import { SupplierTableModel } from '../../model/supplier-table.model';
-import { FeedbackDropdownService } from '../../service/feedback-dropdown.service';
+import { FeedbackDropdownService } from '../../resolver/feedback-dropdown.service';
 import { SupplierFeedbackService } from '../../service/supplier-feedback.service';
 
 @Component({

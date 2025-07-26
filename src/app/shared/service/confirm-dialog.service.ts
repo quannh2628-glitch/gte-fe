@@ -68,4 +68,15 @@ export class ConfirmDialogService {
     });
     return this.ref?.onClose;
   }
+
+  confirmProcess(message = 'Are you sure you want to process?', title = 'Warning') {
+    this.ref = this.dialogService.open(ConfirmDialogComponent, {
+      showHeader: false,
+      width: '400px',
+      data: { message, title, icon: 'confirm-warning' },
+      closable: false,
+      dismissableMask: true,
+    });
+    return this.ref?.onClose;
+  }
 }

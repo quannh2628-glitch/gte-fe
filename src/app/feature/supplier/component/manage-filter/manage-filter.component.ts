@@ -6,7 +6,7 @@ import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { QuickSupplierModel } from '../../model/quick-supplier.model';
-import { FilterDropdownService } from '../../service/filter-dropdown.service';
+import { FilterDropdownService } from '../../resolver/filter-dropdown.service';
 import { SupplierService } from '../../service/supplier.service';
 
 @Component({

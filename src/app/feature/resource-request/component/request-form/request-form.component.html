@@ -26,7 +26,21 @@
                 <div class="top">
                   <label class="label">Date of Request</label>
                 </div>
-                <p-datePicker [showIcon]="true" styleClass="w-full" [formControl]="dateOfRequest"></p-datePicker>
+                <div class="w-full grid grid-cols-5 gap-2">
+                  <div class="col-span-3">
+                    <p-datePicker [showIcon]="true" styleClass="w-full" [formControl]="dateOfRequest"></p-datePicker>
+                  </div>
+                  <div class="col-span-2">
+                    <p-select
+                      [options]="dropdown.timeZones"
+                      [formControl]="timezoneOfReq"
+                      optionLabel="label"
+                      optionValue="value"
+                      styleClass="w-full"
+                      appendTo="body"
+                    ></p-select>
+                  </div>
+                </div>
               </div>
               <div class="field col-span-1">
                 <div class="top">
@@ -37,23 +51,63 @@
             </div>
 
             <div class="grid grid-cols-4 gap-8 mb-4">
-              <div class="field col-span-1">
+              <div class="field col-span-1" [class.error]="submitted && requestType.errors?.['required']">
                 <div class="top">
-                  <label class="label">Request Type</label>
+                  <label class="label require">Request Type</label>
+                  <p class="message">This field is required</p>
                 </div>
-                <p-select class="w-full" [options]="dropdown.requestTypeList" [formControl]="requestType"></p-select>
+                <p-select class="w-full" [options]="dropdown.requestTypes" [formControl]="requestType"></p-select>
               </div>
-              <div class="field col-span-1">
+              <div class="field col-span-1" [class.error]="submitted && deadline.errors?.['required']">
                 <div class="top">
-                  <label class="label">Deadline</label>
+                  <label class="label require">Deadline</label>
+                  <p class="message">This field is required</p>
                 </div>
-                <p-datePicker [showIcon]="true" styleClass="w-full" [formControl]="deadline"></p-datePicker>
+                <div class="w-full grid grid-cols-5 gap-2">
+                  <div class="col-span-3">
+                    <p-datePicker [showIcon]="true" styleClass="w-full" [formControl]="deadline"></p-datePicker>
+                  </div>
+                  <div class="col-span-2">
+                    <p-select
+                      [options]="dropdown.timeZones"
+                      [formControl]="deadlineTimezone"
+                      optionLabel="label"
+                      optionValue="value"
+                      styleClass="w-full"
+                      appendTo="body"
+                    ></p-select>
+                  </div>
+                </div>
               </div>
-              <div class="field col-span-1">
+              <div class="field col-span-1" [class.error]="submitted && !selectedQuickItem">
                 <div class="top">
-                  <label class="label">Client/Lead</label>
+                  <label class="label require">Client/Lead</label>
+                  <p class="message">This field is required</p>
                 </div>
-                <p-autoComplete />
+                <div class="any-search" [class.error]="submitted && !selectedQuickItem">
+                  <p-autoComplete
+                    placeholder="Enter Name, short name or ID"
+                    optionLabel="fullName"
+                    [minLength]="2"
+                    [(ngModel)]="selectedQuickItem"
+                    (ngModelChange)="onQuickSearchChange()"
+                    [suggestions]="quickSearchList"
+                    [showEmptyMessage]="true"
+                    (completeMethod)="onSearch($event)"
+                    [ngModelOptions]="{ standalone: true }"
+                  >
+                    <ng-template let-supplier pTemplate="item">
+                      <div class="quick-search-result">
+                        <div class="font-medium">{{ supplier.code }} - {{ supplier.shortName }}</div>
+                        <div>
+                          <span class="font-medium">{{ supplier.fullName }}</span
+                          >&nbsp;<span class="font-normal">{{ supplier.email }}</span>
+                        </div>
+                      </div>
+                    </ng-template>
+                  </p-autoComplete>
+                  <div *ngIf="isQuickSearching && quickSearchList.length == 0" class="no-record">No records found</div>
+                </div>
               </div>
               <div class="field col-span-1">
                 <div class="top">
@@ -63,47 +117,59 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-4 gap-8 mb-4">
-              <div class="field col-span-1">
+            <div class="grid grid-cols-4 gap-8 mb-6">
+              <div class="field col-span-1" [class.error]="submitted && projectStatus.errors?.['required']">
                 <div class="top">
-                  <label class="label">Project Status</label>
+                  <label class="label require">Project Status</label>
+                  <p class="message">This field is required</p>
                 </div>
-                <p-select class="w-full" [options]="dropdown.statusList" [formControl]="projectStatus"></p-select>
+                <p-select class="w-full" [options]="dropdown.projectStatus" [formControl]="projectStatus"></p-select>
               </div>
-              <div class="field col-span-1">
+              <div class="field col-span-1" [class.error]="submitted && sourceLanguage.errors?.['required']">
                 <div class="top">
-                  <label class="label">Source Language</label>
+                  <label class="label require">Source Language</label>
+                  <p class="message">This field is required</p>
                 </div>
-                <p-select class="w-full" [options]="dropdown.projectList" [formControl]="sourceLanguage"></p-select>
+                <p-select class="w-full" [options]="dropdown.languages" [formControl]="sourceLanguage"></p-select>
               </div>
-              <div class="field col-span-1">
+              <div class="field col-span-1" [class.error]="submitted && targetLanguage.errors?.['required']">
                 <div class="top">
                   <label class="label">Target Language</label>
+                  <p class="message">This field is required</p>
                 </div>
-                <p-select class="w-full" [options]="dropdown.projectList" [formControl]="targetLanguage"></p-select>
+                <p-select class="w-full" [options]="dropdown.languages" [formControl]="targetLanguage"></p-select>
               </div>
-              <div class="field col-span-1">
+              <div class="field col-span-1" [class.error]="submitted && domainIds.errors?.['required']">
                 <div class="top">
-                  <label class="label">Domain</label>
+                  <label class="label require">Domain</label>
+                  <p class="message">This field is required</p>
                 </div>
-                <p-select class="w-full" [options]="dropdown.projectList" [formControl]="domain"></p-select>
+                <p-multiSelect class="w-full" [options]="dropdown.domains" [formControl]="domainIds"></p-multiSelect>
               </div>
             </div>
 
             <div formArrayName="priceList">
-              <div class="grid grid-cols-4 gap-8 mb-4" *ngFor="let item of priceList.controls; let i = index" [formGroupName]="i">
-                <div class="field col-span-1 grid grid-cols-2 gap-4">
+              <div class="grid grid-cols-4 gap-8 mb-6" *ngFor="let item of priceList.controls; let i = index" [formGroupName]="i">
+                <div
+                  class="field col-span-1 grid grid-cols-2 gap-4"
+                  [class.error]="submitted && item.get('taskTypeId')?.errors?.['required']"
+                >
                   <div class="field col-span-1">
                     <div class="top">
-                      <label class="label">Service</label>
+                      <label class="label require">Service</label>
                     </div>
-                    <p-select styleClass="w-full" [formControlName]="'service'"></p-select>
+                    <p-select
+                      styleClass="w-full"
+                      [formControlName]="'taskTypeId'"
+                      [options]="dropdown.services"
+                      [appendTo]="'body'"
+                    ></p-select>
                   </div>
-                  <div class="field col-span-1">
+                  <div class="field col-span-1" [class.error]="submitted && item.get('numberOfResource')?.errors?.['required']">
                     <div class="top">
-                      <label class="label">No. of Resources</label>
+                      <label class="label require">No. of Resources</label>
                     </div>
-                    <p-inputNumber styleClass="w-full" [formControlName]="'noOfResources'"></p-inputNumber>
+                    <p-inputNumber styleClass="w-full" [formControlName]="'numberOfResource'"></p-inputNumber>
                   </div>
                 </div>
 
@@ -112,7 +178,12 @@
                     <div class="top">
                       <label class="label">Currency</label>
                     </div>
-                    <p-select styleClass="w-full" [formControlName]="'currency'"></p-select>
+                    <p-select
+                      styleClass="w-full"
+                      [formControlName]="'currencyId'"
+                      [options]="dropdown.currencies"
+                      [appendTo]="'body'"
+                    ></p-select>
                   </div>
                   <div class="field col-span-1">
                     <div class="top">
@@ -127,20 +198,20 @@
                     <div class="top">
                       <label class="label">Preferred Buying Rate</label>
                     </div>
-                    <p-inputNumber styleClass="w-full" [formControlName]="'preferred'"></p-inputNumber>
+                    <p-inputNumber styleClass="w-full" [formControlName]="'preferredBuyingRate'"></p-inputNumber>
                   </div>
                   <div class="field col-span-1">
                     <div class="top">
                       <label class="label">Max. Buying Rate</label>
                     </div>
-                    <p-inputNumber styleClass="w-full" [formControlName]="'max'"></p-inputNumber>
+                    <p-inputNumber styleClass="w-full" [formControlName]="'maximumBuyingRate'"></p-inputNumber>
                   </div>
                 </div>
                 <div class="field col-span-1">
                   <div class="top">
                     <label class="label">&nbsp;</label>
                   </div>
-                  <div>
+                  <div class="flex gap-3">
                     <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="addPrice(i)"></app-button>
                     <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger" (click)="removePrice(i)"></app-button>
                   </div>
@@ -175,11 +246,36 @@
               </div>
             </div>
 
-            <div class="field">
+            <div class="field mb-4">
               <div class="top">
                 <label class="label">Project information/Other notes</label>
               </div>
-              <p-editor class="w-full" [formControl]="notes"></p-editor>
+              <p-editor class="w-full" [style]="{ height: '150px' }" [formControl]="otherNotes"></p-editor>
+            </div>
+            <div class="field mb-4">
+              <div class="top">
+                <label class="label">Attachments(if any)</label>
+              </div>
+              <p-fileupload
+                name="demo[]"
+                [multiple]="true"
+                accept="image/*"
+                maxFileSize="1000000"
+                mode="advanced"
+                (onSelect)="onSelectFile($event)"
+              >
+                <ng-template #content>
+                  @if (uploadingFiles.length === 0) {
+                    <div class="no-file">Drag and drop files to here to upload.</div>
+                  } @else {
+                    <div class="file-list">
+                      <div class="file-wrapper" *ngFor="let file of uploadingFiles; index as idx">
+                        <span>{{ file.name }}</span> <app-icon svgIcon="close" (click)="onRemoveFile(idx)" />
+                      </div>
+                    </div>
+                  }
+                </ng-template>
+              </p-fileupload>
             </div>
           </div>
         </p-tabpanel>

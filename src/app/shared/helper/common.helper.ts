@@ -1,3 +1,4 @@
+import { DropdownFilterModel, FilterModel } from '@model/base/filter.model';
 import { OptionModel } from '@model/base/option.model';
 import { USER } from '@service/local-storage.service';
 
@@ -71,6 +72,17 @@ export class CommonHelper {
     return (data || []).map((item) => ({
       value: item.value,
       label: item.text,
+    }));
+  }
+
+  static toDropdownFilterModel(data: any[]): DropdownFilterModel[] {
+    if (!data || data.length === 0) {
+      return [];
+    }
+    return data.map((item) => ({
+      checked: false,
+      label: item.label,
+      value: item.value,
     }));
   }
 

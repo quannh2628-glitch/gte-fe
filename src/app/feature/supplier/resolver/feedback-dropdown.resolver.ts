@@ -3,19 +3,20 @@ import { Resolve } from '@angular/router';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ToastService } from '@service/toast.service';
 import { map } from 'rxjs';
-import { SupplierService } from './supplier.service';
+import { SupplierFeedbackService } from '../service/supplier-feedback.service';
+import { SupplierService } from '../service/supplier.service';
 
 @Injectable({
   providedIn: 'root',
 })
-export class CreateDropdownResolver implements Resolve<any> {
+export class FeedbackDropdownResolver implements Resolve<any> {
   constructor(
-    private service: SupplierService,
+    private service: SupplierFeedbackService,
     private toastService: ToastService,
   ) {}
 
   resolve() {
-    return this.service.getDropdownCreate().pipe(
+    return this.service.getDropdown().pipe(
       map((res: ApiResponseModel) => {
         if (res.succeeded) {
           return res.data;

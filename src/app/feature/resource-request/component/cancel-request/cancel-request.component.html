@@ -1,16 +1,24 @@
 <app-form-layout
   [visible]="visible"
-  pageTitle="  Cancel Resource Request"
+  pageTitle="Cancel Resource Request"
   (visibleChange)="onClose()"
   (close)="onClose()"
   (save)="onSave()"
-  [layoutWidth]="dialogSize.XS"
+  [layoutWidth]="dialogSize.SM"
 >
   <ng-template appTemplate="content">
-    <div class="grid grid-cols-2">
-      <div class="col-span-1">Assign this request to</div>
-      <div class="col-span-1">
-        <p-select />
+    <div class="form" [formGroup]="mForm">
+      <div class="field" [class.error]="submitted && reason.errors?.['required']">
+        <div class="top">
+          <label class="label require">Reason</label>
+          <p class="message">This field is required</p>
+        </div>
+        <p-editor
+          class="w-full"
+          [style]="{ height: '150px' }"
+          [formControl]="reason"
+          placeholder="Enter reason to concel the request..."
+        ></p-editor>
       </div>
     </div>
   </ng-template>
