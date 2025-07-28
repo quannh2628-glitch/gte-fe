@@ -12,6 +12,7 @@ export interface ResourceRequestTableModel {
   deadlineString: string;
   requestType: string;
 }
+
 export interface ResourceRequestServiceModel {
   taskTypeId: string;
   numberOfResource: number;
@@ -20,6 +21,7 @@ export interface ResourceRequestServiceModel {
   preferredBuyingRate: number;
   maximumBuyingRate: number;
 }
+
 export interface ResourceRequestModel {
   requestType: number;
   deadline: string;
@@ -37,4 +39,13 @@ export interface ResourceRequestModel {
   isSubmit: boolean;
   catToolIds: string[];
   resourceRequestServices: ResourceRequestServiceModel[];
+}
+
+export interface QuickSearchModel {
+  code: string;
+  fullName: string;
+  id: string;
+  leadScore: number | null;
+  shortName: string;
+  type: string;
 }

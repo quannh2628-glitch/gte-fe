@@ -1,0 +1,18 @@
+<div class="quick-search">
+  <p-autoComplete
+    placeholder="Enter Name, short name or ID"
+    optionLabel="fullName"
+    [minLength]="2"
+    [(ngModel)]="selectedQuickItem"
+    (ngModelChange)="onQuickSearchChange()"
+    [suggestions]="quickSearchList"
+    [showEmptyMessage]="true"
+    (completeMethod)="onSearch($event)"
+    [ngModelOptions]="{ standalone: true }"
+  >
+    <ng-template let-item pTemplate="item">
+      <ng-container *ngTemplateOutlet="optionTemplate; context: { $implicit: item }"></ng-container>
+    </ng-template>
+  </p-autoComplete>
+  <div *ngIf="isQuickSearching && quickSearchList.length == 0" class="no-record">No records found</div>
+</div>

@@ -37,6 +37,7 @@ import { FilterDropdownComponent } from './component/filter-dropdown/filter-drop
 import { FilterFromToComponent } from './component/filter-from-to/filter-from-to.component';
 import { IconComponent } from './component/icon/icon.component';
 import { LoadingSpinnerComponent } from './component/loading-spinner/loading-spinner.component';
+import { QuickSearchComponent } from './component/quick-search/quick-search.component';
 import { SearchInputComponent } from './component/search-input/search-input.component';
 import { TableComponent } from './component/table/table.component';
 import { TagInputComponent } from './component/tag-input/tag-input.component';
@@ -70,6 +71,7 @@ const components = [
   ConfirmDialogComponent,
   FileUploadComponent,
   OnlyNumberDirective,
+  QuickSearchComponent,
 ];
 
 const primengModules = [

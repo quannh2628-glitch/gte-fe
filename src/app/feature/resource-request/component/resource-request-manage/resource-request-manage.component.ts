@@ -177,7 +177,7 @@ export class ResourceRequestManageComponent implements AfterContentInit {
     if (!ActionRules[ActionClaim].includes(row.status)) {
       return false;
     }
-    if (!this.roles.includes(RoleEnum.VM)) {
+    if (this.roles.includes(RoleEnum.VM)) {
       return true;
     }
     return false;
@@ -187,7 +187,7 @@ export class ResourceRequestManageComponent implements AfterContentInit {
     if (!ActionRules[ActionAssign].includes(row.status)) {
       return false;
     }
-    if (!this.roles.includes(RoleEnum.VM)) {
+    if (this.roles.includes(RoleEnum.VM)) {
       return true;
     }
     return false;

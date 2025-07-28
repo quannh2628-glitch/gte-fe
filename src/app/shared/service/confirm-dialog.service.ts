@@ -69,7 +69,7 @@ export class ConfirmDialogService {
     return this.ref?.onClose;
   }
 
-  confirmProcess(message = 'Are you sure you want to process?', title = 'Warning') {
+  confirmProcess(message = 'Are you sure you want to continue process?', title = 'Warning') {
     this.ref = this.dialogService.open(ConfirmDialogComponent, {
       showHeader: false,
       width: '400px',

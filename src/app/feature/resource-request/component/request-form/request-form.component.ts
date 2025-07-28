@@ -12,7 +12,7 @@ import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { AppState } from '../../../../shared/state/app.state';
 import { QuickSupplierModel } from '../../../supplier/model/quick-supplier.model';
-import { ResourceRequestTableModel } from '../../model/resource-request.model';
+import { QuickSearchModel, ResourceRequestTableModel } from '../../model/resource-request.model';
 import { CreateDropdownService } from '../../resolver/create-dropdown.service';
 import { ResourceRequestService } from '../../service/resource-request.service';
 
@@ -38,13 +38,14 @@ export class RequestFormComponent {
   pDateFormat = DatetimeHelper.P_DATE_FORMAT;
   mForm: FormGroup;
   submitted = false;
-  selectedQuickItem?: any;
-  quickSearchList: QuickSupplierModel[] = [];
+  selectedQuickItem: any;
+  quickSearchList: QuickSearchModel[] = [];
   selectedTab = 0;
   user: UserModel;
   isQuickSearching = false;
   uploadingFiles: any[] = [];
   deadlineDate: Date = DatetimeHelper.firstOfDay(new Date());
+
   constructor(
     private fb: FormBuilder,
     private appState: AppState,
@@ -117,8 +118,8 @@ export class RequestFormComponent {
       deadline: DatetimeHelper.datetimeToStr(this.mForm.value.deadline),
       resourceRequestServices: priceList,
       isSubmit,
-      clientOrLeadId: this.selectedQuickItem.id,
-      leadScore: this.selectedQuickItem.leadScore,
+      clientOrLeadId: (this.selectedQuickItem as QuickSearchModel)!.id,
+      leadScore: (this.selectedQuickItem as QuickSearchModel)!.leadScore,
     };
   }
 
@@ -141,26 +142,14 @@ export class RequestFormComponent {
   }
 
   onSearch(event: AutoCompleteCompleteEvent) {
-    this.isQuickSearching = false;
-    if (!event.query || event.query.length < 2) {
-      return;
-    }
     this.resourceRequestService.quickSearch(event.query).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
         this.isQuickSearching = true;
-        this.quickSearchList = (res.data || []) as QuickSupplierModel[];
+        this.quickSearchList = (res.data || []) as QuickSearchModel[];
         return;
       }
       this.toastService.responseError(res);
     });
-  }
-
-  onQuickSearchChange() {
-    this.isQuickSearching = false;
-    if (typeof this.selectedQuickItem == 'string') {
-      return;
-    }
-    this.leadScore.setValue(this.selectedQuickItem.leadScore);
   }
 
   onSelectFile(event: FileSelectEvent) {
@@ -169,6 +158,15 @@ export class RequestFormComponent {
 
   onRemoveFile(idx: number) {
     this.uploadingFiles.splice(idx, 1);
+  }
+
+  onSetQuickSearchItem(event: any) {
+    console.log(event);
+    this.selectedQuickItem = event;
+    if (typeof this.selectedQuickItem == 'string') {
+      return;
+    }
+    this.leadScore.setValue(event.leadScore == -1 || !event.leadScore ? 'None' : event.leadScore);
   }
 
   get requestId() {

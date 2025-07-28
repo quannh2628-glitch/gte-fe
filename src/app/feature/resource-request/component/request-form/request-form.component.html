@@ -1,6 +1,6 @@
 <app-form-layout
   [visible]="visible"
-  pageTitle="{{ item ? 'Update Lead' : 'Add new Lead' }}"
+  pageTitle="{{ item ? 'Update Resource Request' : 'Add new Resource Request' }}"
   (visibleChange)="onClose()"
   [actionList]="actionList"
   [layoutWidth]="dialogSize.XXL"
@@ -95,34 +95,28 @@
                   </div>
                 </div>
               </div>
-              <div class="field col-span-1" [class.error]="submitted && !selectedQuickItem">
+              <div class="field col-span-1" [class.error]="submitted && (!selectedQuickItem || !selectedQuickItem?.id)">
                 <div class="top">
                   <label class="label require">Client/Lead</label>
                   <p class="message">This field is required</p>
                 </div>
-                <div class="any-search" [class.error]="submitted && !selectedQuickItem">
-                  <p-autoComplete
-                    placeholder="Enter Name, short name or ID"
-                    optionLabel="fullName"
-                    [minLength]="2"
-                    [(ngModel)]="selectedQuickItem"
-                    (ngModelChange)="onQuickSearchChange()"
-                    [suggestions]="quickSearchList"
-                    [showEmptyMessage]="true"
-                    (completeMethod)="onSearch($event)"
-                    [ngModelOptions]="{ standalone: true }"
+                <div class="any-search" [class.error]="submitted && (!selectedQuickItem || !selectedQuickItem?.id)">
+                  <app-quick-search
+                    [quickSearchList]="quickSearchList"
+                    [selectedQuickItem]="selectedQuickItem"
+                    (selectedQuickItemChange)="onSetQuickSearchItem($event)"
+                    (search)="onSearch($event)"
                   >
-                    <ng-template let-supplier pTemplate="item">
+                    <ng-template appTemplate="option" let-item>
                       <div class="quick-search-result">
-                        <div class="font-medium">{{ supplier.code }} - {{ supplier.shortName }}</div>
+                        <div class="font-medium">{{ item.code }} - {{ item.shortName }}</div>
                         <div>
-                          <span class="font-medium">{{ supplier.fullName }}</span
-                          >&nbsp;<span class="font-normal">{{ supplier.email }}</span>
+                          <span class="font-medium">{{ item.fullName }}</span
+                          >&nbsp;<span class="font-normal">{{ item.email }}</span>
                         </div>
                       </div>
                     </ng-template>
-                  </p-autoComplete>
-                  <div *ngIf="isQuickSearching && quickSearchList.length == 0" class="no-record">No records found</div>
+                  </app-quick-search>
                 </div>
               </div>
               <div class="field col-span-1">
@@ -301,7 +295,7 @@
                 placeholder="Enter Project information or notes…"
               ></p-editor>
             </div>
-            <div class="field mb-4">
+            <div class="field mb-4" *ngIf="item">
               <div class="top">
                 <label class="label">Attachments(if any)</label>
               </div>

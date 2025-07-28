@@ -1,0 +1,44 @@
+@import 'variables';
+
+:host {
+  width: 100%;
+}
+
+:host::ng-deep {
+  p-autocomplete {
+    width: 100%;
+
+    .p-autocomplete {
+      width: 100%;
+
+      .p-inputtext {
+        width: 100%;
+        border: 1px solid $gray-300;
+        border-radius: $border-md;
+      }
+    }
+  }
+
+  .no-record {
+    position: absolute;
+    top: 38px;
+    left: 0;
+    right: 0;
+    height: 64px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 1px solid var(--p-autocomplete-overlay-border-color);
+    border-radius: var(--p-autocomplete-overlay-border-radius);
+    box-shadow: var(--p-autocomplete-overlay-shadow);
+    border-bottom-left-radius: $border-md;
+    border-bottom-right-radius: $border-md;
+    padding-left: $space-lg;
+    font-weight: $medium;
+  }
+}
+
+.quick-search {
+  width: 100%;
+}
