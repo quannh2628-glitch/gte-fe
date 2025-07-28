@@ -1,7 +1,7 @@
 import { Directive, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
-import { DialogSize } from '@enum/dialog.enum';
+import { DialogMode, DialogSize } from '@enum/dialog.enum';
 import { FormType } from '@enum/layout.type';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
@@ -29,6 +29,7 @@ export abstract class IFormLayoutComponent<T> implements OnChanges {
   created$ = new BehaviorSubject(0);
 
   dialogSize = DialogSize;
+  dialogMode = DialogMode;
   buttonType = ButtonType;
   formType = FormType;
   dateFormat = 'M dd, yy';

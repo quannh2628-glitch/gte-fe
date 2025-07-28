@@ -24,6 +24,7 @@ export class QuickSearchComponent implements OnChanges, AfterContentInit {
   @Input() selectedQuickItem: any;
   @Input() quickSearchList: any[] = [];
   @Input() numOfChar = 2;
+  @Input() placeholder = 'Enter Name, short name or ID';
   @Output() selectedQuickItemChange = new EventEmitter<any>();
   @Output() search = new EventEmitter<any>();
   isQuickSearching = false;
@@ -35,7 +36,6 @@ export class QuickSearchComponent implements OnChanges, AfterContentInit {
 
   ngOnChanges(changes: SimpleChanges): void {
     const { quickSearchList } = changes;
-    console.log(quickSearchList);
     this.cdr.detectChanges();
   }
 

@@ -1,3 +1,5 @@
+import { FileModel } from '@model/file.model';
+
 export interface ResourceRequestTableModel {
   id: string;
   requestID: string;
@@ -14,6 +16,7 @@ export interface ResourceRequestTableModel {
 }
 
 export interface ResourceRequestServiceModel {
+  id?: string;
   taskTypeId: string;
   numberOfResource: number;
   currencyId: string;
@@ -48,4 +51,28 @@ export interface QuickSearchModel {
   leadScore: number | null;
   shortName: string;
   type: string;
+}
+
+export interface ResourceRequestItemModel {
+  id: string;
+  requestID: string;
+  dateOfRequest: string;
+  createdBy: string;
+  status: string;
+  requestType: number;
+  deadline: number;
+  deadlineTimezone: string;
+  clientOrLeadId: string;
+  leadScore: number;
+  projectStatus: number;
+  sourceLanguage: number;
+  targetLanguage: number;
+  domainIds: string[];
+  dailyVolume: string;
+  totalVolume: string;
+  otherTools: string;
+  otherNotes: string;
+  catToolIds: string[];
+  resourceRequestServices: ResourceRequestServiceModel[];
+  resourceRequestUploadFiles: FileModel[];
 }

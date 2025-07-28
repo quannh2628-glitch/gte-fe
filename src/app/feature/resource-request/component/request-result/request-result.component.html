@@ -1,4 +1,39 @@
-<div class="result-table"></div>
-<div class="flex justify-end pt-4">
+<div class="result-table">
+  <div class="w-full flex justify-end">
+    <app-button [icon]="'plus-circle'" [label]="'Add Request'" [type]="buttonType.Primary" (click)="onCreate()" />
+  </div>
+  <div class="flex-1">
+    <app-table
+      [columns]="columns"
+      [data]="data"
+      [first]="first"
+      [pageSize]="pageSize"
+      [totalRecords]="totalRecords"
+      [tableMode]="tableMode.White"
+      [(selectedRow)]="selectedItem"
+      (onLoad)="getByPage($event)"
+    >
+      <ng-template appTemplate="action" let-row>
+        <div class="line flex items-center gap-3" (click)="onEdit(row)">
+          <span class="label">Edit</span>
+        </div>
+        <div class="line flex items-center gap-3" (click)="onDelete(row)">
+          <span class="label">Delete</span>
+        </div>
+      </ng-template>
+    </app-table>
+  </div>
+</div>
+<div class="flex justify-end pt-3 gap-3">
+  <app-button label="Fullly Deliver" [type]="buttonType.OutlinePrimary" (click)="onSetStatus(5)" />
+  <app-button label="Partially Deliver" [type]="buttonType.OutlinePrimary" (click)="onSetStatus(4)" />
+  <app-button label="No Resource" [type]="buttonType.OutlinePrimary" (click)="onSetStatus(6)" />
   <app-button label="Close" [type]="buttonType.Secondary" />
 </div>
+<app-request-result-form
+  *ngIf="showForm"
+  [(visible)]="showForm"
+  [resourceRequest]="resourceRequest"
+  [item]="selectedItem"
+  (reload)="getByPage()"
+/>

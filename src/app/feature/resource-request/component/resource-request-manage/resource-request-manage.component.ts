@@ -23,13 +23,14 @@ import {
 import { ResourceRequestTableModel } from '../../model/resource-request.model';
 import { CreateDropdownService } from '../../resolver/create-dropdown.service';
 import { FilterDropdownService } from '../../resolver/filter-dropdown.service';
+import { ResultDropdownService } from '../../resolver/result-dropdown.service';
 import { ResourceRequestService } from '../../service/resource-request.service';
 
 @Component({
   selector: 'app-resource-request-manage',
   templateUrl: './resource-request-manage.component.html',
   styleUrl: './resource-request-manage.component.scss',
-  providers: [FilterDropdownService, CreateDropdownService],
+  providers: [FilterDropdownService, CreateDropdownService, ResultDropdownService],
 })
 export class ResourceRequestManageComponent implements AfterContentInit {
   columns: TableColumModel[] = ResourceRequestTableColumns;
@@ -54,11 +55,14 @@ export class ResourceRequestManageComponent implements AfterContentInit {
     private activatedRoute: ActivatedRoute,
     private filterDropdownService: FilterDropdownService,
     private createDropdownService: CreateDropdownService,
+    private resultDropdownService: ResultDropdownService,
   ) {
     const filterDropdown = this.activatedRoute.snapshot.data['filterDropdown'];
     this.filterDropdownService.setFilter(filterDropdown);
     const createDropdown = this.activatedRoute.snapshot.data['createDropdown'];
     this.createDropdownService.setFilter(createDropdown);
+    const resultDropdown = this.activatedRoute.snapshot.data['resultDropdown'];
+    this.resultDropdownService.setFilter(resultDropdown);
     this.user = this.appState.profile()!;
     this.roles = this.user.roles;
   }

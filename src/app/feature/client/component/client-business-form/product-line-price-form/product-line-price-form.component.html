@@ -114,7 +114,13 @@
             <label class="label require">Unit Price</label>
             <p class="message">This field is required</p>
           </div>
-          <p-inputNumber [min]="0" class="w-full" [formControl]="unitPrice" placeholder="Type unit price"></p-inputNumber>
+          <p-inputNumber
+            [min]="0"
+            class="w-full"
+            [maxFractionDigits]="5"
+            [formControl]="unitPrice"
+            placeholder="Type unit price"
+          ></p-inputNumber>
         </div>
       </div>
       <div class="grid grid-cols-3 gap-8 mb-4">

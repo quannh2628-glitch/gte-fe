@@ -127,5 +127,9 @@
         display: none;
       }
     }
+    &.resource-request {
+      height: 92vh;
+      max-height: unset;
+    }
   }
 }

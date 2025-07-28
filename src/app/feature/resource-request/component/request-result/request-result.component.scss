@@ -1,0 +1,12 @@
+:host {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.result-table {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}

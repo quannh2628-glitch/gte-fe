@@ -69,4 +69,8 @@ export class ResourceRequestService implements CrudService {
   claim(id: string) {
     return this.http.post(`supplier/resource-request/claim/${id}`);
   }
+
+  getDropdown() {
+    return this.http.get('supplier/resource-request/result/dropdown-item');
+  }
 }

@@ -3,7 +3,7 @@ import { CrudService } from '@service/crud-service';
 import { HttpService } from '@service/http.service';
 import { Observable } from 'rxjs';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class SupplierTestResultService implements CrudService {
   constructor(private http: HttpService) {}
 

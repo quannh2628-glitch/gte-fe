@@ -2,19 +2,19 @@
   [visible]="visible"
   pageTitle="{{ item ? 'Update Resource Request' : 'Add new Resource Request' }}"
   (visibleChange)="onClose()"
-  [actionList]="actionList"
+  [isAction]="false"
   [layoutWidth]="dialogSize.XXL"
-  className="lead-tracking dialog-table-only"
+  className="resource-request dialog-table-only"
 >
   <ng-template appTemplate="content">
     <p-tabs [(value)]="selectedTab">
       <p-tablist>
         <p-tab [value]="0">New Request</p-tab>
-        <p-tab [value]="1" *ngIf="item">Contact List</p-tab>
+        <p-tab [value]="1" *ngIf="item">Request Result</p-tab>
       </p-tablist>
       <p-tabpanels>
         <p-tabpanel [value]="0" *ngIf="selectedTab == 0">
-          <div class="lead-tracking form" [formGroup]="mForm">
+          <div class="request-tab form" [formGroup]="mForm">
             <div class="grid grid-cols-4 gap-8 mb-4">
               <div class="field col-span-1">
                 <div class="top">
@@ -322,9 +322,14 @@
               </p-fileupload>
             </div>
           </div>
+          <div class="footer flex justify-end gap-3 pt-3">
+            <app-button label="Submit" [type]="buttonType.Primary" (click)="onSubmit()" />
+            <app-button label="Save" [type]="buttonType.OutlinePrimary" (click)="onSave()"></app-button>
+            <app-button label="Close" [type]="buttonType.Secondary" (click)="onClose()"></app-button>
+          </div>
         </p-tabpanel>
         <p-tabpanel [value]="1" *ngIf="item && selectedTab == 1">
-          <app-request-result />
+          <app-request-result [resourceRequest]="item!" />
         </p-tabpanel>
       </p-tabpanels>
     </p-tabs>

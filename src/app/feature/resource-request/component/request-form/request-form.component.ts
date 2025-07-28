@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
 import { DialogSize } from '@enum/dialog.enum';
@@ -11,8 +11,12 @@ import { FileSelectEvent } from 'primeng/fileupload';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { AppState } from '../../../../shared/state/app.state';
-import { QuickSupplierModel } from '../../../supplier/model/quick-supplier.model';
-import { QuickSearchModel, ResourceRequestTableModel } from '../../model/resource-request.model';
+import {
+  QuickSearchModel,
+  ResourceRequestItemModel,
+  ResourceRequestServiceModel,
+  ResourceRequestTableModel,
+} from '../../model/resource-request.model';
 import { CreateDropdownService } from '../../resolver/create-dropdown.service';
 import { ResourceRequestService } from '../../service/resource-request.service';
 
@@ -21,7 +25,7 @@ import { ResourceRequestService } from '../../service/resource-request.service';
   templateUrl: './request-form.component.html',
   styleUrl: './request-form.component.scss',
 })
-export class RequestFormComponent {
+export class RequestFormComponent implements OnChanges {
   @Input() visible = false;
   @Input() item?: ResourceRequestTableModel;
 
@@ -42,9 +46,9 @@ export class RequestFormComponent {
   quickSearchList: QuickSearchModel[] = [];
   selectedTab = 0;
   user: UserModel;
-  isQuickSearching = false;
   uploadingFiles: any[] = [];
   deadlineDate: Date = DatetimeHelper.firstOfDay(new Date());
+  detail?: ResourceRequestItemModel;
 
   constructor(
     private fb: FormBuilder,
@@ -74,16 +78,54 @@ export class RequestFormComponent {
       otherTools: [''],
       otherNotes: [''],
     });
-    (this.mForm.get('priceList') as FormArray)?.push(
-      this.fb.group({
-        taskTypeId: ['', [Validators.required]],
-        numberOfResource: ['', [Validators.required]],
-        currencyId: [''],
-        rateUnit: [''],
-        preferredBuyingRate: [''],
-        maximumBuyingRate: [''],
-      }),
-    );
+    (this.mForm.get('priceList') as FormArray)?.push(this.resourceRequestServiceForm());
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    const { item } = changes;
+    if (item && item.currentValue) {
+      this.resourceRequestService.getById(this.item!.id).subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          this.detail = res.data as ResourceRequestItemModel;
+          this.bindFormData();
+          return;
+        }
+        this.toastService.responseError(res);
+      });
+    }
+  }
+
+  bindFormData() {
+    this.requestId.setValue(this.detail?.requestID);
+    this.dateOfRequest.setValue(this.detail?.dateOfRequest);
+    // this.timezoneOfReq.setValue(this.detail?.);
+    this.createdBy.setValue(this.detail?.createdBy);
+    this.requestType.setValue(this.detail?.requestType);
+    this.deadline.setValue(this.detail?.deadline);
+    this.deadlineTimezone.setValue(this.detail?.deadlineTimezone);
+    this.leadScore.setValue(this.detail?.leadScore);
+    this.leadScore.setValue(this.detail?.leadScore);
+    this.projectStatus.setValue(this.detail?.projectStatus);
+    this.sourceLanguage.setValue(this.detail?.sourceLanguage);
+    this.targetLanguage.setValue(this.detail?.targetLanguage);
+    this.domainIds.setValue(this.detail?.domainIds);
+    this.dailyVolume.setValue(this.detail?.dailyVolume);
+    this.totalVolume.setValue(this.detail?.totalVolume);
+    this.catTools.setValue(this.detail?.catToolIds);
+    this.otherTools.setValue(this.detail?.otherTools);
+    this.selectedQuickItem = {
+      id: this.detail?.clientOrLeadId,
+      fullName: 'WAITING',
+      leadScore: this.detail?.leadScore,
+    };
+    this.priceList.clear();
+    if (!this.detail?.resourceRequestServices || this.detail?.resourceRequestServices.length === 0) {
+      this.priceList.push(this.resourceRequestServiceForm());
+    } else {
+      this.detail?.resourceRequestServices.forEach((item) => {
+        this.priceList.push(this.resourceRequestServiceForm(item));
+      });
+    }
   }
 
   onClose() {
@@ -107,7 +149,22 @@ export class RequestFormComponent {
     });
   }
 
-  onSubmit() {}
+  onSubmit() {
+    this.submitted = true;
+    if (!this.mForm.valid) {
+      return;
+    }
+    const body = this.getBody(true);
+    this.resourceRequestService.create(body).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.toastService.success('Save successfully');
+        this.visibleChange.emit(false);
+        this.reload.emit();
+        return;
+      }
+      this.toastService.responseError(res);
+    });
+  }
 
   getBody(isSubmit: boolean) {
     const priceList = this.priceList.getRawValue().map((i: any) => ({
@@ -124,17 +181,7 @@ export class RequestFormComponent {
   }
 
   addPrice(idx: number) {
-    this.priceList.insert(
-      idx + 1,
-      this.fb.group({
-        taskTypeId: ['', [Validators.required]],
-        numberOfResource: ['', [Validators.required]],
-        currencyId: [''],
-        rateUnit: [''],
-        preferredBuyingRate: [''],
-        maximumBuyingRate: [''],
-      }),
-    );
+    this.priceList.insert(idx + 1, this.resourceRequestServiceForm());
   }
 
   removePrice(i: number) {
@@ -144,7 +191,6 @@ export class RequestFormComponent {
   onSearch(event: AutoCompleteCompleteEvent) {
     this.resourceRequestService.quickSearch(event.query).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
-        this.isQuickSearching = true;
         this.quickSearchList = (res.data || []) as QuickSearchModel[];
         return;
       }
@@ -161,12 +207,33 @@ export class RequestFormComponent {
   }
 
   onSetQuickSearchItem(event: any) {
-    console.log(event);
-    this.selectedQuickItem = event;
     if (typeof this.selectedQuickItem == 'string') {
       return;
     }
     this.leadScore.setValue(event.leadScore == -1 || !event.leadScore ? 'None' : event.leadScore);
+  }
+
+  resourceRequestServiceForm(item?: ResourceRequestServiceModel) {
+    if (item) {
+      return this.fb.group({
+        id: [item.id],
+        taskTypeId: [item.taskTypeId, [Validators.required]],
+        numberOfResource: [item.numberOfResource, [Validators.required]],
+        currencyId: [item.currencyId],
+        rateUnit: [item.rateUnit],
+        preferredBuyingRate: [item.preferredBuyingRate],
+        maximumBuyingRate: [item.maximumBuyingRate],
+      });
+    }
+    return this.fb.group({
+      id: [null],
+      taskTypeId: ['', [Validators.required]],
+      numberOfResource: ['', [Validators.required]],
+      currencyId: [''],
+      rateUnit: [''],
+      preferredBuyingRate: [''],
+      maximumBuyingRate: [''],
+    });
   }
 
   get requestId() {

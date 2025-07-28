@@ -10,6 +10,7 @@ import { RequestResultComponent } from './component/request-result/request-resul
 import { ResourceRequestManageComponent } from './component/resource-request-manage/resource-request-manage.component';
 import { CreateDropdownResolver } from './resolver/create-dropdown.resolver';
 import { FilterDropdownResolver } from './resolver/filter-dropdown.resolver';
+import { ResultDropdownResolver } from './resolver/result-dropdown.resolver';
 
 @NgModule({
   imports: [
@@ -20,6 +21,7 @@ import { FilterDropdownResolver } from './resolver/filter-dropdown.resolver';
         resolve: {
           filterDropdown: FilterDropdownResolver,
           createDropdown: CreateDropdownResolver,
+          resultDropdown: ResultDropdownResolver,
         },
       },
     ]),

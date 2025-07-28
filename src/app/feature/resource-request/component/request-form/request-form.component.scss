@@ -1,21 +1,54 @@
 @import 'variables';
 
 :host::ng-deep {
-  .lead-tracking {
+  .resource-request {
     &.p-component {
       &.p-dialog {
         .p-dialog-content {
           padding: 0;
+          display: flex;
+          flex-direction: column;
+          height: 100%;
+          .body {
+            flex: 1;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            .p-tabs {
+              .p-tablist .p-tablist-content .p-tablist-tab-list {
+                background: white;
+              }
 
-          .p-tabs {
-            .p-tablist .p-tablist-content .p-tablist-tab-list {
-              background: white;
-            }
-
-            .p-tabpanels {
-              background: white;
+              .p-tabpanels {
+                background: white;
+              }
             }
           }
+        }
+      }
+    }
+  }
+
+  &.p-tabs {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    .p-tabpanels {
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+
+      .p-tabpanel {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        flex: 1;
+        .request-tab {
+          flex: 1;
+          overflow: auto;
         }
       }
     }
@@ -51,25 +84,6 @@
         }
       }
     }
-
-    .no-record {
-      position: absolute;
-      top: 38px;
-      left: 0;
-      right: 0;
-      height: 64px;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      background: white;
-      border: 1px solid var(--p-autocomplete-overlay-border-color);
-      border-radius: var(--p-autocomplete-overlay-border-radius);
-      box-shadow: var(--p-autocomplete-overlay-shadow);
-      border-bottom-left-radius: $border-md;
-      border-bottom-right-radius: $border-md;
-      padding-left: $space-lg;
-      font-weight: $medium;
-    }
   }
 
   .p-fileupload {
@@ -101,7 +115,6 @@
 
       .no-file {
         color: $gray-500;
-        padding: $space-md;
       }
 
       .p-fileupload-file-list {
