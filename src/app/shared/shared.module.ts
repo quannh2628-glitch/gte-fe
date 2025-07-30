@@ -31,6 +31,7 @@ import { TooltipModule } from 'primeng/tooltip';
 import { ButtonComponent } from './component/button/button.component';
 import { ConfirmDeleteComponent } from './component/confirm-delete/confirm-delete.component';
 import { ConfirmDialogComponent } from './component/confirm-dialog/confirm-dialog.component';
+import { FileMultipleUploadComponent } from './component/file-multiple-upload/file-multiple-upload.component';
 import { FileUploadComponent } from './component/file-upload/file-upload.component';
 import { FilterContainsComponent } from './component/filter-contains/filter-contains.component';
 import { FilterDropdownComponent } from './component/filter-dropdown/filter-dropdown.component';
@@ -74,6 +75,7 @@ const components = [
   OnlyNumberDirective,
   QuickSearchComponent,
   RatingComponent,
+  FileMultipleUploadComponent,
 ];
 
 const primengModules = [

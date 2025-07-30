@@ -5,9 +5,9 @@ import { DialogSize } from '@enum/dialog.enum';
 import { ActBtnCancel, ActBtnSave } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { UserModel } from '@model/base/user.model';
+import { FileModel } from '@model/file.model';
 import { ToastService } from '@service/toast.service';
 import { AutoCompleteCompleteEvent } from 'primeng/autocomplete';
-import { FileSelectEvent } from 'primeng/fileupload';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { AppState } from '../../../../shared/state/app.state';
@@ -46,7 +46,8 @@ export class RequestFormComponent implements OnChanges {
   quickSearchList: QuickSearchModel[] = [];
   selectedTab = 0;
   user: UserModel;
-  uploadingFiles: any[] = [];
+  uploadingFiles: File[] = [];
+  uploadFileModels: FileModel[] = [];
   deadlineDate: Date = DatetimeHelper.firstOfDay(new Date());
   detail?: ResourceRequestItemModel;
 
@@ -124,6 +125,16 @@ export class RequestFormComponent implements OnChanges {
     } else {
       this.detail?.resourceRequestServices.forEach((item) => {
         this.priceList.push(this.resourceRequestServiceForm(item));
+      });
+    }
+    if (this.detail?.resourceRequestUploadFiles) {
+      this.detail.resourceRequestUploadFiles.forEach((file: FileModel) => {
+        this.uploadFileModels.push(file);
+        this.uploadingFiles.push(
+          new File([], file.fileName, {
+            type: 'application/octet-stream',
+          }),
+        );
       });
     }
   }
@@ -207,12 +218,22 @@ export class RequestFormComponent implements OnChanges {
     });
   }
 
-  onSelectFile(event: FileSelectEvent) {
-    this.uploadingFiles = event.currentFiles;
-  }
-
-  onRemoveFile(idx: number) {
-    this.uploadingFiles.splice(idx, 1);
+  onUploadFileChange(event: any) {
+    const isUpload = this.uploadingFiles.length < event.length;
+    this.uploadingFiles = event;
+    if (!isUpload) {
+      return;
+    }
+    const latestFile = this.uploadingFiles[this.uploadingFiles.length - 1];
+    if (latestFile) {
+      this.resourceRequestService.uploadFile(this.item!.id, latestFile).subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          console.log(res.data);
+          return;
+        }
+        this.toastService.responseError(res);
+      });
+    }
   }
 
   onSetQuickSearchItem(event: any) {

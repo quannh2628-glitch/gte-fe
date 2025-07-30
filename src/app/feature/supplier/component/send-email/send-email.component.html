@@ -62,14 +62,7 @@
         <div class="top">
           <label class="label">Attachments(if any)</label>
         </div>
-        <p-fileupload
-          name="demo[]"
-          [multiple]="true"
-          accept="image/*"
-          maxFileSize="1000000"
-          mode="advanced"
-          (onSelect)="onSelectFile($event)"
-        >
+        <p-fileupload name="demo[]" [multiple]="true" maxFileSize="1000000" mode="advanced" (onSelect)="onSelectFile($event)">
           <ng-template #content>
             @if (uploadingFiles.length === 0) {
               <div class="no-file">Drag and drop files to here to upload.</div>

@@ -17,13 +17,14 @@
       color: $gray-500;
     }
     .filename {
-      font-size: $text-sm;
+      margin-top: 2px;
+      font-size: $text-md;
       color: $blue;
-      line-height: $line-height-sm;
+      line-height: 16px;
     }
     .datetime {
       font-size: $text-xs;
-      line-height: $line-height-xs;
+      line-height: 16px;
       color: $gray-500;
     }
   }

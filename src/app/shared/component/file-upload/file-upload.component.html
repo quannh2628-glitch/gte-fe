@@ -14,7 +14,7 @@
         <div class="w-full flex justify-between" (click)="choose($event, chooseCallback)">
           <div *ngIf="canDownload && !changed" (click)="onDownload($event)" class="text-blue-500">
             <div class="filename">{{ file.name }}</div>
-            <div *ngIf="fileModel && !changed" class="datetime">{{fileModel.datetime}}</div>
+            <div *ngIf="fileModel && !changed" class="datetime">{{ fileModel.datetime }}</div>
           </div>
           <div *ngIf="!canDownload || changed">
             <div class="mt-2">{{ file.name }}</div>

@@ -91,4 +91,10 @@ export class ResourceRequestService implements CrudService {
   completeRequest(body: any) {
     return this.http.post(`supplier/resource-request/complete`, body);
   }
+
+  uploadFile(supplierId: string, file: File | undefined) {
+    const formData = new FormData();
+    formData.append('resourceRequestFile', file!);
+    return this.http.put(`supplier/resource-request/upload-file/${supplierId}`, formData);
+  }
 }

@@ -1,0 +1,14 @@
+<p-fileupload name="demo[]" [multiple]="true" maxFileSize="1000000" mode="advanced" (onSelect)="onSelectFile($event)">
+  <ng-template pTemplate="content" let-chooseCallback="chooseCallback">
+    @if (_uploadingFiles.length === 0) {
+      <div class="no-file mt-2 cursor-pointer" (click)="choose($event, chooseCallback)">Drag and drop files to here to upload.</div>
+    } @else {
+      <div class="file-list" (click)="choose($event, chooseCallback)">
+        <div class="file-wrapper mt-2" *ngFor="let file of _uploadingFiles; index as idx">
+          <span>{{ file.name }}</span
+          ><app-icon [size]="sizeEnum.SM" svgIcon="close" (click)="onRemoveFile($event, idx)" />
+        </div>
+      </div>
+    }
+  </ng-template>
+</p-fileupload>
