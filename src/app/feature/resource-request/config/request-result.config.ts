@@ -3,10 +3,10 @@ import { TableColumModel } from '@model/base/table-colum.model';
 
 export const RequestResultTableColumns: TableColumModel[] = [
   {
-    field: 'dateTime',
+    field: 'modifiedDateString',
     label: 'Date & Time',
     type: ColumnType.Text,
-    width: '150px',
+    width: '200px',
   },
   {
     field: 'supplierCode',
@@ -59,13 +59,13 @@ export const RequestResultTableColumns: TableColumModel[] = [
   {
     field: 'attachment',
     label: 'Attachment',
-    type: ColumnType.Text,
+    type: ColumnType.Template,
     width: '150px',
   },
   {
     field: 'vmNote',
     label: 'VM Notes',
-    type: ColumnType.Text,
+    type: ColumnType.Template,
     minWidth: '200px',
   },
 ];

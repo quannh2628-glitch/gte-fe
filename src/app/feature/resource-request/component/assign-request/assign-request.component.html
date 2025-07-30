@@ -7,10 +7,21 @@
   [layoutWidth]="dialogSize.XS"
 >
   <ng-template appTemplate="content">
-    <div class="grid grid-cols-2">
-      <div class="col-span-1">Assign this request to</div>
-      <div class="col-span-1">
-        <p-select />
+    <div class="form" [formGroup]="mForm">
+      <div class="field" [class.error]="submitted && personInChargeId.errors?.['required']">
+        <div class="top">
+          <div class="label require">Assign this request to</div>
+          <p class="message">This field is required</p>
+        </div>
+        <p-select
+          [options]="activeVMList"
+          [formControl]="personInChargeId"
+          styleClass="w-full"
+          optionLabel="label"
+          optionValue="value"
+          appendTo="body"
+          placeholder="Select VM"
+        />
       </div>
     </div>
   </ng-template>

@@ -1,0 +1,17 @@
+<div class="flex gap-2">
+  <ng-container *ngIf="star.length > 0">
+    <ng-container *ngFor="let i of star">
+      <app-icon svgIcon="star"></app-icon>
+    </ng-container>
+  </ng-container>
+  <ng-container *ngIf="half.length > 0">
+    <ng-container *ngFor="let i of half">
+      <app-icon svgIcon="star-half"></app-icon>
+    </ng-container>
+  </ng-container>
+  <ng-container *ngIf="less.length > 0">
+    <ng-container *ngFor="let i of less">
+      <app-icon svgIcon="star-gray"></app-icon>
+    </ng-container>
+  </ng-container>
+</div>

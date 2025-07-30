@@ -50,6 +50,7 @@ export class AppService {
         this.localstorageService.setPermissions((userProfile.permissions || []).map((item) => item.code));
         this.localstorageService.setAvatar(userProfile.avatarUrl);
         this.localstorageService.setId(userProfile.id);
+        this.localstorageService.setHasTeamLeadPermission(userProfile.hasTeamLeadPermission);
         const user = this.localstorageService.getUser();
         if (user) {
           this.appState.setProfile(user);

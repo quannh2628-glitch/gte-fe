@@ -14,7 +14,7 @@
     >
       <ng-template appTemplate="action" let-row>
         <div class="w-[150px] table-action">
-          <div class="line flex items-center gap-3" (click)="onEdit(row)">
+          <div *ngIf="canEdit(row)" class="line flex items-center gap-3" (click)="onEdit(row)">
             <span class="label">Edit Request</span>
           </div>
           <div *ngIf="canCancel(row)" class="line flex items-center gap-3" (click)="onCancel(row)">
@@ -26,10 +26,10 @@
           <div *ngIf="canClaim(row)" class="line flex items-center gap-3" (click)="onClaim(row)">
             <span class="label">Claim Request</span>
           </div>
-          <div *ngIf="canAssign(row)" class="line flex items-center gap-3" (click)="onEdit(row)">
+          <div *ngIf="canAssign(row)" class="line flex items-center gap-3" (click)="onAssign(row)">
             <span class="label">Assign Request</span>
           </div>
-          <div *ngIf="canComplete(row)" class="line flex items-center gap-3" (click)="onEdit(row)">
+          <div *ngIf="canComplete(row)" class="line flex items-center gap-3" (click)="onComplete(row)">
             <span class="label">Complete Request</span>
           </div>
         </div>
@@ -37,6 +37,8 @@
     </app-table>
   </ng-template>
 </app-table-layout>
-<app-request-form *ngIf="showForm" [(visible)]="showForm" [item]="selectedItem" />
+<app-request-form *ngIf="showForm" [(visible)]="showForm" [item]="selectedItem" (reload)="getByPage()" />
 <app-cancel-request *ngIf="showCancelForm" [(visible)]="showCancelForm" [item]="selectedItem" (reload)="getByPage()" />
 <app-claim-request *ngIf="showClaimForm" [(visible)]="showClaimForm" [item]="selectedItem" (reload)="getByPage()" />
+<app-assign-request *ngIf="showAssignForm" [(visible)]="showAssignForm" [item]="selectedItem" (reload)="getByPage()" />
+<app-complete-request *ngIf="showCompleteForm" [(visible)]="showCompleteForm" [item]="selectedItem" />

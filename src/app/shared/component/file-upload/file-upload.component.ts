@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { FileModel } from '@model/file.model';
 
 @Component({
   selector: 'app-file-upload',
@@ -8,6 +9,8 @@ import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from
 export class FileUploadComponent implements OnChanges {
   file: File | null = null;
   hasFile: boolean = false;
+  changed = false;
+  @Input() fileModel?: FileModel;
   @Input() inputFile: any;
   @Input() canDownload = false;
   @Output() inputFileChange = new EventEmitter<File | null>();
@@ -29,10 +32,12 @@ export class FileUploadComponent implements OnChanges {
       this.file = event.files[0];
       this.hasFile = true;
       this.inputFileChange.emit(this.file);
+      this.changed = true;
     }
   }
 
-  onDownload() {
+  onDownload(event: any) {
+    event.stopPropagation();
     this.download.emit();
   }
 

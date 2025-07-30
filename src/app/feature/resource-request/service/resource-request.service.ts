@@ -73,4 +73,22 @@ export class ResourceRequestService implements CrudService {
   getDropdown() {
     return this.http.get('supplier/resource-request/result/dropdown-item');
   }
+
+  setStatus(requestId: string, number: number) {
+    return this.http.put(`supplier/resource-request/status/${requestId}?status=${number}`);
+  }
+
+  downloadFile(id: string) {
+    return this.http.get(`files/download/${id}`, {
+      responseType: 'blob',
+    });
+  }
+
+  getCompleteRequest(id: string) {
+    return this.http.get(`supplier/resource-request/complete?requestId=${id}`);
+  }
+
+  completeRequest(body: any) {
+    return this.http.post(`supplier/resource-request/complete`, body);
+  }
 }

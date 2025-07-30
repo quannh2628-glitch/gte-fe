@@ -14,4 +14,5 @@ export interface ProfileModel {
   signature: string;
   permissions: PermissionModel[];
   roles: string[];
+  hasTeamLeadPermission: boolean;
 }

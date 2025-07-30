@@ -64,4 +64,12 @@ export class LocalStorageService {
       this.setUser(user);
     }
   }
+
+  setHasTeamLeadPermission(hasTeamLeadPermission: boolean) {
+    const user = this.getUser();
+    if (user) {
+      user.hasTeamLeadPermission = hasTeamLeadPermission;
+      this.setUser(user);
+    }
+  }
 }

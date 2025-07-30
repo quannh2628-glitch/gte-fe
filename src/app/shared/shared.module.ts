@@ -38,6 +38,7 @@ import { FilterFromToComponent } from './component/filter-from-to/filter-from-to
 import { IconComponent } from './component/icon/icon.component';
 import { LoadingSpinnerComponent } from './component/loading-spinner/loading-spinner.component';
 import { QuickSearchComponent } from './component/quick-search/quick-search.component';
+import { RatingComponent } from './component/rating/rating.component';
 import { SearchInputComponent } from './component/search-input/search-input.component';
 import { TableComponent } from './component/table/table.component';
 import { TagInputComponent } from './component/tag-input/tag-input.component';
@@ -72,6 +73,7 @@ const components = [
   FileUploadComponent,
   OnlyNumberDirective,
   QuickSearchComponent,
+  RatingComponent,
 ];
 
 const primengModules = [

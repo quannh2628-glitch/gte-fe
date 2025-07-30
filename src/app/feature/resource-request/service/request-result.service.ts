@@ -32,6 +32,16 @@ export class RequestResultService implements CrudService {
   }
 
   delete(id: string): Observable<any> {
-    throw new Error('Method not implemented.');
+    return this.http.delete(`supplier/resource-request/result/${id}`);
+  }
+
+  downloadFile(id: string) {
+    return this.http.get(`files/download/${id}`, {
+      responseType: 'blob',
+    });
+  }
+
+  assignRequest(id: string | undefined, body: any) {
+    return this.http.post(`supplier/resource-request/assign/${id}`, body);
   }
 }

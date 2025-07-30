@@ -49,6 +49,7 @@
         .request-tab {
           flex: 1;
           overflow: auto;
+          padding: $space-lg;
         }
       }
     }
@@ -102,24 +103,6 @@
 
     .p-fileupload-cancel-button {
       display: none;
-    }
-
-    .p-fileupload-content {
-      padding: $space-md;
-      gap: 0;
-      border: 1px dashed $gray-300;
-
-      .p-progressbar {
-        display: none;
-      }
-
-      .no-file {
-        color: $gray-500;
-      }
-
-      .p-fileupload-file-list {
-        display: none;
-      }
     }
   }
 

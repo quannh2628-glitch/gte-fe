@@ -2,7 +2,7 @@
   <p-autoComplete
     placeholder="{{ placeholder }}"
     optionLabel="fullName"
-    [minLength]="2"
+    [minLength]="numOfChar"
     [(ngModel)]="selectedQuickItem"
     (ngModelChange)="onQuickSearchChange()"
     [suggestions]="quickSearchList"

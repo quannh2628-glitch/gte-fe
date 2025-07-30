@@ -57,6 +57,7 @@ export class MainLayoutComponent implements OnInit {
               permissions: profile.permissions.map((item: PermissionModel) => item.code),
               refreshToken: '',
               roles: profile.roles,
+              hasTeamLeadPermission: profile.hasTeamLeadPermission,
             });
           }
         });

@@ -11,9 +11,14 @@
       @if (!file) {
         <div class="no-file" (click)="choose($event, chooseCallback)">Upload or Drag file here.</div>
       } @else {
-        <div class="w-full flex justify-between">
-          <div (click)="choose($event, chooseCallback)">{{ file.name }}</div>
-          <app-icon *ngIf="canDownload" svgIcon="download-01" (click)="onDownload()" />
+        <div class="w-full flex justify-between" (click)="choose($event, chooseCallback)">
+          <div *ngIf="canDownload && !changed" (click)="onDownload($event)" class="text-blue-500">
+            <div class="filename">{{ file.name }}</div>
+            <div *ngIf="fileModel && !changed" class="datetime">{{fileModel.datetime}}</div>
+          </div>
+          <div *ngIf="!canDownload || changed">
+            <div class="mt-2">{{ file.name }}</div>
+          </div>
         </div>
       }
     </div>

@@ -5,8 +5,11 @@ import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { IFormLayoutComponent } from '../../../../shared/component/iform-layout.component';
+import { CommonHelper } from '../../../../shared/helper/common.helper';
+import { DownloadHelper } from '../../../../shared/helper/download.helper';
+import { ObjectHelper } from '../../../../shared/helper/object.helper';
 import { SupplierService } from '../../../supplier/service/supplier.service';
-import { RequestResultTableModel } from '../../model/request-result.model';
+import { RequestResultItemModel, RequestResultTableModel } from '../../model/request-result.model';
 import { QuickSearchModel, ResourceRequestTableModel } from '../../model/resource-request.model';
 import { ResultDropdownService } from '../../resolver/result-dropdown.service';
 import { RequestResultService } from '../../service/request-result.service';
@@ -20,10 +23,11 @@ export class RequestResultFormComponent extends IFormLayoutComponent<RequestResu
   @Input() resourceRequest?: ResourceRequestTableModel;
   override needDetail = true;
   override needReload = true;
-  override createdMessage = '';
-  override updatedMessage = '';
+  override createdMessage = 'Result is added!';
+  override updatedMessage = 'Result is updated!';
   selectedQuickItem: any;
   quickSearchList: QuickSearchModel[] = [];
+  attachmentFile: File | null = null;
 
   constructor(
     private requestResultService: RequestResultService,
@@ -59,8 +63,28 @@ export class RequestResultFormComponent extends IFormLayoutComponent<RequestResu
     return data as RequestResultTableModel;
   }
 
-  override onGetDetailSuccess(data?: any): void {
-    console.log(data);
+  override onGetDetailSuccess(data?: RequestResultItemModel): void {
+    this.detail = data;
+    if (data?.attachment) {
+      const attachment = data.attachment;
+      this.requestResultService.downloadFile(attachment.id).subscribe((blob: Blob) => {
+        this.attachmentFile = new File([blob], attachment.fileName, { type: blob.type });
+      });
+    }
+    this.taskType.setValue(data?.taskType);
+    this.selectedQuickItem = {
+      id: data?.supplierId,
+      fullName: data?.supplierName,
+      code: data?.supplierCode,
+    };
+    this.id.setValue(data?.id);
+    this.supplierCode.setValue(data?.supplierCode);
+    this.serviceF.setValue(data?.serviceId);
+    this.rate.setValue(data?.rate);
+    this.currencyId.setValue(data?.currencyId);
+    this.rateUnit.setValue(data?.rateUnit);
+    this.dailyCapacity.setValue(data?.dailyCapacity);
+    this.vmNote.setValue(data?.vmNote);
   }
 
   override onSave(): void {
@@ -78,6 +102,9 @@ export class RequestResultFormComponent extends IFormLayoutComponent<RequestResu
     formData.append('currencyId', this.currencyId.value);
     formData.append('dailyCapacity', this.dailyCapacity.value);
     formData.append('vmNote', this.vmNote.value);
+    if (this.attachmentFile) {
+      formData.append('attachment', this.attachmentFile);
+    }
     if (this.item) {
       return this.update(formData);
     }
@@ -85,6 +112,43 @@ export class RequestResultFormComponent extends IFormLayoutComponent<RequestResu
   }
 
   override isChanged(): boolean {
+    if (!this.item && !this.attachmentFile && !this.selectedQuickItem && ObjectHelper.isTrulyEmpty({ ...this.mForm.value })) {
+      return false;
+    }
+
+    if (this.taskType.value !== this.detail?.taskType) {
+      return true;
+    }
+    if (this.serviceF.value !== this.detail?.serviceId) {
+      return true;
+    }
+    if (this.rate.value !== this.detail?.rate) {
+      return true;
+    }
+    if (this.currencyId.value !== this.detail?.currencyId) {
+      return true;
+    }
+    if (this.rateUnit.value !== this.detail?.rateUnit) {
+      return true;
+    }
+    if (this.dailyCapacity.value !== this.detail?.dailyCapacity) {
+      return true;
+    }
+    if (this.vmNote.value !== this.detail?.vmNote) {
+      return true;
+    }
+
+    if (this.selectedQuickItem && this.selectedQuickItem.id !== this.detail?.supplierId) {
+      return true;
+    }
+
+    if (this.attachmentFile && this.detail?.attachment) {
+      const newFileName = this.attachmentFile.name;
+      const oldFileName = this.detail.attachment.fileName;
+      if (newFileName !== oldFileName) {
+        return true;
+      }
+    }
     return false;
   }
 
@@ -103,6 +167,19 @@ export class RequestResultFormComponent extends IFormLayoutComponent<RequestResu
       }
       this.toastService.responseError(res);
     });
+  }
+
+  onDownloadFile() {
+    if (!this.detail?.attachment) {
+      return;
+    }
+    this.requestResultService.downloadFile(this.detail.attachment.id).subscribe((blob: Blob) => {
+      DownloadHelper.downloadFile(blob, this.detail!.attachment.fileName);
+    });
+  }
+
+  get id() {
+    return this.mForm.get('id') as FormControl;
   }
 
   get taskType() {

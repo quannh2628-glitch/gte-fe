@@ -14,11 +14,13 @@
       (onLoad)="getByPage($event)"
     >
       <ng-template appTemplate="action" let-row>
-        <div class="line flex items-center gap-3" (click)="onEdit(row)">
-          <span class="label">Edit</span>
-        </div>
-        <div class="line flex items-center gap-3" (click)="onDelete(row)">
-          <span class="label">Delete</span>
+        <div class="w-[100px] table-action">
+          <div class="line flex items-center gap-3" (click)="onEdit(row)">
+            <span class="label">Edit</span>
+          </div>
+          <div class="line flex items-center gap-3" (click)="onDelete(row)">
+            <span class="label">Delete</span>
+          </div>
         </div>
       </ng-template>
     </app-table>
@@ -28,7 +30,7 @@
   <app-button label="Fullly Deliver" [type]="buttonType.OutlinePrimary" (click)="onSetStatus(5)" />
   <app-button label="Partially Deliver" [type]="buttonType.OutlinePrimary" (click)="onSetStatus(4)" />
   <app-button label="No Resource" [type]="buttonType.OutlinePrimary" (click)="onSetStatus(6)" />
-  <app-button label="Close" [type]="buttonType.Secondary" />
+  <app-button label="Close" [type]="buttonType.Secondary" (click)="onClose()" />
 </div>
 <app-request-result-form
   *ngIf="showForm"
@@ -37,3 +39,13 @@
   [item]="selectedItem"
   (reload)="getByPage()"
 />
+<ng-template #attachment let-row>
+  <div class="w-[150px] flex">
+    <span *ngIf="row.attachment" class="text-blue-500 cursor-pointer" (click)="onDownloadFile(row.attachment)">{{
+      row.attachment.fileName
+    }}</span>
+  </div>
+</ng-template>
+<ng-template #note let-row>
+  <div class="w-[200px] flex" [innerHtml]="row.vmNote"></div>
+</ng-template>

@@ -329,7 +329,7 @@
           </div>
         </p-tabpanel>
         <p-tabpanel [value]="1" *ngIf="item && selectedTab == 1">
-          <app-request-result [resourceRequest]="item!" />
+          <app-request-result [resourceRequest]="item!" (visibleChange)="onClose()" />
         </p-tabpanel>
       </p-tabpanels>
     </p-tabs>

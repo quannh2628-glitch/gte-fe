@@ -1,6 +1,6 @@
 <app-form-layout
   [visible]="visible"
-  pageTitle="{{ item ? 'Update Resource Request' : 'Add new Resource Request' }}"
+  pageTitle="{{ item ? 'Update Request Result' : 'Add new Request Result' }}"
   (visibleChange)="onClose()"
   (close)="onClose()"
   (save)="onSave()"
@@ -32,6 +32,7 @@
             <app-quick-search
               [quickSearchList]="quickSearchList"
               [(selectedQuickItem)]="selectedQuickItem"
+              [numOfChar]="1"
               (selectedQuickItemChange)="onSetQuickSearchItem($event)"
               (search)="onSearch($event)"
             >
@@ -79,7 +80,7 @@
         </div>
         <div class="field col-span-1">
           <div class="top">
-            <label class="label">&nbsp;</label>
+            <label class="label">Currency</label>
           </div>
           <p-select
             [options]="dropdown.currencies"
@@ -93,7 +94,7 @@
         </div>
         <div class="field col-span-1">
           <div class="top">
-            <label class="label">&nbsp;</label>
+            <label class="label">Rate Unit</label>
           </div>
           <p-select
             [options]="dropdown.units"
@@ -123,7 +124,12 @@
           <div class="top">
             <label class="label">&nbsp;</label>
           </div>
-          <app-file-upload />
+          <app-file-upload
+            [fileModel]="item.attachment"
+            [(inputFile)]="attachmentFile"
+            [canDownload]="!!item"
+            (download)="onDownloadFile()"
+          />
         </div>
       </div>
       <div class="field">

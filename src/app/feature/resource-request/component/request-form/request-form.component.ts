@@ -129,6 +129,7 @@ export class RequestFormComponent implements OnChanges {
   }
 
   onClose() {
+    this.reload.emit();
     this.visibleChange.emit(false);
   }
 
@@ -137,16 +138,7 @@ export class RequestFormComponent implements OnChanges {
     if (!this.mForm.valid) {
       return;
     }
-    const body = this.getBody(false);
-    this.resourceRequestService.create(body).subscribe((res: ApiResponseModel) => {
-      if (res.succeeded) {
-        this.toastService.success('Save successfully');
-        this.visibleChange.emit(false);
-        this.reload.emit();
-        return;
-      }
-      this.toastService.responseError(res);
-    });
+    this.saveOrSubmit(false);
   }
 
   onSubmit() {
@@ -154,7 +146,24 @@ export class RequestFormComponent implements OnChanges {
     if (!this.mForm.valid) {
       return;
     }
+
+    this.saveOrSubmit(true);
+  }
+
+  saveOrSubmit(isSubmit: boolean) {
     const body = this.getBody(true);
+    if (this.item) {
+      this.resourceRequestService.update(this.item.id, body).subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          this.toastService.success(isSubmit ? 'Resource Request is updated.' : 'Resource Request is submitted.');
+          this.visibleChange.emit(false);
+          this.reload.emit();
+          return;
+        }
+        this.toastService.responseError(res);
+      });
+      return;
+    }
     this.resourceRequestService.create(body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
         this.toastService.success('Save successfully');
@@ -207,6 +216,7 @@ export class RequestFormComponent implements OnChanges {
   }
 
   onSetQuickSearchItem(event: any) {
+    this.selectedQuickItem = event;
     if (typeof this.selectedQuickItem == 'string') {
       return;
     }

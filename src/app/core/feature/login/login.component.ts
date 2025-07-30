@@ -57,6 +57,7 @@ export class LoginComponent {
             this.localStorage.setEngName(userProfile.engName);
             this.localStorage.setPermissions((userProfile.permissions || []).map((item) => item.code));
             this.localStorage.setId(userProfile.id);
+            this.localStorage.setHasTeamLeadPermission(userProfile.hasTeamLeadPermission);
             const user = this.localStorage.getUser();
             this.appState.setProfile(user!);
           }

@@ -1,1 +1,125 @@
-<p>complete-request works!</p>
+<app-form-layout
+  [visible]="visible"
+  [actionList]="actionList"
+  pageTitle="Complete Resource Request - {{ item?.requestID }}"
+  (visibleChange)="onClose()"
+  (close)="onClose()"
+  (save)="onSave()"
+  [layoutWidth]="dialogSize.LG"
+>
+  <ng-template appTemplate="content">
+    <div class="form" [formGroup]="mForm">
+      <div class="grid grid-cols-3 gap-4">
+        <div class="col-span-1">
+          <div class="field w-full mb-4">
+            <div class="top">
+              <label class="label require" [pTooltip]="tooltipCommunication" tooltipPosition="bottom">Communication</label>
+            </div>
+            <div class="grid grid-cols-3">
+              <div class="col-span-2 flex items-center">
+                <app-rating [totalStar]="5" [rating]="communicationRate"></app-rating>
+              </div>
+              <div class="col-span-1">
+                <p-inputNumber
+                  class="w-full"
+                  [min]="0"
+                  [max]="5"
+                  [formControl]="communication"
+                  [maxFractionDigits]="1"
+                  placeholder="No Rating"
+                >
+                </p-inputNumber>
+              </div>
+            </div>
+          </div>
+          <div class="field w-full mb-4">
+            <div class="top">
+              <label class="label require" [pTooltip]="tooltipDeadlineCompliance" tooltipPosition="bottom">Deadline Compliance</label>
+            </div>
+            <div class="grid grid-cols-3">
+              <div class="col-span-2 flex items-center">
+                <app-rating [totalStar]="5" [rating]="deadlineComplianceRate"></app-rating>
+              </div>
+              <div class="col-span-1">
+                <p-inputNumber
+                  class="w-full"
+                  [min]="0"
+                  [max]="5"
+                  [formControl]="deadlineCompliance"
+                  [maxFractionDigits]="1"
+                  placeholder="No Rating"
+                >
+                </p-inputNumber>
+              </div>
+            </div>
+          </div>
+          <div class="field w-full mb-4">
+            <div class="top">
+              <label class="label require" [pTooltip]="tooltipDeliverablesQuality" tooltipPosition="bottom">Deliverables Quality</label>
+            </div>
+            <div class="grid grid-cols-3">
+              <div class="col-span-2 flex items-center">
+                <app-rating [totalStar]="5" [rating]="deliverablesQualityRate"></app-rating>
+              </div>
+              <div class="col-span-1">
+                <p-inputNumber
+                  class="w-full"
+                  [min]="0"
+                  [max]="5"
+                  [formControl]="deliverablesQuality"
+                  [maxFractionDigits]="1"
+                  placeholder="No Rating"
+                >
+                </p-inputNumber>
+              </div>
+            </div>
+          </div>
+          <div class="w-full flex justify-between items-center">
+            <div class="top">
+              <label class="label require">Avarage</label>
+            </div>
+            <div class="bg-primary px-3 py-2 rounded-md">{{ avarage | number: '1.2-2' }}</div>
+          </div>
+        </div>
+        <div class="col-span-2">
+          <div class="field w-full">
+            <div class="top">
+              <label class="label require">Feedback</label>
+              <p class="message">This field is required</p>
+            </div>
+            <p-editor [style]="{ height: '200px' }" [formControl]="feedback" placeholder="Enter Feedback"></p-editor>
+            <p class="text-sm">* Feedback is required when there is any criteria under 4 stars.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>
+
+<ng-template #tooltipCommunication>
+  <div class="w-[400px]">
+    <div><span class="font-bold">5-Very Good:</span> Timely, clear, bring good result.</div>
+    <div><span class="font-bold">4-Good:</span> Slight delay, some unclear information, still a good result.</div>
+    <div><span class="font-bold">3-Average:</span> Delay, frequent clarifications needed, average result.</div>
+    <div><span class="font-bold">2-Poor:</span> Delay, lack of information, bring little value.</div>
+    <div><span class="font-bold">1-Very Poor:</span> Delay, missing or incorrect information, bring no value.</div>
+  </div>
+</ng-template>
+<ng-template #tooltipDeadlineCompliance>
+  <div class="w-[400px]">
+    <div><span class="font-bold">5-Very Good:</span> On-time delivery.</div>
+    <div><span class="font-bold">4-Good:</span> Slight delay, does not affect the outcome.</div>
+    <div><span class="font-bold">3-Average:</span> Delay, slightly affects outcome.</div>
+    <div><span class="font-bold">2-Poor:</span> Significant delay, negatively affects the outcome.</div>
+    <div><span class="font-bold">1-Very Poor:</span> Result very late, leading to no outcome.</div>
+  </div>
+</ng-template>
+<ng-template #tooltipDeliverablesQuality>
+  <div class="w-[400px]">
+    <div><span class="font-bold">5-Very Good:</span> Meet requirements, no issues.</div>
+    <div><span class="font-bold">4-Good:</span> Meet most requirements, minor issues, still a good result.</div>
+    <div><span class="font-bold">3-Average:</span> Meet some requirements, several issues, average result.</div>
+    <div><span class="font-bold">2-Poor:</span> Fail some requirements, major issues, little value.</div>
+    <div><span class="font-bold">1-Very Poor:</span> Fail to meet requirements, critical issues, no value.</div>
+  </div>
+</ng-template>

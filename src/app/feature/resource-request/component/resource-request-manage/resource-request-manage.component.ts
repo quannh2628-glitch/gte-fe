@@ -41,10 +41,13 @@ export class ResourceRequestManageComponent implements AfterContentInit {
   totalRecords = 0;
   user: UserModel;
   roles: string[] = [];
+  hasTeamLeadPermission = false;
   buttonType = ButtonType;
   showForm = false;
   showCancelForm = false;
   showClaimForm = false;
+  showAssignForm = false;
+  showCompleteForm = false;
   permissionEnum = PermissionEnum;
 
   constructor(
@@ -65,6 +68,7 @@ export class ResourceRequestManageComponent implements AfterContentInit {
     this.resultDropdownService.setFilter(resultDropdown);
     this.user = this.appState.profile()!;
     this.roles = this.user.roles;
+    this.hasTeamLeadPermission = this.user.hasTeamLeadPermission;
   }
 
   ngAfterContentInit(): void {
@@ -115,6 +119,7 @@ export class ResourceRequestManageComponent implements AfterContentInit {
   }
 
   onCreate() {
+    this.selectedItem = undefined;
     this.showForm = true;
   }
 
@@ -146,6 +151,33 @@ export class ResourceRequestManageComponent implements AfterContentInit {
   onClaim(row: ResourceRequestTableModel) {
     this.selectedItem = row;
     this.showClaimForm = true;
+  }
+
+  onAssign(row: ResourceRequestTableModel) {
+    this.selectedItem = row;
+    this.showAssignForm = true;
+  }
+
+  onComplete(row: ResourceRequestTableModel) {
+    this.selectedItem = row;
+    this.showCompleteForm = true;
+  }
+
+  canEdit(row: ResourceRequestTableModel) {
+    if (row.status === StatusCancelled || row.status === StatusDraft) {
+      if (this.roles.includes(RoleEnum.VM)) {
+        return false;
+      }
+      if (this.roles.includes(RoleEnum.SALES) || this.roles.includes(RoleEnum.AM) || this.roles.includes(RoleEnum.PM)) {
+        return this.isOwner(row);
+      }
+      if (this.roles.includes(RoleEnum.ADMIN) || this.roles.includes(RoleEnum.BOM)) {
+        return true;
+      }
+      return false;
+    }
+
+    return true;
   }
 
   canCancel(row: ResourceRequestTableModel) {
@@ -191,7 +223,7 @@ export class ResourceRequestManageComponent implements AfterContentInit {
     if (!ActionRules[ActionAssign].includes(row.status)) {
       return false;
     }
-    if (this.roles.includes(RoleEnum.VM)) {
+    if (this.roles.includes(RoleEnum.VM) && this.hasTeamLeadPermission) {
       return true;
     }
     return false;

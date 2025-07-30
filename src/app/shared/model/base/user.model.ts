@@ -7,4 +7,5 @@ export interface UserModel {
   engName?: string;
   permissions: string[];
   roles: string[];
+  hasTeamLeadPermission: boolean;
 }

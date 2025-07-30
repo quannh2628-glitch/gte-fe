@@ -29,6 +29,10 @@ export class StaffService implements CrudService {
     return this.http.get(`staff/active-sales-am-na`);
   }
 
+  getActiveVM(): Observable<any> {
+    return this.http.get(`staff/active-vm`);
+  }
+
   getPM(): Observable<any> {
     return this.http.get(`staff/active-pm`);
   }

@@ -5,7 +5,8 @@
   }
 
   .p-fileupload-content {
-    padding: $space-md;
+    padding: 0;
+    padding-left: $space-md;
     gap: 0;
     border: 1px dashed $gray-300;
     height: 36px;
@@ -13,6 +14,16 @@
       display: none;
     }
     .no-file {
+      color: $gray-500;
+    }
+    .filename {
+      font-size: $text-sm;
+      color: $blue;
+      line-height: $line-height-sm;
+    }
+    .datetime {
+      font-size: $text-xs;
+      line-height: $line-height-xs;
       color: $gray-500;
     }
   }
