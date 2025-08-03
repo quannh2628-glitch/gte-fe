@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { SizeEnum } from '@enum/size.enum';
 import { FileModel } from '@model/file.model';
 
 @Component({
@@ -43,5 +44,13 @@ export class FileUploadComponent implements OnChanges {
 
   choose(event: any, callback: any): void {
     callback();
+  }
+
+  protected readonly sizeEnum = SizeEnum;
+
+  onRemoveFile(event: any) {
+    event.stopPropagation();
+    this.file = null;
+    this.inputFileChange.emit(null);
   }
 }

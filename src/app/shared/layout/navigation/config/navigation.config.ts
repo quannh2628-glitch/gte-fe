@@ -53,11 +53,11 @@ export const NAVIGATION_MENU: MenuItemModel[] = [
     label: 'Project',
     icon: 'nav-prj',
     isOpen: false,
-    permission: [],
+    permission: [PermissionEnum.PRJ_LIST_VIEW],
     items: [
-      // { label: 'Project List', icon: '', link: NavigationRouter.CompanyData, role: [] },
+      { label: 'Project List', icon: '', link: NavigationRouter.Project, permission: [PermissionEnum.PRJ_LIST_VIEW] },
       // { label: 'New Project', icon: '', link: NavigationRouter.Category, role: [] },
-      // { label: 'Job List', icon: '', link: NavigationRouter.Category, role: [] },
+      { label: 'PM Availability', icon: '', link: NavigationRouter.PMAvailability, permission: [PermissionEnum.PRJ_LIST_VIEW] },
     ],
   },
   {

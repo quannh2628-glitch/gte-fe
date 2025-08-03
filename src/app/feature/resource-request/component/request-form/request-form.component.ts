@@ -6,10 +6,13 @@ import { ActBtnCancel, ActBtnSave } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { UserModel } from '@model/base/user.model';
 import { FileModel } from '@model/file.model';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
+import { FileService } from '@service/file.service';
 import { ToastService } from '@service/toast.service';
 import { AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
+import { ObjectHelper } from '../../../../shared/helper/object.helper';
 import { AppState } from '../../../../shared/state/app.state';
 import {
   QuickSearchModel,
@@ -56,6 +59,8 @@ export class RequestFormComponent implements OnChanges {
     private appState: AppState,
     private resourceRequestService: ResourceRequestService,
     private toastService: ToastService,
+    private confirmService: ConfirmDialogService,
+    private fileService: FileService,
     public dropdown: CreateDropdownService,
   ) {
     this.user = this.appState.profile()!;
@@ -116,7 +121,7 @@ export class RequestFormComponent implements OnChanges {
     this.otherTools.setValue(this.detail?.otherTools);
     this.selectedQuickItem = {
       id: this.detail?.clientOrLeadId,
-      fullName: 'WAITING',
+      fullName: this.detail?.leadOrClientFullName,
       leadScore: this.detail?.leadScore,
     };
     this.priceList.clear();
@@ -131,15 +136,26 @@ export class RequestFormComponent implements OnChanges {
       this.detail.resourceRequestUploadFiles.forEach((file: FileModel) => {
         this.uploadFileModels.push(file);
         this.uploadingFiles.push(
-          new File([], file.fileName, {
+          new File([], file.name, {
             type: 'application/octet-stream',
           }),
         );
       });
     }
+    console.log(this.uploadingFiles);
   }
 
   onClose() {
+    if (this.isChanged()) {
+      this.confirmService.confirmUnsave()?.subscribe((confirmed: boolean) => {
+        if (confirmed) {
+          this.reload.emit();
+          this.visibleChange.emit(false);
+          return;
+        }
+      });
+      return;
+    }
     this.reload.emit();
     this.visibleChange.emit(false);
   }
@@ -150,6 +166,13 @@ export class RequestFormComponent implements OnChanges {
       return;
     }
     this.saveOrSubmit(false);
+  }
+
+  isChanged() {
+    if (!this.item) {
+      return ObjectHelper.isTrulyEmpty(this.mForm.value);
+    }
+    return false;
   }
 
   onSubmit() {
@@ -166,7 +189,7 @@ export class RequestFormComponent implements OnChanges {
     if (this.item) {
       this.resourceRequestService.update(this.item.id, body).subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
-          this.toastService.success(isSubmit ? 'Resource Request is updated.' : 'Resource Request is submitted.');
+          this.toastService.success(isSubmit ? 'Resource Request is submitted!' : 'Resource Request is updated!');
           this.visibleChange.emit(false);
           this.reload.emit();
           return;
@@ -177,7 +200,7 @@ export class RequestFormComponent implements OnChanges {
     }
     this.resourceRequestService.create(body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
-        this.toastService.success('Save successfully');
+        this.toastService.success(isSubmit ? 'Resource Request is submitted!' : 'Resource Request is updated!');
         this.visibleChange.emit(false);
         this.reload.emit();
         return;
@@ -219,16 +242,31 @@ export class RequestFormComponent implements OnChanges {
   }
 
   onUploadFileChange(event: any) {
-    const isUpload = this.uploadingFiles.length < event.length;
-    this.uploadingFiles = event;
-    if (!isUpload) {
-      return;
-    }
-    const latestFile = this.uploadingFiles[this.uploadingFiles.length - 1];
-    if (latestFile) {
-      this.resourceRequestService.uploadFile(this.item!.id, latestFile).subscribe((res: ApiResponseModel) => {
+    if (event.type === 'add') {
+      if (!event.files || event.files.length === 0) {
+        return;
+      }
+      const file = event.files[0];
+      this.resourceRequestService.uploadFile(this.item!.id, file).subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
-          console.log(res.data);
+          const fileObj = res.data;
+          this.uploadFileModels.push(fileObj);
+          this.uploadingFiles.push(
+            new File([], fileObj.fileName || fileObj.name, {
+              type: 'application/octet-stream',
+            }),
+          );
+          return;
+        }
+        this.toastService.responseError(res);
+      });
+    }
+    if (event.type === 'remove') {
+      const fileModel = this.uploadFileModels[event.idx];
+      this.fileService.deleteFile(fileModel.id).subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          this.uploadFileModels.splice(event.idx, 1);
+          this.uploadingFiles.splice(event.idx, 1);
           return;
         }
         this.toastService.responseError(res);
@@ -260,10 +298,10 @@ export class RequestFormComponent implements OnChanges {
       id: [null],
       taskTypeId: ['', [Validators.required]],
       numberOfResource: ['', [Validators.required]],
-      currencyId: [''],
-      rateUnit: [''],
-      preferredBuyingRate: [''],
-      maximumBuyingRate: [''],
+      currencyId: [null],
+      rateUnit: [null],
+      preferredBuyingRate: [0],
+      maximumBuyingRate: [0],
     });
   }
 

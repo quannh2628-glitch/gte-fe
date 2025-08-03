@@ -122,7 +122,7 @@
       <div class="col-span-5">
         {{
           detail?.supportingDocuments?.lastestCvBusiness
-            ? detail?.supportingDocuments?.lastestCvBusiness?.fileName
+            ? detail?.supportingDocuments?.lastestCvBusiness?.name
             : 'No Latest CV/Business Profile'
         }}
       </div>
@@ -142,7 +142,7 @@
       <div class="col-span-5">
         {{
           detail?.supportingDocuments?.passportBusinessLicense
-            ? detail?.supportingDocuments?.passportBusinessLicense?.fileName
+            ? detail?.supportingDocuments?.passportBusinessLicense?.name
             : 'No Passport/Scanned ID/Scanned Business License'
         }}
       </div>
@@ -160,7 +160,7 @@
     <div class="grid grid-cols-9 gap-4 mb-2">
       <div class="col-span-3 semibold">Signed Contract</div>
       <div class="col-span-5">
-        {{ detail?.supportingDocuments?.signedContract ? detail?.supportingDocuments?.signedContract?.fileName : 'No Signed Contract' }}
+        {{ detail?.supportingDocuments?.signedContract ? detail?.supportingDocuments?.signedContract?.name : 'No Signed Contract' }}
       </div>
       <div class="col-span-1 flex justify-end">
         <div
@@ -176,7 +176,7 @@
     <div class="grid grid-cols-9 gap-4 mb-2">
       <div class="col-span-3 semibold">Signed NDA</div>
       <div class="col-span-5">
-        {{ detail?.supportingDocuments?.signedNda ? detail?.supportingDocuments?.signedNda?.fileName : 'No Signed NDA' }}
+        {{ detail?.supportingDocuments?.signedNda ? detail?.supportingDocuments?.signedNda?.name : 'No Signed NDA' }}
       </div>
       <div class="col-span-1 flex justify-end">
         <div
@@ -192,7 +192,7 @@
     <div class="grid grid-cols-9 gap-4 mb-2">
       <div class="col-span-3 semibold">Signed SLA</div>
       <div class="col-span-5">
-        {{ detail?.supportingDocuments?.signedSla ? detail?.supportingDocuments?.signedSla?.fileName : 'No Signed SLA' }}
+        {{ detail?.supportingDocuments?.signedSla ? detail?.supportingDocuments?.signedSla?.name : 'No Signed SLA' }}
       </div>
       <div class="col-span-1 flex justify-end">
         <div
@@ -209,9 +209,7 @@
       <div class="col-span-3 semibold">Degree/Certificates</div>
       <div class="col-span-5">
         {{
-          detail?.supportingDocuments?.degreeCertificates
-            ? detail?.supportingDocuments?.degreeCertificates?.fileName
-            : 'No Degree/Certificates'
+          detail?.supportingDocuments?.degreeCertificates ? detail?.supportingDocuments?.degreeCertificates?.name : 'No Degree/Certificates'
         }}
       </div>
       <div class="col-span-1 flex justify-end">

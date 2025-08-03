@@ -165,55 +165,55 @@ export class SupplierEditComponent implements OnChanges {
       );
     }
     if (this.detail?.lastestCv) {
-      this.supplierFiles[SupplierFileEnum.LastestCV] = new File([], this.detail.lastestCv.fileName, {
+      this.supplierFiles[SupplierFileEnum.LastestCV] = new File([], this.detail.lastestCv.name, {
         type: 'application/octet-stream',
         lastModified: new Date().getTime(),
       });
     }
     if (this.detail?.lastestBusiness) {
-      this.supplierFiles[SupplierFileEnum.LastestBusiness] = new File([], this.detail.lastestBusiness.fileName, {
+      this.supplierFiles[SupplierFileEnum.LastestBusiness] = new File([], this.detail.lastestBusiness.name, {
         type: 'application/octet-stream',
         lastModified: new Date().getTime(),
       });
     }
     if (this.detail?.businessLicense) {
-      this.supplierFiles[SupplierFileEnum.BusinessLicense] = new File([], this.detail.businessLicense.fileName, {
+      this.supplierFiles[SupplierFileEnum.BusinessLicense] = new File([], this.detail.businessLicense.name, {
         type: 'application/octet-stream',
         lastModified: new Date().getTime(),
       });
     }
     if (this.detail?.passport) {
-      this.supplierFiles[SupplierFileEnum.Passport] = new File([], this.detail.passport.fileName, {
+      this.supplierFiles[SupplierFileEnum.Passport] = new File([], this.detail.passport.name, {
         type: 'application/octet-stream',
         lastModified: new Date().getTime(),
       });
     }
     if (this.detail?.signedContract) {
-      this.supplierFiles[SupplierFileEnum.SignedContract] = new File([], this.detail.signedContract.fileName, {
+      this.supplierFiles[SupplierFileEnum.SignedContract] = new File([], this.detail.signedContract.name, {
         type: 'application/octet-stream',
         lastModified: new Date().getTime(),
       });
     }
     if (this.detail?.signedNda) {
-      this.supplierFiles[SupplierFileEnum.SignedNDA] = new File([], this.detail.signedNda.fileName, {
+      this.supplierFiles[SupplierFileEnum.SignedNDA] = new File([], this.detail.signedNda.name, {
         type: 'application/octet-stream',
         lastModified: new Date().getTime(),
       });
     }
     if (this.detail?.signedSla) {
-      this.supplierFiles[SupplierFileEnum.SignedSLA] = new File([], this.detail.signedSla.fileName, {
+      this.supplierFiles[SupplierFileEnum.SignedSLA] = new File([], this.detail.signedSla.name, {
         type: 'application/octet-stream',
         lastModified: new Date().getTime(),
       });
     }
     if (this.detail?.degreeCertificates) {
-      this.supplierFiles[SupplierFileEnum.DegreeCertificates] = new File([], this.detail.degreeCertificates.fileName, {
+      this.supplierFiles[SupplierFileEnum.DegreeCertificates] = new File([], this.detail.degreeCertificates.name, {
         type: 'application/octet-stream',
         lastModified: new Date().getTime(),
       });
     }
     if (this.detail?.blindcv) {
-      this.supplierFiles[SupplierFileEnum.BlindCV] = new File([], this.detail.blindcv.fileName, {
+      this.supplierFiles[SupplierFileEnum.BlindCV] = new File([], this.detail.blindcv.name, {
         type: 'application/octet-stream',
         lastModified: new Date().getTime(),
       });
@@ -294,7 +294,7 @@ export class SupplierEditComponent implements OnChanges {
       return;
     }
     this.supplierService.download(file.id).subscribe((blob: Blob) => {
-      DownloadHelper.downloadFile(blob, file.fileName);
+      DownloadHelper.downloadFile(blob, file.name);
     });
   }
 

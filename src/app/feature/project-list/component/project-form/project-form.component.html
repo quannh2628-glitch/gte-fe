@@ -1,0 +1,351 @@
+<app-form-layout
+  [visible]="visible"
+  pageTitle="{{ item ? 'Update Resource Request' : 'Add new Resource Request' }}"
+  (visibleChange)="onClose()"
+  (close)="onClose()"
+  (save)="onSave()"
+  [layoutWidth]="dialogSize.XXL"
+  [dialogMode]="dialogMode.Gray"
+  className="projet"
+>
+  <ng-template appTemplate="content">
+    <div class="form">
+      <div class="grid grid-cols-4 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Client</label>
+            <p class="message">This field is required</p>
+          </div>
+          <app-quick-search></app-quick-search>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">&nbsp;</label>
+          </div>
+          <input pInputText class="w-full" placeholder="Short name" />
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Project ID</label>
+          </div>
+          <input pInputText class="w-full" placeholder="ID" />
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Created by</label>
+          </div>
+          <p-datePicker styleClass="w-full" placeholder="Name" [showIcon]="true"></p-datePicker>
+        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-8 mb-4">
+        <div class="field col-span-2">
+          <div class="top">
+            <label class="label require">Project Name</label>
+          </div>
+          <input pInputText class="w-full" placeholder="Enter Project Name" />
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Type</label>
+          </div>
+          <p-select
+            [options]="[]"
+            styleClass="w-full"
+            placeholder="Select Type"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+          ></p-select>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Status</label>
+          </div>
+          <p-select
+            [options]="[]"
+            styleClass="w-full"
+            placeholder="Select status"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+          ></p-select>
+        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Start Date</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-datePicker styleClass="w-full" placeholder="Select StartDate" [showIcon]="true"></p-datePicker>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">End Date</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-datePicker styleClass="w-full" placeholder="Select End Date" [showIcon]="true"></p-datePicker>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Running Date</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-datePicker styleClass="w-full" placeholder="Select Running Date" [showIcon]="true"></p-datePicker>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Project Service</label>
+          </div>
+          <p-select
+            [options]="[]"
+            styleClass="w-full"
+            placeholder="Select status"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+          ></p-select>
+        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-8 mb-4">
+        <div class="field col-span-2">
+          <div class="top">
+            <label class="label require">Project Domain</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select
+            [options]="[]"
+            styleClass="w-full"
+            placeholder="Select Domain"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+          ></p-select>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Sale</label>
+          </div>
+          <app-quick-search></app-quick-search>
+        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-8 mb-4">
+        <div class="col-span-2 grid grid-cols-5 gap-8">
+          <div class="field col-span-2">
+            <div class="top">
+              <label class="label require">PM</label>
+            </div>
+            <app-quick-search></app-quick-search>
+          </div>
+          <div class="field col-span-2">
+            <div class="top">
+              <label class="label">&nbsp;</label>
+            </div>
+            <input pInputText class="w-full" placeholder="Contribution" />
+          </div>
+          <div class="field col-span-1">
+            <div class="top">
+              <label class="label">&nbsp;</label>
+            </div>
+            <div class="flex justify-end">
+              <app-button icon="green-plus" [type]="buttonType.OutlineSuccess"></app-button>
+            </div>
+          </div>
+        </div>
+        <div class="col-span-2 grid grid-cols-5 gap-8">
+          <div class="field col-span-2">
+            <div class="top">
+              <label class="label">AM</label>
+            </div>
+            <app-quick-search></app-quick-search>
+          </div>
+          <div class="field col-span-2">
+            <div class="top">
+              <label class="label">&nbsp;</label>
+            </div>
+            <input pInputText class="w-full" placeholder="Contribution" />
+          </div>
+          <div class="field col-span-1">
+            <div class="top">
+              <label class="label">&nbsp;</label>
+            </div>
+            <div class="flex justify-end">
+              <app-button icon="green-plus" [type]="buttonType.OutlineSuccess"></app-button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="field mb-4">
+        <div class="top">
+          <label class="label">Notes</label>
+        </div>
+        <p-editor [style]="{ height: '150px' }"></p-editor>
+      </div>
+      <div class="grid grid-cols-4 gap-8 mb-4">
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Currency</label>
+          </div>
+          <p-select
+            [options]="[]"
+            styleClass="w-full"
+            placeholder="Select status"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+          ></p-select>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Entity</label>
+          </div>
+          <p-select
+            [options]="[]"
+            styleClass="w-full"
+            placeholder="Select status"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+          ></p-select>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Revenue Credit</label>
+          </div>
+          <input pInputText class="w-full" placeholder="Revenue Credit" />
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label require">Comm Type</label>
+          </div>
+          <input pInputText class="w-full" placeholder="Comm Type" />
+        </div>
+      </div>
+      <div class="section mb-4">
+        <div class="header mb-3">Production Info</div>
+        <div class="grid grid-cols-2 gap-8 mb-4">
+          <div class="col-span-1 grid grid-cols-11 gap-4">
+            <div class="field col-span-1">
+              <div class="top">
+                <label class="label">&nbsp;</label>
+              </div>
+              LP1
+            </div>
+            <div class="field col-span-4">
+              <div class="top">
+                <label class="label require">Source Language</label>
+              </div>
+              <p-select
+                [options]="[]"
+                styleClass="w-full"
+                placeholder="Select status"
+                optionLabel="label"
+                optionValue="value"
+                appendTo="body"
+              ></p-select>
+            </div>
+            <div class="field col-span-4">
+              <div class="top">
+                <label class="label require">Target Language</label>
+              </div>
+              <p-select
+                [options]="[]"
+                styleClass="w-full"
+                placeholder="Select status"
+                optionLabel="label"
+                optionValue="value"
+                appendTo="body"
+              ></p-select>
+            </div>
+            <div class="field col-span-2">
+              <div class="top">
+                <label class="label">&nbsp;</label>
+              </div>
+              <div class="flex justify-end">
+                <app-button icon="green-plus" [type]="buttonType.OutlineSuccess"></app-button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-4 gap-8 mb-4">
+          <div class="field col-span-1">
+            <div class="top">
+              <label class="label">Client Deadline</label>
+            </div>
+            <div class="grid grid-cols-7 gap-2">
+              <div class="col-span-1">DL1</div>
+              <div class="col-span-3">
+                <p-datePicker styleClass="w-full" placeholder="Select StartDate" [showIcon]="true"></p-datePicker>
+              </div>
+              <div class="col-span-3">
+                <p-select
+                  [options]="[]"
+                  styleClass="w-full"
+                  placeholder="Select status"
+                  optionLabel="label"
+                  optionValue="value"
+                  appendTo="body"
+                ></p-select>
+              </div>
+            </div>
+          </div>
+          <div class="field col-span-1">
+            <div class="top">
+              <label class="label">PM</label>
+            </div>
+            <p-select
+              [options]="[]"
+              styleClass="w-full"
+              placeholder="Select status"
+              optionLabel="label"
+              optionValue="value"
+              appendTo="body"
+            ></p-select>
+          </div>
+          <div class="field col-span-1">
+            <div class="top">
+              <label class="label">Delivery Time</label>
+            </div>
+            <div class="grid grid-cols-7 gap-2">
+              <div class="col-span-1">DL1</div>
+              <div class="col-span-3">
+                <p-datePicker styleClass="w-full" placeholder="Select StartDate" [showIcon]="true"></p-datePicker>
+              </div>
+              <div class="col-span-3">
+                <p-select
+                  [options]="[]"
+                  styleClass="w-full"
+                  placeholder="Select status"
+                  optionLabel="label"
+                  optionValue="value"
+                  appendTo="body"
+                ></p-select>
+              </div>
+            </div>
+          </div>
+          <div class="field col-span-1">
+            <div class="top">
+              <label class="label">Client Facing</label>
+            </div>
+            <div class="w-full flex justify-between gap-3">
+              <div class="flex-1">
+                <p-select
+                  [options]="[]"
+                  styleClass="w-full"
+                  placeholder="Select status"
+                  optionLabel="label"
+                  optionValue="value"
+                  appendTo="body"
+                ></p-select>
+              </div>
+              <div class="flex justify-end gap-3">
+                <app-button icon="green-plus" [type]="buttonType.OutlineSuccess"></app-button>
+                <app-button icon="copy-03" [type]="buttonType.OutlineSuccess"></app-button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>

@@ -25,19 +25,14 @@
         }
       }
     }
+  }
 
-    p-autocomplete {
-      width: 100%;
-
-      .p-autocomplete {
-        width: 100%;
-
-        .p-inputtext {
-          width: 100%;
-          border: 1px solid $gray-300;
-          border-radius: $border-md;
-        }
-      }
-    }
+  .approve-status {
+    font-size: $text-md;
+    padding: $space-sm-p $space-lg;
+    background: $gray-400;
+    border-radius: $border-md;
+    color: white;
+    font-weight: $medium;
   }
 }

@@ -94,7 +94,7 @@ export class RequestResultComponent extends ITableLayoutComponent<RequestResultT
 
   onDownloadFile(attachment: FileModel) {
     this.resourceRequestService.downloadFile(attachment.id).subscribe((blob: Blob) => {
-      DownloadHelper.downloadFile(blob, attachment.fileName);
+      DownloadHelper.downloadFile(blob, attachment.name);
     });
   }
 }

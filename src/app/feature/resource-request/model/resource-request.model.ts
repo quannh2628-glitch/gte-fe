@@ -63,6 +63,7 @@ export interface ResourceRequestItemModel {
   deadline: number;
   deadlineTimezone: string;
   clientOrLeadId: string;
+  leadOrClientFullName: string;
   leadScore: number;
   projectStatus: number;
   sourceLanguage: number;

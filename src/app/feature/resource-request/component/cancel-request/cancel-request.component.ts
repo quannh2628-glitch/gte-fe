@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { DialogSize } from '@enum/dialog.enum';
+import { ActBtnCancel, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
@@ -18,10 +19,14 @@ export class CancelRequestComponent {
 
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() reload = new EventEmitter<void>();
+
   dialogSize = DialogSize;
   mForm: FormGroup;
   submitted = false;
-
+  actionList: ActionButtonModel[] = [
+    { ...ActBtnSave, label: 'OK', command: () => this.onSave() },
+    { ...ActBtnCancel, command: () => this.onClose() },
+  ];
   constructor(
     private fb: FormBuilder,
     private resourceRequestService: ResourceRequestService,

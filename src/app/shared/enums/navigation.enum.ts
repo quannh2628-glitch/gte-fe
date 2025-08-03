@@ -9,6 +9,8 @@ export enum NavigationRouter {
   Pipeline = 'pipeline',
   Supplier = 'supplier',
   ResourceRequest = 'resource-request',
+  Project = 'project',
+  PMAvailability = 'pm-availability',
 }
 
 export const PageTitle = [
@@ -51,5 +53,13 @@ export const PageTitle = [
   {
     router: NavigationRouter.ResourceRequest,
     title: 'Resource Request',
+  },
+  {
+    router: NavigationRouter.Project,
+    title: 'Project List',
+  },
+  {
+    router: NavigationRouter.PMAvailability,
+    title: 'PM Availability',
   },
 ];

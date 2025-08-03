@@ -105,6 +105,22 @@ export const routes: Routes = [
         },
       },
       {
+        path: NavigationRouter.PMAvailability,
+        loadChildren: () => import('./feature/pm-availability/pm-availability.module').then((m) => m.PmAvailabilityModule),
+        canActivate: [AuthGuard],
+        data: {
+          permissions: [PermissionEnum.PRJ_LIST_VIEW],
+        },
+      },
+      {
+        path: NavigationRouter.Project,
+        loadChildren: () => import('./feature/project-list/project-list.module').then((m) => m.ProjectListModule),
+        canActivate: [AuthGuard],
+        data: {
+          permissions: [PermissionEnum.PRJ_LIST_VIEW],
+        },
+      },
+      {
         path: 'not-found',
         loadChildren: () => import('./feature/not-found/not-found.module').then((m) => m.NotFoundModule),
       },

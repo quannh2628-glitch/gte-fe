@@ -85,7 +85,7 @@ export class TestResultFormComponent extends IFormLayoutComponent<TestResultTabl
 
   override onGetDetailSuccess(data?: any): void {
     if (this.detail.lqaForm) {
-      this.lqaFile = new File([], this.detail.lqaForm.fileName, {
+      this.lqaFile = new File([], this.detail.lqaForm.name, {
         type: 'application/octet-stream',
         lastModified: new Date().getTime(),
       });
@@ -176,7 +176,7 @@ export class TestResultFormComponent extends IFormLayoutComponent<TestResultTabl
       return;
     }
     this.testResultService.download(this.detail.lqaForm.id).subscribe((blob: Blob) => {
-      DownloadHelper.downloadFile(blob, this.detail.lqaForm.fileName);
+      DownloadHelper.downloadFile(blob, this.detail.lqaForm.name);
     });
   }
 

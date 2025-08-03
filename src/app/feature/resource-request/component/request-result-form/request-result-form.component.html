@@ -1,12 +1,22 @@
 <app-form-layout
   [visible]="visible"
-  pageTitle="{{ item ? 'Update Request Result' : 'Add new Request Result' }}"
+  pageTitle=""
   (visibleChange)="onClose()"
   (close)="onClose()"
   (save)="onSave()"
   [layoutWidth]="dialogSize.XL"
   [dialogMode]="dialogMode.White"
 >
+  <ng-template appTemplate="header">
+    <div class="w-full flex justify-between">
+      <div>
+        {{ item ? 'Update Request Result' : 'Add new Request Result' }}
+      </div>
+      <div>
+        <span class="approve-status">{{ resourceRequest?.status }}</span>
+      </div>
+    </div>
+  </ng-template>
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
       <div class="grid grid-cols-4 gap-8 mb-4">
@@ -125,7 +135,7 @@
             <label class="label">&nbsp;</label>
           </div>
           <app-file-upload
-            [fileModel]="item.attachment"
+            [fileModel]="item?.attachment"
             [(inputFile)]="attachmentFile"
             [canDownload]="!!item"
             (download)="onDownloadFile()"

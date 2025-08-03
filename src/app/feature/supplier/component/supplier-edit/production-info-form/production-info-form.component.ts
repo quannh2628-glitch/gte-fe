@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { OptionModel } from '@model/base/option.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
@@ -18,12 +18,13 @@ import { SupplierProductionInfoService } from '../../../service/supplier-product
   templateUrl: './production-info-form.component.html',
   styleUrl: './production-info-form.component.scss',
 })
-export class ProductionInfoFormComponent extends IFormLayoutComponent<ProductionInfoTableModel> implements OnChanges {
+export class ProductionInfoFormComponent extends IFormLayoutComponent<ProductionInfoTableModel> implements OnChanges, OnInit {
   @Input() supplier?: SupplierDetailModel;
   needDetail = true;
   needReload = true;
+  override closeAfterCreate = false;
   createdMessage = 'Service & Rate are added!';
-  updatedMessage = 'Service & Rate are added!';
+  updatedMessage = 'Service & Rate are updated!';
   currency?: OptionModel;
 
   constructor(
@@ -37,6 +38,15 @@ export class ProductionInfoFormComponent extends IFormLayoutComponent<Production
     super(productionInfoService, fb, toastService, confirmService);
   }
 
+  ngOnInit(): void {
+    this.created$.subscribe(() => {
+      this.submitted = false;
+      this.mForm.reset();
+      this.rate.setValue(0);
+      this.domainIds.setValue([]);
+    });
+  }
+
   override initForm(): void {
     this.mForm = this.fb.group({
       id: [''],
@@ -45,7 +55,7 @@ export class ProductionInfoFormComponent extends IFormLayoutComponent<Production
       serviceId: ['', Validators.required],
       priceUnitId: ['', Validators.required],
       currencyId: [{ value: '', disabled: true }, Validators.required],
-      rate: ['', Validators.required],
+      rate: [0, Validators.required],
       status: [null, Validators.required],
       domainIds: [[], Validators.required],
     });
@@ -103,7 +113,7 @@ export class ProductionInfoFormComponent extends IFormLayoutComponent<Production
     }
     return !_.isEqual(this.detail, {
       ...this._getBody(),
-      currencyId: this.detail!.currencyId,
+      currencyId: this.currency!.value,
     });
   }
 

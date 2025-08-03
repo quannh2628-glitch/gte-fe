@@ -8,6 +8,7 @@ import { UserModel } from '@model/base/user.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
+import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { AppState } from '../../../../shared/state/app.state';
 import {
   ActionAssign,
@@ -104,10 +105,36 @@ export class ResourceRequestManageComponent implements AfterContentInit {
       this.pageSize = event.rows;
       pageIndex = event.first / event.rows + 1;
     }
+
+    const filter: any = {
+      requestID: this.columns[0].filterData,
+      statuses: CommonHelper.getCheckedItems(this.columns[1].filterData),
+      vMs: CommonHelper.getCheckedItems(this.columns[2].filterData),
+      requestors: CommonHelper.getCheckedItems(this.columns[3].filterData),
+      sourceLanguages: CommonHelper.getCheckedItems(this.columns[4].filterData),
+      targetLanguages: CommonHelper.getCheckedItems(this.columns[5].filterData),
+      services: CommonHelper.getCheckedItems(this.columns[6].filterData),
+      requestTypes: CommonHelper.getCheckedItems(this.columns[9].filterData),
+    };
+
+    const reqDateFilter = this.columns[7].filterData;
+    if (reqDateFilter && reqDateFilter?.length !== 0) {
+      filter['dateOfRequestFrom'] = DatetimeHelper.dateToDateStr(reqDateFilter[0], DatetimeHelper.DATE_FORMAT, true);
+      filter['dateOfRequestTo'] = DatetimeHelper.dateToDateStr(reqDateFilter[1], DatetimeHelper.DATE_FORMAT, true);
+    }
+
+    const deadlineDateFilter = this.columns[8].filterData;
+    if (deadlineDateFilter && deadlineDateFilter?.length !== 0) {
+      filter['deadlineFrom'] = DatetimeHelper.dateToDateStr(deadlineDateFilter[0], DatetimeHelper.DATE_FORMAT, true);
+      filter['deadlineTo'] = DatetimeHelper.dateToDateStr(deadlineDateFilter[1], DatetimeHelper.DATE_FORMAT, true);
+    }
+
     const body: any = {
       pageNumber: pageIndex,
       pageSize: this.pageSize,
+      filter,
     };
+
     this.service.getPage(body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
         this.data = res.data as ResourceRequestTableModel[];
@@ -116,6 +143,10 @@ export class ResourceRequestManageComponent implements AfterContentInit {
       }
       this.toastService.responseError(res);
     });
+  }
+
+  onFilter() {
+    this.getByPage();
   }
 
   onCreate() {

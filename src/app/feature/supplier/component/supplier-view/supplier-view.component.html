@@ -2,10 +2,19 @@
   [visible]="visible"
   [actionList]="[]"
   [layoutWidth]="dialogSize.XXL"
-  pageTitle="Supplier Details - {{ this.item?.fullName }} [{{ this.item?.code }}]"
+  pageTitle="Supplier Details - {{ this.item?.fullName }} ({{ this.item?.code }})"
   className="supplier"
   (visibleChange)="onClose()"
 >
+  <ng-template appTemplate="header">
+    <div class="w-full flex justify-between">
+      <div>Supplier Details - {{ this.item?.fullName }} ({{ this.item?.code }})</div>
+      <div>
+        <span *ngIf="item" class="header-status">{{ item.isApproved ? 'Approved' : 'Unapproved' }}</span>
+      </div>
+    </div>
+  </ng-template>
+
   <ng-template appTemplate="content">
     <p-tabs [(value)]="selectedTab" class="tab-{{ selectedTab }}">
       <p-tablist>

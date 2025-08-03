@@ -68,7 +68,7 @@ export class RequestResultFormComponent extends IFormLayoutComponent<RequestResu
     if (data?.attachment) {
       const attachment = data.attachment;
       this.requestResultService.downloadFile(attachment.id).subscribe((blob: Blob) => {
-        this.attachmentFile = new File([blob], attachment.fileName, { type: blob.type });
+        this.attachmentFile = new File([blob], attachment.name, { type: blob.type });
       });
     }
     this.taskType.setValue(data?.taskType);
@@ -144,7 +144,7 @@ export class RequestResultFormComponent extends IFormLayoutComponent<RequestResu
 
     if (this.attachmentFile && this.detail?.attachment) {
       const newFileName = this.attachmentFile.name;
-      const oldFileName = this.detail.attachment.fileName;
+      const oldFileName = this.detail.attachment.name;
       if (newFileName !== oldFileName) {
         return true;
       }
@@ -174,7 +174,7 @@ export class RequestResultFormComponent extends IFormLayoutComponent<RequestResu
       return;
     }
     this.requestResultService.downloadFile(this.detail.attachment.id).subscribe((blob: Blob) => {
-      DownloadHelper.downloadFile(blob, this.detail!.attachment.fileName);
+      DownloadHelper.downloadFile(blob, this.detail!.attachment.name);
     });
   }
 

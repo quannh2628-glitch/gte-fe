@@ -1,0 +1,7 @@
+<app-table-layout>
+  <ng-template appTemplate="header_right">
+    <app-button [icon]="'plus-circle'" [label]="'Add Project'" [type]="buttonType.Primary" (click)="onCreate()" />
+  </ng-template>
+  <ng-template appTemplate="content"> </ng-template>
+</app-table-layout>
+<app-project-form *ngIf="showForm" [(visible)]="showForm"></app-project-form>

@@ -4,7 +4,7 @@
   (visibleChange)="onClose()"
   [isAction]="false"
   [layoutWidth]="dialogSize.XXL"
-  className="resource-request dialog-table-only"
+  className="resource-request"
 >
   <ng-template appTemplate="content">
     <p-tabs [(value)]="selectedTab">
@@ -299,7 +299,11 @@
               <div class="top">
                 <label class="label">Attachments(if any)</label>
               </div>
-              <app-file-multiple-upload [uploadingFiles]="uploadingFiles" (uploadFileChange)="onUploadFileChange($event)" />
+              <app-file-multiple-upload
+                [fileModels]="uploadFileModels"
+                [uploadingFiles]="uploadingFiles"
+                (uploadFileChange)="onUploadFileChange($event)"
+              />
             </div>
           </div>
           <div class="footer flex justify-end gap-3 pt-3">

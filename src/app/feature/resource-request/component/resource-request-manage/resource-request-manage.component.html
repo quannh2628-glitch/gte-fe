@@ -10,6 +10,7 @@
       [pageSize]="pageSize"
       [totalRecords]="totalRecords"
       [(selectedRow)]="selectedItem"
+      (filter)="onFilter()"
       (onLoad)="getByPage($event)"
     >
       <ng-template appTemplate="action" let-row>

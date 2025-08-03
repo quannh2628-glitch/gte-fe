@@ -29,8 +29,8 @@
 <ng-template #lqaForm let-row>
   @if (row.lqaForm) {
     <div class="w-full flex gap-4">
-      <span>{{ row.lqaForm.fileName }}</span>
-      <app-icon svgIcon="download-01" (click)="onDownload(row.lqaForm.id, row.lqaForm.fileName)"></app-icon>
+      <span>{{ row.lqaForm.name }}</span>
+      <app-icon svgIcon="download-01" (click)="onDownload(row.lqaForm.id, row.lqaForm.name)"></app-icon>
     </div>
   } @else {
     <div class="w-full"></div>

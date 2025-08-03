@@ -107,4 +107,11 @@ export class CommonHelper {
 
     return obj; // number, boolean, null, undefined
   }
+
+  static getCheckedItems(list: DropdownFilterModel[]) {
+    if (!list) {
+      return [];
+    }
+    return list.filter((item: any) => item.checked).map((item: any) => item.value);
+  }
 }

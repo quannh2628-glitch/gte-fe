@@ -42,7 +42,7 @@
 <ng-template #attachment let-row>
   <div class="w-[150px] flex">
     <span *ngIf="row.attachment" class="text-blue-500 cursor-pointer" (click)="onDownloadFile(row.attachment)">{{
-      row.attachment.fileName
+      row.attachment.name
     }}</span>
   </div>
 </ng-template>

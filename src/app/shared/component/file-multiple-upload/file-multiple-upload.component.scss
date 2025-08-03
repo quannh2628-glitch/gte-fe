@@ -7,9 +7,11 @@
   .p-fileupload-content {
     padding: 0;
     padding-left: $space-md;
+    padding-top: $space-sm-p;
+    padding-bottom: $space-sm-p;
     gap: 0;
     border: 1px dashed $gray-300;
-    height: 36px;
+
     .p-progressbar {
       display: none;
     }
@@ -35,6 +37,7 @@
   .file-list {
     display: flex;
     gap: $space-md;
+    flex-wrap: wrap;
     .file-wrapper {
       display: flex;
       gap: $space-md;

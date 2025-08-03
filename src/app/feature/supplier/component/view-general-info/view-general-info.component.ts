@@ -42,7 +42,7 @@ export class ViewGeneralInfoComponent implements OnChanges {
       return;
     }
     this.supplierService.download(file.id).subscribe((blob: Blob) => {
-      DownloadHelper.downloadFile(blob, file.fileName);
+      DownloadHelper.downloadFile(blob, file.name);
     });
   }
 }
