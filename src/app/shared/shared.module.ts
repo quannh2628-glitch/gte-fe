@@ -28,6 +28,7 @@ import { TableModule } from 'primeng/table';
 import { TabsModule } from 'primeng/tabs';
 import { TextareaModule } from 'primeng/textarea';
 import { TooltipModule } from 'primeng/tooltip';
+import { AvailabilityStatusFormComponent } from './component/availability-status-form/availability-status-form.component';
 import { ButtonComponent } from './component/button/button.component';
 import { ConfirmDeleteComponent } from './component/confirm-delete/confirm-delete.component';
 import { ConfirmDialogComponent } from './component/confirm-dialog/confirm-dialog.component';
@@ -76,6 +77,7 @@ const components = [
   QuickSearchComponent,
   RatingComponent,
   FileMultipleUploadComponent,
+  AvailabilityStatusFormComponent,
 ];
 
 const primengModules = [

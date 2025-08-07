@@ -1,0 +1,28 @@
+<app-form-layout
+  pageTitle="Update PM Status - {{ user.fullName }}"
+  [visible]="visible"
+  [layoutWidth]="dialogSize.XS"
+  (visibleChange)="onClose()"
+  (close)="onClose()"
+  (save)="onSave()"
+>
+  <ng-template appTemplate="content">
+    <div class="form">
+      <div class="field" [class.error]="submitted && status.errors?.['required']">
+        <div class="top">
+          <label class="label require">Status</label>
+          <p class="message">This field is required</p>
+        </div>
+        <p-dropdown
+          [options]="statusList"
+          [formControl]="status"
+          optionLabel="label"
+          optionValue="value"
+          styleClass="w-full"
+          appendTo="body"
+          placeholder="Select status"
+        ></p-dropdown>
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>

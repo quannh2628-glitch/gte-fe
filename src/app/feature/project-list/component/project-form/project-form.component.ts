@@ -23,7 +23,14 @@ export class ProjectFormComponent {
   constructor(private fb: FormBuilder) {
     this.mForm = this.fb.group({});
   }
-  onClose() {}
+  onClose() {
+    this.visibleChange.emit(false);
+  }
 
-  onSave() {}
+  onSave() {
+    this.submitted = true;
+    if (this.mForm.invalid) {
+      return;
+    }
+  }
 }

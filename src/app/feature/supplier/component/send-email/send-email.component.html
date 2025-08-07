@@ -15,14 +15,22 @@
           <label class="label require">Sender</label>
           <p class="message">This field is required</p>
         </div>
-        <p-select class="w-full" [formControl]="sender" [options]="senderList" optionLabel="label" optionValue="value"></p-select>
+        <p-select
+          [options]="senderList"
+          [formControl]="sender"
+          optionLabel="label"
+          optionValue="value"
+          appendTo="body"
+          placeholder="Select Sender"
+          class="w-full"
+        ></p-select>
       </div>
       <div class="field mb-4">
         <div class="top">
           <label class="label">To</label>
         </div>
         <div class="bg-white rounded-lg">
-          <app-tag-input class="w-full" [formControl]="to"></app-tag-input>
+          <app-tag-input class="w-full" [formControl]="to" [placeholder]="'Type email & Enter…'"></app-tag-input>
         </div>
       </div>
       <div class="field mb-4">
@@ -30,7 +38,7 @@
           <label class="label">CC</label>
         </div>
         <div class="bg-white rounded-lg">
-          <app-tag-input class="w-full" [formControl]="cc"></app-tag-input>
+          <app-tag-input class="w-full" [formControl]="cc" [placeholder]="'Type email & Enter…'"></app-tag-input>
         </div>
       </div>
       <div class="field mb-4">
@@ -38,22 +46,27 @@
           <label class="label">BCC</label>
         </div>
         <div class="bg-white rounded-lg">
-          <app-tag-input class="w-full" [formControl]="bcc"></app-tag-input>
+          <app-tag-input class="w-full" [formControl]="bcc" [placeholder]="'Type email & Enter…'"></app-tag-input>
         </div>
       </div>
       <div class="selected-bcc mb-4">
         <app-tag-input [formControl]="filteredBcc" [canAdd]="false"></app-tag-input>
+      </div>
+      <div class="flex justify-end mb-4">
+        <span class="text-black"
+          >Total number of recipients: <span class="text-red-500">{{ filteredBcc.value.length }}</span></span
+        >
       </div>
       <div class="field mb-4" [class.error]="submitted && subject.errors?.['required']">
         <div class="top">
           <label class="label require">Subject</label>
           <p class="message">This field is required</p>
         </div>
-        <input pInputText class="w-full" [formControl]="subject" />
+        <input pInputText class="w-full" [formControl]="subject" placeholder="Type Subject" />
       </div>
       <div class="field mb-4">
         <div class="top">
-          <label class="label require">Body</label>
+          <label class="label require">Content</label>
           <p class="message">This field is required</p>
         </div>
         <ckeditor class="w-full" [formControl]="emailContent"></ckeditor>
@@ -69,7 +82,8 @@
             } @else {
               <div class="file-list">
                 <div class="file-wrapper" *ngFor="let file of uploadingFiles; index as idx">
-                  <span>{{ file.name }}</span> <app-icon svgIcon="close" (click)="onRemoveFile(idx)" />
+                  <span>{{ file.name }}</span>
+                  <app-icon svgIcon="close" (click)="onRemoveFile(idx)" />
                 </div>
               </div>
             }

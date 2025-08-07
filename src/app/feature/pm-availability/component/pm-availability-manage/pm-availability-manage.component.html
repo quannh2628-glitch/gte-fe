@@ -1,1 +1,18 @@
-<p>pm-availability-manage works!</p>
+<app-table-layout>
+  <ng-template appTemplate="header_right">
+    <div class="flex">
+      <app-button label="Update PM Status" [type]="buttonType.Primary" (click)="onUpdatePMStatus()" />
+    </div>
+  </ng-template>
+  <ng-template appTemplate="content">
+    <app-table [columns]="columns" [data]="data"></app-table>
+  </ng-template>
+</app-table-layout>
+<app-availability-status-form
+  *ngIf="showAvailabilityForm"
+  [(visible)]="showAvailabilityForm"
+  [user]="{
+    fullName: '',
+    id: '',
+  }"
+></app-availability-status-form>

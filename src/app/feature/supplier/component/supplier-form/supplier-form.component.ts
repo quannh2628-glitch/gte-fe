@@ -26,11 +26,13 @@ export class SupplierFormComponent {
   dialogSize = DialogSize;
   mForm!: FormGroup;
   submitted = false;
+  detail: any;
   actionList = [
     { ...ActBtnSave, command: () => this.onSave() },
     { ...ActBtnCancel, command: () => this.onClose() },
   ];
   pDateFormat = DatetimeHelper.P_DATE_FORMAT;
+
   constructor(
     private fb: FormBuilder,
     private supplierService: SupplierService,
@@ -88,6 +90,7 @@ export class SupplierFormComponent {
       .subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
           this.toastService.success('Supplier is created!');
+          this.detail = res.data;
           this.actionList = [
             {
               ...ActBtnSave,
@@ -115,7 +118,17 @@ export class SupplierFormComponent {
     this.level.setValue([value]);
   }
 
-  onActivate() {}
+  onActivate() {
+    this.supplierService.activateAccount(this.detail!.id).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.toastService.success('Account is activated and sent to the Supplier!');
+        this.onClose();
+        this.reload.emit();
+        return;
+      }
+      this.toastService.responseError(res);
+    });
+  }
 
   onGetShortName() {
     this.shortName.setValue(CommonHelper.generateShortName(this.fullName.value));

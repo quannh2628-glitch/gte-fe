@@ -15,6 +15,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 })
 export class TagInputComponent implements ControlValueAccessor {
   @Input() canAdd = true;
+  @Input() placeholder = 'Type and Enter...';
   tags: string[] = [];
   newTag = '';
   disabled = false;

@@ -411,7 +411,12 @@
                       <label class="label require">Lead Proof</label>
                       <p *ngIf="submitted && !proofFile" class="message error">* This field is required.</p>
                     </div>
-                    <app-file-upload [(inputFile)]="proofFile" [canDownload]="!!item" (download)="onDownloadProof()" />
+                    <app-file-upload
+                      [fileModel]="detail?.leadProof"
+                      [(inputFile)]="proofFile"
+                      [canDownload]="!!item"
+                      (download)="onDownloadProof()"
+                    />
                   </div>
                 </div>
               </div>
