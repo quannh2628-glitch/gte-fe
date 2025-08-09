@@ -42,4 +42,4 @@
 <app-cancel-request *ngIf="showCancelForm" [(visible)]="showCancelForm" [item]="selectedItem" (reload)="getByPage()" />
 <app-claim-request *ngIf="showClaimForm" [(visible)]="showClaimForm" [item]="selectedItem" (reload)="getByPage()" />
 <app-assign-request *ngIf="showAssignForm" [(visible)]="showAssignForm" [item]="selectedItem" (reload)="getByPage()" />
-<app-complete-request *ngIf="showCompleteForm" [(visible)]="showCompleteForm" [item]="selectedItem" />
+<app-complete-request *ngIf="showCompleteForm" [(visible)]="showCompleteForm" [item]="selectedItem" (reload)="getByPage()" />

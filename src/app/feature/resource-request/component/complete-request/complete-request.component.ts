@@ -1,9 +1,10 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { DialogSize } from '@enum/dialog.enum';
 import { ActBtnCancel, ActBtnSave } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ToastService } from '@service/toast.service';
+import { conditionalRequiredValidator } from '../../../../shared/validator/conditional-required.validator';
 import { CompleteRequestModel } from '../../model/request-result.model';
 import { ResourceRequestTableModel } from '../../model/resource-request.model';
 import { ResourceRequestService } from '../../service/resource-request.service';
@@ -25,7 +26,7 @@ export class CompleteRequestComponent implements OnChanges {
   communicationRate = 0;
   deadlineComplianceRate = 0;
   deliverablesQualityRate = 0;
-  avarage = 0;
+  average = 0;
   detail?: CompleteRequestModel;
   actionList = [
     { ...ActBtnSave, label: 'Complete & Close', command: () => this.onSave() },
@@ -36,24 +37,10 @@ export class CompleteRequestComponent implements OnChanges {
     private fb: FormBuilder,
     private resourceRequestService: ResourceRequestService,
     private toastService: ToastService,
+    private cdr: ChangeDetectorRef,
   ) {
     this.mForm = this.fb.group({
-      communication: ['', [Validators.required]],
-      deadlineCompliance: ['', [Validators.required]],
-      deliverablesQuality: ['', [Validators.required]],
-      feedback: [''],
-    });
-    (this.mForm.get('communication') as FormControl).valueChanges.subscribe((value) => {
-      this.communicationRate = value;
-      this.calcAvarage();
-    });
-    (this.mForm.get('deadlineCompliance') as FormControl).valueChanges.subscribe((value) => {
-      this.deadlineComplianceRate = value;
-      this.calcAvarage();
-    });
-    (this.mForm.get('deliverablesQuality') as FormControl).valueChanges.subscribe((value) => {
-      this.deliverablesQualityRate = value;
-      this.calcAvarage();
+      feedback: ['', [conditionalRequiredValidator(() => this.average < 4)]],
     });
   }
 
@@ -65,9 +52,10 @@ export class CompleteRequestComponent implements OnChanges {
     this.resourceRequestService.getCompleteRequest(this.item!.id).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
         this.detail = res.data;
-        this.communication.setValue(res.data.communicationRate);
-        this.deadlineCompliance.setValue(res.data.deadlineComplianceRate);
-        this.deliverablesQuality.setValue(res.data.deliverablesQualityRate);
+        this.communicationRate = res.data.communicationRate;
+        this.deadlineComplianceRate = res.data.deadlineComplianceRate;
+        this.deliverablesQualityRate = res.data.deliverablesQualityRate;
+        this.calcAverage();
         this.feedback.setValue(res.data.feedback);
         return;
       }
@@ -75,8 +63,9 @@ export class CompleteRequestComponent implements OnChanges {
     });
   }
 
-  calcAvarage() {
-    this.avarage = (this.communicationRate + this.deadlineComplianceRate + this.deliverablesQualityRate) / 3;
+  calcAverage() {
+    this.average = (this.communicationRate + this.deadlineComplianceRate + this.deliverablesQualityRate) / 3;
+    this.feedback?.updateValueAndValidity();
   }
 
   onClose() {
@@ -91,9 +80,9 @@ export class CompleteRequestComponent implements OnChanges {
     const body = {
       resourceRequestId: this.item!.id,
       feedback: this.feedback.value,
-      communicationRate: this.communication.value,
-      deadlineComplianceRate: this.deadlineCompliance.value,
-      deliverablesQualityRate: this.deliverablesQuality.value,
+      communicationRate: this.communicationRate,
+      deadlineComplianceRate: this.deadlineComplianceRate,
+      deliverablesQualityRate: this.deliverablesQualityRate,
     };
     this.resourceRequestService.completeRequest(body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
@@ -106,19 +95,53 @@ export class CompleteRequestComponent implements OnChanges {
     });
   }
 
-  get communication() {
-    return this.mForm.get('communication') as FormControl;
-  }
-
-  get deadlineCompliance() {
-    return this.mForm.get('deadlineCompliance') as FormControl;
-  }
-
-  get deliverablesQuality() {
-    return this.mForm.get('deliverablesQuality') as FormControl;
-  }
-
   get feedback() {
     return this.mForm.get('feedback') as FormControl;
+  }
+
+  onRatingInput(value: number, model: string) {
+    if (!value) {
+      this._setRateValue(0, model);
+    }
+    if (value > 5) {
+      this._setRateValue(5, model);
+    } else if (value < 0) {
+      this._setRateValue(0, model);
+    } else {
+      const rounded = Math.round(value * 2) / 2;
+      const decimal = rounded % 1;
+      let nearest = rounded;
+      if (decimal !== 0 && decimal !== 0.5) {
+        nearest = Math.round(value * 2) / 2;
+      }
+      this._setRateValue(nearest, model);
+    }
+    this.calcAverage();
+  }
+
+  private _setRateValue(rate: number, model: string) {
+    switch (model) {
+      case 'communication':
+        this.communicationRate = 0;
+        break;
+      case 'deadlineCompliance':
+        this.deadlineComplianceRate = 0;
+        break;
+      case 'deliverablesQuality':
+        this.deliverablesQualityRate = 0;
+        break;
+    }
+    this.cdr.detectChanges();
+    switch (model) {
+      case 'communication':
+        this.communicationRate = rate;
+        break;
+      case 'deadlineCompliance':
+        this.deadlineComplianceRate = rate;
+        break;
+      case 'deliverablesQuality':
+        this.deliverablesQualityRate = rate;
+        break;
+    }
   }
 }

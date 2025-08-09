@@ -7,6 +7,14 @@
   (save)="onSave()"
   [layoutWidth]="dialogSize.LG"
 >
+  <ng-template appTemplate="header">
+    <div class="w-full flex justify-between">
+      <div>Complete Resource Request - {{ item?.requestID }}</div>
+      <div>
+        <span class="header-status">{{ item?.status }}</span>
+      </div>
+    </div>
+  </ng-template>
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
       <div class="grid grid-cols-3 gap-4">
@@ -17,18 +25,10 @@
             </div>
             <div class="grid grid-cols-3">
               <div class="col-span-2 flex items-center">
-                <app-rating [totalStar]="5" [rating]="communicationRate"></app-rating>
+                <app-rating [totalStar]="5" [(rating)]="communicationRate" (ratingChange)="calcAverage()"></app-rating>
               </div>
-              <div class="col-span-1">
-                <p-inputNumber
-                  class="w-full"
-                  [min]="0"
-                  [max]="5"
-                  [formControl]="communication"
-                  [maxFractionDigits]="1"
-                  placeholder="No Rating"
-                >
-                </p-inputNumber>
+              <div class="col-span-1 flex justify-end p-2 border border-gray-300 rounded-md">
+                {{ communicationRate }}
               </div>
             </div>
           </div>
@@ -38,18 +38,10 @@
             </div>
             <div class="grid grid-cols-3">
               <div class="col-span-2 flex items-center">
-                <app-rating [totalStar]="5" [rating]="deadlineComplianceRate"></app-rating>
+                <app-rating [totalStar]="5" [(rating)]="deadlineComplianceRate" (ratingChange)="calcAverage()"></app-rating>
               </div>
-              <div class="col-span-1">
-                <p-inputNumber
-                  class="w-full"
-                  [min]="0"
-                  [max]="5"
-                  [formControl]="deadlineCompliance"
-                  [maxFractionDigits]="1"
-                  placeholder="No Rating"
-                >
-                </p-inputNumber>
+              <div class="col-span-1 flex justify-end p-2 border border-gray-300 rounded-md">
+                {{ deadlineComplianceRate }}
               </div>
             </div>
           </div>
@@ -59,35 +51,27 @@
             </div>
             <div class="grid grid-cols-3">
               <div class="col-span-2 flex items-center">
-                <app-rating [totalStar]="5" [rating]="deliverablesQualityRate"></app-rating>
+                <app-rating [totalStar]="5" [(rating)]="deliverablesQualityRate" (ratingChange)="calcAverage()"></app-rating>
               </div>
-              <div class="col-span-1">
-                <p-inputNumber
-                  class="w-full"
-                  [min]="0"
-                  [max]="5"
-                  [formControl]="deliverablesQuality"
-                  [maxFractionDigits]="1"
-                  placeholder="No Rating"
-                >
-                </p-inputNumber>
+              <div class="col-span-1 flex justify-end p-2 border border-gray-300 rounded-md">
+                {{ deliverablesQualityRate }}
               </div>
             </div>
           </div>
           <div class="w-full flex justify-between items-center">
             <div class="top">
-              <label class="label require">Avarage</label>
+              <label class="label require">Average</label>
             </div>
-            <div class="bg-primary px-3 py-2 rounded-md">{{ avarage | number: '1.2-2' }}</div>
+            <div class="bg-primary px-3 py-2 rounded-md">{{ average | number: '1.2-2' }}</div>
           </div>
         </div>
         <div class="col-span-2">
-          <div class="field w-full">
+          <div class="field w-full" [class.error]="submitted && feedback.errors?.['required']">
             <div class="top">
               <label class="label require">Feedback</label>
               <p class="message">This field is required</p>
             </div>
-            <p-editor [style]="{ height: '200px' }" [formControl]="feedback" placeholder="Enter Feedback"></p-editor>
+            <textarea pTextarea class="w-full" rows="8" [formControl]="feedback" placeholder="Enter Feedback"></textarea>
             <p class="text-sm">* Feedback is required when there is any criteria under 4 stars.</p>
           </div>
         </div>

@@ -54,7 +54,7 @@ export class HeaderComponent implements OnInit {
           this.toastService.responseError(res);
           return;
         }
-        if (!res.data) {
+        if (res.data) {
           this.showAvailabilityForm = true;
         }
       });
@@ -90,13 +90,7 @@ export class HeaderComponent implements OnInit {
 
   get canUpdateStatus() {
     const roles = this.user?.roles || [];
-    return (
-      roles?.includes(RoleEnum.ADMIN) ||
-      roles?.includes(RoleEnum.BOM) ||
-      roles?.includes(RoleEnum.SALES) ||
-      roles?.includes(RoleEnum.AM) ||
-      roles?.includes(RoleEnum.PM)
-    );
+    return roles?.includes(RoleEnum.PM);
   }
   get serverUrl() {
     return environment.server;

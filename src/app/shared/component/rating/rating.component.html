@@ -1,17 +1,17 @@
-<div class="flex gap-2">
+<div class="flex gap-2" #ratingWrapper>
   <ng-container *ngIf="star.length > 0">
     <ng-container *ngFor="let i of star">
-      <app-icon svgIcon="star"></app-icon>
+      <app-icon svgIcon="star" [size]="sizeEnum.LG" (click)="onRating($event)"></app-icon>
     </ng-container>
   </ng-container>
   <ng-container *ngIf="half.length > 0">
     <ng-container *ngFor="let i of half">
-      <app-icon svgIcon="star-half"></app-icon>
+      <app-icon svgIcon="star-half" [size]="sizeEnum.LG" (click)="onRating($event)"></app-icon>
     </ng-container>
   </ng-container>
   <ng-container *ngIf="less.length > 0">
     <ng-container *ngFor="let i of less">
-      <app-icon svgIcon="star-gray"></app-icon>
+      <app-icon svgIcon="star-01" [size]="sizeEnum.LG" (click)="onRating($event)"></app-icon>
     </ng-container>
   </ng-container>
 </div>
