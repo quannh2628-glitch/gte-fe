@@ -12,6 +12,7 @@ import { ToastService } from '@service/toast.service';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { DownloadHelper } from '../../../../shared/helper/download.helper';
+import { ObjectHelper } from '../../../../shared/helper/object.helper';
 import { AppState } from '../../../../shared/state/app.state';
 import { SupplierFileEnum } from '../../enum/supplier.enum';
 import { SupplierDetailModel } from '../../model/supplier-detail.model';
@@ -241,7 +242,7 @@ export class SupplierEditComponent implements OnChanges {
     });
 
     const body = {
-      ...this.mForm.value,
+      ...ObjectHelper.trimObject(ObjectHelper.trimObject(this.mForm.value)), // this.mForm.value,
       level: this.level.value[0],
       dateOfBirth: this.dateOfBirth.value ? DatetimeHelper.dateToDateStr(this.dateOfBirth.value) : null,
       onboardingDate: this.onboardingDate.value ? DatetimeHelper.dateToDateStr(this.onboardingDate.value) : null,

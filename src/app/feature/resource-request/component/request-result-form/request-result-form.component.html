@@ -45,6 +45,7 @@
               [numOfChar]="1"
               (selectedQuickItemChange)="onSetQuickSearchItem($event)"
               (search)="onSearch($event)"
+              [placeholder]="'Enter name or ID'"
             >
               <ng-template appTemplate="option" let-item>
                 <div class="quick-search-result">
@@ -68,9 +69,10 @@
         </div>
       </div>
       <div class="grid grid-cols-4 gap-8 mb-4">
-        <div class="field col-span-1">
+        <div class="field col-span-1" [class.error]="submitted && !serviceF.value">
           <div class="top">
             <label class="label require">Service</label>
+            <p class="message">This field is required</p>
           </div>
           <p-select
             [options]="dropdown.services"
@@ -144,9 +146,9 @@
       </div>
       <div class="field">
         <div class="top">
-          <label class="label">&nbsp;</label>
+          <label class="label">VM Notes</label>
         </div>
-        <p-editor [formControl]="vmNote" [style]="{ height: '200px' }"></p-editor>
+        <textarea pTextarea rows="5" class="w-full" [formControl]="vmNote" placeholder="Enter notes..."></textarea>
       </div>
     </div>
   </ng-template>

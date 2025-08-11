@@ -23,6 +23,7 @@ export class ManageFilterComponent {
   quickSupplierList: QuickSupplierModel[] = [];
   @Output() quickFilter = new EventEmitter();
   @Output() filter = new EventEmitter();
+  @Output() clear = new EventEmitter();
   isSearched = false;
   isQuickSearching = false;
 
@@ -95,6 +96,7 @@ export class ManageFilterComponent {
     this.isSearched = false;
     this.onRefreshQuickSearch();
     this.mForm.reset();
+    this.clear.emit();
   }
 
   onChangeLevel(value: string | number) {

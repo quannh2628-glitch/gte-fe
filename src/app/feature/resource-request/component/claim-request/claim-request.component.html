@@ -2,8 +2,7 @@
   [visible]="visible"
   pageTitle="Claim Resource Request"
   (visibleChange)="onClose()"
-  (close)="onClose()"
-  (save)="onSave()"
+  [actionList]="actionList"
   [layoutWidth]="dialogSize.XS"
 >
   <ng-template appTemplate="content">

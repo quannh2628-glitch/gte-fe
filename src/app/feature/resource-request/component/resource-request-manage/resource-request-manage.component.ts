@@ -179,6 +179,15 @@ export class ResourceRequestManageComponent implements AfterContentInit {
     });
   }
 
+  get canCreate() {
+    return (
+      this.roles.includes(RoleEnum.ADMIN) ||
+      this.roles.includes(RoleEnum.BOM) ||
+      this.roles.includes(RoleEnum.AM) ||
+      this.roles.includes(RoleEnum.PM) ||
+      this.roles.includes(RoleEnum.SALES)
+    );
+  }
   onClaim(row: ResourceRequestTableModel) {
     this.selectedItem = row;
     this.showClaimForm = true;

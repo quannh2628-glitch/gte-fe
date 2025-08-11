@@ -1,6 +1,11 @@
 <div class="supplier">
   <div class="filter">
-    <app-manage-filter [totalRecords]="totalRecords" (quickFilter)="onQuickFilter($event)" (filter)="onFilter($event)" />
+    <app-manage-filter
+      [totalRecords]="totalRecords"
+      (quickFilter)="onQuickFilter($event)"
+      (filter)="onFilter($event)"
+      (clear)="onClear()"
+    />
   </div>
   <div class="manage">
     <div class="manage-wrap">

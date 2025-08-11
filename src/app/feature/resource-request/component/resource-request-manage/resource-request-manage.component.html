@@ -1,6 +1,6 @@
 <app-table-layout>
   <ng-template appTemplate="header_right">
-    <app-button [icon]="'plus-circle'" [label]="'Add Request'" [type]="buttonType.Primary" (click)="onCreate()" />
+    <app-button *ngIf="canCreate" [icon]="'plus-circle'" [label]="'Add Request'" [type]="buttonType.Primary" (click)="onCreate()" />
   </ng-template>
   <ng-template appTemplate="content">
     <app-table
@@ -18,11 +18,11 @@
           <div *ngIf="canEdit(row)" class="line flex items-center gap-3" (click)="onEdit(row)">
             <span class="label">Edit Request</span>
           </div>
-          <div *ngIf="canCancel(row)" class="line flex items-center gap-3" (click)="onCancel(row)">
-            <span class="label">Cancel Request</span>
-          </div>
           <div *ngIf="canDuplicate(row)" class="line flex items-center gap-3" (click)="onDuplicate(row)">
             <span class="label">Duplicate Request</span>
+          </div>
+          <div *ngIf="canCancel(row)" class="line flex items-center gap-3" (click)="onCancel(row)">
+            <span class="label">Cancel Request</span>
           </div>
           <div *ngIf="canClaim(row)" class="line flex items-center gap-3" (click)="onClaim(row)">
             <span class="label">Claim Request</span>

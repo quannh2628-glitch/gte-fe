@@ -19,42 +19,45 @@
     <div class="form" [formGroup]="mForm">
       <div class="grid grid-cols-3 gap-4">
         <div class="col-span-1">
-          <div class="field w-full mb-4">
+          <div class="field w-full mb-4" [class.error]="submitted && communicationRate === 0">
             <div class="top">
               <label class="label require" [pTooltip]="tooltipCommunication" tooltipPosition="bottom">Communication</label>
+              <p class="message">This field is required</p>
             </div>
             <div class="grid grid-cols-3">
               <div class="col-span-2 flex items-center">
                 <app-rating [totalStar]="5" [(rating)]="communicationRate" (ratingChange)="calcAverage()"></app-rating>
               </div>
               <div class="col-span-1 flex justify-end p-2 border border-gray-300 rounded-md">
-                {{ communicationRate }}
+                {{ communicationRate === 0 ? 'No rating' : communicationRate }}
               </div>
             </div>
           </div>
-          <div class="field w-full mb-4">
+          <div class="field w-full mb-4" [class.error]="submitted && deadlineComplianceRate === 0">
             <div class="top">
               <label class="label require" [pTooltip]="tooltipDeadlineCompliance" tooltipPosition="bottom">Deadline Compliance</label>
+              <p class="message">This field is required</p>
             </div>
             <div class="grid grid-cols-3">
               <div class="col-span-2 flex items-center">
                 <app-rating [totalStar]="5" [(rating)]="deadlineComplianceRate" (ratingChange)="calcAverage()"></app-rating>
               </div>
               <div class="col-span-1 flex justify-end p-2 border border-gray-300 rounded-md">
-                {{ deadlineComplianceRate }}
+                {{ deadlineComplianceRate === 0 ? 'No rating' : deadlineComplianceRate }}
               </div>
             </div>
           </div>
-          <div class="field w-full mb-4">
+          <div class="field w-full mb-4" [class.error]="submitted && deliverablesQualityRate === 0">
             <div class="top">
               <label class="label require" [pTooltip]="tooltipDeliverablesQuality" tooltipPosition="bottom">Deliverables Quality</label>
+              <p class="message">This field is required</p>
             </div>
             <div class="grid grid-cols-3">
               <div class="col-span-2 flex items-center">
                 <app-rating [totalStar]="5" [(rating)]="deliverablesQualityRate" (ratingChange)="calcAverage()"></app-rating>
               </div>
               <div class="col-span-1 flex justify-end p-2 border border-gray-300 rounded-md">
-                {{ deliverablesQualityRate }}
+                {{ deliverablesQualityRate === 0 ? 'No rating' : deliverablesQualityRate }}
               </div>
             </div>
           </div>

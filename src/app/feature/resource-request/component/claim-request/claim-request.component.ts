@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { DialogSize } from '@enum/dialog.enum';
+import { ActBtnCancel, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ToastService } from '@service/toast.service';
 import { ResourceRequestTableModel } from '../../model/resource-request.model';
@@ -17,7 +18,10 @@ export class ClaimRequestComponent {
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() reload = new EventEmitter<void>();
   dialogSize = DialogSize;
-
+  actionList: ActionButtonModel[] = [
+    { ...ActBtnSave, label: 'OK', command: () => this.onSave() },
+    { ...ActBtnCancel, command: () => this.onClose() },
+  ];
   constructor(
     private resourceRequestService: ResourceRequestService,
     private toastService: ToastService,

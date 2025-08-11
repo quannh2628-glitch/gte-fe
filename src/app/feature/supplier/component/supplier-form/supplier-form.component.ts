@@ -8,6 +8,7 @@ import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
+import { ObjectHelper } from '../../../../shared/helper/object.helper';
 import { CreateDropdownService } from '../../resolver/create-dropdown.service';
 import { SupplierService } from '../../service/supplier.service';
 
@@ -49,7 +50,7 @@ export class SupplierFormComponent {
       availability: [this._defaultValue(this.dropdown.availabilities), Validators.required],
       status: [this._defaultValue(this.dropdown.statuses), Validators.required],
       currencyId: ['', Validators.required],
-      email: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
       level: ['', Validators.required],
     });
   }
@@ -83,7 +84,7 @@ export class SupplierFormComponent {
     }
     this.supplierService
       .create({
-        ...CommonHelper.trimObject(this.mForm.value),
+        ...ObjectHelper.trimObject(this.mForm.value),
         onboardingDate: DatetimeHelper.dateToDateStr(this.onboardingDate.value),
         level: this.level.value[0],
       })

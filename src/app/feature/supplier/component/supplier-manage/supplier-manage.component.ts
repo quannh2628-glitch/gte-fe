@@ -41,6 +41,7 @@ export class SupplierManageComponent implements OnInit, AfterContentInit {
   pageSize = 10;
   first = 0;
   totalRecords = 0;
+  filter: any = null;
 
   buttonType = ButtonType;
   showSupplierForm = false;
@@ -95,15 +96,15 @@ export class SupplierManageComponent implements OnInit, AfterContentInit {
 
   ngOnInit(): void {}
 
-  getByPage(event: any = null, id: string = '', filter: any = null) {
+  getByPage(event: any = null, id: string = '') {
     let body: any = {};
     if (id) {
       this.first = 0;
       body['id'] = id;
     }
-    if (filter) {
+    if (this.filter) {
       body = {
-        ...filter,
+        ...this.filter,
       };
       if (body['supplierLevel']) {
         body['supplierLevel'] = body['supplierLevel'][0];
@@ -138,7 +139,8 @@ export class SupplierManageComponent implements OnInit, AfterContentInit {
   }
 
   onFilter(event: any) {
-    this.getByPage(null, '', event);
+    this.filter = event;
+    this.getByPage(null, '');
   }
 
   onEditSupplier(row: SupplierTableModel) {
@@ -216,5 +218,11 @@ export class SupplierManageComponent implements OnInit, AfterContentInit {
   onAddFeedback(row: any) {
     this.selectedItem = row;
     this.showFeedback = true;
+  }
+
+  onClear() {
+    this.filter = null;
+    this.first = 0;
+    this.getByPage();
   }
 }

@@ -58,6 +58,7 @@ export class AssignRequestComponent implements OnInit {
       });
       return;
     }
+    this.visibleChange.emit(false);
   }
 
   onSave() {

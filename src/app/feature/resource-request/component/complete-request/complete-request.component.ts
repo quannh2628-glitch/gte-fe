@@ -40,7 +40,14 @@ export class CompleteRequestComponent implements OnChanges {
     private cdr: ChangeDetectorRef,
   ) {
     this.mForm = this.fb.group({
-      feedback: ['', [conditionalRequiredValidator(() => this.average < 4)]],
+      feedback: [
+        '',
+        [
+          conditionalRequiredValidator(
+            () => this.communicationRate < 4 || this.deadlineComplianceRate < 4 || this.deliverablesQualityRate < 4
+          ),
+        ],
+      ],
     });
   }
 
@@ -57,6 +64,7 @@ export class CompleteRequestComponent implements OnChanges {
         this.deliverablesQualityRate = res.data.deliverablesQualityRate;
         this.calcAverage();
         this.feedback.setValue(res.data.feedback);
+        this.feedback?.updateValueAndValidity();
         return;
       }
       this.toastService.responseError(res);
@@ -74,6 +82,9 @@ export class CompleteRequestComponent implements OnChanges {
 
   onSave() {
     this.submitted = true;
+    if (this.communicationRate === 0 || this.deadlineComplianceRate === 0 || this.deliverablesQualityRate === 0) {
+      return;
+    }
     if (this.mForm.invalid) {
       return;
     }
@@ -97,51 +108,5 @@ export class CompleteRequestComponent implements OnChanges {
 
   get feedback() {
     return this.mForm.get('feedback') as FormControl;
-  }
-
-  onRatingInput(value: number, model: string) {
-    if (!value) {
-      this._setRateValue(0, model);
-    }
-    if (value > 5) {
-      this._setRateValue(5, model);
-    } else if (value < 0) {
-      this._setRateValue(0, model);
-    } else {
-      const rounded = Math.round(value * 2) / 2;
-      const decimal = rounded % 1;
-      let nearest = rounded;
-      if (decimal !== 0 && decimal !== 0.5) {
-        nearest = Math.round(value * 2) / 2;
-      }
-      this._setRateValue(nearest, model);
-    }
-    this.calcAverage();
-  }
-
-  private _setRateValue(rate: number, model: string) {
-    switch (model) {
-      case 'communication':
-        this.communicationRate = 0;
-        break;
-      case 'deadlineCompliance':
-        this.deadlineComplianceRate = 0;
-        break;
-      case 'deliverablesQuality':
-        this.deliverablesQualityRate = 0;
-        break;
-    }
-    this.cdr.detectChanges();
-    switch (model) {
-      case 'communication':
-        this.communicationRate = rate;
-        break;
-      case 'deadlineCompliance':
-        this.deadlineComplianceRate = rate;
-        break;
-      case 'deliverablesQuality':
-        this.deliverablesQualityRate = rate;
-        break;
-    }
   }
 }
