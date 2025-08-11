@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { SharedModule } from '../../shared/shared.module';
 import { PmAvailabilityManageComponent } from './component/pm-availability-manage/pm-availability-manage.component';
+import { FilterDropdownResolver } from './resolver/filter-dropdown.resolver';
 
 @NgModule({
   declarations: [PmAvailabilityManageComponent],
@@ -10,6 +11,9 @@ import { PmAvailabilityManageComponent } from './component/pm-availability-manag
       {
         path: '',
         component: PmAvailabilityManageComponent,
+        resolve: {
+          filterDropdown: FilterDropdownResolver,
+        },
       },
     ]),
     SharedModule,

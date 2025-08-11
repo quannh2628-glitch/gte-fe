@@ -1,18 +1,17 @@
 <app-table-layout>
-  <ng-template appTemplate="header_right">
-    <div class="flex">
-      <app-button label="Update PM Status" [type]="buttonType.Primary" (click)="onUpdatePMStatus()" />
-    </div>
-  </ng-template>
   <ng-template appTemplate="content">
-    <app-table [columns]="columns" [data]="data"></app-table>
+    <app-table
+      [columns]="columns"
+      [data]="data"
+      [first]="first"
+      [pageSize]="pageSize"
+      [totalRecords]="totalRecords"
+      [action]="false"
+      (onLoad)="getByPage($event)"
+      (filter)="getByPage()"
+    ></app-table>
   </ng-template>
 </app-table-layout>
-<app-availability-status-form
-  *ngIf="showAvailabilityForm"
-  [(visible)]="showAvailabilityForm"
-  [user]="{
-    fullName: '',
-    id: '',
-  }"
-></app-availability-status-form>
+<ng-template #status let-row>
+  <div class="status status-{{ row.statusStyle }}">{{ row.lastChangeStatusName }}</div>
+</ng-template>

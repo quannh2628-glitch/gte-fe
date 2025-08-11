@@ -44,7 +44,7 @@ export class CompleteRequestComponent implements OnChanges {
         '',
         [
           conditionalRequiredValidator(
-            () => this.communicationRate < 4 || this.deadlineComplianceRate < 4 || this.deliverablesQualityRate < 4
+            () => this.communicationRate < 4 || this.deadlineComplianceRate < 4 || this.deliverablesQualityRate < 4,
           ),
         ],
       ],

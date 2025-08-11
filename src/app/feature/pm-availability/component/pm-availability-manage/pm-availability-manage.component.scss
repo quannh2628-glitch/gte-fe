@@ -1,0 +1,30 @@
+@import 'variables';
+
+.status {
+  width: calc(100% - 16px);
+  height: 36px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: $border-md;
+
+  &.status-0 {
+    background: $gray-300;
+  }
+  &.status-1 {
+    background: white;
+    border: 1px solid $gray-300;
+  }
+  &.status-2 {
+    background: $red;
+  }
+  &.status-3 {
+    background: $brand-500;
+  }
+  &.status-4 {
+    background: $blue;
+  }
+  &.status-5 {
+    background: $green-500;
+  }
+}

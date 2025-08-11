@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { DialogSize } from '@enum/dialog.enum';
+import { ActBtnCancel, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { OptionModel } from '@model/base/option.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
@@ -18,6 +19,10 @@ export class AvailabilityStatusFormComponent implements OnInit {
 
   @Output() visibleChange = new EventEmitter<boolean>();
   statusList: OptionModel[] = [];
+  actionList: ActionButtonModel[] = [
+    { ...ActBtnSave, label: 'Submit', command: () => this.onSave() },
+    { ...ActBtnCancel, command: () => this.onClose() },
+  ];
   mForm: FormGroup;
   submitted = false;
   dialogSize = DialogSize;
