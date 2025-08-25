@@ -301,6 +301,8 @@
               </div>
               <app-file-multiple-upload
                 [fileModels]="uploadFileModels"
+                [maxFileSize]="5242880"
+                [maxFileNum]="3"
                 [uploadingFiles]="uploadingFiles"
                 (uploadFileChange)="onUploadFileChange($event)"
               />

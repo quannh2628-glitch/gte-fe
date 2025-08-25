@@ -80,3 +80,21 @@
     }
   }
 }
+
+.any-search {
+  width: 100%;
+  display: flex;
+  gap: $space-md;
+  align-items: center;
+  position: relative;
+
+  &.error {
+    p-autocomplete {
+      .p-autocomplete {
+        .p-inputtext {
+          border: 1px solid red;
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 <div class="result-table">
   <div class="w-full flex justify-end">
-    <app-button [icon]="'plus-circle'" [label]="'Add Request'" [type]="buttonType.Primary" (click)="onCreate()" />
+    <app-button *ngIf="canCreate" [icon]="'plus-circle'" [label]="'Add Request'" [type]="buttonType.Primary" (click)="onCreate()" />
   </div>
   <div class="flex-1">
     <app-table

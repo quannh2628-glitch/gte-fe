@@ -1,5 +1,5 @@
 export interface FileModel {
-  id: string;
+  id?: string;
   name: string;
   dateTime?: string;
   file?: File;

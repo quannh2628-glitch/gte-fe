@@ -17,6 +17,13 @@
         border-radius: $border-md;
       }
     }
+
+    .p-iconwrapper {
+      svg {
+        width: 14px;
+        height: 14px;
+      }
+    }
   }
 
   .no-record {

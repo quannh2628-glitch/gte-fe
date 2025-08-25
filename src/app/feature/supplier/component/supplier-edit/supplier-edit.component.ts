@@ -291,7 +291,7 @@ export class SupplierEditComponent implements OnChanges {
   }
 
   onDownloadFile(file: FileModel | undefined) {
-    if (!file) {
+    if (!file || !file.id) {
       return;
     }
     this.supplierService.download(file.id).subscribe((blob: Blob) => {

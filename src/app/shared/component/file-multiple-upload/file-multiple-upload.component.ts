@@ -2,6 +2,8 @@ import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from
 import { SizeEnum } from '@enum/size.enum';
 import { FileModel } from '@model/file.model';
 import { FileService } from '@service/file.service';
+import { ToastService } from '@service/toast.service';
+import * as _ from 'lodash';
 import { FileSelectEvent } from 'primeng/fileupload';
 import { DownloadHelper } from '../../helper/download.helper';
 
@@ -13,12 +15,16 @@ import { DownloadHelper } from '../../helper/download.helper';
 export class FileMultipleUploadComponent implements OnChanges {
   @Input() fileModels: FileModel[] = [];
   @Input() uploadingFiles: File[] = [];
+  @Input() maxFileSize = 3145728;
+  @Input() maxFileNum = 10;
   _uploadingFiles: any[] = [];
   @Output() uploadFileChange = new EventEmitter<any>();
-
   sizeEnum = SizeEnum;
 
-  constructor(private fileService: FileService) {}
+  constructor(
+    private fileService: FileService,
+    private toastService: ToastService,
+  ) {}
 
   ngOnChanges(changes: SimpleChanges): void {
     const { uploadingFiles } = changes;
@@ -28,6 +34,19 @@ export class FileMultipleUploadComponent implements OnChanges {
   }
 
   onSelectFile(event: FileSelectEvent) {
+    for (let i = 0; i < event.currentFiles.length; i++) {
+      const file = event.currentFiles[i];
+      if (file.size > this.maxFileSize) {
+        this.toastService.error(`File size exceeds ${_.round(this.maxFileSize / (1024 * 1024))} MB`);
+        event.currentFiles.splice(i, 1);
+        return;
+      }
+    }
+    if (event.currentFiles.length > this.maxFileNum) {
+      event.currentFiles.splice(event.currentFiles.length - 1, 1);
+      this.toastService.error(`Number of files exceeds ${this.maxFileNum}`);
+      return;
+    }
     this._uploadingFiles.push(event.currentFiles);
     this.uploadFileChange.emit({
       type: 'add',
@@ -50,6 +69,9 @@ export class FileMultipleUploadComponent implements OnChanges {
 
   onDownload(event: any, idx: number) {
     event.stopPropagation();
+    if (!this.fileModels[idx].id) {
+      return;
+    }
     this.fileService.downloadFile(this.fileModels[idx].id).subscribe((blob: Blob) => {
       DownloadHelper.downloadFile(blob, this.fileModels[idx].name);
     });

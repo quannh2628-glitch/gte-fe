@@ -92,4 +92,8 @@ export class CommonHelper {
     }
     return list.filter((item: any) => item.checked).map((item: any) => item.value);
   }
+
+  static isObject(obj: any): boolean {
+    return typeof obj === 'object' && obj !== null && !Array.isArray(obj);
+  }
 }

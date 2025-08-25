@@ -54,36 +54,4 @@
       }
     }
   }
-
-  .any-search {
-    width: 100%;
-    display: flex;
-    gap: $space-md;
-    align-items: center;
-    position: relative;
-
-    &.error {
-      p-autocomplete {
-        .p-autocomplete {
-          .p-inputtext {
-            border: 1px solid red;
-          }
-        }
-      }
-    }
-
-    p-autocomplete {
-      width: 100%;
-
-      .p-autocomplete {
-        width: 100%;
-
-        .p-inputtext {
-          width: 100%;
-          border: 1px solid $gray-300;
-          border-radius: $border-md;
-        }
-      }
-    }
-  }
 }

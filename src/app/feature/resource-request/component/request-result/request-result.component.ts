@@ -1,12 +1,15 @@
 import { AfterContentInit, Component, EventEmitter, Input, Output, TemplateRef, ViewChild } from '@angular/core';
+import { RoleEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { TableColumModel } from '@model/base/table-colum.model';
+import { UserModel } from '@model/base/user.model';
 import { FileModel } from '@model/file.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { Observable } from 'rxjs';
 import { ITableLayoutComponent } from '../../../../shared/component/itable-layout.component';
 import { DownloadHelper } from '../../../../shared/helper/download.helper';
+import { AppState } from '../../../../shared/state/app.state';
 import { RequestResultTableColumns } from '../../config/request-result.config';
 import { RequestResultTableModel } from '../../model/request-result.model';
 import { ResourceRequestTableModel } from '../../model/resource-request.model';
@@ -31,14 +34,16 @@ export class RequestResultComponent extends ITableLayoutComponent<RequestResultT
   };
   @ViewChild('attachment', { static: true }) attachment!: TemplateRef<any>;
   @ViewChild('note', { static: true }) note!: TemplateRef<any>;
-
+  user: UserModel;
   constructor(
     protected override service: RequestResultService,
     protected override toastService: ToastService,
     protected override confirmService: ConfirmDialogService,
     private resourceRequestService: ResourceRequestService,
+    private appState: AppState,
   ) {
     super(service, toastService, confirmService);
+    this.user = this.appState.profile()!;
   }
 
   ngAfterContentInit(): void {
@@ -93,8 +98,15 @@ export class RequestResultComponent extends ITableLayoutComponent<RequestResultT
   }
 
   onDownloadFile(attachment: FileModel) {
+    if (!attachment.id) {
+      return;
+    }
     this.resourceRequestService.downloadFile(attachment.id).subscribe((blob: Blob) => {
       DownloadHelper.downloadFile(blob, attachment.name);
     });
+  }
+
+  get canCreate() {
+    return (this.user.roles || []).includes(RoleEnum.VM);
   }
 }

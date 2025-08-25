@@ -1,0 +1,79 @@
+<app-form-layout
+  [visible]="visible"
+  pageTitle="Send Email"
+  [actionList]="actionList"
+  (visibleChange)="onClose()"
+  (close)="onClose()"
+  (save)="onSave()"
+  [layoutWidth]="dialogSize.LG"
+  [dialogMode]="dialogMode.Gray"
+>
+  <ng-template appTemplate="content">
+    <div class="form" [formGroup]="mForm">
+      <div class="field mb-4" [class.error]="submitted && sender.errors?.['required']">
+        <div class="top">
+          <label class="label require">Sender</label>
+          <p class="message">This field is required</p>
+        </div>
+        <input pInputText [formControl]="sender" class="w-1/2" />
+      </div>
+      <div class="field mb-4">
+        <div class="top">
+          <label class="label">To</label>
+        </div>
+        <div class="bg-white rounded-lg">
+          <app-tag-input class="w-full" [formControl]="to" [placeholder]="'Type email & Enter…'"></app-tag-input>
+        </div>
+      </div>
+      <div class="field mb-4">
+        <div class="top">
+          <label class="label">CC</label>
+        </div>
+        <div class="bg-white rounded-lg">
+          <app-tag-input class="w-full" [formControl]="cc" [placeholder]="'Type email & Enter…'"></app-tag-input>
+        </div>
+      </div>
+      <div class="field mb-4">
+        <div class="top">
+          <label class="label">BCC</label>
+        </div>
+        <div class="bg-white rounded-lg">
+          <app-tag-input class="w-full" [formControl]="bcc" [placeholder]="'Type email & Enter…'"></app-tag-input>
+        </div>
+      </div>
+      <div class="selected-bcc mb-4">
+        <app-tag-input [formControl]="filteredBcc" [canAdd]="false"></app-tag-input>
+      </div>
+      <div class="flex justify-end mb-4">
+        <span class="text-black"
+          >Total number of recipients: <span class="text-red-500">{{ numOfRecipients }}</span></span
+        >
+      </div>
+      <div class="field mb-4" [class.error]="submitted && subject.errors?.['required']">
+        <div class="top">
+          <label class="label require">Subject</label>
+          <p class="message">This field is required</p>
+        </div>
+        <input pInputText class="w-full" [formControl]="subject" placeholder="Type Subject" />
+      </div>
+      <div class="field mb-4">
+        <div class="top">
+          <label class="label require">Content</label>
+          <p class="message">This field is required</p>
+        </div>
+        <ckeditor class="w-full" [formControl]="emailContent"></ckeditor>
+      </div>
+      <div class="field mb-4">
+        <div class="top">
+          <label class="label">Attachments(if any)</label>
+        </div>
+        <app-file-multiple-upload
+          [fileModels]="uploadingFilesModel"
+          [uploadingFiles]="uploadingFiles"
+          [maxFileNum]="3"
+          (uploadFileChange)="onUploadFileChange($event)"
+        />
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>

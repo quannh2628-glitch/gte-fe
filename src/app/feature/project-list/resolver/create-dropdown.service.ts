@@ -11,6 +11,8 @@ export class CreateDropdownService {
   currencies: OptionModel[] = [];
   entities: OptionModel[] = [];
   languages: OptionModel[] = [];
+  tags: OptionModel[] = [];
+  timezones: OptionModel[] = [];
 
   setProjectTypes(data: any) {
     this.projectTypes = CommonHelper.dropdownToOptionModels(data.projectTypes);
@@ -39,6 +41,12 @@ export class CreateDropdownService {
   setLanguages(data: any) {
     this.languages = CommonHelper.dropdownToOptionModels(data.languages);
   }
+  setTags(data: any) {
+    this.tags = CommonHelper.dropdownToOptionModels(data.tags);
+  }
+  setTimezones(data: any) {
+    this.timezones = CommonHelper.dropdownToOptionModels(data.timezones);
+  }
 
   setCreateDropdown(data: any) {
     this.setProjectTypes(data);
@@ -48,5 +56,7 @@ export class CreateDropdownService {
     this.setCurrencies(data);
     this.setEntities(data);
     this.setLanguages(data);
+    this.setTags(data);
+    this.setTimezones(data);
   }
 }

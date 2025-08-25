@@ -25,7 +25,7 @@ export class DatetimeHelper {
     'December',
   ];
 
-  static dateToDateStr(date: Date, format: string = this.DATE_FORMAT, toUTC = false) {
+  static dateToDateStr(date: Date | null, format: string = this.DATE_FORMAT, toUTC = false) {
     if (!date) {
       return null;
     }

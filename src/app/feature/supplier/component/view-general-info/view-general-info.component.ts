@@ -38,7 +38,7 @@ export class ViewGeneralInfoComponent implements OnChanges {
   }
 
   downloadFile(file: FileModel | undefined) {
-    if (!file) {
+    if (!file || !file.id) {
       return;
     }
     this.supplierService.download(file.id).subscribe((blob: Blob) => {

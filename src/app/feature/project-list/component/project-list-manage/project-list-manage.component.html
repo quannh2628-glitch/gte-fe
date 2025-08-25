@@ -1,7 +1,40 @@
 <app-table-layout>
   <ng-template appTemplate="header_right">
-    <app-button [icon]="'plus-circle'" [label]="'Add Project'" [type]="buttonType.Primary" (click)="onCreate()" />
+    <div class="flex gap-3">
+      <app-button [icon]="'plus-circle'" [label]="'Add Project'" [type]="buttonType.Primary" (click)="onCreate()" />
+      <app-button [label]="'Complete'" [type]="buttonType.Secondary" (click)="onComplete()" />
+      <app-button [label]="'Lock Projects'" [type]="buttonType.Secondary" (click)="onCreate()" />
+      <app-button [label]="'Export'" [type]="buttonType.Secondary" (click)="onCreate()" />
+    </div>
   </ng-template>
-  <ng-template appTemplate="content"> </ng-template>
+  <ng-template appTemplate="content">
+    <app-table
+      [columns]="columns"
+      [data]="data"
+      [(selectedRow)]="selectedItem"
+      [first]="first"
+      [pageSize]="pageSize"
+      [totalRecords]="totalRecords"
+      (onLoad)="getByPage($event)"
+      (filter)="getByPage()"
+    >
+      <ng-template appTemplate="action" let-row>
+        <div class="w-[150px] table-action">
+          <div class="line flex items-center gap-3" (click)="onHOtoPM(row)">
+            <span class="label">HO to PM</span>
+          </div>
+        </div>
+      </ng-template>
+    </app-table>
+    <div class="w-full flex justify-end items-center gap-3 pb-3">
+      <span>2 latest yrs</span>
+      <p-toggle-switch></p-toggle-switch>
+      <span>All</span>
+    </div>
+  </ng-template>
 </app-table-layout>
 <app-project-form *ngIf="showForm" [(visible)]="showForm"></app-project-form>
+<ng-template #note let-row>
+  <div class="w-full" [innerHtml]="row.notes"></div>
+</ng-template>
+<app-ho-email-form *ngIf="showHoToPMForm" [(visible)]="showHoToPMForm" [item]="selectedItem!.id" />

@@ -1,0 +1,22 @@
+@import 'variables';
+
+.language-list {
+  border-bottom: 1px solid $gray-300;
+}
+.tag {
+  border: 1px solid $brand-500;
+  padding: $space-sm $space-md;
+  border-radius: $border-md;
+}
+.item-count {
+  width: 32px;
+  display: flex;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  justify-content: center;
+  border: 1px solid $gray-300;
+  border-radius: $border-lg;
+  align-items: baseline;
+  font-size: $text-sm;
+  color: $black !important;
+}

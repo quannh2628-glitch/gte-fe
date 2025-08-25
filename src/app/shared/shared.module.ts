@@ -27,6 +27,7 @@ import { SelectModule } from 'primeng/select';
 import { TableModule } from 'primeng/table';
 import { TabsModule } from 'primeng/tabs';
 import { TextareaModule } from 'primeng/textarea';
+import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { TooltipModule } from 'primeng/tooltip';
 import { AvailabilityStatusFormComponent } from './component/availability-status-form/availability-status-form.component';
 import { ButtonComponent } from './component/button/button.component';
@@ -103,6 +104,7 @@ const primengModules = [
   TooltipModule,
   SelectModule,
   FileUploadModule,
+  ToggleSwitchModule,
 ];
 
 @NgModule({

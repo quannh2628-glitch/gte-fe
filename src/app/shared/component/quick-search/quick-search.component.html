@@ -1,14 +1,16 @@
 <div class="quick-search">
   <p-autoComplete
     placeholder="{{ placeholder }}"
-    optionLabel="fullName"
+    optionLabel="{{ optLabel }}"
     [minLength]="numOfChar"
     [(ngModel)]="selectedQuickItem"
-    (ngModelChange)="onQuickSearchChange()"
     [suggestions]="quickSearchList"
     [showEmptyMessage]="true"
+    [showClear]="true"
+    appendTo="body"
     (completeMethod)="onSearch($event)"
-    [ngModelOptions]="{ standalone: true }"
+    (ngModelChange)="onQuickSearchChange()"
+    (onClear)="onClear()"
   >
     <ng-template let-item pTemplate="item">
       <ng-container *ngTemplateOutlet="optionTemplate; context: { $implicit: item }"></ng-container>

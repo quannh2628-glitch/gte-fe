@@ -37,6 +37,37 @@
           display: block;
         }
       }
+      .not-error {
+        .p-inputtext {
+          border: 1px solid $gray-300;
+        }
+
+        .p-dropdown {
+          border: 1px solid $gray-300;
+        }
+
+        .p-datepicker {
+          .p-datepicker-dropdown {
+            border: 1px solid $gray-300;
+            border-left: unset;
+
+            .p-iconwrapper {
+              color: $black;
+            }
+          }
+        }
+
+        .p-textarea {
+          border: 1px solid $gray-300;
+        }
+
+        .p-select {
+          border: 1px solid $gray-300;
+        }
+        .p-multiselect {
+          border: 1px solid $gray-300;
+        }
+      }
 
       .p-inputtext {
         border: 1px solid red;

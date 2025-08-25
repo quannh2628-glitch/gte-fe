@@ -25,6 +25,7 @@ export class QuickSearchComponent implements OnChanges, AfterContentInit {
   @Input() quickSearchList: any[] = [];
   @Input() numOfChar = 2;
   @Input() placeholder = 'Enter Name, short name or ID';
+  @Input() optLabel = 'fullName';
   @Output() selectedQuickItemChange = new EventEmitter<any>();
   @Output() search = new EventEmitter<any>();
   isQuickSearching = false;
@@ -53,10 +54,15 @@ export class QuickSearchComponent implements OnChanges, AfterContentInit {
   }
 
   onSearch(event: AutoCompleteCompleteEvent) {
-    this.isQuickSearching = false;
+    this.isQuickSearching = true;
     if (!event.query || event.query.length < this.numOfChar) {
       return;
     }
     this.search.emit(event);
+  }
+
+  onClear() {
+    this.isQuickSearching = false;
+    this.selectedQuickItemChange.emit(null);
   }
 }

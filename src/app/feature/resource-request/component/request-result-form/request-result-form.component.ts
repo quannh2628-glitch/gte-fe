@@ -67,6 +67,9 @@ export class RequestResultFormComponent extends IFormLayoutComponent<RequestResu
     this.detail = data;
     if (data?.attachment) {
       const attachment = data.attachment;
+      if (!attachment.id) {
+        return;
+      }
       this.requestResultService.downloadFile(attachment.id).subscribe((blob: Blob) => {
         this.attachmentFile = new File([blob], attachment.name, { type: blob.type });
       });

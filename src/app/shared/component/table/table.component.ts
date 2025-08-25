@@ -17,7 +17,9 @@ import { ColumnType, FilterTypeEnum } from '@enum/column.type';
 import { SizeEnum } from '@enum/size.enum';
 import { TableMode } from '@enum/table.enum';
 import { TableColumModel } from '@model/base/table-colum.model';
+import { LoadingService } from '@service/loading.service';
 import { ColumnFilter, Table } from 'primeng/table';
+import { delay, map, Observable, of, switchMap } from 'rxjs';
 import { AppTemplate } from '../../directive/app-template';
 
 @Component({
@@ -29,7 +31,7 @@ export class TableComponent implements OnChanges, OnInit, AfterContentInit {
   @Input() data: any[] = [];
   @Input() columns: TableColumModel[] = [];
   @Input() actionClass = '';
-  @Input() loading = false;
+  loading = true;
   @Input() pageSize = 10;
   @Input() first = this.pageSize;
   @Input() totalRecords = 0;
@@ -52,8 +54,14 @@ export class TableComponent implements OnChanges, OnInit, AfterContentInit {
   footerTemplate?: TemplateRef<any>;
   sizeEnum = SizeEnum;
   pageOptions = [5, 10, 20, 50, 100];
-
-  constructor() {}
+  loading$ = of(true);
+  constructor(private loadingService: LoadingService) {
+    this.loading$ = this.loadingService.loading$.pipe(
+      switchMap((loading) => {
+        return loading ? of(true) : of(false).pipe(delay(500));
+      }),
+    );
+  }
 
   ngOnInit(): void {}
 

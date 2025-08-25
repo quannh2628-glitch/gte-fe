@@ -246,7 +246,7 @@ export class RequestFormComponent implements OnChanges {
       if (!event.files || event.files.length === 0) {
         return;
       }
-      const file = event.files[0];
+      const file = event.files[event.files.length - 1];
       this.resourceRequestService.uploadFile(this.item!.id, file).subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
           const fileObj = res.data;
@@ -263,6 +263,9 @@ export class RequestFormComponent implements OnChanges {
     }
     if (event.type === 'remove') {
       const fileModel = this.uploadFileModels[event.idx];
+      if (!fileModel.id) {
+        return;
+      }
       this.fileService.deleteFile(fileModel.id).subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
           this.uploadFileModels.splice(event.idx, 1);
