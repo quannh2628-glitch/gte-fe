@@ -3,7 +3,7 @@
     <div class="flex gap-3">
       <app-button [icon]="'plus-circle'" [label]="'Add Project'" [type]="buttonType.Primary" (click)="onCreate()" />
       <app-button [label]="'Complete'" [type]="buttonType.Secondary" (click)="onComplete()" />
-      <app-button [label]="'Lock Projects'" [type]="buttonType.Secondary" (click)="onCreate()" />
+      <app-button *ngIf="canLock" [label]="'Lock Projects'" [type]="buttonType.Secondary" (click)="onLockPreviousMonth()" />
       <app-button [label]="'Export'" [type]="buttonType.Secondary" (click)="onCreate()" />
     </div>
   </ng-template>
@@ -19,16 +19,25 @@
       (filter)="getByPage()"
     >
       <ng-template appTemplate="action" let-row>
-        <div class="w-[150px] table-action">
+        <div class="w-[120px] table-action">
+          <div class="line flex items-center gap-3" (click)="onView(row)">
+            <span class="label">View</span>
+          </div>
           <div class="line flex items-center gap-3" (click)="onHOtoPM(row)">
             <span class="label">HO to PM</span>
+          </div>
+          <div *ngIf="!row.isLocked && canLock" class="line flex items-center gap-3" (click)="onLock(row)">
+            <span class="label">Lock</span>
+          </div>
+          <div *ngIf="row.isLocked && canLock" class="line flex items-center gap-3" (click)="onUnlock(row)">
+            <span class="label">Unlock</span>
           </div>
         </div>
       </ng-template>
     </app-table>
     <div class="w-full flex justify-end items-center gap-3 pb-3">
       <span>2 latest yrs</span>
-      <p-toggle-switch></p-toggle-switch>
+      <p-toggle-switch [(ngModel)]="allData" (ngModelChange)="onToggleAllData()"></p-toggle-switch>
       <span>All</span>
     </div>
   </ng-template>
@@ -38,3 +47,9 @@
   <div class="w-full" [innerHtml]="row.notes"></div>
 </ng-template>
 <app-ho-email-form *ngIf="showHoToPMForm" [(visible)]="showHoToPMForm" [item]="selectedItem!.id" />
+<app-lock-previous-month
+  *ngIf="showLockPreviousMonthForm"
+  [(visible)]="showLockPreviousMonthForm"
+  (reload)="getByPage()"
+></app-lock-previous-month>
+<app-project-detail *ngIf="showViewForm" [(visible)]="showViewForm" [item]="selectedItem"></app-project-detail>

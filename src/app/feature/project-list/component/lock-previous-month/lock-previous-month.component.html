@@ -1,0 +1,27 @@
+<app-form-layout
+  [visible]="visible"
+  [actionList]="actionList"
+  pageTitle="Lock Projects of Previous Month"
+  (visibleChange)="onClose()"
+  [layoutWidth]="dialogSize.XS"
+  [dialogMode]="dialogMode.Gray"
+>
+  <ng-template appTemplate="content">
+    <div class="form" [formGroup]="mForm">
+      <div class="field" [class.error]="submitted && month.errors?.['required']">
+        <div class="top">
+          <label class="label require">Lock Month</label>
+          <p class="message">This field is required</p>
+        </div>
+      </div>
+      <p-datePicker
+        [formControl]="month"
+        [dateFormat]="pDateFormat"
+        [showIcon]="true"
+        view="month"
+        appendTo="body"
+        styleClass="w-full"
+      ></p-datePicker>
+    </div>
+  </ng-template>
+</app-form-layout>

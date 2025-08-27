@@ -7,7 +7,7 @@
   className="resource-request"
 >
   <ng-template appTemplate="content">
-    <p-tabs [(value)]="selectedTab">
+    <p-tabs [(value)]="selectedTab" class="dialog-tab-full">
       <p-tablist>
         <p-tab [value]="0">New Request</p-tab>
         <p-tab [value]="1" *ngIf="item">Request Result</p-tab>
@@ -242,7 +242,13 @@
                     <div class="top">
                       <label class="label">Max. Buying Rate</label>
                     </div>
-                    <p-inputNumber styleClass="w-full" [formControlName]="'maximumBuyingRate'" placeholder="Enter Rate"></p-inputNumber>
+                    <p-inputNumber
+                      styleClass="w-full"
+                      [min]="0"
+                      [maxFractionDigits]="3"
+                      [formControlName]="'maximumBuyingRate'"
+                      placeholder="Enter Rate"
+                    ></p-inputNumber>
                   </div>
                 </div>
                 <div class="field col-span-1">

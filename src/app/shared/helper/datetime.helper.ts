@@ -6,6 +6,7 @@ export class DatetimeHelper {
   static DATE_FORMAT = 'MMM DD, YYYY';
   static PRIME_DATE_FORMAT = 'M dd, yy';
   static ANG_DATE_FORMAT = 'MMM dd, YYYY';
+  static P_MONTH_FORMAT = 'M - yy';
   static P_DATE_FORMAT = 'M dd, yy';
   static DATETIME_FORMAT = 'MMM DD, YYYY HH:mm';
   static DATE_FILE_FORMAT = 'DD_MM_YYYY';
@@ -25,6 +26,12 @@ export class DatetimeHelper {
     'December',
   ];
 
+  static monthToMonthStr(date: Date | null) {
+    if (!date) {
+      return null;
+    }
+    return moment(date).format('MM/YYYY');
+  }
   static dateToDateStr(date: Date | null, format: string = this.DATE_FORMAT, toUTC = false) {
     if (!date) {
       return null;
@@ -60,6 +67,10 @@ export class DatetimeHelper {
 
   static addMilliseconds(date: Date, milliseconds: number) {
     return moment(date).add(milliseconds, 'milliseconds');
+  }
+
+  static addMonths(date: Date, months: number) {
+    return moment(date).add(months, 'months').toDate();
   }
 
   static dateStrToDate(date: string) {

@@ -7,3 +7,12 @@ export interface DeadlineFormModel {
   pmId: string | null;
   clientFacingId: string | null;
 }
+
+export interface LeadProjectInfo {
+  leadId: string;
+  projectType: number;
+  status: number;
+  currencyId: string;
+  entityId: string;
+  saleId: string;
+}

@@ -5,7 +5,6 @@
   (visibleChange)="onClose()"
   [layoutWidth]="dialogSize.XXL"
   [dialogMode]="dialogMode.Gray"
-  className="projet"
 >
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
@@ -14,7 +13,7 @@
         <div class="grid grid-cols-4 gap-8 mb-4">
           <div class="field col-span-1" [class.error]="submitted && (!selectedClient || !isObject(selectedClient))">
             <div class="top">
-              <label class="label require">Client</label>
+              <label class="label {{ leadId ? '' : 'require' }}">Client</label>
               <p class="message">This field is required</p>
             </div>
             <div class="any-search" [class.error]="submitted && (!selectedClient || !isObject(selectedClient))">
@@ -225,13 +224,12 @@
                 <div class="top">
                   <label class="label">&nbsp;</label>
                 </div>
-                <input
-                  pInputText
+                <p-inputNumber
                   class="w-full"
                   placeholder="Contribution"
                   [(ngModel)]="item.contribution"
                   [ngModelOptions]="{ standalone: true }"
-                />
+                ></p-inputNumber>
               </div>
               <div class="field col-span-1">
                 <div class="top">

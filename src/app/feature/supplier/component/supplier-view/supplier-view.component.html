@@ -16,7 +16,7 @@
   </ng-template>
 
   <ng-template appTemplate="content">
-    <p-tabs [(value)]="selectedTab" class="tab-{{ selectedTab }}">
+    <p-tabs [(value)]="selectedTab" class="dialog-tab-full">
       <p-tablist>
         <ng-container>
           <p-tab [value]="1" (click)="onChangeTab($event, 1)">Performance</p-tab>

@@ -58,3 +58,26 @@
     }
   }
 }
+
+.dialog-tab-full {
+  &.p-tabs {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    .p-tabpanels {
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+
+      .p-tabpanel {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        flex: 1;
+      }
+    }
+  }
+}

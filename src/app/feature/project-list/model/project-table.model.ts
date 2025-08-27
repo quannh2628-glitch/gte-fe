@@ -29,6 +29,7 @@ export interface ProjectTableModel {
   entity: string;
   commType: string;
   notes: string;
+  isLocked: boolean;
   checked?: boolean;
 }
 export interface StaffContributionModel {

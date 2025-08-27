@@ -1,11 +1,15 @@
 import { AfterContentInit, Component, TemplateRef, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ButtonType } from '@enum/button.type';
+import { RoleEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
+import { UserModel } from '@model/base/user.model';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import * as _ from 'lodash';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
+import { AppState } from '../../../../shared/state/app.state';
 import { ProjectTableColumns } from '../../config/project.config';
 import { ProjectTableModel } from '../../model/project-table.model';
 import { CreateDropdownService } from '../../resolver/create-dropdown.service';
@@ -28,14 +32,21 @@ export class ProjectListManageComponent implements AfterContentInit {
   buttonType = ButtonType;
   showForm = false;
   showHoToPMForm = false;
+  showLockPreviousMonthForm = false;
+  showViewForm = false;
   @ViewChild('note', { static: true }) noteTmpl?: TemplateRef<any>;
+  user?: UserModel;
+  allData = false;
   constructor(
     private activatedRoute: ActivatedRoute,
     private createDropdownService: CreateDropdownService,
     private tableFilterDropdownService: TableFilterDropdownService,
     private projectService: ProjectService,
     private toastService: ToastService,
+    private confirmService: ConfirmDialogService,
+    private appState: AppState,
   ) {
+    this.user = this.appState.profile()!;
     const createDropdown = this.activatedRoute.snapshot.data['createDropdown'];
     this.createDropdownService.setCreateDropdown(createDropdown);
     const tableFilterDropdown = this.activatedRoute.snapshot.data['tableFilterDropdown'];
@@ -118,6 +129,7 @@ export class ProjectListManageComponent implements AfterContentInit {
       pageNumber: pageIndex,
       pageSize: this.pageSize,
       filter,
+      showAll: this.allData,
     };
 
     this.projectService.getPage(body).subscribe((res: ApiResponseModel) => {
@@ -139,21 +151,74 @@ export class ProjectListManageComponent implements AfterContentInit {
       this.toastService.error('Please select at least one project');
       return;
     }
-    const body: any = {
-      projectIds: selectedPrj.map((item) => item.id),
-    };
-    this.projectService.complete(body).subscribe((res: ApiResponseModel) => {
-      if (res.succeeded) {
-        this.toastService.success(`Project(s) ${selectedPrj.length === 1 ? 'is' : 'are'} completed!`);
-        this.getByPage();
-        return;
-      }
-      this.toastService.responseError(res);
-    });
+    this.confirmService
+      .confirmUnsave(`Are you sure to complete the ${selectedPrj.length} selected projects?`)
+      .subscribe((confirm: boolean) => {
+        if (confirm) {
+          const body: any = {
+            projectIds: selectedPrj.map((item) => item.id),
+          };
+          this.projectService.complete(body).subscribe((res: ApiResponseModel) => {
+            if (res.succeeded) {
+              this.toastService.success(`Project${selectedPrj.length === 1 ? ' is' : 's are'} completed!`);
+              this.getByPage();
+              return;
+            }
+            this.toastService.responseError(res);
+          });
+        }
+      });
   }
 
   onHOtoPM(row: ProjectTableModel) {
     this.selectedItem = row;
     this.showHoToPMForm = true;
+  }
+
+  onLockPreviousMonth() {
+    this.showLockPreviousMonthForm = true;
+  }
+
+  onLock(row: any) {
+    this.confirmService.confirmProcess()?.subscribe((confirm: boolean) => {
+      if (confirm) {
+        this.projectService.lockProject(row.id).subscribe((res: ApiResponseModel) => {
+          if (res.succeeded) {
+            this.toastService.success(`Project ${row.name} is locked!`);
+            this.getByPage();
+            return;
+          }
+          this.toastService.responseError(res);
+        });
+      }
+    });
+  }
+
+  onUnlock(row: any) {
+    this.confirmService.confirmProcess()?.subscribe((confirm: boolean) => {
+      if (confirm) {
+        this.projectService.unlockProject(row.id).subscribe((res: ApiResponseModel) => {
+          if (res.succeeded) {
+            this.toastService.success(`Project ${row.name} is unlocked!`);
+            this.getByPage();
+            return;
+          }
+          this.toastService.responseError(res);
+        });
+      }
+    });
+  }
+
+  get canLock() {
+    return this.user?.roles.includes(RoleEnum.ADMIN) || this.user?.roles.includes(RoleEnum.ACC);
+  }
+
+  onToggleAllData() {
+    this.getByPage();
+  }
+
+  onView(row: ProjectTableModel) {
+    this.selectedItem = row;
+    this.showViewForm = true;
   }
 }

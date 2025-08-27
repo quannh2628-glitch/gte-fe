@@ -53,4 +53,20 @@ export class ProjectService {
   seHoEmail(formData: FormData) {
     return this.http.post(`project/ho-email`, formData);
   }
+
+  lockPreviousMonth(body: any) {
+    return this.http.post(`project/lock-month`, body);
+  }
+
+  lockProject(id: string) {
+    return this.http.post(`project/lock/${id}`);
+  }
+
+  unlockProject(id: string) {
+    return this.http.post(`project/unlock/${id}`);
+  }
+
+  getLeadProjectInfo(leadId: string) {
+    return this.http.get(`/api/project/test-project/${leadId}`);
+  }
 }

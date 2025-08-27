@@ -4,6 +4,7 @@
     border: unset;
     max-width: 92% !important;
     overflow: hidden;
+
     &.gray {
       background: $gray-100;
     }
@@ -47,6 +48,7 @@
         &:focus-visible {
           box-shadow: none !important;
         }
+
         outline: none;
 
         svg {
@@ -106,6 +108,7 @@
         display: none;
       }
     }
+
     &.supplier {
       height: 92vh;
       max-height: unset;
@@ -130,9 +133,19 @@
         display: none;
       }
     }
+
     &.resource-request {
       height: 92vh;
       max-height: unset;
+    }
+
+    &.dialog-full {
+      height: 92vh;
+      max-height: unset;
+
+      > .p-dialog-content {
+        padding: 0;
+      }
     }
   }
 }

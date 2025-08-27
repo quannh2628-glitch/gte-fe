@@ -1,28 +1,10 @@
 @import 'variables';
 
 :host::ng-deep {
-  .tab-1,
-  .tab-2,
-  .tab-3,
-  .tab-4 {
+  .dialog-tab-full {
     &.p-tabs {
-      flex: 1;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-
       .p-tabpanels {
-        flex: 1;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-
         .p-tabpanel {
-          display: flex;
-          flex-direction: column;
-          overflow: hidden;
-          flex: 1;
-
           .form {
             flex: 1;
             height: 100%;

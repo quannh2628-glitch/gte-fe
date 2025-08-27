@@ -303,8 +303,8 @@ export class RequestFormComponent implements OnChanges {
       numberOfResource: ['', [Validators.required]],
       currencyId: [null],
       rateUnit: [null],
-      preferredBuyingRate: [0],
-      maximumBuyingRate: [0],
+      preferredBuyingRate: [null],
+      maximumBuyingRate: [null],
     });
   }
 

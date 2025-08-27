@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
 import { DialogMode, DialogSize } from '@enum/dialog.enum';
@@ -13,7 +13,7 @@ import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { AppState } from '../../../../shared/state/app.state';
 import { ResourceRequestTableModel } from '../../../resource-request/model/resource-request.model';
-import { DeadlineFormModel } from '../../model/project-form.model';
+import { DeadlineFormModel, LeadProjectInfo } from '../../model/project-form.model';
 import { ProjectModel } from '../../model/project-table.model';
 import { QuickSearchClientModel } from '../../model/quick-search-client.model';
 import { QuickSearchStaffModel } from '../../model/quick-search-staff.model';
@@ -25,9 +25,10 @@ import { ProjectService } from '../../service/project.service';
   templateUrl: './project-form.component.html',
   styleUrl: './project-form.component.scss',
 })
-export class ProjectFormComponent {
+export class ProjectFormComponent implements OnInit, OnChanges {
   @Input() visible = false;
   @Input() item?: ResourceRequestTableModel;
+  @Input() leadId?: string;
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() reload = new EventEmitter<void>();
   dialogSize = DialogSize;
@@ -35,7 +36,7 @@ export class ProjectFormComponent {
   buttonType = ButtonType;
   pDateFormat = DatetimeHelper.P_DATE_FORMAT;
   roleEnum = RoleEnum;
-  mForm: FormGroup;
+  mForm!: FormGroup;
   submitted = false;
   actionList: ActionButtonModel[] = [
     { ...ActBtnSave, command: () => this.onSave() },
@@ -45,9 +46,9 @@ export class ProjectFormComponent {
   clientList: QuickSearchClientModel[] = [];
   selectedSale?: QuickSearchStaffModel | string | null;
   saleList: QuickSearchStaffModel[] = [];
-  pmList: { staff: QuickSearchStaffModel | string | null; contribution: number }[] = [];
+  pmList: { staff: QuickSearchStaffModel | string | null; contribution?: number }[] = [];
   pmSuggestList: QuickSearchStaffModel[] = [];
-  amList: { staff: QuickSearchStaffModel | string | null; contribution: number }[] = [];
+  amList: { staff: QuickSearchStaffModel | string | null; contribution?: number }[] = [];
   amSuggestList: QuickSearchStaffModel[] = [];
   lpList: { sourceLanguage: number | null; targetLanguage: number | null }[] = [];
   showMultipleDuplicate = false;
@@ -66,11 +67,29 @@ export class ProjectFormComponent {
     public dropdown: CreateDropdownService,
   ) {
     this.user = this.appState.profile()!;
+  }
+  ngOnChanges(changes: SimpleChanges): void {
+    const { fromLead } = changes;
+    if (fromLead && fromLead.currentValue) {
+      this.projectService.getLeadProjectInfo(this.leadId!).subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          const testProjectInfo = res.data as LeadProjectInfo;
+          this.projectType.setValue(testProjectInfo.projectType);
+          this.projectStatus.setValue(testProjectInfo.status);
+          this.currencyId.setValue(testProjectInfo.currencyId);
+          this.entityId.setValue(testProjectInfo.entityId);
+          return;
+        }
+        this.toastService.responseError(res);
+      });
+    }
+  }
+  ngOnInit(): void {
     this.mForm = this.fb.group({
-      clientId: [null, [Validators.required]],
+      clientId: [null, this.leadId ? [] : [Validators.required]],
       shortName: [{ value: '', disabled: true }],
       projectId: [{ value: '', disabled: true }],
-      createdBy: [{ value: this.user.engName, disabled: true }],
+      createdBy: [{ value: this.user!.engName, disabled: true }],
       name: ['', [Validators.required]],
       projectType: [CommonHelper.defaultValue(this.dropdown.projectTypes), [Validators.required]],
       status: ['', [Validators.required]],
@@ -89,8 +108,8 @@ export class ProjectFormComponent {
     this.mForm.get('domainIds')?.valueChanges.subscribe((value) => {
       this.generateAutoTags();
     });
-    this.pmList.push({ staff: null, contribution: 0 });
-    this.amList.push({ staff: null, contribution: 0 });
+    this.pmList.push({ staff: null });
+    this.amList.push({ staff: null });
     this.lpList.push({ sourceLanguage: null, targetLanguage: null });
     this.deadlineList.push({
       deadline: null,

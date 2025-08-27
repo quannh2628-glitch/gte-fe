@@ -9,11 +9,13 @@
           display: flex;
           flex-direction: column;
           height: 100%;
+
           .body {
             flex: 1;
             overflow: hidden;
             display: flex;
             flex-direction: column;
+
             .p-tabs {
               .p-tablist .p-tablist-content .p-tablist-tab-list {
                 background: white;
@@ -29,27 +31,15 @@
     }
   }
 
-  &.p-tabs {
-    flex: 1;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-
-    .p-tabpanels {
-      flex: 1;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-
-      .p-tabpanel {
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
-        flex: 1;
-        .request-tab {
-          flex: 1;
-          overflow: auto;
-          padding: $space-lg;
+  .dialog-tab-full {
+    &.p-tabs {
+      .p-tabpanels {
+        .p-tabpanel {
+          .request-tab {
+            flex: 1;
+            overflow: auto;
+            padding: $space-lg;
+          }
         }
       }
     }

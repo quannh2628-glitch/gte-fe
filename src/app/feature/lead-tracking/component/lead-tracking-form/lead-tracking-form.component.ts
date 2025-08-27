@@ -199,7 +199,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
           this.fb.group({
             id: contact.id,
             name: [contact.name, [Validators.required]],
-            email: [contact.email, [Validators.required]],
+            email: [contact.email, [Validators.required, Validators.email]],
             title: [contact.title],
             phone: [contact.phoneNumber],
           }),
@@ -291,7 +291,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
     const newGroup = this.fb.group({
       id: [null],
       name: ['', Validators.required],
-      email: ['', [Validators.required]],
+      email: ['', [Validators.required, Validators.email]],
       title: [''],
       phone: [''],
     });

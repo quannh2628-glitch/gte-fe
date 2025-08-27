@@ -56,3 +56,11 @@ export const ActBtnCreateLeadQuote: ActionButtonModel = {
   type: ButtonType.Primary,
   command: () => {},
 };
+
+export const ActBtnLock: ActionButtonModel = {
+  icon: 'lock-01',
+  label: 'Lock',
+  class: 'p-button-info',
+  type: ButtonType.Primary,
+  command: () => {},
+};

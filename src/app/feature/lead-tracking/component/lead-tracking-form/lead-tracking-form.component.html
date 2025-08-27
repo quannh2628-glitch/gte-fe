@@ -201,8 +201,15 @@
                     <div class="top">&nbsp;<span class="message">This field is required.</span></div>
                     <input pInputText class="w-full" formControlName="name" placeholder="Person Name" />
                   </div>
-                  <div class="field flex flex-col" [class.error]="submitted && item.get('email')?.errors?.['required']">
-                    <div class="top">&nbsp;<span class="message">This field is required.</span></div>
+                  <div
+                    class="field flex flex-col"
+                    [class.error]="submitted && (item.get('email')?.errors?.['required'] || item.get('email')?.errors?.['email'])"
+                  >
+                    <div class="top">
+                      &nbsp;
+                      <span class="message" *ngIf="item.get('email')?.errors?.['required']">This field is required.</span>
+                      <span class="message" *ngIf="item.get('email')?.errors?.['email']">Email address is invalid.</span>
+                    </div>
                     <input pInputText class="w-full" formControlName="email" placeholder="Email Address" />
                   </div>
                   <div class="field flex flex-col" [class.error]="submitted && item.get('title')?.errors?.['required']">
