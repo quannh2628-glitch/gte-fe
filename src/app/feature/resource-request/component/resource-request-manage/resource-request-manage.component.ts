@@ -263,7 +263,11 @@ export class ResourceRequestManageComponent implements AfterContentInit {
     if (!ActionRules[ActionAssign].includes(row.status)) {
       return false;
     }
-    if (this.roles.includes(RoleEnum.VM) && this.hasTeamLeadPermission) {
+    if (
+      (this.roles.includes(RoleEnum.VM) && this.hasTeamLeadPermission) ||
+      this.roles.includes(RoleEnum.ADMIN) ||
+      this.roles.includes(RoleEnum.BOM)
+    ) {
       return true;
     }
     return false;

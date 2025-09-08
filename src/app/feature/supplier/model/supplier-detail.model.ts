@@ -8,6 +8,7 @@ export interface SupplierDetailModel {
   shortName: string;
   code: string;
   dob: string;
+  dateOfBirth: string;
   gender: number;
   contactPoint: string;
   location: number;

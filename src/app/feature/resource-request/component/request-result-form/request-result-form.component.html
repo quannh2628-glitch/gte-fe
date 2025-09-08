@@ -1,22 +1,12 @@
 <app-form-layout
   [visible]="visible"
-  pageTitle=""
+  pageTitle="{{ item ? 'Update Request Result' : 'Add new Request Result' }}"
   (visibleChange)="onClose()"
   (close)="onClose()"
   (save)="onSave()"
   [layoutWidth]="dialogSize.XL"
   [dialogMode]="dialogMode.White"
 >
-  <ng-template appTemplate="header">
-    <div class="w-full flex justify-between">
-      <div>
-        {{ item ? 'Update Request Result' : 'Add new Request Result' }}
-      </div>
-      <div>
-        <span class="approve-status">{{ resourceRequest?.status }}</span>
-      </div>
-    </div>
-  </ng-template>
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
       <div class="grid grid-cols-4 gap-8 mb-4">
@@ -124,13 +114,12 @@
           <div class="top">
             <label class="label">Daily Capacity</label>
           </div>
-          <p-inputNumber
+          <input
+            pInputText
             class="w-full"
             [formControl]="dailyCapacity"
-            [min]="0"
-            [maxFractionDigits]="5"
             placeholder="Enter Capacity"
-          ></p-inputNumber>
+          >
         </div>
         <div class="field col-span-3">
           <div class="top">

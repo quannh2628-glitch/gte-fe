@@ -1,10 +1,11 @@
 <app-form-layout
   [visible]="visible"
-  [actionList]="actionList"
+  [isAction]="false"
   pageTitle="{{ item ? 'Update Project' : 'Add new Project' }}"
   (visibleChange)="onClose()"
   [layoutWidth]="dialogSize.XXL"
   [dialogMode]="dialogMode.Gray"
+  className="dialog-full"
 >
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
@@ -552,6 +553,12 @@
           ></p-multiSelect>
         </div>
       </div>
+    </div>
+
+    <div class="footer flex justify-end">
+      <app-button label="Save" [type]="buttonType.Primary" (click)="onSave()" />
+      <app-button *ngIf="detail" label="HO to PM" [type]="buttonType.OutlinePrimary" (click)="onSave()"></app-button>
+      <app-button label="Close" [type]="buttonType.Secondary" (click)="onClose()"></app-button>
     </div>
   </ng-template>
 </app-form-layout>

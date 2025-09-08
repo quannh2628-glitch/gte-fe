@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
 import { DialogSize } from '@enum/dialog.enum';
@@ -9,6 +9,7 @@ import { FileModel } from '@model/file.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { FileService } from '@service/file.service';
 import { ToastService } from '@service/toast.service';
+import * as _ from 'lodash';
 import { AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
@@ -62,6 +63,7 @@ export class RequestFormComponent implements OnChanges {
     private confirmService: ConfirmDialogService,
     private fileService: FileService,
     public dropdown: CreateDropdownService,
+    private cdr: ChangeDetectorRef,
   ) {
     this.user = this.appState.profile()!;
     this.mForm = this.fb.group({
@@ -73,9 +75,9 @@ export class RequestFormComponent implements OnChanges {
       deadline: [this.deadlineDate, [Validators.required]],
       deadlineTimezone: ['', [Validators.required]],
       leadScore: [{ value: '', disabled: true }],
-      projectStatus: ['', [Validators.required]],
-      sourceLanguage: ['', [Validators.required]],
-      targetLanguage: ['', [Validators.required]],
+      projectStatus: [null, [Validators.required]],
+      sourceLanguage: [null, [Validators.required]],
+      targetLanguage: [null, [Validators.required]],
       domainIds: [[], [Validators.required]],
       priceList: this.fb.array([]),
       dailyVolume: [''],
@@ -119,6 +121,7 @@ export class RequestFormComponent implements OnChanges {
     this.totalVolume.setValue(this.detail?.totalVolume);
     this.catTools.setValue(this.detail?.catToolIds);
     this.otherTools.setValue(this.detail?.otherTools);
+    this.otherNotes.setValue(this.detail?.otherNotes);
     this.selectedQuickItem = {
       id: this.detail?.clientOrLeadId,
       fullName: this.detail?.leadOrClientFullName,
@@ -134,15 +137,15 @@ export class RequestFormComponent implements OnChanges {
     }
     if (this.detail?.resourceRequestUploadFiles) {
       this.detail.resourceRequestUploadFiles.forEach((file: FileModel) => {
-        this.uploadFileModels.push(file);
-        this.uploadingFiles.push(
+        this.uploadFileModels = [...this.uploadFileModels, file];
+        this.uploadingFiles = [
+          ...this.uploadingFiles,
           new File([], file.name, {
             type: 'application/octet-stream',
           }),
-        );
+        ];
       });
     }
-    console.log(this.uploadingFiles);
   }
 
   onClose() {
@@ -170,7 +173,54 @@ export class RequestFormComponent implements OnChanges {
 
   isChanged() {
     if (!this.item) {
-      return ObjectHelper.isTrulyEmpty(this.mForm.value);
+      const priceList = this.priceList.getRawValue();
+      const priceListEmpty = !priceList.every((item) => ObjectHelper.isTrulyEmpty(item));
+      return priceListEmpty || !ObjectHelper.isTrulyEmpty(this.mForm.value, ['priceList', 'deadline']);
+    }
+
+    if (!_.isEqual(this.detail?.catToolIds, this.catTools.value)) {
+      return true;
+    }
+    if (this.detail?.dailyVolume !== this.dailyVolume.value) {
+      return true;
+    }
+    if (this.detail?.deadline !== DatetimeHelper.datetimeToStr(this.deadline.value)) {
+      return true;
+    }
+    if (this.detail.deadlineTimezone !== this.deadlineTimezone.value) {
+      return true;
+    }
+    if (!_.isEqual(this.detail.domainIds, this.domainIds.value)) {
+      return true;
+    }
+    if (this.detail.otherNotes !== this.otherNotes.value) {
+      return true;
+    }
+    if (this.detail.otherTools !== this.otherTools.value) {
+      return true;
+    }
+    if (this.detail.projectStatus !== this.projectStatus.value) {
+      return true;
+    }
+    if (this.detail.requestType !== this.requestType.value) {
+      return true;
+    }
+    if (this.detail.sourceLanguage !== this.sourceLanguage.value) {
+      return true;
+    }
+    if (this.detail.targetLanguage !== this.targetLanguage.value) {
+      return true;
+    }
+    if (this.detail.totalVolume !== this.totalVolume.value) {
+      return true;
+    }
+    if (!this.selectedQuickItem || this.detail.clientOrLeadId !== this.selectedQuickItem.id) {
+      return true;
+    }
+    const requestService = this.detail.resourceRequestServices;
+    const priceList = this.mForm.get('priceList')?.value.filter((item: any) => !ObjectHelper.isTrulyEmpty(item));
+    if (!_.isEqual(requestService, priceList)) {
+      return true;
     }
     return false;
   }
@@ -185,7 +235,7 @@ export class RequestFormComponent implements OnChanges {
   }
 
   saveOrSubmit(isSubmit: boolean) {
-    const body = this.getBody(true);
+    const body = this.getBody(isSubmit);
     if (this.item) {
       this.resourceRequestService.update(this.item.id, body).subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
@@ -250,12 +300,13 @@ export class RequestFormComponent implements OnChanges {
       this.resourceRequestService.uploadFile(this.item!.id, file).subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
           const fileObj = res.data;
-          this.uploadFileModels.push(fileObj);
-          this.uploadingFiles.push(
+          this.uploadFileModels = [...this.uploadFileModels, fileObj];
+          this.uploadingFiles = [
+            ...this.uploadingFiles,
             new File([], fileObj.fileName || fileObj.name, {
               type: 'application/octet-stream',
             }),
-          );
+          ];
           return;
         }
         this.toastService.responseError(res);
@@ -268,8 +319,8 @@ export class RequestFormComponent implements OnChanges {
       }
       this.fileService.deleteFile(fileModel.id).subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
-          this.uploadFileModels.splice(event.idx, 1);
-          this.uploadingFiles.splice(event.idx, 1);
+          this.uploadFileModels = this.uploadFileModels.filter((item, idx) => event.idx !== idx);
+          this.uploadingFiles = this.uploadingFiles.filter((item, idx) => event.idx !== idx);
           return;
         }
         this.toastService.responseError(res);
@@ -299,8 +350,8 @@ export class RequestFormComponent implements OnChanges {
     }
     return this.fb.group({
       id: [null],
-      taskTypeId: ['', [Validators.required]],
-      numberOfResource: ['', [Validators.required]],
+      taskTypeId: [null, [Validators.required]],
+      numberOfResource: [null, [Validators.required]],
       currencyId: [null],
       rateUnit: [null],
       preferredBuyingRate: [null],

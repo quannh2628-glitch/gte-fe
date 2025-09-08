@@ -8,5 +8,5 @@ export const PerVMNoteTableColumns: TableColumModel[] = [
   { field: 'sourceLanguage', label: 'Source Language', type: ColumnType.Text },
   { field: 'targetLanguage', label: 'Target Language', type: ColumnType.Text },
   { field: 'domain', label: 'Domain', type: ColumnType.Text },
-  { field: 'content', label: 'Content', type: ColumnType.Text },
+  { field: 'content', label: 'Content', type: ColumnType.Template },
 ];

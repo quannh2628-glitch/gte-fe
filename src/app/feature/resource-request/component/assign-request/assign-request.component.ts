@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { DialogSize } from '@enum/dialog.enum';
+import { ActBtnCancel, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { StaffService } from '@service/staff.service';
@@ -20,6 +21,10 @@ export class AssignRequestComponent implements OnInit {
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() reload = new EventEmitter<void>();
   dialogSize = DialogSize;
+  actionList: ActionButtonModel[] = [
+    { ...ActBtnSave, label: 'OK', command: () => this.onSave() },
+    { ...ActBtnCancel, command: () => this.onClose() },
+  ];
   activeVMList: any[] = [];
   mForm: FormGroup;
   submitted = false;
@@ -73,7 +78,7 @@ export class AssignRequestComponent implements OnInit {
       if (res.succeeded) {
         this.toastService.success('Resource Request is assigned to VM Staff!');
         this.reload.emit();
-        this.onClose();
+        this.visibleChange.emit(false);
         return;
       }
       this.toastService.responseError(res);

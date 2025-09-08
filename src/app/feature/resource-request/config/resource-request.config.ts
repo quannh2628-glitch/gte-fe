@@ -125,6 +125,6 @@ export const ActionRules = {
   ],
   [ActionCancel]: [StatusDraft, StatusConfirmationPending, StatusInProgress],
   [ActionClaim]: [StatusConfirmationPending],
-  [ActionAssign]: [StatusConfirmationPending],
+  [ActionAssign]: [StatusConfirmationPending, StatusInProgress],
   [ActionComplete]: [StatusPartiallyDeliver, StatusFullDeliver, StatusNoResources, StatusCompleted],
 };

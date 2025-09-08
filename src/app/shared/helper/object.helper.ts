@@ -1,18 +1,18 @@
 export class ObjectHelper {
-  static isTrulyEmpty(value: any): boolean {
+  static isTrulyEmpty(value: any, ignoreFields: string[] = []): boolean {
     if (value === null || value === undefined || value === '') {
       return true;
     }
 
     if (Array.isArray(value)) {
-      return value.length === 0 || value.every((i) => this.isTrulyEmpty(i));
+      return value.length === 0 || value.every((i) => this.isTrulyEmpty(i, ignoreFields));
     }
 
     if (typeof value === 'object') {
       const keys = Object.keys(value);
       if (keys.length === 0) return true;
-
-      return keys.every((key) => this.isTrulyEmpty(value[key]));
+      const checkingKeys = keys.filter((key) => !ignoreFields.includes(key));
+      return checkingKeys.every((key) => this.isTrulyEmpty(value[key], ignoreFields));
     }
 
     return false;

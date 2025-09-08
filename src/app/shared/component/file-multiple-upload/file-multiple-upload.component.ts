@@ -5,6 +5,7 @@ import { FileService } from '@service/file.service';
 import { ToastService } from '@service/toast.service';
 import * as _ from 'lodash';
 import { FileSelectEvent } from 'primeng/fileupload';
+import { CommonHelper } from '../../helper/common.helper';
 import { DownloadHelper } from '../../helper/download.helper';
 
 @Component({
@@ -20,20 +21,23 @@ export class FileMultipleUploadComponent implements OnChanges {
   _uploadingFiles: any[] = [];
   @Output() uploadFileChange = new EventEmitter<any>();
   sizeEnum = SizeEnum;
-
+  start = 0;
+  changed = false;
   constructor(
     private fileService: FileService,
     private toastService: ToastService,
   ) {}
 
   ngOnChanges(changes: SimpleChanges): void {
-    const { uploadingFiles } = changes;
+    const { uploadingFiles, fileModels } = _.cloneDeep(changes);
+    console.log(fileModels, uploadingFiles);
     if (uploadingFiles && uploadingFiles.currentValue) {
       this._uploadingFiles = this.uploadingFiles;
     }
   }
 
   onSelectFile(event: FileSelectEvent) {
+    this.changed = true;
     for (let i = 0; i < event.currentFiles.length; i++) {
       const file = event.currentFiles[i];
       if (file.size > this.maxFileSize) {
@@ -41,13 +45,17 @@ export class FileMultipleUploadComponent implements OnChanges {
         event.currentFiles.splice(i, 1);
         return;
       }
+      if (!CommonHelper.isValidText(file.name)) {
+        this.toastService.error(`File name does not contain special characters!`);
+        event.currentFiles.splice(i, 1);
+        return;
+      }
     }
-    if (event.currentFiles.length > this.maxFileNum) {
+    if (this._uploadingFiles.length + 1 > this.maxFileNum) {
       event.currentFiles.splice(event.currentFiles.length - 1, 1);
       this.toastService.error(`Number of files exceeds ${this.maxFileNum}`);
       return;
     }
-    this._uploadingFiles.push(event.currentFiles);
     this.uploadFileChange.emit({
       type: 'add',
       files: event.currentFiles,

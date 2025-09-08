@@ -1,11 +1,18 @@
 <app-form-layout
   [visible]="visible"
-  pageTitle="{{ item ? 'Update Resource Request' : 'Add new Resource Request' }}"
   (visibleChange)="onClose()"
   [isAction]="false"
   [layoutWidth]="dialogSize.XXL"
   className="resource-request"
 >
+  <ng-template appTemplate="header">
+    <div class="w-full flex justify-between">
+      <div>{{ item ? 'Update Resource Request' : 'Add new Resource Request' }}</div>
+      <div>
+        <span *ngIf="item" class="header-status">{{ item.status }}</span>
+      </div>
+    </div>
+  </ng-template>
   <ng-template appTemplate="content">
     <p-tabs [(value)]="selectedTab" class="dialog-tab-full">
       <p-tablist>
@@ -154,7 +161,7 @@
               </div>
               <div class="field col-span-1" [class.error]="submitted && targetLanguage.errors?.['required']">
                 <div class="top">
-                  <label class="label">Target Language</label>
+                  <label class="label require">Target Language</label>
                   <p class="message">This field is required</p>
                 </div>
                 <p-select

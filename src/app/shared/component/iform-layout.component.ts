@@ -77,11 +77,13 @@ export abstract class IFormLayoutComponent<T> implements OnChanges {
     if (this.isChanged()) {
       this.confirmService.confirmUnsave()?.subscribe((confirmed: boolean) => {
         if (confirmed) {
+          this.reload.emit();
           this.visibleChange.emit(false);
           return;
         }
       });
     } else {
+      this.reload.emit();
       this.visibleChange.emit(false);
     }
   }

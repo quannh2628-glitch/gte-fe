@@ -152,7 +152,7 @@ export class ProjectListManageComponent implements AfterContentInit {
       return;
     }
     this.confirmService
-      .confirmUnsave(`Are you sure to complete the ${selectedPrj.length} selected projects?`)
+      .confirmProcess(`Are you sure to complete the ${selectedPrj.length} selected projects?`)
       .subscribe((confirm: boolean) => {
         if (confirm) {
           const body: any = {

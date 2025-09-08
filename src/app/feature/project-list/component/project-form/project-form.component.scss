@@ -1,5 +1,23 @@
 @import 'variables';
 
+:host::ng-deep {
+  .p-dialog-content {
+    .body {
+      padding-top: $space-md;
+      .form {
+        flex: 1;
+        overflow: auto;
+        padding: $space-md;
+        padding-bottom: 0;
+      }
+      .footer {
+        border-top: 1px solid $gray-300;
+        gap: $space-lg;
+        padding: $space-lg $space-md;
+      }
+    }
+  }
+}
 .language-list {
   border-bottom: 1px solid $gray-300;
 }

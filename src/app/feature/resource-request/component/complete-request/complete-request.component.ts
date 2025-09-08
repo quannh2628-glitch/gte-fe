@@ -82,9 +82,6 @@ export class CompleteRequestComponent implements OnChanges {
 
   onSave() {
     this.submitted = true;
-    if (this.communicationRate === 0 || this.deadlineComplianceRate === 0 || this.deliverablesQualityRate === 0) {
-      return;
-    }
     if (this.mForm.invalid) {
       return;
     }

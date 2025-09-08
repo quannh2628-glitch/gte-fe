@@ -96,4 +96,13 @@ export class CommonHelper {
   static isObject(obj: any): boolean {
     return typeof obj === 'object' && obj !== null && !Array.isArray(obj);
   }
+
+  static isValidText(text: string): boolean {
+    // ^ và $ để match toàn chuỗi
+    // \p{L} = mọi ký tự chữ cái unicode
+    // \p{N} = mọi chữ số unicode
+    // . _ - = ba ký tự bạn cho phép thêm
+    const regex = /^[\p{L}\p{N}._-]+$/u;
+    return regex.test(text);
+  }
 }

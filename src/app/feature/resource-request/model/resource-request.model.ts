@@ -60,7 +60,7 @@ export interface ResourceRequestItemModel {
   createdBy: string;
   status: string;
   requestType: number;
-  deadline: number;
+  deadline: string;
   deadlineTimezone: string;
   clientOrLeadId: string;
   leadOrClientFullName: string;

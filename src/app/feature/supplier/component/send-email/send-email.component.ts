@@ -110,6 +110,10 @@ export class SendEmailComponent implements OnChanges {
     this.uploadingFiles.splice(idx, 1);
   }
 
+  get totalRecipients() {
+    return this.to.value.length + this.cc.value.length + this.bcc.value.length + this.filteredBcc.value.length;
+  }
+
   get sender() {
     return this.mForm.get('sender') as FormControl;
   }

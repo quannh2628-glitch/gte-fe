@@ -18,7 +18,7 @@ export const ProjectTableColumns: TableColumModel[] = [
     width: '50px',
     frozen: true,
     frozenAlign: 'left',
-    left: '50px',
+    left: '66px',
   },
   {
     field: 'code',
@@ -29,7 +29,7 @@ export const ProjectTableColumns: TableColumModel[] = [
     filterType: FilterTypeEnum.Contains,
     frozen: true,
     frozenAlign: 'left',
-    left: '100px',
+    left: '116px',
   },
   {
     field: 'name',
@@ -40,7 +40,7 @@ export const ProjectTableColumns: TableColumModel[] = [
     filterType: FilterTypeEnum.Contains,
     frozen: true,
     frozenAlign: 'left',
-    left: '200px',
+    left: '216px',
   },
   {
     field: 'clientName',
@@ -52,7 +52,7 @@ export const ProjectTableColumns: TableColumModel[] = [
     filterData: [],
     frozen: true,
     frozenAlign: 'left',
-    left: '380px',
+    left: '396px',
   },
   {
     field: 'status',
@@ -64,7 +64,7 @@ export const ProjectTableColumns: TableColumModel[] = [
     filterData: [],
     frozen: true,
     frozenAlign: 'left',
-    left: '530px',
+    left: '546px',
   },
   {
     field: 'sale',

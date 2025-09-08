@@ -6,8 +6,12 @@
       [first]="first"
       [pageSize]="pageSize"
       [totalRecords]="totalRecords"
+      [action]="false"
       [tableMode]="tableMode.White"
       (onLoad)="getByPage($event)"
     />
   </ng-template>
 </app-performance-table>
+<ng-template #content let-row>
+  <div class="w-full" [innerHtml]="row.content"></div>
+</ng-template>

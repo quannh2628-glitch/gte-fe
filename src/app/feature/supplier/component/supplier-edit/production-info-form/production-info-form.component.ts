@@ -42,7 +42,7 @@ export class ProductionInfoFormComponent extends IFormLayoutComponent<Production
     this.created$.subscribe(() => {
       this.submitted = false;
       this.mForm.reset();
-      this.rate.setValue(0);
+      this.rate.setValue(null);
       this.domainIds.setValue([]);
     });
   }
@@ -55,7 +55,7 @@ export class ProductionInfoFormComponent extends IFormLayoutComponent<Production
       serviceId: ['', Validators.required],
       priceUnitId: ['', Validators.required],
       currencyId: [{ value: '', disabled: true }, Validators.required],
-      rate: [0, Validators.required],
+      rate: [null, Validators.required],
       status: [null, Validators.required],
       domainIds: [[], Validators.required],
     });

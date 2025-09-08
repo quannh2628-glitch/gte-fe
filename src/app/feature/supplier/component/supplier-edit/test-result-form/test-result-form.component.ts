@@ -8,6 +8,7 @@ import { AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { IFormLayoutComponent } from '../../../../../shared/component/iform-layout.component';
 import { DatetimeHelper } from '../../../../../shared/helper/datetime.helper';
 import { DownloadHelper } from '../../../../../shared/helper/download.helper';
+import { ObjectHelper } from '../../../../../shared/helper/object.helper';
 import { AppState } from '../../../../../shared/state/app.state';
 import { QuickSupplierModel } from '../../../model/quick-supplier.model';
 import { SupplierTableModel } from '../../../model/supplier-table.model';
@@ -139,6 +140,10 @@ export class TestResultFormComponent extends IFormLayoutComponent<TestResultTabl
   }
 
   override isChanged(): boolean {
+    if (!this.detail) {
+      const ignoreField = ['createdDate', 'username'];
+      return !ObjectHelper.isTrulyEmpty(this.mForm.value, ignoreField);
+    }
     const compareFields = ['serviceId', 'sourceLanguageId', 'targetLanguageId', 'domainIds', 'score', 'result', 'vmNote'];
     for (let field of compareFields) {
       if (this.detail?.[field] !== this.mForm.get(field)?.value) {

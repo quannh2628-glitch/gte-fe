@@ -1,9 +1,8 @@
 <app-form-layout
   [visible]="visible"
   pageTitle="Assign Resource Request"
+  [actionList]="actionList"
   (visibleChange)="onClose()"
-  (close)="onClose()"
-  (save)="onSave()"
   [layoutWidth]="dialogSize.XS"
 >
   <ng-template appTemplate="content">

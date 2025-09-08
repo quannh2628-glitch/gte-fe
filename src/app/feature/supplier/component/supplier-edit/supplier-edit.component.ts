@@ -8,7 +8,9 @@ import { ActBtnApprove, ActBtnCancel, ActBtnSave } from '@model/base/action-butt
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { UserModel } from '@model/base/user.model';
 import { FileModel } from '@model/file.model';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
+import * as _ from 'lodash';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { DownloadHelper } from '../../../../shared/helper/download.helper';
@@ -64,6 +66,7 @@ export class SupplierEditComponent implements OnChanges {
     private fb: FormBuilder,
     private supplierService: SupplierService,
     private toastService: ToastService,
+    private confirmService: ConfirmDialogService,
     public dropdown: EditDropdownService,
     private appState: AppState,
   ) {
@@ -75,18 +78,18 @@ export class SupplierEditComponent implements OnChanges {
       dateOfBirth: [''],
       gender: [CommonHelper.defaultValue(this.dropdown.genders)],
       contactPoint: [''],
-      location: [''],
+      location: [null],
       address: [''],
-      nationality: [''],
-      nativeLanguageId: [''],
+      nationality: [null],
+      nativeLanguageId: [null],
       taxCode: [''],
       idNumber: [''],
       onboardingDate: ['', Validators.required],
-      vmInchargeId: ['', Validators.required],
-      availability: ['', Validators.required],
+      vmInchargeId: [null, Validators.required],
+      availability: [null, Validators.required],
       level: ['', Validators.required],
-      status: ['', Validators.required],
-      currencyId: ['', Validators.required],
+      status: [null, Validators.required],
+      currencyId: [null, Validators.required],
       email: ['', [Validators.required, Validators.email]],
       secondEmail: ['', [Validators.email]],
       phoneNumber: [''],
@@ -229,7 +232,102 @@ export class SupplierEditComponent implements OnChanges {
   }
 
   onClose() {
-    this.visibleChange.emit(false);
+    if (this.isChanged()) {
+      this.confirmService.confirmUnsave()?.subscribe((confirm: boolean) => {
+        if (confirm) {
+          this.visibleChange.emit(false);
+        }
+      });
+    } else {
+      this.visibleChange.emit(false);
+    }
+  }
+
+  private isChanged() {
+    if (this.detail?.fullName !== this.fullName.value) {
+      return true;
+    }
+    if (this.detail?.dateOfBirth && !this.dateOfBirth.value) {
+      return true;
+    }
+    if (this.detail?.dateOfBirth && !this.dateOfBirth.value) {
+      return true;
+    }
+    if (
+      this.detail?.dateOfBirth &&
+      this.dateOfBirth.value &&
+      this.detail?.dateOfBirth !== DatetimeHelper.dateToDateStr(this.dateOfBirth.value)
+    ) {
+      return true;
+    }
+    if (this.detail?.gender !== this.gender.value) {
+      return true;
+    }
+    if (this.detail!.contactPoint !== this.contactPoint.value) {
+      return true;
+    }
+    if (this.detail!.location !== this.location.value) {
+      return true;
+    }
+    if (this.detail!.address !== this.address.value) {
+      return true;
+    }
+    if (this.detail!.nationality !== this.nationality.value) {
+      return true;
+    }
+    if (this.detail!.nativeLanguageId !== this.nativeLanguageId.value) {
+      return true;
+    }
+    if (this.detail!.taxCode !== this.taxCode.value) {
+      return true;
+    }
+    if (this.detail!.idNumber !== this.idNumber.value) {
+      return true;
+    }
+    if (this.detail!.onboardingDate !== DatetimeHelper.dateToDateStr(this.onboardingDate.value)) {
+      return true;
+    }
+    if (this.detail!.availability !== this.availability.value) {
+      return true;
+    }
+    if (this.detail!.vmInchargeId !== this.vmInchargeId.value) {
+      return true;
+    }
+    if (this.detail!.level !== this.level.value[0]) {
+      return true;
+    }
+    if (this.detail!.status !== this.status.value) {
+      return true;
+    }
+    if (this.detail!.currencyId !== this.currencyId.value) {
+      return true;
+    }
+    if (this.detail!.email !== this.email.value) {
+      return true;
+    }
+    if (this.detail!.secondEmail !== this.secondEmail.value) {
+      return true;
+    }
+    if (this.detail!.phoneNumber !== this.phoneNumber.value) {
+      return true;
+    }
+    const instantMessengers = this.detail!.instantMessengers;
+    const fInstantMessengers = this.instantMessengers.getRawValue().filter((item: any) => {
+      return item.contactType && item.contactContent;
+    });
+    if (!_.isEqual(instantMessengers, fInstantMessengers)) {
+      return true;
+    }
+    if (!_.isEqual(this.detail?.catToolIds, this.catToolIds.value)) {
+      return true;
+    }
+    if (this.detail?.paymentTerm !== this.paymentTerm.value) {
+      return true;
+    }
+    if (this.detail?.dayType !== this.dayType.value) {
+      return true;
+    }
+    return false;
   }
 
   onSave() {
@@ -262,7 +360,7 @@ export class SupplierEditComponent implements OnChanges {
     this.instantMessengers.insert(
       idx + 1,
       this.fb.group({
-        contactType: [''],
+        contactType: [null],
         contactContent: [''],
       }),
     );

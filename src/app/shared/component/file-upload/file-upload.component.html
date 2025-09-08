@@ -1,11 +1,4 @@
-<p-fileupload
-  (onSelect)="onSelectFile($event)"
-  [multiple]="false"
-  [showUploadButton]="false"
-  [showCancelButton]="false"
-  maxFileSize="1000000"
-  mode="advanced"
->
+<p-fileupload (onSelect)="onSelectFile($event)" [multiple]="false" [showUploadButton]="false" [showCancelButton]="false" mode="advanced">
   <ng-template pTemplate="content" let-chooseCallback="chooseCallback">
     <div class="cursor-pointer h-full py-1">
       @if (!file) {
