@@ -44,7 +44,7 @@
       [first]="first"
       [pageSize]="pageSize"
       [totalRecords]="totalRecords"
-      (filter)="getData()"
+      (filter)="onFilter()"
       (onLoad)="getData($event)"
     >
       <ng-template appTemplate="action" let-row>

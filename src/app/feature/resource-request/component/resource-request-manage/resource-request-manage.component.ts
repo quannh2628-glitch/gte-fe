@@ -146,6 +146,7 @@ export class ResourceRequestManageComponent implements AfterContentInit {
   }
 
   onFilter() {
+    this.first = 0;
     this.getByPage();
   }
 

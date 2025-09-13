@@ -51,7 +51,6 @@ export class TestResultFormComponent extends IFormLayoutComponent<TestResultTabl
       this.username.setValue(this.user.engName);
     });
     super(testResultService, fb, toastService, confirmService);
-    console.log(this.appState.profile());
   }
 
   ngOnInit(): void {

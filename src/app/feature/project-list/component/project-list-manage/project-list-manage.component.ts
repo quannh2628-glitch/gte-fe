@@ -83,10 +83,15 @@ export class ProjectListManageComponent implements AfterContentInit {
       }
     });
   }
+
   onCreate() {
     this.showForm = true;
   }
 
+  onFilter() {
+    this.first = 0;
+    this.getByPage();
+  }
   getByPage(event: any = null) {
     let pageIndex = this.first / this.pageSize + 1;
     if (event) {

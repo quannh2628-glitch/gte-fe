@@ -88,6 +88,10 @@ export class ClientManageComponent implements OnInit {
     });
   }
 
+  onFilter() {
+    this.first = 0;
+    this.getData();
+  }
   getData(event?: PTableLoadModel) {
     const body = this.getBody(event);
     this.clientService.list(body).subscribe((res: ApiResponseModel) => {

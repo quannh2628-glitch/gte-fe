@@ -16,7 +16,7 @@
       [pageSize]="pageSize"
       [totalRecords]="totalRecords"
       (onLoad)="getByPage($event)"
-      (filter)="getByPage()"
+      (filter)="onFilter()"
     >
       <ng-template appTemplate="action" let-row>
         <div class="w-[120px] table-action">

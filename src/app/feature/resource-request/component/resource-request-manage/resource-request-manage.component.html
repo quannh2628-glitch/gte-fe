@@ -16,22 +16,22 @@
       <ng-template appTemplate="action" let-row>
         <div class="w-[150px] table-action">
           <div *ngIf="canEdit(row)" class="line flex items-center gap-3" (click)="onEdit(row)">
-            <span class="label">Edit Request</span>
+            <span class="label">View</span>
           </div>
           <div *ngIf="canDuplicate(row)" class="line flex items-center gap-3" (click)="onDuplicate(row)">
-            <span class="label">Duplicate Request</span>
-          </div>
-          <div *ngIf="canCancel(row)" class="line flex items-center gap-3" (click)="onCancel(row)">
-            <span class="label">Cancel Request</span>
+            <span class="label">Duplicate</span>
           </div>
           <div *ngIf="canClaim(row)" class="line flex items-center gap-3" (click)="onClaim(row)">
-            <span class="label">Claim Request</span>
+            <span class="label">Claim</span>
           </div>
           <div *ngIf="canAssign(row)" class="line flex items-center gap-3" (click)="onAssign(row)">
-            <span class="label">Assign Request</span>
+            <span class="label">Assign</span>
           </div>
           <div *ngIf="canComplete(row)" class="line flex items-center gap-3" (click)="onComplete(row)">
-            <span class="label">Complete Request</span>
+            <span class="label">Complete</span>
+          </div>
+          <div *ngIf="canCancel(row)" class="line flex items-center gap-3" (click)="onCancel(row)">
+            <span class="label">Cancel</span>
           </div>
         </div>
       </ng-template>

@@ -151,7 +151,12 @@
           <div class="top">
             <label class="label">LQA Form</label>
           </div>
-          <app-file-upload [(inputFile)]="lqaFile" [maxSize]="3145728" [canDownload]="!!item" (download)="onDownload()" />
+          <app-file-upload
+            [fileModel]="detail?.lqaForm"
+            [(inputFile)]="lqaFile"
+            [maxSize]="3145728"
+            [canDownload]="!!detail"
+            (download)="onDownload()" />
         </div>
       </div>
       <div class="field">

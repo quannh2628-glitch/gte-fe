@@ -93,6 +93,7 @@ export class LeadTrackingComponent implements OnInit, AfterViewInit {
   }
 
   onFilter($event: any) {
+    this.first = 0;
     this.loadData();
   }
 

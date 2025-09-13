@@ -100,11 +100,11 @@ export class RequestResultFormComponent extends IFormLayoutComponent<RequestResu
     formData.append('taskType', this.taskType.value);
     formData.append('supplierId', this.selectedQuickItem.id);
     formData.append('serviceId', this.serviceF.value);
-    formData.append('rate', this.rate.value);
-    formData.append('rateUnit', this.rateUnit.value);
-    formData.append('currencyId', this.currencyId.value);
-    formData.append('dailyCapacity', this.dailyCapacity.value);
-    formData.append('vmNote', this.vmNote.value);
+    this.rate.value && formData.append('rate', this.rate.value);
+    this.rateUnit.value && formData.append('rateUnit', this.rateUnit.value);
+    this.currencyId.value && formData.append('currencyId', this.currencyId.value);
+    this.dailyCapacity.value && formData.append('dailyCapacity', this.dailyCapacity.value);
+    this.vmNote.value && formData.append('vmNote', this.vmNote.value);
     if (this.attachmentFile) {
       formData.append('attachment', this.attachmentFile);
     }

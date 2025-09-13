@@ -63,10 +63,6 @@ export class StaffManagementComponent extends ITableLayoutComponent<StaffModel> 
     this.getRoleList();
   }
 
-  onFilter($event: any) {
-    this.getByPage($event);
-  }
-
   onShowPermissionInfo() {
     this.showPermissionInfo = true;
   }

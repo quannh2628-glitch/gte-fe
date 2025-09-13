@@ -29,7 +29,7 @@ export class RequestResultComponent extends ITableLayoutComponent<RequestResultT
   deleteSuccessMessage = 'Result is deleted!';
   requestStatus: any = {
     4: 'Partially Deliver',
-    5: 'Full Deliver',
+    5: 'Fully Deliver',
     6: 'No Resources',
   };
   @ViewChild('attachment', { static: true }) attachment!: TemplateRef<any>;

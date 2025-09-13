@@ -12,6 +12,7 @@ export interface SupplierTableModel {
   location: string;
   vmIncharge: string;
   lastAssignedDate: string;
+  isServiceApproved: boolean;
   onboardingDate: string;
   id: string;
 }

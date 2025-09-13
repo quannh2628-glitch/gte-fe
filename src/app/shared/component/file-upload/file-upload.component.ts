@@ -23,7 +23,7 @@ export class FileUploadComponent implements OnChanges {
 
   constructor(private toastService: ToastService) {}
   ngOnChanges(changes: SimpleChanges): void {
-    const { inputFile } = changes;
+    const { inputFile, fileModel } = changes;
     if (inputFile && inputFile.currentValue) {
       this.hasFile = true;
       this.file = new File([], this.inputFile.name, {
@@ -31,6 +31,7 @@ export class FileUploadComponent implements OnChanges {
         lastModified: new Date().getTime(),
       });
     }
+    console.log(fileModel?.currentValue);
   }
 
   onSelectFile(event: any) {

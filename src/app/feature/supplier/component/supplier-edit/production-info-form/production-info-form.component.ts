@@ -41,9 +41,6 @@ export class ProductionInfoFormComponent extends IFormLayoutComponent<Production
   ngOnInit(): void {
     this.created$.subscribe(() => {
       this.submitted = false;
-      this.mForm.reset();
-      this.rate.setValue(null);
-      this.domainIds.setValue([]);
     });
   }
 

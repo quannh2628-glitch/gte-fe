@@ -44,6 +44,11 @@ export abstract class ITableLayoutComponent<T> {
     protected confirmService: ConfirmDialogService,
   ) {}
 
+  onFilter() {
+    this.first = 0;
+    this.getByPage();
+  }
+
   getByPage(event: any = null) {
     let pageIndex = this.first / this.pageSize + 1;
     if (event) {
