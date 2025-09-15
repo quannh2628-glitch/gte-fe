@@ -14,7 +14,7 @@ import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { AppState } from '../../../../shared/state/app.state';
 import { ResourceRequestTableModel } from '../../../resource-request/model/resource-request.model';
 import { DeadlineFormModel, LeadProjectInfo } from '../../model/project-form.model';
-import { ProjectModel } from '../../model/project-table.model';
+import { ProjectModel, ProjectTableModel } from '../../model/project-table.model';
 import { QuickSearchClientModel } from '../../model/quick-search-client.model';
 import { QuickSearchStaffModel } from '../../model/quick-search-staff.model';
 import { CreateDropdownService } from '../../resolver/create-dropdown.service';
@@ -27,7 +27,7 @@ import { ProjectService } from '../../service/project.service';
 })
 export class ProjectFormComponent implements OnInit, OnChanges {
   @Input() visible = false;
-  @Input() item?: ResourceRequestTableModel;
+  @Input() item?: ProjectTableModel;
   @Input() leadId?: string;
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() reload = new EventEmitter<void>();
@@ -69,7 +69,7 @@ export class ProjectFormComponent implements OnInit, OnChanges {
     this.user = this.appState.profile()!;
   }
   ngOnChanges(changes: SimpleChanges): void {
-    const { fromLead } = changes;
+    const { fromLead, item } = changes;
     if (fromLead && fromLead.currentValue) {
       this.projectService.getLeadProjectInfo(this.leadId!).subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
@@ -82,6 +82,8 @@ export class ProjectFormComponent implements OnInit, OnChanges {
         }
         this.toastService.responseError(res);
       });
+    }
+    if (item && item.currentValue) {
     }
   }
   ngOnInit(): void {

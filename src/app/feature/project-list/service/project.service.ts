@@ -69,4 +69,8 @@ export class ProjectService {
   getLeadProjectInfo(leadId: string) {
     return this.http.get(`/api/project/test-project/${leadId}`);
   }
+
+  getById(id: string) {
+    return this.http.get(`/api/project/${id}`);
+  }
 }

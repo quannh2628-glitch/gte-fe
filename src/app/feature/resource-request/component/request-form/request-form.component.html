@@ -16,7 +16,7 @@
   <ng-template appTemplate="content">
     <p-tabs [(value)]="selectedTab" class="dialog-tab-full">
       <p-tablist>
-        <p-tab [value]="0">New Request</p-tab>
+        <p-tab [value]="0">{{ item ? 'Request Details' : 'New Request' }}</p-tab>
         <p-tab [value]="1" *ngIf="item">Request Result</p-tab>
       </p-tablist>
       <p-tabpanels>
@@ -308,7 +308,7 @@
                 placeholder="Enter Project information or notes…"
               ></p-editor>
             </div>
-            <div class="field mb-4" *ngIf="item">
+            <div class="field mb-4">
               <div class="top">
                 <label class="label">Attachments(if any)</label>
               </div>
@@ -322,8 +322,12 @@
             </div>
           </div>
           <div class="footer flex justify-end gap-3 pt-3">
-            <app-button label="Submit" [type]="buttonType.Primary" (click)="onSubmit()" />
-            <app-button label="Save" [type]="buttonType.OutlinePrimary" (click)="onSave()"></app-button>
+            <app-button *ngIf="!item || item.status == 'Draft'" label="Submit" [type]="buttonType.Primary" (click)="onSubmit()" />
+            <app-button
+              label="Save"
+              [type]="!item || item.status == 'Draft' ? buttonType.OutlinePrimary : buttonType.Primary"
+              (click)="onSave()"
+            ></app-button>
             <app-button label="Close" [type]="buttonType.Secondary" (click)="onClose()"></app-button>
           </div>
         </p-tabpanel>

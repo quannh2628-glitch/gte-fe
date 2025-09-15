@@ -317,7 +317,8 @@
               <label class="label">Latest CV</label>
             </div>
             <app-file-upload
-              [inputFile]="supplierFiles.LastestCV"
+              [fileModel]="supplierFiles.LastestCV"
+              [inputFile]="supplierFiles.LastestCV?.file"
               [canDownload]="!!detail?.lastestCv"
               (inputFileChange)="onUploadFile($event, supplierFileEnum.LastestCV)"
               (download)="onDownloadFile(detail?.lastestCv)"
@@ -328,7 +329,8 @@
               <label class="label">Latest Business Profile</label>
             </div>
             <app-file-upload
-              [inputFile]="supplierFiles.LastestBusiness"
+              [fileModel]="supplierFiles.LastestBusiness"
+              [inputFile]="supplierFiles.LastestBusiness?.file"
               [canDownload]="!!detail?.lastestBusiness"
               (inputFileChange)="onUploadFile($event, supplierFileEnum.LastestBusiness)"
               (download)="onDownloadFile(detail?.lastestBusiness)"
@@ -339,7 +341,8 @@
               <label class="label whitespace-nowrap">Passport/Scanned ID</label>
             </div>
             <app-file-upload
-              [inputFile]="supplierFiles.Passport"
+              [fileModel]="supplierFiles.Passport"
+              [inputFile]="supplierFiles.Passport?.file"
               [canDownload]="!!detail?.passport"
               (inputFileChange)="onUploadFile($event, supplierFileEnum.Passport)"
               (download)="onDownloadFile(detail?.passport)"
@@ -350,7 +353,8 @@
               <label class="label whitespace-nowrap">Scanned Business License</label>
             </div>
             <app-file-upload
-              [inputFile]="supplierFiles.BusinessLicense"
+              [fileModel]="supplierFiles.BusinessLicense"
+              [inputFile]="supplierFiles.BusinessLicense?.file"
               [canDownload]="!!detail?.businessLicense"
               (inputFileChange)="onUploadFile($event, supplierFileEnum.BusinessLicense)"
               (download)="onDownloadFile(detail?.businessLicense)"
@@ -363,7 +367,8 @@
               <label class="label">Signed Contract</label>
             </div>
             <app-file-upload
-              [inputFile]="supplierFiles.SignedContract"
+              [fileModel]="supplierFiles.SignedContract"
+              [inputFile]="supplierFiles.SignedContract?.file"
               [canDownload]="!!detail?.signedContract"
               (inputFileChange)="onUploadFile($event, supplierFileEnum.SignedContract)"
               (download)="onDownloadFile(detail?.signedContract)"
@@ -374,7 +379,8 @@
               <label class="label">Signed NDA</label>
             </div>
             <app-file-upload
-              [inputFile]="supplierFiles.SignedNDA"
+              [fileModel]="supplierFiles.SignedNDA"
+              [inputFile]="supplierFiles.SignedNDA?.file"
               [canDownload]="!!detail?.signedNda"
               (inputFileChange)="onUploadFile($event, supplierFileEnum.SignedNDA)"
               (download)="onDownloadFile(detail?.signedNda)"
@@ -385,7 +391,8 @@
               <label class="label">Signed SLA</label>
             </div>
             <app-file-upload
-              [inputFile]="supplierFiles.SignedSLA"
+              [fileModel]="supplierFiles.SignedSLA"
+              [inputFile]="supplierFiles.SignedSLA?.file"
               [canDownload]="!!detail?.signedSla"
               (inputFileChange)="onUploadFile($event, supplierFileEnum.SignedSLA)"
               (download)="onDownloadFile(detail?.signedSla)"
@@ -396,7 +403,8 @@
               <label class="label">Degree/Certificates</label>
             </div>
             <app-file-upload
-              [inputFile]="supplierFiles.DegreeCertificates"
+              [fileModel]="supplierFiles.DegreeCertificates"
+              [inputFile]="supplierFiles.DegreeCertificates?.file"
               [canDownload]="!!detail?.degreeCertificates"
               (inputFileChange)="onUploadFile($event, supplierFileEnum.DegreeCertificates)"
               (download)="onDownloadFile(detail?.degreeCertificates)"
@@ -409,7 +417,8 @@
               <label class="label">Blind CV</label>
             </div>
             <app-file-upload
-              [inputFile]="supplierFiles.BlindCV"
+              [fileModel]="supplierFiles.BlindCV"
+              [inputFile]="supplierFiles.BlindCV?.file"
               [canDownload]="!!detail?.blindcv"
               (inputFileChange)="onUploadFile($event, supplierFileEnum.BlindCV)"
               (download)="onDownloadFile(detail?.blindcv)"

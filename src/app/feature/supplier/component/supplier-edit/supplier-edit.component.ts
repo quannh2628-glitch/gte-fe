@@ -146,8 +146,8 @@ export class SupplierEditComponent implements OnChanges {
     this.secondEmail.setValue(this.detail?.secondEmail);
     this.phoneNumber.setValue(this.detail?.phoneNumber);
     this.catToolIds.setValue(this.detail?.catToolIds);
-    this.paymentTerm.setValue(this.detail?.paymentTerm || 60);
-    this.dayType.setValue(this.detail?.dayType || CommonHelper.defaultValue(this.dropdown.paymentTerms));
+    this.paymentTerm.setValue(this.detail?.paymentTerm || null);
+    this.dayType.setValue(this.detail?.dayType || null);
 
     // Clear existing messenger controls
     if (this.detail?.instantMessengers?.length !== 0) {
@@ -169,59 +169,106 @@ export class SupplierEditComponent implements OnChanges {
       );
     }
     if (this.detail?.lastestCv) {
-      this.supplierFiles[SupplierFileEnum.LastestCV] = new File([], this.detail.lastestCv.name, {
-        type: 'application/octet-stream',
-        lastModified: new Date().getTime(),
-      });
+      this.supplierFiles[SupplierFileEnum.LastestCV] = {
+        id: this.detail.lastestCv.id,
+        name: this.detail.lastestCv.name,
+        dateTime: this.detail.lastestCv.dateTime,
+        file: new File([], this.detail.lastestCv.name, {
+          type: 'application/octet-stream',
+          lastModified: new Date().getTime(),
+        }),
+      };
     }
     if (this.detail?.lastestBusiness) {
-      this.supplierFiles[SupplierFileEnum.LastestBusiness] = new File([], this.detail.lastestBusiness.name, {
-        type: 'application/octet-stream',
-        lastModified: new Date().getTime(),
-      });
+      this.supplierFiles[SupplierFileEnum.LastestBusiness] = {
+        id: this.detail.lastestBusiness.id,
+        name: this.detail.lastestBusiness.name,
+        dateTime: this.detail.lastestBusiness.dateTime,
+        file: new File([], this.detail.lastestBusiness.name, {
+          type: 'application/octet-stream',
+          lastModified: new Date().getTime(),
+        }),
+      };
     }
     if (this.detail?.businessLicense) {
-      this.supplierFiles[SupplierFileEnum.BusinessLicense] = new File([], this.detail.businessLicense.name, {
-        type: 'application/octet-stream',
-        lastModified: new Date().getTime(),
-      });
+      this.supplierFiles[SupplierFileEnum.BusinessLicense] = {
+        id: this.detail.businessLicense.id,
+        name: this.detail.businessLicense.name,
+        dateTime: this.detail.businessLicense.dateTime,
+        file: new File([], this.detail.businessLicense.name, {
+          type: 'application/octet-stream',
+          lastModified: new Date().getTime(),
+        }),
+      };
     }
+
     if (this.detail?.passport) {
-      this.supplierFiles[SupplierFileEnum.Passport] = new File([], this.detail.passport.name, {
-        type: 'application/octet-stream',
-        lastModified: new Date().getTime(),
-      });
+      this.supplierFiles[SupplierFileEnum.Passport] = {
+        id: this.detail.passport.id,
+        name: this.detail.passport.name,
+        dateTime: this.detail.passport.dateTime,
+        file: new File([], this.detail.passport.name, {
+          type: 'application/octet-stream',
+          lastModified: new Date().getTime(),
+        }),
+      };
     }
     if (this.detail?.signedContract) {
-      this.supplierFiles[SupplierFileEnum.SignedContract] = new File([], this.detail.signedContract.name, {
-        type: 'application/octet-stream',
-        lastModified: new Date().getTime(),
-      });
+      this.supplierFiles[SupplierFileEnum.SignedContract] = {
+        id: this.detail.signedContract.id,
+        name: this.detail.signedContract.name,
+        dateTime: this.detail.signedContract.dateTime,
+        file: new File([], this.detail.signedContract.name, {
+          type: 'application/octet-stream',
+          lastModified: new Date().getTime(),
+        }),
+      };
     }
     if (this.detail?.signedNda) {
-      this.supplierFiles[SupplierFileEnum.SignedNDA] = new File([], this.detail.signedNda.name, {
-        type: 'application/octet-stream',
-        lastModified: new Date().getTime(),
-      });
+      this.supplierFiles[SupplierFileEnum.SignedNDA] = {
+        id: this.detail.signedNda.id,
+        name: this.detail.signedNda.name,
+        dateTime: this.detail.signedNda.dateTime,
+        file: new File([], this.detail.signedNda.name, {
+          type: 'application/octet-stream',
+          lastModified: new Date().getTime(),
+        }),
+      };
     }
     if (this.detail?.signedSla) {
-      this.supplierFiles[SupplierFileEnum.SignedSLA] = new File([], this.detail.signedSla.name, {
-        type: 'application/octet-stream',
-        lastModified: new Date().getTime(),
-      });
+      this.supplierFiles[SupplierFileEnum.SignedSLA] = {
+        id: this.detail.signedSla.id,
+        name: this.detail.signedSla.name,
+        dateTime: this.detail.signedSla.dateTime,
+        file: new File([], this.detail.signedSla.name, {
+          type: 'application/octet-stream',
+          lastModified: new Date().getTime(),
+        }),
+      };
     }
     if (this.detail?.degreeCertificates) {
-      this.supplierFiles[SupplierFileEnum.DegreeCertificates] = new File([], this.detail.degreeCertificates.name, {
-        type: 'application/octet-stream',
-        lastModified: new Date().getTime(),
-      });
+      this.supplierFiles[SupplierFileEnum.DegreeCertificates] = {
+        id: this.detail.degreeCertificates.id,
+        name: this.detail.degreeCertificates.name,
+        dateTime: this.detail.degreeCertificates.dateTime,
+        file: new File([], this.detail.degreeCertificates.name, {
+          type: 'application/octet-stream',
+          lastModified: new Date().getTime(),
+        }),
+      };
     }
     if (this.detail?.blindcv) {
-      this.supplierFiles[SupplierFileEnum.BlindCV] = new File([], this.detail.blindcv.name, {
-        type: 'application/octet-stream',
-        lastModified: new Date().getTime(),
-      });
+      this.supplierFiles[SupplierFileEnum.BlindCV] = {
+        id: this.detail.blindcv.id,
+        name: this.detail.blindcv.name,
+        dateTime: this.detail.blindcv.dateTime,
+        file: new File([], this.detail.blindcv.name, {
+          type: 'application/octet-stream',
+          lastModified: new Date().getTime(),
+        }),
+      };
     }
+
     if (this._canApprove()) {
       this.actionList.unshift({
         ...ActBtnApprove,
@@ -349,6 +396,7 @@ export class SupplierEditComponent implements OnChanges {
     this.supplierService.update(this.detail!.id, body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
         this.toastService.success('Supplier is updated!');
+        this.detail = res.data;
         this.reload.emit();
         return;
       }
@@ -380,10 +428,15 @@ export class SupplierEditComponent implements OnChanges {
     formData.append('supplierFile', file!);
     this.supplierService.uploadFile(this.item!.id, formData).subscribe((res: ApiResponseModel) => {
       if (res.succeeded && this.supplierFiles[fileType]) {
-        this.supplierFiles[fileType] = new File([], res.data.supplierFile, {
-          type: 'application/octet-stream',
-          lastModified: new Date().getTime(),
-        });
+        this.supplierFiles[fileType] = {
+          id: res.data.id,
+          name: res.data.name,
+          dateTime: res.data.dateTime,
+          file: new File([], res.data.name, {
+            type: 'application/octet-stream',
+            lastModified: new Date().getTime(),
+          }),
+        };
       }
     });
   }

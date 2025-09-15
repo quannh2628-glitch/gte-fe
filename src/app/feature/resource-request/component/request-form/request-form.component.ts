@@ -250,6 +250,11 @@ export class RequestFormComponent implements OnChanges {
     }
     this.resourceRequestService.create(body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
+        if (this.uploadingFiles?.length !== 0) {
+          this.uploadingFiles.forEach((file: File, idx: number) => {
+            this.resourceRequestService.uploadFile(res.data.id, file).subscribe((res: ApiResponseModel) => {});
+          });
+        }
         this.toastService.success(isSubmit ? 'Resource Request is submitted!' : 'Resource Request is updated!');
         this.visibleChange.emit(false);
         this.reload.emit();
@@ -297,34 +302,39 @@ export class RequestFormComponent implements OnChanges {
         return;
       }
       const file = event.files[event.files.length - 1];
-      this.resourceRequestService.uploadFile(this.item!.id, file).subscribe((res: ApiResponseModel) => {
-        if (res.succeeded) {
-          const fileObj = res.data;
-          this.uploadFileModels = [...this.uploadFileModels, fileObj];
-          this.uploadingFiles = [
-            ...this.uploadingFiles,
-            new File([], fileObj.fileName || fileObj.name, {
-              type: 'application/octet-stream',
-            }),
-          ];
-          return;
-        }
-        this.toastService.responseError(res);
-      });
+      if (this.item) {
+        this.resourceRequestService.uploadFile(this.item!.id, file).subscribe((res: ApiResponseModel) => {
+          if (res.succeeded) {
+            const fileObj = res.data;
+            this.uploadFileModels = [...this.uploadFileModels, fileObj];
+            this.uploadingFiles = [...this.uploadingFiles, file];
+            return;
+          }
+          this.toastService.responseError(res);
+        });
+      } else {
+        this.uploadFileModels = [...this.uploadFileModels, { name: file.name }];
+        this.uploadingFiles = [...this.uploadingFiles, file];
+      }
     }
     if (event.type === 'remove') {
       const fileModel = this.uploadFileModels[event.idx];
       if (!fileModel.id) {
         return;
       }
-      this.fileService.deleteFile(fileModel.id).subscribe((res: ApiResponseModel) => {
-        if (res.succeeded) {
-          this.uploadFileModels = this.uploadFileModels.filter((item, idx) => event.idx !== idx);
-          this.uploadingFiles = this.uploadingFiles.filter((item, idx) => event.idx !== idx);
-          return;
-        }
-        this.toastService.responseError(res);
-      });
+      if (this.item) {
+        this.fileService.deleteFile(fileModel.id).subscribe((res: ApiResponseModel) => {
+          if (res.succeeded) {
+            this.uploadFileModels = this.uploadFileModels.filter((item, idx) => event.idx !== idx);
+            this.uploadingFiles = this.uploadingFiles.filter((item, idx) => event.idx !== idx);
+            return;
+          }
+          this.toastService.responseError(res);
+        });
+      } else {
+        this.uploadFileModels = this.uploadFileModels.filter((item, idx) => event.idx !== idx);
+        this.uploadingFiles = this.uploadingFiles.filter((item, idx) => event.idx !== idx);
+      }
     }
   }
 
