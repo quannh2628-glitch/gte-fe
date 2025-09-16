@@ -9,6 +9,7 @@ import { ApiResponseModel } from '@model/base/api-response.model';
 import { UserModel } from '@model/base/user.model';
 import { FileModel } from '@model/file.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
+import { FileService } from '@service/file.service';
 import { ToastService } from '@service/toast.service';
 import * as _ from 'lodash';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
@@ -69,6 +70,7 @@ export class SupplierEditComponent implements OnChanges {
     private confirmService: ConfirmDialogService,
     public dropdown: EditDropdownService,
     private appState: AppState,
+    private fileService: FileService,
   ) {
     this.user = this.appState.profile()!;
     this.mForm = this.fb.group({
@@ -423,11 +425,25 @@ export class SupplierEditComponent implements OnChanges {
   }
 
   onUploadFile(file: File | null, fileType: SupplierFileEnum) {
+    if (!file) {
+      // delete file
+      const currentFile = this.supplierFiles[fileType];
+      if (currentFile) {
+        this.fileService.deleteFile(currentFile.id).subscribe((res: ApiResponseModel) => {
+          if (res.succeeded) {
+            this.supplierFiles[fileType] = null;
+            return;
+          }
+          this.toastService.responseError(res);
+        });
+      }
+      return;
+    }
     const formData = new FormData();
     formData.append('type', fileType);
     formData.append('supplierFile', file!);
     this.supplierService.uploadFile(this.item!.id, formData).subscribe((res: ApiResponseModel) => {
-      if (res.succeeded && this.supplierFiles[fileType]) {
+      if (res.succeeded) {
         this.supplierFiles[fileType] = {
           id: res.data.id,
           name: res.data.name,

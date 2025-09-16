@@ -1,0 +1,9 @@
+:host::ng-deep {
+  .p-component {
+    &.p-tabs {
+      .p-tabpanels {
+        padding: 0;
+      }
+    }
+  }
+}

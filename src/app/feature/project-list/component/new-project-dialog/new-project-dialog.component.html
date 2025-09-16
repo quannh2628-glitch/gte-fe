@@ -1,9 +1,13 @@
 <app-form-layout
   [visible]="visible"
+  (visibleChange)="onClose()"
   [isAction]="false"
-  pageTitle="{{ item ? 'Update Project' : 'Add new Project' }}"
+  pageTitle="Add new Project"
   [layoutWidth]="dialogSize.XXL"
   [dialogMode]="dialogMode.Gray"
   className="dialog-full"
 >
+  <ng-template appTemplate="content">
+    <app-project-form (visibleChange)="onClose()"></app-project-form>
+  </ng-template>
 </app-form-layout>

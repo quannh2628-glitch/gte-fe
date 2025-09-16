@@ -1,186 +1,204 @@
-<app-form-layout
-  [visible]="visible"
-  [isAction]="false"
-  pageTitle="{{ item ? 'Update Project' : 'Add new Project' }}"
-  (visibleChange)="onClose()"
-  [layoutWidth]="dialogSize.XXL"
-  [dialogMode]="dialogMode.Gray"
-  className="dialog-full"
->
-  <ng-template appTemplate="content">
-    <div class="form" [formGroup]="mForm">
-      <div class="section mb-4">
-        <div class="header mb-3">General Info</div>
-        <div class="grid grid-cols-4 gap-8 mb-4">
-          <div class="field col-span-1" [class.error]="submitted && (!selectedClient || !isObject(selectedClient))">
+<div class="form" [formGroup]="mForm">
+  <div class="section mb-4">
+    <div class="header mb-3">General Info</div>
+    <div class="grid grid-cols-4 gap-8 mb-4">
+      <div class="field col-span-1" [class.error]="submitted && (!selectedClient || !isObject(selectedClient))">
+        <div class="top">
+          <label class="label {{ leadId ? '' : 'require' }}">Client</label>
+          <p class="message">This field is required</p>
+        </div>
+        <div class="any-search" [class.error]="submitted && (!selectedClient || !isObject(selectedClient))">
+          <app-quick-search
+            [quickSearchList]="clientList"
+            [selectedQuickItem]="selectedClient"
+            [placeholder]="'Client Full name'"
+            [optLabel]="'clientName'"
+            [numOfChar]="2"
+            (selectedQuickItemChange)="onQuickSetClient($event)"
+            (search)="onQuickSearchClient($event)"
+          >
+            <ng-template appTemplate="option" let-item>
+              <div class="quick-search-result">
+                <div class="font-medium">{{ item.code }} - {{ item.shortName }}</div>
+                <div>
+                  <span class="font-medium">{{ item.clientName }}</span>
+                </div>
+              </div>
+            </ng-template>
+          </app-quick-search>
+        </div>
+      </div>
+      <div class="field col-span-1">
+        <div class="top">
+          <label class="label">&nbsp;</label>
+        </div>
+        <input pInputText class="w-full" placeholder="Short name" [formControl]="shortName" />
+      </div>
+      <div class="field col-span-1">
+        <div class="top">
+          <label class="label require">Project ID</label>
+        </div>
+        <input pInputText class="w-full" placeholder="Project ID" [formControl]="projectId" />
+      </div>
+      <div class="field col-span-1">
+        <div class="top">
+          <label class="label require">Created by</label>
+        </div>
+        <input pInputText class="w-full" [formControl]="createdBy" />
+      </div>
+    </div>
+    <div class="grid grid-cols-4 gap-8 mb-4">
+      <div class="field col-span-2" [class.error]="submitted && projectName.errors?.['required']">
+        <div class="top">
+          <label class="label require">Project Name</label>
+          <p class="message">This field is required</p>
+        </div>
+        <input pInputText class="w-full" placeholder="Enter Project name..." [formControl]="projectName" />
+      </div>
+      <div class="field col-span-1">
+        <div class="top">
+          <label class="label require">Type</label>
+        </div>
+        <p-select
+          [options]="dropdown.projectTypes"
+          [formControl]="projectType"
+          styleClass="w-full"
+          placeholder="Select Type"
+          optionLabel="label"
+          optionValue="value"
+          appendTo="body"
+        ></p-select>
+      </div>
+      <div class="field col-span-1" [class.error]="submitted && projectStatus.errors?.['required']">
+        <div class="top">
+          <label class="label require">Status</label>
+          <p class="message">This field is required</p>
+        </div>
+        <p-select
+          [options]="dropdown.projectStatuses"
+          [formControl]="projectStatus"
+          styleClass="w-full"
+          placeholder="Select status"
+          optionLabel="label"
+          optionValue="value"
+          appendTo="body"
+        ></p-select>
+      </div>
+    </div>
+    <div class="grid grid-cols-4 gap-8 mb-4">
+      <div class="field col-span-1">
+        <div class="top">
+          <label class="label require">Start Date</label>
+          <p class="message">This field is required</p>
+        </div>
+        <p-datePicker
+          styleClass="w-full"
+          placeholder="Select Start Date"
+          appendTo="body"
+          [dateFormat]="pDateFormat"
+          [showIcon]="true"
+          [formControl]="startDate"
+        ></p-datePicker>
+      </div>
+      <div class="field col-span-1" [class.error]="submitted && endDate.errors?.['required']">
+        <div class="top">
+          <label class="label require">End Date</label>
+          <p class="message">This field is required</p>
+        </div>
+        <p-datePicker
+          styleClass="w-full"
+          placeholder="Select End Date"
+          appendTo="body"
+          [dateFormat]="pDateFormat"
+          [showIcon]="true"
+          [formControl]="endDate"
+        ></p-datePicker>
+      </div>
+      <div class="field col-span-1">
+        <div class="top">
+          <label class="label">Running Date</label>
+        </div>
+        <p-datePicker
+          styleClass="w-full"
+          placeholder="Select Running Date"
+          appendTo="body"
+          [dateFormat]="pDateFormat"
+          [showIcon]="true"
+          [formControl]="runningDate"
+        ></p-datePicker>
+      </div>
+      <div class="field col-span-1" [class.error]="submitted && serviceId.errors?.['required']">
+        <div class="top">
+          <label class="label require">Project Service</label>
+          <p class="message">This field is required</p>
+        </div>
+        <p-select
+          [options]="dropdown.services"
+          [formControl]="serviceId"
+          styleClass="w-full"
+          placeholder="Select Service"
+          optionLabel="label"
+          optionValue="value"
+          appendTo="body"
+        ></p-select>
+      </div>
+    </div>
+    <div class="grid grid-cols-4 gap-8 mb-4">
+      <div class="field col-span-2" [class.error]="submitted && domainIds.errors?.['required']">
+        <div class="top">
+          <label class="label require">Project Domain</label>
+          <p class="message">This field is required</p>
+        </div>
+        <p-multiSelect
+          [options]="dropdown.domains"
+          [formControl]="domainIds"
+          styleClass="w-full"
+          placeholder="Select Domain"
+          optionLabel="label"
+          optionValue="value"
+          appendTo="body"
+        ></p-multiSelect>
+      </div>
+      <div class="field col-span-1">
+        <div class="top">
+          <label class="label">Sale</label>
+        </div>
+        <div class="any-search">
+          <app-quick-search
+            [quickSearchList]="saleList"
+            [selectedQuickItem]="selectedSale"
+            [placeholder]="'Sale Name'"
+            [optLabel]="'engName'"
+            (selectedQuickItemChange)="onQuickSetStaff(roleEnum.SALES, $event)"
+            (search)="onQuickSearchStaff(roleEnum.SALES, $event)"
+          >
+            <ng-template appTemplate="option" let-item>
+              <div class="quick-search-result">
+                <div class="font-medium">{{ item.code }} - {{ item.shortName }}</div>
+                <div>
+                  <span class="font-medium">{{ item.engName }}</span>
+                </div>
+              </div>
+            </ng-template>
+          </app-quick-search>
+        </div>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 items-baseline gap-8 mb-4">
+      <div class="col-span-1 grid grid-cols-1">
+        <div class="col-span-1 grid grid-cols-5 gap-4 mb-4" *ngFor="let item of pmList; index as i">
+          <div class="field col-span-2">
             <div class="top">
-              <label class="label {{ leadId ? '' : 'require' }}">Client</label>
-              <p class="message">This field is required</p>
+              <label class="label require">PM</label>
             </div>
-            <div class="any-search" [class.error]="submitted && (!selectedClient || !isObject(selectedClient))">
+            <div class="any-search" [class.error]="submitted && (!item.staff || !isObject(item.staff))">
               <app-quick-search
-                [quickSearchList]="clientList"
-                [selectedQuickItem]="selectedClient"
-                [placeholder]="'Client Full name'"
-                [optLabel]="'clientName'"
-                [numOfChar]="2"
-                (selectedQuickItemChange)="onQuickSetClient($event)"
-                (search)="onQuickSearchClient($event)"
-              >
-                <ng-template appTemplate="option" let-item>
-                  <div class="quick-search-result">
-                    <div class="font-medium">{{ item.code }} - {{ item.shortName }}</div>
-                    <div>
-                      <span class="font-medium">{{ item.clientName }}</span>
-                    </div>
-                  </div>
-                </ng-template>
-              </app-quick-search>
-            </div>
-          </div>
-          <div class="field col-span-1">
-            <div class="top">
-              <label class="label">&nbsp;</label>
-            </div>
-            <input pInputText class="w-full" placeholder="Short name" [formControl]="shortName" />
-          </div>
-          <div class="field col-span-1">
-            <div class="top">
-              <label class="label require">Project ID</label>
-            </div>
-            <input pInputText class="w-full" placeholder="Project ID" [formControl]="projectId" />
-          </div>
-          <div class="field col-span-1">
-            <div class="top">
-              <label class="label require">Created by</label>
-            </div>
-            <input pInputText class="w-full" [formControl]="createdBy" />
-          </div>
-        </div>
-        <div class="grid grid-cols-4 gap-8 mb-4">
-          <div class="field col-span-2" [class.error]="submitted && projectName.errors?.['required']">
-            <div class="top">
-              <label class="label require">Project Name</label>
-              <p class="message">This field is required</p>
-            </div>
-            <input pInputText class="w-full" placeholder="Enter Project name..." [formControl]="projectName" />
-          </div>
-          <div class="field col-span-1">
-            <div class="top">
-              <label class="label require">Type</label>
-            </div>
-            <p-select
-              [options]="dropdown.projectTypes"
-              [formControl]="projectType"
-              styleClass="w-full"
-              placeholder="Select Type"
-              optionLabel="label"
-              optionValue="value"
-              appendTo="body"
-            ></p-select>
-          </div>
-          <div class="field col-span-1" [class.error]="submitted && projectStatus.errors?.['required']">
-            <div class="top">
-              <label class="label require">Status</label>
-              <p class="message">This field is required</p>
-            </div>
-            <p-select
-              [options]="dropdown.projectStatuses"
-              [formControl]="projectStatus"
-              styleClass="w-full"
-              placeholder="Select status"
-              optionLabel="label"
-              optionValue="value"
-              appendTo="body"
-            ></p-select>
-          </div>
-        </div>
-        <div class="grid grid-cols-4 gap-8 mb-4">
-          <div class="field col-span-1">
-            <div class="top">
-              <label class="label require">Start Date</label>
-              <p class="message">This field is required</p>
-            </div>
-            <p-datePicker
-              styleClass="w-full"
-              placeholder="Select Start Date"
-              appendTo="body"
-              [dateFormat]="pDateFormat"
-              [showIcon]="true"
-              [formControl]="startDate"
-            ></p-datePicker>
-          </div>
-          <div class="field col-span-1" [class.error]="submitted && endDate.errors?.['required']">
-            <div class="top">
-              <label class="label require">End Date</label>
-              <p class="message">This field is required</p>
-            </div>
-            <p-datePicker
-              styleClass="w-full"
-              placeholder="Select End Date"
-              appendTo="body"
-              [dateFormat]="pDateFormat"
-              [showIcon]="true"
-              [formControl]="endDate"
-            ></p-datePicker>
-          </div>
-          <div class="field col-span-1">
-            <div class="top">
-              <label class="label">Running Date</label>
-            </div>
-            <p-datePicker
-              styleClass="w-full"
-              placeholder="Select Running Date"
-              appendTo="body"
-              [dateFormat]="pDateFormat"
-              [showIcon]="true"
-              [formControl]="runningDate"
-            ></p-datePicker>
-          </div>
-          <div class="field col-span-1" [class.error]="submitted && serviceId.errors?.['required']">
-            <div class="top">
-              <label class="label require">Project Service</label>
-              <p class="message">This field is required</p>
-            </div>
-            <p-select
-              [options]="dropdown.services"
-              [formControl]="serviceId"
-              styleClass="w-full"
-              placeholder="Select Service"
-              optionLabel="label"
-              optionValue="value"
-              appendTo="body"
-            ></p-select>
-          </div>
-        </div>
-        <div class="grid grid-cols-4 gap-8 mb-4">
-          <div class="field col-span-2" [class.error]="submitted && domainIds.errors?.['required']">
-            <div class="top">
-              <label class="label require">Project Domain</label>
-              <p class="message">This field is required</p>
-            </div>
-            <p-multiSelect
-              [options]="dropdown.domains"
-              [formControl]="domainIds"
-              styleClass="w-full"
-              placeholder="Select Domain"
-              optionLabel="label"
-              optionValue="value"
-              appendTo="body"
-            ></p-multiSelect>
-          </div>
-          <div class="field col-span-1">
-            <div class="top">
-              <label class="label">Sale</label>
-            </div>
-            <div class="any-search">
-              <app-quick-search
-                [quickSearchList]="saleList"
-                [selectedQuickItem]="selectedSale"
-                [placeholder]="'Sale Name'"
+                [quickSearchList]="pmSuggestList"
+                [selectedQuickItem]="item.staff"
+                [placeholder]="'PM Name'"
                 [optLabel]="'engName'"
-                (selectedQuickItemChange)="onQuickSetStaff(roleEnum.SALES, $event)"
-                (search)="onQuickSearchStaff(roleEnum.SALES, $event)"
+                (selectedQuickItemChange)="onQuickSetStaff(roleEnum.PM, $event, i)"
+                (search)="onQuickSearchStaff(roleEnum.PM, $event)"
               >
                 <ng-template appTemplate="option" let-item>
                   <div class="quick-search-result">
@@ -193,374 +211,344 @@
               </app-quick-search>
             </div>
           </div>
-        </div>
-        <div class="grid grid-cols-2 items-baseline gap-8 mb-4">
-          <div class="col-span-1 grid grid-cols-1">
-            <div class="col-span-1 grid grid-cols-5 gap-4 mb-4" *ngFor="let item of pmList; index as i">
-              <div class="field col-span-2">
-                <div class="top">
-                  <label class="label require">PM</label>
-                </div>
-                <div class="any-search" [class.error]="submitted && (!item.staff || !isObject(item.staff))">
-                  <app-quick-search
-                    [quickSearchList]="pmSuggestList"
-                    [selectedQuickItem]="item.staff"
-                    [placeholder]="'PM Name'"
-                    [optLabel]="'engName'"
-                    (selectedQuickItemChange)="onQuickSetStaff(roleEnum.PM, $event, i)"
-                    (search)="onQuickSearchStaff(roleEnum.PM, $event)"
-                  >
-                    <ng-template appTemplate="option" let-item>
-                      <div class="quick-search-result">
-                        <div class="font-medium">{{ item.code }} - {{ item.shortName }}</div>
-                        <div>
-                          <span class="font-medium">{{ item.engName }}</span>
-                        </div>
-                      </div>
-                    </ng-template>
-                  </app-quick-search>
-                </div>
-              </div>
-              <div class="field col-span-2">
-                <div class="top">
-                  <label class="label">&nbsp;</label>
-                </div>
-                <p-inputNumber
-                  class="w-full"
-                  placeholder="Contribution"
-                  [(ngModel)]="item.contribution"
-                  [ngModelOptions]="{ standalone: true }"
-                ></p-inputNumber>
-              </div>
-              <div class="field col-span-1">
-                <div class="top">
-                  <label class="label">&nbsp;</label>
-                </div>
-                <div class="flex justify-end gap-3">
-                  <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="onAddPM(i)"></app-button>
-                  <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger" (click)="onRemovePM(i)"></app-button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-span-1 grid grid-cols-1">
-            <div class="col-span-1 grid grid-cols-5 gap-4 mb-4" *ngFor="let item of amList; index as i">
-              <div class="field col-span-2">
-                <div class="top">
-                  <label class="label">AM</label>
-                </div>
-                <div class="any-search">
-                  <app-quick-search
-                    [quickSearchList]="amSuggestList"
-                    [selectedQuickItem]="item.staff"
-                    [placeholder]="'AM Name'"
-                    [optLabel]="'engName'"
-                    (selectedQuickItemChange)="onQuickSetStaff(roleEnum.AM, $event, i)"
-                    (search)="onQuickSearchStaff(roleEnum.AM, $event)"
-                  >
-                    <ng-template appTemplate="option" let-item>
-                      <div class="quick-search-result">
-                        <div class="font-medium">{{ item.code }} - {{ item.shortName }}</div>
-                        <div>
-                          <span class="font-medium">{{ item.engName }}</span>
-                        </div>
-                      </div>
-                    </ng-template>
-                  </app-quick-search>
-                </div>
-              </div>
-              <div class="field col-span-2">
-                <div class="top">
-                  <label class="label">&nbsp;</label>
-                </div>
-                <p-inputNumber
-                  [(ngModel)]="item.contribution"
-                  [ngModelOptions]="{ standalone: true }"
-                  class="w-full"
-                  placeholder="Contribution"
-                ></p-inputNumber>
-              </div>
-              <div class="field col-span-1">
-                <div class="top">
-                  <label class="label">&nbsp;</label>
-                </div>
-                <div class="flex justify-end gap-3">
-                  <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="onAddAM(i)"></app-button>
-                  <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger" (click)="onRemoveAM(i)"></app-button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="field mb-4">
-          <div class="top">
-            <label class="label">Notes</label>
-          </div>
-          <p-editor [style]="{ height: '150px' }" [formControl]="notes"></p-editor>
-        </div>
-        <div class="grid grid-cols-4 gap-8 mb-4">
-          <div class="field col-span-1">
+          <div class="field col-span-2">
             <div class="top">
-              <label class="label require">Currency</label>
+              <label class="label">&nbsp;</label>
             </div>
-            <p-select
-              [options]="dropdown.currencies"
-              [formControl]="currencyId"
-              styleClass="w-full"
-              placeholder="Select Currency"
-              optionLabel="label"
-              optionValue="value"
-              appendTo="body"
-            ></p-select>
+            <p-inputNumber
+              class="w-full"
+              placeholder="Contribution"
+              [(ngModel)]="item.contribution"
+              [ngModelOptions]="{ standalone: true }"
+            ></p-inputNumber>
           </div>
           <div class="field col-span-1">
             <div class="top">
-              <label class="label require">Entity</label>
+              <label class="label">&nbsp;</label>
             </div>
-            <p-select
-              [options]="dropdown.entities"
-              [formControl]="entityId"
-              styleClass="w-full"
-              placeholder="Select Entity"
-              optionLabel="label"
-              optionValue="value"
-              appendTo="body"
-            ></p-select>
-          </div>
-          <div class="field col-span-1">
-            <div class="top">
-              <label class="label require">Revenue Credit</label>
+            <div class="flex justify-end gap-3">
+              <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="onAddPM(i)"></app-button>
+              <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger" (click)="onRemovePM(i)"></app-button>
             </div>
-            <input pInputText class="w-full" placeholder="Revenue Credit" [formControl]="revenueCredit" />
-          </div>
-          <div class="field col-span-1">
-            <div class="top">
-              <label class="label require">Comm Type</label>
-            </div>
-            <input pInputText class="w-full" placeholder="Comm Type" [formControl]="commType" />
           </div>
         </div>
       </div>
-      <div class="section mb-4">
-        <div class="header mb-3">Production Info</div>
-        <div class="language-list grid grid-cols-1 gap-8 mb-4 pb-4">
-          <div class="col-span-1 grid grid-cols-4 gap-4" *ngFor="let item of lpList; index as i">
-            <div class="col-span-1 flex gap-3">
-              <div class="mt-1">
-                <div class="top">
-                  <label class="label">&nbsp;</label>
-                </div>
-                <div class="item-count">{{ i + 1 }}</div>
-              </div>
-              <div class="field flex-1" [class.error]="submitted && !item.sourceLanguage">
-                <div class="top">
-                  <label class="label require">Source Language</label>
-                </div>
-                <p-select
-                  [options]="dropdown.languages"
-                  [(ngModel)]="item.sourceLanguage"
-                  [ngModelOptions]="{ standalone: true }"
-                  [virtualScroll]="true"
-                  [virtualScrollItemSize]="20"
-                  [filter]="true"
-                  [filterFields]="['label']"
-                  styleClass="w-full"
-                  placeholder="Select Source Language"
-                  optionLabel="label"
-                  optionValue="value"
-                  appendTo="body"
-                  (ngModelChange)="generateAutoTags()"
-                ></p-select>
-              </div>
+      <div class="col-span-1 grid grid-cols-1">
+        <div class="col-span-1 grid grid-cols-5 gap-4 mb-4" *ngFor="let item of amList; index as i">
+          <div class="field col-span-2">
+            <div class="top">
+              <label class="label">AM</label>
             </div>
-            <div class="col-span-1 flex gap-4">
-              <div class="field flex-1" [class.error]="submitted && !item.targetLanguage">
-                <div class="top">
-                  <label class="label require">Target Language</label>
-                </div>
+            <div class="any-search">
+              <app-quick-search
+                [quickSearchList]="amSuggestList"
+                [selectedQuickItem]="item.staff"
+                [placeholder]="'AM Name'"
+                [optLabel]="'engName'"
+                (selectedQuickItemChange)="onQuickSetStaff(roleEnum.AM, $event, i)"
+                (search)="onQuickSearchStaff(roleEnum.AM, $event)"
+              >
+                <ng-template appTemplate="option" let-item>
+                  <div class="quick-search-result">
+                    <div class="font-medium">{{ item.code }} - {{ item.shortName }}</div>
+                    <div>
+                      <span class="font-medium">{{ item.engName }}</span>
+                    </div>
+                  </div>
+                </ng-template>
+              </app-quick-search>
+            </div>
+          </div>
+          <div class="field col-span-2">
+            <div class="top">
+              <label class="label">&nbsp;</label>
+            </div>
+            <p-inputNumber
+              [(ngModel)]="item.contribution"
+              [ngModelOptions]="{ standalone: true }"
+              class="w-full"
+              placeholder="Contribution"
+            ></p-inputNumber>
+          </div>
+          <div class="field col-span-1">
+            <div class="top">
+              <label class="label">&nbsp;</label>
+            </div>
+            <div class="flex justify-end gap-3">
+              <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="onAddAM(i)"></app-button>
+              <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger" (click)="onRemoveAM(i)"></app-button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="field mb-4">
+      <div class="top">
+        <label class="label">Notes</label>
+      </div>
+      <p-editor [style]="{ height: '150px' }" [formControl]="notes"></p-editor>
+    </div>
+    <div class="grid grid-cols-4 gap-8 mb-4">
+      <div class="field col-span-1">
+        <div class="top">
+          <label class="label require">Currency</label>
+        </div>
+        <p-select
+          [options]="dropdown.currencies"
+          [formControl]="currencyId"
+          styleClass="w-full"
+          placeholder="Select Currency"
+          optionLabel="label"
+          optionValue="value"
+          appendTo="body"
+        ></p-select>
+      </div>
+      <div class="field col-span-1">
+        <div class="top">
+          <label class="label require">Entity</label>
+        </div>
+        <p-select
+          [options]="dropdown.entities"
+          [formControl]="entityId"
+          styleClass="w-full"
+          placeholder="Select Entity"
+          optionLabel="label"
+          optionValue="value"
+          appendTo="body"
+        ></p-select>
+      </div>
+      <div class="field col-span-1">
+        <div class="top">
+          <label class="label require">Revenue Credit</label>
+        </div>
+        <input pInputText class="w-full" placeholder="Revenue Credit" [formControl]="revenueCredit" />
+      </div>
+      <div class="field col-span-1">
+        <div class="top">
+          <label class="label require">Comm Type</label>
+        </div>
+        <input pInputText class="w-full" placeholder="Comm Type" [formControl]="commType" />
+      </div>
+    </div>
+  </div>
+  <div class="section mb-4">
+    <div class="header mb-3">Production Info</div>
+    <div class="language-list grid grid-cols-1 gap-8 mb-4 pb-4">
+      <div class="col-span-1 grid grid-cols-4 gap-4" *ngFor="let item of lpList; index as i">
+        <div class="col-span-1 flex gap-3">
+          <div class="mt-1">
+            <div class="top">
+              <label class="label">&nbsp;</label>
+            </div>
+            <div class="item-count">{{ i + 1 }}</div>
+          </div>
+          <div class="field flex-1" [class.error]="submitted && !item.sourceLanguage">
+            <div class="top">
+              <label class="label require">Source Language</label>
+            </div>
+            <p-select
+              [options]="dropdown.languages"
+              [(ngModel)]="item.sourceLanguage"
+              [ngModelOptions]="{ standalone: true }"
+              [virtualScroll]="true"
+              [virtualScrollItemSize]="20"
+              [filter]="true"
+              [filterFields]="['label']"
+              styleClass="w-full"
+              placeholder="Select Source Language"
+              optionLabel="label"
+              optionValue="value"
+              appendTo="body"
+              (ngModelChange)="generateAutoTags()"
+            ></p-select>
+          </div>
+        </div>
+        <div class="col-span-1 flex gap-4">
+          <div class="field flex-1" [class.error]="submitted && !item.targetLanguage">
+            <div class="top">
+              <label class="label require">Target Language</label>
+            </div>
+            <p-select
+              [options]="dropdown.languages"
+              [(ngModel)]="item.targetLanguage"
+              [ngModelOptions]="{ standalone: true }"
+              [virtualScroll]="true"
+              [virtualScrollItemSize]="20"
+              [filter]="true"
+              [filterFields]="['label']"
+              styleClass="w-full"
+              placeholder="Select Target Language"
+              optionLabel="label"
+              optionValue="value"
+              appendTo="body"
+              (ngModelChange)="generateAutoTags()"
+            ></p-select>
+          </div>
+          <div class="field w-[84px]">
+            <div class="top">
+              <label class="label">&nbsp;</label>
+            </div>
+            <div class="flex justify-end gap-3">
+              <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="onAddLP(i)"></app-button>
+              <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger" (click)="onRemoveLP(i)"></app-button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex gap-4mt-4 mb-4" *ngFor="let item of deadlineList; index as i">
+      <div class="flex-1 grid grid-cols-6 gap-4">
+        <div
+          class="field col-span-2"
+          [class.error]="submitted && (!item.deadline || !item.deadlineTimezone || !item.pmId || !item.clientFacingId)"
+        >
+          <div class="top">
+            <label class="label">Client Deadline</label>
+          </div>
+          <div class="flex gap-3 items-baseline">
+            <div class="item-count">{{ i + 1 }}</div>
+            <div class="flex-1 grid grid-cols-5 gap-2">
+              <div class="col-span-3" [class.not-error]="submitted && item.deadline">
+                <p-datePicker
+                  styleClass="w-full"
+                  placeholder="Select Deadline"
+                  appendTo="body"
+                  [dateFormat]="pDateFormat"
+                  [showIcon]="true"
+                  [showTime]="true"
+                  [(ngModel)]="item.deadline"
+                  [ngModelOptions]="{ standalone: true }"
+                ></p-datePicker>
+              </div>
+              <div class="col-span-2" [class.not-error]="submitted && item.deadlineTimezone">
                 <p-select
-                  [options]="dropdown.languages"
-                  [(ngModel)]="item.targetLanguage"
+                  [options]="dropdown.timezones"
+                  [(ngModel)]="item.deadlineTimezone"
                   [ngModelOptions]="{ standalone: true }"
                   [virtualScroll]="true"
                   [virtualScrollItemSize]="20"
-                  [filter]="true"
-                  [filterFields]="['label']"
                   styleClass="w-full"
-                  placeholder="Select Target Language"
+                  placeholder="Select timezone"
                   optionLabel="label"
                   optionValue="value"
                   appendTo="body"
-                  (ngModelChange)="generateAutoTags()"
                 ></p-select>
-              </div>
-              <div class="field w-[84px]">
-                <div class="top">
-                  <label class="label">&nbsp;</label>
-                </div>
-                <div class="flex justify-end gap-3">
-                  <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="onAddLP(i)"></app-button>
-                  <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger" (click)="onRemoveLP(i)"></app-button>
-                </div>
               </div>
             </div>
           </div>
         </div>
-        <div class="flex gap-4mt-4 mb-4" *ngFor="let item of deadlineList; index as i">
-          <div class="flex-1 grid grid-cols-6 gap-4">
-            <div
-              class="field col-span-2"
-              [class.error]="submitted && (!item.deadline || !item.deadlineTimezone || !item.pmId || !item.clientFacingId)"
-            >
-              <div class="top">
-                <label class="label">Client Deadline</label>
+        <div class="field col-span-1" [class.error]="submitted && !item.pmId">
+          <div class="top">
+            <label class="label require">PM</label>
+          </div>
+          <p-select
+            [options]="deadlinePMList"
+            [(ngModel)]="item.pmId"
+            [ngModelOptions]="{ standalone: true }"
+            styleClass="w-full"
+            placeholder="Select PM"
+            optionLabel="engName"
+            optionValue="id"
+            appendTo="body"
+          ></p-select>
+        </div>
+        <div class="field col-span-2">
+          <div class="top">
+            <label class="label">Delivery Time</label>
+          </div>
+          <div class="w-full flex gap-2">
+            <div class="flex-1 grid grid-cols-5 gap-2">
+              <div class="col-span-3">
+                <p-datePicker
+                  [(ngModel)]="item.deliveryTime"
+                  [ngModelOptions]="{ standalone: true }"
+                  styleClass="w-full"
+                  placeholder="Select Delivery Time"
+                  appendTo="body"
+                  [showIcon]="true"
+                  [disabled]="true"
+                ></p-datePicker>
               </div>
-              <div class="flex gap-3 items-baseline">
-                <div class="item-count">{{ i + 1 }}</div>
-                <div class="flex-1 grid grid-cols-5 gap-2">
-                  <div class="col-span-3" [class.not-error]="submitted && item.deadline">
-                    <p-datePicker
-                      styleClass="w-full"
-                      placeholder="Select Deadline"
-                      appendTo="body"
-                      [dateFormat]="pDateFormat"
-                      [showIcon]="true"
-                      [showTime]="true"
-                      [(ngModel)]="item.deadline"
-                      [ngModelOptions]="{ standalone: true }"
-                    ></p-datePicker>
-                  </div>
-                  <div class="col-span-2" [class.not-error]="submitted && item.deadlineTimezone">
-                    <p-select
-                      [options]="dropdown.timezones"
-                      [(ngModel)]="item.deadlineTimezone"
-                      [ngModelOptions]="{ standalone: true }"
-                      [virtualScroll]="true"
-                      [virtualScrollItemSize]="20"
-                      styleClass="w-full"
-                      placeholder="Select timezone"
-                      optionLabel="label"
-                      optionValue="value"
-                      appendTo="body"
-                    ></p-select>
-                  </div>
-                </div>
+              <div class="col-span-2">
+                <p-select
+                  [options]="dropdown.timezones"
+                  [(ngModel)]="item.deliveryTimezone"
+                  [ngModelOptions]="{ standalone: true }"
+                  [virtualScroll]="true"
+                  [virtualScrollItemSize]="20"
+                  [disabled]="true"
+                  styleClass="w-full"
+                  placeholder="Select timezone"
+                  optionLabel="label"
+                  optionValue="value"
+                  appendTo="body"
+                ></p-select>
               </div>
             </div>
-            <div class="field col-span-1" [class.error]="submitted && !item.pmId">
-              <div class="top">
-                <label class="label require">PM</label>
-              </div>
+          </div>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Client Facing</label>
+          </div>
+          <div class="w-full flex gap-3">
+            <div class="flex-1">
               <p-select
-                [options]="deadlinePMList"
-                [(ngModel)]="item.pmId"
+                [options]="deadlineAMList"
+                [(ngModel)]="item.clientFacingId"
                 [ngModelOptions]="{ standalone: true }"
                 styleClass="w-full"
-                placeholder="Select PM"
+                placeholder="Select Client Facing"
                 optionLabel="engName"
                 optionValue="id"
                 appendTo="body"
               ></p-select>
             </div>
-            <div class="field col-span-2">
-              <div class="top">
-                <label class="label">Delivery Time</label>
-              </div>
-              <div class="w-full flex gap-2">
-                <div class="flex-1 grid grid-cols-5 gap-2">
-                  <div class="col-span-3">
-                    <p-datePicker
-                      [(ngModel)]="item.deliveryTime"
-                      [ngModelOptions]="{ standalone: true }"
-                      styleClass="w-full"
-                      placeholder="Select Delivery Time"
-                      appendTo="body"
-                      [showIcon]="true"
-                      [disabled]="true"
-                    ></p-datePicker>
-                  </div>
-                  <div class="col-span-2">
-                    <p-select
-                      [options]="dropdown.timezones"
-                      [(ngModel)]="item.deadlineTimezone"
-                      [ngModelOptions]="{ standalone: true }"
-                      [virtualScroll]="true"
-                      [virtualScrollItemSize]="20"
-                      [disabled]="true"
-                      styleClass="w-full"
-                      placeholder="Select timezone"
-                      optionLabel="label"
-                      optionValue="value"
-                      appendTo="body"
-                    ></p-select>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="field col-span-1">
-              <div class="top">
-                <label class="label">Client Facing</label>
-              </div>
-              <div class="w-full flex gap-3">
-                <div class="flex-1">
-                  <p-select
-                    [options]="deadlineAMList"
-                    [(ngModel)]="item.clientFacingId"
-                    [ngModelOptions]="{ standalone: true }"
-                    styleClass="w-full"
-                    placeholder="Select Client Facing"
-                    optionLabel="engName"
-                    optionValue="id"
-                    appendTo="body"
-                  ></p-select>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="field w-[154px]">
-            <div class="top">
-              <label class="label">&nbsp;</label>
-            </div>
-            <div class="flex justify-end gap-3">
-              <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="onAddDeadline(i)"></app-button>
-              <app-button *ngIf="i !== 0" icon="red-minus" [type]="buttonType.Danger" (click)="onRemoveDeadline(i)"></app-button>
-              <app-button icon="copy-03" [type]="buttonType.OutlineSuccess" (click)="onMultipleDuplicate()"></app-button>
-            </div>
           </div>
         </div>
       </div>
-      <div class="section mb-4">
-        <div class="header mb-3">Project Tags</div>
-        <div class="flex items-center gap-3 mb-4">
-          <div>Auto Tags:</div>
-          <div class="flex-1 flex gap-2">
-            <div class="tag" *ngFor="let tag of autoTags">
-              {{ tag }}
-            </div>
-          </div>
+      <div class="field w-[154px]">
+        <div class="top">
+          <label class="label">&nbsp;</label>
         </div>
-        <div class="field">
-          <div class="top">
-            <label class="label">Add Tags</label>
-          </div>
-          <p-multiSelect
-            [options]="dropdown.tags"
-            [formControl]="tagIds"
-            optionLabel="label"
-            optionValue="value"
-            styleClass="w-full"
-            appendTo="body"
-          ></p-multiSelect>
+        <div class="flex justify-end gap-3">
+          <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="onAddDeadline(i)"></app-button>
+          <app-button *ngIf="i !== 0" icon="red-minus" [type]="buttonType.Danger" (click)="onRemoveDeadline(i)"></app-button>
+          <app-button icon="copy-03" [type]="buttonType.OutlineSuccess" (click)="onMultipleDuplicate()"></app-button>
         </div>
       </div>
     </div>
+  </div>
+  <div class="section mb-4">
+    <div class="header mb-3">Project Tags</div>
+    <div class="flex items-baseline gap-3 mb-4">
+      <div>Auto Tags:</div>
+      <div class="flex-1 flex flex-wrap gap-2">
+        <div class="tag" *ngFor="let tag of autoTags">
+          {{ tag }}
+        </div>
+      </div>
+    </div>
+    <div class="field">
+      <div class="top">
+        <label class="label">Add Tags</label>
+      </div>
+      <p-multiSelect
+        [options]="dropdown.tags"
+        [formControl]="tagIds"
+        optionLabel="label"
+        optionValue="value"
+        styleClass="w-full"
+        appendTo="body"
+      ></p-multiSelect>
+    </div>
+  </div>
+</div>
 
-    <div class="footer flex justify-end">
-      <app-button label="Save" [type]="buttonType.Primary" (click)="onSave()" />
-      <app-button *ngIf="detail" label="HO to PM" [type]="buttonType.OutlinePrimary" (click)="onSave()"></app-button>
-      <app-button label="Close" [type]="buttonType.Secondary" (click)="onClose()"></app-button>
-    </div>
-  </ng-template>
-</app-form-layout>
+<div class="footer flex justify-end">
+  <app-button label="Save" [type]="buttonType.Primary" (click)="onSave()" />
+  <app-button *ngIf="detail" label="HO to PM" [type]="buttonType.OutlinePrimary" (click)="onSave()"></app-button>
+  <app-button label="Close" [type]="buttonType.Secondary" (click)="onClose()"></app-button>
+</div>
 <app-multiple-duplicate-form [(visible)]="showMultipleDuplicate" (setNum)="onSetNumOfDuplicate($event)"></app-multiple-duplicate-form>
 <app-ho-email-form *ngIf="showHoEmailForm" [(visible)]="showHoEmailForm" [item]="detail!.id" />

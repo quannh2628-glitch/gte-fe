@@ -1,8 +1,8 @@
 export interface DeadlineFormModel {
   id?: string;
-  deadline: Date | null;
+  deadline: any;
   deadlineTimezone: string | null;
-  deliveryTime: string | null;
+  deliveryTime: any;
   deliveryTimezone: string | null;
   pmId: string | null;
   clientFacingId: string | null;

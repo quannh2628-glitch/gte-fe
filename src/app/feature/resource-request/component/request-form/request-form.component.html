@@ -33,8 +33,8 @@
                 <div class="top">
                   <label class="label">Date of Request</label>
                 </div>
-                <div class="w-full grid grid-cols-5 gap-2">
-                  <div class="col-span-3">
+                <div class="w-full grid grid-cols-7 gap-2">
+                  <div class="col-span-4">
                     <p-datePicker
                       [showIcon]="true"
                       styleClass="w-full"
@@ -43,7 +43,7 @@
                       appendTo="body"
                     ></p-datePicker>
                   </div>
-                  <div class="col-span-2">
+                  <div class="col-span-3">
                     <p-select
                       [options]="dropdown.timeZones"
                       [formControl]="timezoneOfReq"
@@ -76,8 +76,8 @@
                   <label class="label require">Deadline</label>
                   <p class="message">This field is required</p>
                 </div>
-                <div class="w-full grid grid-cols-5 gap-2">
-                  <div class="col-span-3">
+                <div class="w-full grid grid-cols-7 gap-2">
+                  <div class="col-span-4">
                     <p-datePicker
                       [showIcon]="true"
                       styleClass="w-full"
@@ -89,7 +89,7 @@
                       stepMinute="30"
                     ></p-datePicker>
                   </div>
-                  <div class="col-span-2">
+                  <div class="col-span-3">
                     <p-select
                       [options]="dropdown.timeZones"
                       [formControl]="deadlineTimezone"
@@ -243,7 +243,13 @@
                     <div class="top">
                       <label class="label">Preferred Buying Rate</label>
                     </div>
-                    <p-inputNumber styleClass="w-full" [formControlName]="'preferredBuyingRate'" placeholder="Enter Rate"></p-inputNumber>
+                    <p-inputNumber
+                      styleClass="w-full"
+                      [formControlName]="'preferredBuyingRate'"
+                      [min]="0"
+                      [maxFractionDigits]="5"
+                      placeholder="Enter Rate"
+                    ></p-inputNumber>
                   </div>
                   <div class="field col-span-1">
                     <div class="top">
@@ -252,7 +258,7 @@
                     <p-inputNumber
                       styleClass="w-full"
                       [min]="0"
-                      [maxFractionDigits]="3"
+                      [maxFractionDigits]="5"
                       [formControlName]="'maximumBuyingRate'"
                       placeholder="Enter Rate"
                     ></p-inputNumber>

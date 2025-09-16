@@ -56,13 +56,6 @@ export class FileUploadComponent implements OnChanges {
   }
 
   choose(event: any, callback: any): void {
-    // console.log(event);
-    // const file = event.files[0];
-    // if (file.size > this.maxSize) {
-    //   this.toastService.error(`File size exceeds ${_.round(this.maxSize / (1024 * 1024))} MB`);
-    //   event.currentFiles.splice(0, 1);
-    //   return;
-    // }
     callback();
   }
 

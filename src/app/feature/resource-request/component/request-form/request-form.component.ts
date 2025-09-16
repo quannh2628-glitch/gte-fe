@@ -69,7 +69,7 @@ export class RequestFormComponent implements OnChanges {
     this.mForm = this.fb.group({
       requestId: [{ value: '', disabled: true }],
       dateOfRequest: [{ value: new Date(), disabled: true }],
-      timezoneOfReq: [{ value: CommonHelper.defaultValue(dropdown.timeZones), disabled: true }],
+      timezoneOfReq: [{ value: DatetimeHelper.currentWindowTz(), disabled: true }],
       createdBy: [{ value: this.user.engName, disabled: true }],
       requestType: ['', [Validators.required]],
       deadline: [this.deadlineDate, [Validators.required]],

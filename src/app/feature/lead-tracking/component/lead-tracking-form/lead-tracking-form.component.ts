@@ -311,7 +311,7 @@ export class LeadTrackingFormComponent implements OnInit, OnChanges {
       return;
     }
     const formData = new FormData();
-    const formValue = this.form.value;
+    const formValue = this.form.getRawValue();
 
     Object.keys(formValue).forEach((key) => {
       if (formValue[key] !== null && formValue[key] !== undefined) {

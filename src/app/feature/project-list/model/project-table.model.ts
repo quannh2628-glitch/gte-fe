@@ -34,6 +34,7 @@ export interface ProjectTableModel {
 }
 export interface StaffContributionModel {
   staffId: string;
+  staffName: string;
   contribution: number;
 }
 
@@ -60,7 +61,8 @@ export interface ProjectModel {
   revenueCredit: string;
   type: string;
   domainIds: string[];
-  saleId: string;
+  saleId?: string;
+  saleName?: string;
   aMs: StaffContributionModel[];
   pMs: StaffContributionModel[];
   notes: string;

@@ -12,7 +12,6 @@ import { AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { AppState } from '../../../../shared/state/app.state';
-import { ResourceRequestTableModel } from '../../../resource-request/model/resource-request.model';
 import { DeadlineFormModel, LeadProjectInfo } from '../../model/project-form.model';
 import { ProjectModel, ProjectTableModel } from '../../model/project-table.model';
 import { QuickSearchClientModel } from '../../model/quick-search-client.model';
@@ -84,8 +83,18 @@ export class ProjectFormComponent implements OnInit, OnChanges {
       });
     }
     if (item && item.currentValue) {
+      this.projectService.getById(this.item!.id).subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          console.log(res.data);
+          this.detail = res.data as ProjectModel;
+          this.bindFormData();
+          return;
+        }
+        this.toastService.responseError(res);
+      });
     }
   }
+
   ngOnInit(): void {
     this.mForm = this.fb.group({
       clientId: [null, this.leadId ? [] : [Validators.required]],
@@ -115,13 +124,90 @@ export class ProjectFormComponent implements OnInit, OnChanges {
     this.lpList.push({ sourceLanguage: null, targetLanguage: null });
     this.deadlineList.push({
       deadline: null,
-      deadlineTimezone: null,
+      deadlineTimezone: DatetimeHelper.currentWindowTz(),
       deliveryTime: null,
-      deliveryTimezone: null,
+      deliveryTimezone: DatetimeHelper.currentWindowTz(),
       pmId: null,
       clientFacingId: null,
     });
   }
+
+  bindFormData() {
+    if (this.detail?.clientId) {
+      this.selectedClient = {
+        id: this.detail.clientId,
+        code: this.detail.clientCode,
+        clientName: this.detail.clientName,
+      };
+    }
+    this.projectId.setValue(this.detail?.code);
+    this.createdBy.setValue(this.detail?.createdBy);
+    this.projectName.setValue(this.detail?.name);
+    this.projectType.setValue(this.detail?.projectType);
+    this.projectStatus.setValue(this.detail?.status);
+    this.startDate.setValue(DatetimeHelper.dateStrToDate(this.detail!.startDate));
+    this.endDate.setValue(DatetimeHelper.dateStrToDate(this.detail!.endDate));
+    this.runningDate.setValue(DatetimeHelper.dateStrToDate(this.detail!.runningDate));
+    this.serviceId.setValue(this.detail!.serviceId);
+    this.domainIds.setValue(this.detail!.domainIds);
+    if (this.detail?.saleId) {
+      this.selectedSale = {
+        id: this.detail.saleId,
+        engName: this.detail!.saleName!,
+      };
+    }
+    if (this.detail?.aMs && this.detail.aMs.length !== 0) {
+      this.amList = this.detail.aMs.map((item) => {
+        return {
+          staff: {
+            id: item.staffId,
+            engName: item.staffName,
+          },
+          contribution: item.contribution,
+        };
+      });
+    }
+    if (this.detail?.pMs && this.detail.pMs.length !== 0) {
+      this.pmList = this.detail.pMs.map((item) => {
+        return {
+          staff: {
+            id: item.staffId,
+            engName: item.staffName,
+          },
+          contribution: item.contribution,
+        };
+      });
+    }
+    this.notes.setValue(this.detail?.notes);
+    this.currencyId.setValue(this.detail?.currencyId);
+    this.entityId.setValue(this.detail?.entityId);
+    this.revenueCredit.setValue(this.detail?.revenueCredit);
+    this.commType.setValue(this.detail?.type);
+    if (this.detail?.languagePairs && this.detail?.languagePairs.length !== 0) {
+      this.lpList = this.detail.languagePairs.map((item) => {
+        return {
+          sourceLanguage: item.sourceLanguage,
+          targetLanguage: item.targetLanguage,
+        };
+      });
+    }
+    if (this.detail?.deadlines && this.detail.deadlines.length !== 0) {
+      this.deadlineList = this.detail.deadlines.map((item) => {
+        return {
+          id: item.id,
+          deadline: DatetimeHelper.dateStrToDate(item.deadline),
+          deadlineTimezone: item.deadlineTimezone,
+          deliveryTime: DatetimeHelper.dateStrToDate(item.deliveryTime),
+          deliveryTimezone: item.deliveryTimezone,
+          pmId: item.pmId,
+          clientFacingId: item.clientFacingId,
+        };
+      });
+    }
+    this.autoTags = this.detail?.autoTags || [];
+    this.tagIds.setValue(this.detail?.tagIds);
+  }
+
   onClose() {
     this.visibleChange.emit(false);
     this.reload.emit();
@@ -333,9 +419,9 @@ export class ProjectFormComponent implements OnInit, OnChanges {
     for (let i = 0; i < num; i++) {
       this.deadlineList.push({
         deadline: null,
-        deadlineTimezone: null,
+        deadlineTimezone: DatetimeHelper.currentWindowTz(),
         deliveryTime: null,
-        deliveryTimezone: null,
+        deliveryTimezone: DatetimeHelper.currentWindowTz(),
         pmId: null,
         clientFacingId: null,
       });

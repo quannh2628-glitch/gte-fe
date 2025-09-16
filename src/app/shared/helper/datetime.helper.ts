@@ -1,5 +1,6 @@
 import { OptionModel } from '@model/base/option.model';
 import moment from 'moment';
+import { findWindows } from 'windows-iana';
 import { LEFT_PARENTHESIS } from '../constant/constant';
 
 export class DatetimeHelper {
@@ -73,7 +74,7 @@ export class DatetimeHelper {
     return moment(date).add(months, 'months').toDate();
   }
 
-  static dateStrToDate(date: string) {
+  static dateStrToDate(date: string | null | undefined) {
     if (!date) {
       return null;
     }
@@ -102,5 +103,14 @@ export class DatetimeHelper {
 
   static firstOfDay(date: Date) {
     return moment(date).startOf('day').toDate();
+  }
+
+  static currentWindowTz() {
+    const clientTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const win = findWindows(clientTz);
+    if (win && win.length !== 0) {
+      return win[0];
+    }
+    return null;
   }
 }

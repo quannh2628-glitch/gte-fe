@@ -15,4 +15,8 @@ export class NewProjectDialogComponent {
   @Output() reload = new EventEmitter<void>();
   dialogSize = DialogSize;
   dialogMode = DialogMode;
+
+  onClose() {
+    this.visibleChange.emit(false);
+  }
 }

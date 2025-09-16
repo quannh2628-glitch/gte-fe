@@ -71,6 +71,6 @@ export class ProjectService {
   }
 
   getById(id: string) {
-    return this.http.get(`/api/project/${id}`);
+    return this.http.get(`project/${id}`);
   }
 }
