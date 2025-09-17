@@ -1,0 +1,41 @@
+@import 'variables';
+
+:host::ng-deep {
+  .workflow-item {
+    .left {
+      .app-icon {
+        &.expand-icon {
+          svg {
+            path {
+              stroke: $brand-500;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.workflow-item {
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $space-lg $space-md;
+
+    .left {
+      display: flex;
+      gap: $space-lg;
+      align-items: center;
+    }
+
+    .right {
+      display: flex;
+      gap: $space-lg;
+      align-items: center;
+    }
+  }
+  .bottom {
+    padding: $space-lg $space-md;
+  }
+}

@@ -1,0 +1,42 @@
+<app-form-layout
+  [(visible)]="visible"
+  (visibleChange)="onClose()"
+  [pageTitle]="'Add new Task'"
+  [actionList]="actionList"
+  [layoutWidth]="dialogSize.MD"
+>
+  <ng-template appTemplate="content">
+    <div class="form">
+      <div class="grid grid-cols-2 gap-8">
+        <div class="field col-span-1" [class.error]="submitted && taskType.errors?.['required']">
+          <div class="top">
+            <label class="label require">Task Type</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select
+            [formControl]="taskType"
+            class="w-full"
+            appendTo="body"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select Workflow"
+          ></p-select>
+        </div>
+        <div class="field col-span-1" [class.error]="submitted && taskType.errors?.['required']">
+          <div class="top">
+            <label class="label require">Previous Task</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-select
+            [formControl]="prevTask"
+            class="w-full"
+            appendTo="body"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select Workflow"
+          ></p-select>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>

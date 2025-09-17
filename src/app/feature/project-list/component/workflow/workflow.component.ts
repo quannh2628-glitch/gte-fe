@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ButtonType } from '@enum/button.type';
 
 @Component({
   selector: 'app-workflow',

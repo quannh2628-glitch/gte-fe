@@ -1,0 +1,27 @@
+<div class="workflow-item">
+  <div class="top">
+    <div class="left">
+      <div class="icon-wrapper" [class.show]="!showTable" [pTooltip]="showTable ? 'View less' : 'View more'" tooltipPosition="top">
+        <app-icon svgIcon="nav-arrow-down" className="expand-icon" />
+      </div>
+      <div>EN - VI_VN</div>
+    </div>
+    <div class="right">
+      <app-button [icon]="'plus'" [label]="'Add WF'" [type]="buttonType.Primary" (click)="onAddWorkflow()" />
+      <app-button [icon]="'plus'" [label]="'Add Task'" [type]="buttonType.Primary" (click)="onAddTask()" />
+      <app-button [icon]="'plus'" [label]="'Duplicate LP'" [type]="buttonType.OutlinePrimary" (click)="onDuplicateLP()" />
+    </div>
+  </div>
+  <div class="bottom">
+    <app-table
+      [data]="data"
+      [columns]="columns"
+      [first]="first"
+      [pageSize]="pageSize"
+      [totalRecords]="totalRecords"
+      [tableMode]="tableMode.White"
+    ></app-table>
+  </div>
+</div>
+<app-new-workflow-form *ngIf="showNewWorkflow" [(visible)]="showNewWorkflow"></app-new-workflow-form>
+<app-new-task-form *ngIf="showNewTask" [(visible)]="showNewTask"> </app-new-task-form>

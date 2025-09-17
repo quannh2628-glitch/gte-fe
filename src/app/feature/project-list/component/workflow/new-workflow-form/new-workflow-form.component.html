@@ -1,0 +1,26 @@
+<app-form-layout
+  [(visible)]="visible"
+  (visibleChange)="onClose()"
+  [pageTitle]="'Add new Workflow'"
+  [actionList]="actionList"
+  [layoutWidth]="dialogSize.SM"
+>
+  <ng-template appTemplate="content">
+    <div class="form">
+      <div class="field" [class.error]="submitted && workflow.errors?.['required']">
+        <div class="top">
+          <label class="label require">Workflow</label>
+          <p class="message">This field is required</p>
+        </div>
+        <p-select
+          [formControl]="workflow"
+          class="w-full"
+          appendTo="body"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Select Workflow"
+        ></p-select>
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>

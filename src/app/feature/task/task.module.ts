@@ -18,6 +18,6 @@ import { WorkflowTemplateComponent } from './component/workflow-template/workflo
     TaskConversionComponent,
   ],
   imports: [RouterModule.forChild([{ path: '', component: TaskManageComponent }]), SharedModule],
-  exports: [],
+  exports: [TaskTypeFormComponent],
 })
 export class TaskModule {}

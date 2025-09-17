@@ -73,7 +73,7 @@ export class RequestFormComponent implements OnChanges {
       createdBy: [{ value: this.user.engName, disabled: true }],
       requestType: ['', [Validators.required]],
       deadline: [this.deadlineDate, [Validators.required]],
-      deadlineTimezone: ['', [Validators.required]],
+      deadlineTimezone: [DatetimeHelper.currentWindowTz(), [Validators.required]],
       leadScore: [{ value: '', disabled: true }],
       projectStatus: [null, [Validators.required]],
       sourceLanguage: [null, [Validators.required]],

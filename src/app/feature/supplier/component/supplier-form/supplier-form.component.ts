@@ -4,11 +4,13 @@ import { DialogSize } from '@enum/dialog.enum';
 import { ActBtnCancel, ActBtnSave } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { OptionModel } from '@model/base/option.model';
+import { UserModel } from '@model/base/user.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { ObjectHelper } from '../../../../shared/helper/object.helper';
+import { AppState } from '../../../../shared/state/app.state';
 import { CreateDropdownService } from '../../resolver/create-dropdown.service';
 import { SupplierService } from '../../service/supplier.service';
 
@@ -33,20 +35,26 @@ export class SupplierFormComponent {
     { ...ActBtnCancel, command: () => this.onClose() },
   ];
   pDateFormat = DatetimeHelper.P_DATE_FORMAT;
-
+  user?: UserModel;
   constructor(
     private fb: FormBuilder,
     private supplierService: SupplierService,
     private confirmService: ConfirmDialogService,
     private toastService: ToastService,
     public dropdown: CreateDropdownService,
+    private appState: AppState,
   ) {
+    this.user = this.appState.profile()!;
+    let vmInCharge = this.dropdown.vmInCharges.find((item) => item.value === this.user!.id)?.value || null;
+    if (!vmInCharge) {
+      vmInCharge = this._defaultValue(this.dropdown.vmInCharges);
+    }
     this.mForm = this.fb.group({
       fullName: ['', Validators.required],
       shortName: ['', Validators.required],
       id: [{ value: '', disabled: true }],
       onboardingDate: [new Date(), Validators.required],
-      vmInchargeId: [this._defaultValue(this.dropdown.vmInCharges), Validators.required],
+      vmInchargeId: [vmInCharge, Validators.required],
       availability: [this._defaultValue(this.dropdown.availabilities), Validators.required],
       status: [this._defaultValue(this.dropdown.statuses), Validators.required],
       currencyId: ['', Validators.required],

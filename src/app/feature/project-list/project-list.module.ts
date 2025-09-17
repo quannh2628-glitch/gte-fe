@@ -10,6 +10,10 @@ import { ProjectDetailComponent } from './component/project-detail/project-detai
 import { ProjectFormComponent } from './component/project-form/project-form.component';
 import { ProjectKpiComponent } from './component/project-kpi/project-kpi.component';
 import { ProjectListManageComponent } from './component/project-list-manage/project-list-manage.component';
+import { NewTaskFormComponent } from './component/workflow/new-task-form/new-task-form.component';
+import { NewWorkflowFormComponent } from './component/workflow/new-workflow-form/new-workflow-form.component';
+import { ViewWorkflowFormComponent } from './component/workflow/view-workflow-form/view-workflow-form.component';
+import { WorkflowItemComponent } from './component/workflow/workflow-item/workflow-item.component';
 import { WorkflowComponent } from './component/workflow/workflow.component';
 import { CreateDropdownResolver } from './resolver/create-dropdown.resolver';
 import { TableFilterDropdownResolver } from './resolver/table-filter-dropdown.resolver';
@@ -37,6 +41,10 @@ import { TableFilterDropdownResolver } from './resolver/table-filter-dropdown.re
     NewProjectDialogComponent,
     ProjectDetailComponent,
     WorkflowComponent,
+    WorkflowItemComponent,
+    NewTaskFormComponent,
+    NewWorkflowFormComponent,
+    ViewWorkflowFormComponent,
     ProjectKpiComponent,
   ],
 })

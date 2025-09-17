@@ -56,7 +56,11 @@
       </div>
       <div class="grid grid-cols-2 gap-4">
         <div class="col-span-1 font-semibold mb-1">Instant Messenger</div>
-        <div class="col-span-1">{{ detail?.personalInfo?.instantMessengers }}</div>
+        <div class="col-span-1 flex flex-wrap">
+          <div *ngFor="let instant of detail?.personalInfo?.instantMessengers">
+            <span>{{ instant.contactType }} - {{ instant.contactContent }}</span>
+          </div>
+        </div>
       </div>
     </div>
     <div class="section col-span-1">
@@ -119,108 +123,72 @@
     <div class="header mb-3">Supporting Documents</div>
     <div class="grid grid-cols-9 gap-4 mb-2">
       <div class="col-span-3 semibold">Latest CV/Business Profile</div>
-      <div class="col-span-5">
+      <div
+        class="col-span-5"
+        [class.link]="detail?.supportingDocuments?.lastestCvBusiness"
+        (click)="downloadFile(detail?.supportingDocuments?.lastestCvBusiness)"
+      >
         {{
           detail?.supportingDocuments?.lastestCvBusiness
             ? detail?.supportingDocuments?.lastestCvBusiness?.name
             : 'No Latest CV/Business Profile'
         }}
       </div>
-      <div class="col-span-1 flex justify-end">
-        <div
-          class="download-btn"
-          *ngIf="detail?.supportingDocuments?.lastestCvBusiness"
-          (click)="downloadFile(detail?.supportingDocuments?.lastestCvBusiness)"
-        >
-          <app-icon svgIcon="download-01" />
-          <span>Download</span>
-        </div>
-      </div>
     </div>
     <div class="grid grid-cols-9 gap-4 mb-2">
       <div class="col-span-3 semibold">Passport/Scanned ID/Scanned Business License</div>
-      <div class="col-span-5">
+      <div
+        class="col-span-5"
+        [class.link]="detail?.supportingDocuments?.passportBusinessLicense"
+        (click)="downloadFile(detail?.supportingDocuments?.passportBusinessLicense)"
+      >
         {{
           detail?.supportingDocuments?.passportBusinessLicense
             ? detail?.supportingDocuments?.passportBusinessLicense?.name
             : 'No Passport/Scanned ID/Scanned Business License'
         }}
       </div>
-      <div class="col-span-1 flex justify-end">
-        <div
-          class="download-btn"
-          *ngIf="detail?.supportingDocuments?.passportBusinessLicense"
-          (click)="downloadFile(detail?.supportingDocuments?.passportBusinessLicense)"
-        >
-          <app-icon svgIcon="download-01" />
-          <span>Download</span>
-        </div>
-      </div>
     </div>
     <div class="grid grid-cols-9 gap-4 mb-2">
       <div class="col-span-3 semibold">Signed Contract</div>
-      <div class="col-span-5">
+      <div
+        class="col-span-5"
+        [class.link]="detail?.supportingDocuments?.signedContract"
+        (click)="downloadFile(detail?.supportingDocuments?.signedContract)"
+      >
         {{ detail?.supportingDocuments?.signedContract ? detail?.supportingDocuments?.signedContract?.name : 'No Signed Contract' }}
-      </div>
-      <div class="col-span-1 flex justify-end">
-        <div
-          class="download-btn"
-          *ngIf="detail?.supportingDocuments?.signedContract"
-          (click)="downloadFile(detail?.supportingDocuments?.signedContract)"
-        >
-          <app-icon svgIcon="download-01" />
-          <span>Download</span>
-        </div>
       </div>
     </div>
     <div class="grid grid-cols-9 gap-4 mb-2">
       <div class="col-span-3 semibold">Signed NDA</div>
-      <div class="col-span-5">
+      <div
+        class="col-span-5"
+        [class.link]="detail?.supportingDocuments?.signedNda"
+        (click)="downloadFile(detail?.supportingDocuments?.signedNda)"
+      >
         {{ detail?.supportingDocuments?.signedNda ? detail?.supportingDocuments?.signedNda?.name : 'No Signed NDA' }}
-      </div>
-      <div class="col-span-1 flex justify-end">
-        <div
-          class="download-btn"
-          *ngIf="detail?.supportingDocuments?.signedNda"
-          (click)="downloadFile(detail?.supportingDocuments?.signedNda)"
-        >
-          <app-icon svgIcon="download-01" />
-          <span>Download</span>
-        </div>
       </div>
     </div>
     <div class="grid grid-cols-9 gap-4 mb-2">
       <div class="col-span-3 semibold">Signed SLA</div>
-      <div class="col-span-5">
+      <div
+        class="col-span-5"
+        [class.link]="detail?.supportingDocuments?.signedSla"
+        (click)="downloadFile(detail?.supportingDocuments?.signedSla)"
+      >
         {{ detail?.supportingDocuments?.signedSla ? detail?.supportingDocuments?.signedSla?.name : 'No Signed SLA' }}
-      </div>
-      <div class="col-span-1 flex justify-end">
-        <div
-          class="download-btn"
-          *ngIf="detail?.supportingDocuments?.signedSla"
-          (click)="downloadFile(detail?.supportingDocuments?.signedSla)"
-        >
-          <app-icon svgIcon="download-01" />
-          <span>Download</span>
-        </div>
       </div>
     </div>
     <div class="grid grid-cols-9 gap-4 mb-2">
       <div class="col-span-3 semibold">Degree/Certificates</div>
-      <div class="col-span-5">
+      <div
+        class="col-span-5"
+        [class.link]="detail?.supportingDocuments?.degreeCertificates"
+        (click)="downloadFile(detail?.supportingDocuments?.degreeCertificates)"
+      >
         {{
           detail?.supportingDocuments?.degreeCertificates ? detail?.supportingDocuments?.degreeCertificates?.name : 'No Degree/Certificates'
         }}
-      </div>
-      <div class="col-span-1 flex justify-end">
-        <div
-          class="download-btn"
-          *ngIf="detail?.supportingDocuments?.degreeCertificates"
-          (click)="downloadFile(detail?.supportingDocuments?.degreeCertificates)"
-        >
-          <app-icon svgIcon="download-01" />
-          <span>Download</span>
-        </div>
       </div>
     </div>
   </div>
