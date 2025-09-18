@@ -45,4 +45,8 @@ export class ViewGeneralInfoComponent implements OnChanges {
       DownloadHelper.downloadFile(blob, file.name);
     });
   }
+
+  onClose() {
+    this.visibleChange.emit(false);
+  }
 }

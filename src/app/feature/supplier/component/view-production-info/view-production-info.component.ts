@@ -11,4 +11,7 @@ export class ViewProductionInfoComponent {
   @Output() visibleChange = new EventEmitter();
   @Output() reload = new EventEmitter();
   protected readonly buttonType = ButtonType;
+  onClose() {
+    this.visibleChange.emit(false);
+  }
 }
