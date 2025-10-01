@@ -1,6 +1,7 @@
 <app-table-layout>
   <ng-template appTemplate="header_right">
-    <app-button *ngIf="canCreate" [icon]="'plus-circle'" [label]="'Add Request'" [type]="buttonType.Primary" (click)="onCreate()" />
+    <app-button *ngIf="canCreate" [icon]="'plus-circle'" [label]="'Add Request'" [type]="buttonType.Primary"
+                (click)="onCreate()" />
   </ng-template>
   <ng-template appTemplate="content">
     <app-table
@@ -42,4 +43,5 @@
 <app-cancel-request *ngIf="showCancelForm" [(visible)]="showCancelForm" [item]="selectedItem" (reload)="getByPage()" />
 <app-claim-request *ngIf="showClaimForm" [(visible)]="showClaimForm" [item]="selectedItem" (reload)="getByPage()" />
 <app-assign-request *ngIf="showAssignForm" [(visible)]="showAssignForm" [item]="selectedItem" (reload)="getByPage()" />
-<app-complete-request *ngIf="showCompleteForm" [(visible)]="showCompleteForm" [item]="selectedItem" (reload)="getByPage()" />
+<app-complete-request *ngIf="showCompleteForm" [(visible)]="showCompleteForm" [item]="selectedItem"
+                      (reload)="getByPage()" />

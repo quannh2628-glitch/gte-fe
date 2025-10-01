@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { ActivatedRouteSnapshot, Resolve, RouterStateSnapshot } from '@angular/router';
+import { Resolve } from '@angular/router';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ToastService } from '@service/toast.service';
 import { map, of } from 'rxjs';

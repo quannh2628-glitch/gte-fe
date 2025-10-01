@@ -4,3 +4,9 @@ export interface WorkflowTableModel {
 export interface WorkFlowItemModel {
   id: string;
 }
+
+export interface ProjectLangPairModel {
+  sourceLanguage: number;
+  targetLanguage: number;
+  label: string;
+}

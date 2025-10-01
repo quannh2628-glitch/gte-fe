@@ -10,8 +10,10 @@
 
     p-autocomplete {
       width: 100%;
+
       .p-autocomplete {
         width: 100%;
+
         .p-inputtext {
           width: 100%;
           border: 1px solid $gray-300;
@@ -39,6 +41,7 @@
       font-weight: $medium;
     }
   }
+
   .score {
     .p-inputtext {
       width: 150px;

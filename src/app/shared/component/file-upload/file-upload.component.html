@@ -1,11 +1,13 @@
-<p-fileupload (onSelect)="onSelectFile($event)" [multiple]="false" [showUploadButton]="false" [showCancelButton]="false" mode="advanced">
+<p-fileupload (onSelect)="onSelectFile($event)" [multiple]="false" [showUploadButton]="false" [showCancelButton]="false"
+              mode="advanced">
   <ng-template pTemplate="content" let-chooseCallback="chooseCallback">
     <div class="cursor-pointer h-full py-1">
       @if (!file) {
         <div class="no-file pt-1" (click)="choose($event, chooseCallback)">Upload or Drag file here.</div>
       } @else {
         <div class="w-full h-full flex justify-between" (click)="choose($event, chooseCallback)">
-          <div *ngIf="canDownload && !changed" (click)="onDownload($event)" class="flex items-center gap-2 text-blue-500">
+          <div *ngIf="canDownload && !changed" (click)="onDownload($event)"
+               class="flex items-center gap-2 text-blue-500">
             <div class="flex items-center gap-2">
               <div class="filename">{{ file.name }}</div>
               <div *ngIf="fileModel && !changed" class="datetime">{{ fileModel.dateTime }}</div>

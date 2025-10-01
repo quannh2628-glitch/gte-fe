@@ -21,7 +21,8 @@
         <div class="col-span-1">
           <div class="field w-full mb-4">
             <div class="top">
-              <label class="label require" [pTooltip]="tooltipCommunication" tooltipPosition="bottom">Communication</label>
+              <label class="label require" [pTooltip]="tooltipCommunication"
+                     tooltipPosition="bottom">Communication</label>
             </div>
             <div class="grid grid-cols-3">
               <div class="col-span-2 flex items-center">
@@ -34,11 +35,13 @@
           </div>
           <div class="field w-full mb-4">
             <div class="top">
-              <label class="label require" [pTooltip]="tooltipDeadlineCompliance" tooltipPosition="bottom">Deadline Compliance</label>
+              <label class="label require" [pTooltip]="tooltipDeadlineCompliance" tooltipPosition="bottom">Deadline
+                Compliance</label>
             </div>
             <div class="grid grid-cols-3">
               <div class="col-span-2 flex items-center">
-                <app-rating [totalStar]="5" [(rating)]="deadlineComplianceRate" (ratingChange)="calcAverage()"></app-rating>
+                <app-rating [totalStar]="5" [(rating)]="deadlineComplianceRate"
+                            (ratingChange)="calcAverage()"></app-rating>
               </div>
               <div class="col-span-1 flex justify-end p-2 border border-gray-300 rounded-md">
                 {{ deadlineComplianceRate === 0 ? 'No rating' : deadlineComplianceRate }}
@@ -47,11 +50,13 @@
           </div>
           <div class="field w-full mb-4">
             <div class="top">
-              <label class="label require" [pTooltip]="tooltipDeliverablesQuality" tooltipPosition="bottom">Deliverables Quality</label>
+              <label class="label require" [pTooltip]="tooltipDeliverablesQuality" tooltipPosition="bottom">Deliverables
+                Quality</label>
             </div>
             <div class="grid grid-cols-3">
               <div class="col-span-2 flex items-center">
-                <app-rating [totalStar]="5" [(rating)]="deliverablesQualityRate" (ratingChange)="calcAverage()"></app-rating>
+                <app-rating [totalStar]="5" [(rating)]="deliverablesQualityRate"
+                            (ratingChange)="calcAverage()"></app-rating>
               </div>
               <div class="col-span-1 flex justify-end p-2 border border-gray-300 rounded-md">
                 {{ deliverablesQualityRate === 0 ? 'No rating' : deliverablesQualityRate }}
@@ -71,7 +76,8 @@
               <label class="label require">Feedback</label>
               <p class="message">This field is required</p>
             </div>
-            <textarea pTextarea class="w-full" rows="8" [formControl]="feedback" placeholder="Enter Feedback"></textarea>
+            <textarea pTextarea class="w-full" rows="8" [formControl]="feedback"
+                      placeholder="Enter Feedback"></textarea>
             <p class="text-sm">* Feedback is required when there is any criteria under 4 stars.</p>
           </div>
         </div>

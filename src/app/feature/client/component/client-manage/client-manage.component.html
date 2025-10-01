@@ -52,7 +52,8 @@
           <div *ngIf="canViewClientInfo" class="line flex items-center gap-3" (click)="onViewClientInfo()">
             <span class="label">Client info</span>
           </div>
-          <div *hasPermission="permissionEnum.CRM_CLI_DEL" class="line flex items-center gap-3" (click)="onDeleteClient()">
+          <div *hasPermission="permissionEnum.CRM_CLI_DEL" class="line flex items-center gap-3"
+               (click)="onDeleteClient()">
             <span class="label">Delete</span>
           </div>
         </div>

@@ -5,7 +5,6 @@ import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { IFormLayoutComponent } from '../../../../shared/component/iform-layout.component';
-import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DownloadHelper } from '../../../../shared/helper/download.helper';
 import { ObjectHelper } from '../../../../shared/helper/object.helper';
 import { SupplierService } from '../../../supplier/service/supplier.service';

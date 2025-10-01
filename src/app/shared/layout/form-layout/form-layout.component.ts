@@ -1,5 +1,5 @@
 import { AfterContentInit, Component, ContentChildren, EventEmitter, Input, OnInit, Output, QueryList, TemplateRef } from '@angular/core';
-import { DialogSize, DialogMode } from '@enum/dialog.enum';
+import { DialogMode, DialogSize } from '@enum/dialog.enum';
 import { ActBtnCancel, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
 import { LoadingService } from '@service/loading.service';
 import { Observable } from 'rxjs';

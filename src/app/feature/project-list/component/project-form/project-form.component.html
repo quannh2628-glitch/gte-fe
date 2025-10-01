@@ -228,7 +228,8 @@
             </div>
             <div class="flex justify-end gap-3">
               <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="onAddPM(i)"></app-button>
-              <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger" (click)="onRemovePM(i)"></app-button>
+              <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger"
+                          (click)="onRemovePM(i)"></app-button>
             </div>
           </div>
         </div>
@@ -276,7 +277,8 @@
             </div>
             <div class="flex justify-end gap-3">
               <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="onAddAM(i)"></app-button>
-              <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger" (click)="onRemoveAM(i)"></app-button>
+              <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger"
+                          (click)="onRemoveAM(i)"></app-button>
             </div>
           </div>
         </div>
@@ -390,7 +392,8 @@
             </div>
             <div class="flex justify-end gap-3">
               <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="onAddLP(i)"></app-button>
-              <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger" (click)="onRemoveLP(i)"></app-button>
+              <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger"
+                          (click)="onRemoveLP(i)"></app-button>
             </div>
           </div>
         </div>
@@ -513,7 +516,8 @@
         </div>
         <div class="flex justify-end gap-3">
           <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="onAddDeadline(i)"></app-button>
-          <app-button *ngIf="i !== 0" icon="red-minus" [type]="buttonType.Danger" (click)="onRemoveDeadline(i)"></app-button>
+          <app-button *ngIf="i !== 0" icon="red-minus" [type]="buttonType.Danger"
+                      (click)="onRemoveDeadline(i)"></app-button>
           <app-button icon="copy-03" [type]="buttonType.OutlineSuccess" (click)="onMultipleDuplicate()"></app-button>
         </div>
       </div>
@@ -550,5 +554,6 @@
   <app-button *ngIf="detail" label="HO to PM" [type]="buttonType.OutlinePrimary" (click)="onSave()"></app-button>
   <app-button label="Close" [type]="buttonType.Secondary" (click)="onClose()"></app-button>
 </div>
-<app-multiple-duplicate-form [(visible)]="showMultipleDuplicate" (setNum)="onSetNumOfDuplicate($event)"></app-multiple-duplicate-form>
+<app-multiple-duplicate-form [(visible)]="showMultipleDuplicate"
+                             (setNum)="onSetNumOfDuplicate($event)"></app-multiple-duplicate-form>
 <app-ho-email-form *ngIf="showHoEmailForm" [(visible)]="showHoEmailForm" [item]="detail!.id" />

@@ -37,6 +37,7 @@
           display: block;
         }
       }
+
       .not-error {
         .p-inputtext {
           border: 1px solid $gray-300;
@@ -64,6 +65,7 @@
         .p-select {
           border: 1px solid $gray-300;
         }
+
         .p-multiselect {
           border: 1px solid $gray-300;
         }
@@ -95,6 +97,7 @@
       .p-select {
         border: 1px solid red;
       }
+
       .p-multiselect {
         border: 1px solid red;
       }

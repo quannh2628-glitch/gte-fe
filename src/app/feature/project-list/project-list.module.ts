@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ToggleSwitch } from 'primeng/toggleswitch';
 import { SharedModule } from '../../shared/shared.module';
 import { HoEmailFormComponent } from './component/ho-email-form/ho-email-form.component';
 import { LockPreviousMonthComponent } from './component/lock-previous-month/lock-previous-month.component';

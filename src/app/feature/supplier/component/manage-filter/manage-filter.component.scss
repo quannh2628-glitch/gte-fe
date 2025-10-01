@@ -79,6 +79,7 @@
       }
     }
   }
+
   .expand-wrap {
     .app-icon {
       svg {
@@ -102,6 +103,7 @@
   gap: $space-lg;
   padding: $space-lg 0;
   position: relative;
+
   .expand-wrap {
     position: absolute;
     left: 8px;

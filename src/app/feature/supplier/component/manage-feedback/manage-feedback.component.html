@@ -31,7 +31,8 @@
                   [dateFormat]="dateFormat"
                 ></p-calendar>
               </div>
-              <div class="field col-span-1" [class.error]="submitted[idx] && item.get('sourceLanguage')?.errors?.['required']">
+              <div class="field col-span-1"
+                   [class.error]="submitted[idx] && item.get('sourceLanguage')?.errors?.['required']">
                 <div class="top">
                   <label class="label require">Source Language</label>
                 </div>
@@ -47,7 +48,8 @@
                   placeholder="Select Language"
                 />
               </div>
-              <div class="field col-span-1" [class.error]="submitted[idx] && item.get('targetLanguage')?.errors?.['required']">
+              <div class="field col-span-1"
+                   [class.error]="submitted[idx] && item.get('targetLanguage')?.errors?.['required']">
                 <div class="top">
                   <label class="label require">Target Language</label>
                 </div>

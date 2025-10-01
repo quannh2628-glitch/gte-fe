@@ -1,4 +1,4 @@
-import { DropdownFilterModel, FilterModel } from '@model/base/filter.model';
+import { DropdownFilterModel } from '@model/base/filter.model';
 import { OptionModel } from '@model/base/option.model';
 import { USER } from '@service/local-storage.service';
 
@@ -97,12 +97,8 @@ export class CommonHelper {
     return typeof obj === 'object' && obj !== null && !Array.isArray(obj);
   }
 
-  static isValidText(text: string): boolean {
-    // ^ và $ để match toàn chuỗi
-    // \p{L} = mọi ký tự chữ cái unicode
-    // \p{N} = mọi chữ số unicode
-    // . _ - = ba ký tự bạn cho phép thêm
-    const regex = /^[\p{L}\p{N}._-]+$/u;
+  static isValidFilename(text: string): boolean {
+    const regex = /^[^<>:"/\\|?*,]+$/;
     return regex.test(text);
   }
 }

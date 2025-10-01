@@ -11,7 +11,6 @@ import { FileService } from '@service/file.service';
 import { ToastService } from '@service/toast.service';
 import * as _ from 'lodash';
 import { AutoCompleteCompleteEvent } from 'primeng/autocomplete';
-import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { ObjectHelper } from '../../../../shared/helper/object.helper';
 import { AppState } from '../../../../shared/state/app.state';
@@ -319,10 +318,10 @@ export class RequestFormComponent implements OnChanges {
     }
     if (event.type === 'remove') {
       const fileModel = this.uploadFileModels[event.idx];
-      if (!fileModel.id) {
-        return;
-      }
       if (this.item) {
+        if (!fileModel.id) {
+          return;
+        }
         this.fileService.deleteFile(fileModel.id).subscribe((res: ApiResponseModel) => {
           if (res.succeeded) {
             this.uploadFileModels = this.uploadFileModels.filter((item, idx) => event.idx !== idx);

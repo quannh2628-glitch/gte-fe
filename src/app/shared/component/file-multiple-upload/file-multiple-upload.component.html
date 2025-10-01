@@ -1,7 +1,9 @@
 <p-fileupload [multiple]="true" mode="advanced" (onSelect)="onSelectFile($event)">
   <ng-template pTemplate="content" let-chooseCallback="chooseCallback">
     @if (_uploadingFiles.length === 0) {
-      <div class="no-file cursor-pointer" (click)="choose($event, chooseCallback)">Drag and drop files to here to upload.</div>
+      <div class="no-file cursor-pointer" (click)="choose($event, chooseCallback)">Drag and drop files to here to
+        upload.
+      </div>
     } @else {
       <div class="file-list cursor-pointer" (click)="choose($event, chooseCallback)">
         <div class="file-wrapper" *ngFor="let file of fileModels; index as idx">

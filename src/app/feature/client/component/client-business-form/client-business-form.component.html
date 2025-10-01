@@ -4,22 +4,35 @@
   </div>
   <div class="col-span-3 flex justify-end gap-4">
     <app-button icon="list" label="Show report" [type]="buttonType.OutlinePrimary" (click)="onShowBusinessReport()" />
-    <app-button icon="clipboard-check" label="Show KPI" [type]="buttonType.OutlinePrimary" (click)="onShowBusinessKPI()" />
+    <app-button icon="clipboard-check" label="Show KPI" [type]="buttonType.OutlinePrimary"
+                (click)="onShowBusinessKPI()" />
     <app-button icon="file-02" label="Show log" [type]="buttonType.OutlinePrimary" (click)="onShowBusinessLog()" />
   </div>
 </div>
 <div class="form grid grid-cols-6 gap-4" [formGroup]="mForm">
   <div class="menu col-span-1 flex flex-col gap-3">
     <div class="item require label-1" [class.selected]="selectedField == 1" (click)="onScrollToField(1)">Overview</div>
-    <div class="item require label-2" [class.selected]="selectedField == 2" (click)="onScrollToField(2)">Business Intelligence</div>
-    <div class="item require label-3" [class.selected]="selectedField == 3" (click)="onScrollToField(3)">Client Email Domain(s)</div>
-    <div class="item label-4" [class.selected]="selectedField == 4" (click)="onScrollToField(4)">Communication Notes</div>
+    <div class="item require label-2" [class.selected]="selectedField == 2" (click)="onScrollToField(2)">Business
+      Intelligence
+    </div>
+    <div class="item require label-3" [class.selected]="selectedField == 3" (click)="onScrollToField(3)">Client Email
+      Domain(s)
+    </div>
+    <div class="item label-4" [class.selected]="selectedField == 4" (click)="onScrollToField(4)">Communication Notes
+    </div>
     <div class="item label-5" [class.selected]="selectedField == 5" (click)="onScrollToField(5)">Portals & Systems</div>
     <div class="item label-6" [class.selected]="selectedField == 6" (click)="onScrollToField(6)">CAT Discount Rate</div>
-    <div class="item label-7" [class.selected]="selectedField == 7" (click)="onScrollToField(7)">List of End-clients & Price</div>
-    <div class="item require label-8" [class.selected]="selectedField == 8" (click)="onScrollToField(8)">Scope of Work</div>
-    <div class="item require label-9" [class.selected]="selectedField == 9" (click)="onScrollToField(9)">Client's Hand-off Process</div>
-    <div class="item require label-10" [class.selected]="selectedField == 10" (click)="onScrollToField(10)">Client's Hand-back Process</div>
+    <div class="item label-7" [class.selected]="selectedField == 7" (click)="onScrollToField(7)">List of End-clients &
+      Price
+    </div>
+    <div class="item require label-8" [class.selected]="selectedField == 8" (click)="onScrollToField(8)">Scope of Work
+    </div>
+    <div class="item require label-9" [class.selected]="selectedField == 9" (click)="onScrollToField(9)">Client's
+      Hand-off Process
+    </div>
+    <div class="item require label-10" [class.selected]="selectedField == 10" (click)="onScrollToField(10)">Client's
+      Hand-back Process
+    </div>
     <div class="item label-11" [class.selected]="selectedField == 11" (click)="onScrollToField(11)">Testimonial</div>
   </div>
   <div class="content col-span-5 pr-4">
@@ -44,8 +57,10 @@
           <p class="message">This field is required</p>
         </div>
         <div class="flex gap-3 items-center">
-          <app-icon svgIcon="reload-brand" pTooltip="Sync contact manually" tooltipPosition="top" (click)="onManualSyncEmailContact()" />
-          <app-icon svgIcon="contact-blue" pTooltip="Contact list" tooltipPosition="top" (click)="onShowBusinessContactList()" />
+          <app-icon svgIcon="reload-brand" pTooltip="Sync contact manually" tooltipPosition="top"
+                    (click)="onManualSyncEmailContact()" />
+          <app-icon svgIcon="contact-blue" pTooltip="Contact list" tooltipPosition="top"
+                    (click)="onShowBusinessContactList()" />
         </div>
       </div>
       <div class="flex gap-4">
@@ -60,7 +75,8 @@
       <ckeditor class="w-full" [formControl]="communicationNote" [config]="ckEditorConfig" />
     </div>
     <div class="mb-4 dialog-table field-5">
-      <app-business-portal-system [client]="client" [selected]="selectedField == 5" [canEdit]="canEdit"></app-business-portal-system>
+      <app-business-portal-system [client]="client" [selected]="selectedField == 5"
+                                  [canEdit]="canEdit"></app-business-portal-system>
     </div>
     <div class="mb-4 dialog-table field-6">
       <app-business-cat-discount-rate
@@ -70,7 +86,8 @@
       ></app-business-cat-discount-rate>
     </div>
     <div class="mb-4 dialog-table field-7">
-      <app-business-end-client-price [client]="client" [selected]="selectedField == 7" [canEdit]="canEdit"></app-business-end-client-price>
+      <app-business-end-client-price [client]="client" [selected]="selectedField == 7"
+                                     [canEdit]="canEdit"></app-business-end-client-price>
     </div>
     <div class="field mb-4 field-8" [class.error]="submitted && scopeOfWork.errors?.['required']">
       <div class="top">
@@ -129,4 +146,5 @@
 <app-business-report *ngIf="showBusinessReport" [(visible)]="showBusinessReport" [item]="client"></app-business-report>
 <app-business-kpi *ngIf="showBusinessKPI" [(visible)]="showBusinessKPI" [item]="client"></app-business-kpi>
 <app-business-log *ngIf="showBusinessLog" [(visible)]="showBusinessLog" [client]="client"></app-business-log>
-<app-business-contact-list *ngIf="showContactList" [(visible)]="showContactList" [item]="client"></app-business-contact-list>
+<app-business-contact-list *ngIf="showContactList" [(visible)]="showContactList"
+                           [item]="client"></app-business-contact-list>

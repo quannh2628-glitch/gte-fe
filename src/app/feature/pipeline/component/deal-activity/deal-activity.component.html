@@ -10,7 +10,8 @@
   <ng-template appTemplate="content">
     <div>
       <ng-container *ngFor="let message of messageList">
-        <app-activity-message [message]="message" [tagableUser]="tagableUser" (reload)="getData()"></app-activity-message>
+        <app-activity-message [message]="message" [tagableUser]="tagableUser"
+                              (reload)="getData()"></app-activity-message>
       </ng-container>
     </div>
   </ng-template>

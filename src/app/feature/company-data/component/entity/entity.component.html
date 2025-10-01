@@ -26,7 +26,8 @@
           <div *hasPermission="permissionEnum.SYS_ENT_EDT" class="line flex items-center gap-3" (click)="onEdit()">
             <span class="label">Edit</span>
           </div>
-          <div *hasPermission="permissionEnum.SYS_ENT_EDT" class="line flex items-center gap-3" (click)="onShowBankInfo()">
+          <div *hasPermission="permissionEnum.SYS_ENT_EDT" class="line flex items-center gap-3"
+               (click)="onShowBankInfo()">
             <span class="label">Bank Info</span>
           </div>
         </div>
@@ -34,5 +35,7 @@
     </app-table>
   </ng-template>
 </app-table-layout>
-<app-entity-form *ngIf="showEntityForm" [(visible)]="showEntityForm" [item]="selectedItem" (reload)="getByPage()"></app-entity-form>
-<app-entity-bank-info-form *ngIf="showBankInfoForm" [(visible)]="showBankInfoForm" [item]="selectedItem"></app-entity-bank-info-form>
+<app-entity-form *ngIf="showEntityForm" [(visible)]="showEntityForm" [item]="selectedItem"
+                 (reload)="getByPage()"></app-entity-form>
+<app-entity-bank-info-form *ngIf="showBankInfoForm" [(visible)]="showBankInfoForm"
+                           [item]="selectedItem"></app-entity-bank-info-form>

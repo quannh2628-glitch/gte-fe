@@ -1,20 +1,24 @@
 @import 'variables';
+
 :host {
   flex: 1;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+
   .absence {
     flex: 1;
     overflow: auto;
     display: flex;
     flex-direction: column;
   }
+
   ::ng-deep {
     .fc-theme-standard {
       .fc-header-toolbar {
         .fc-toolbar-chunk {
           display: flex;
+
           .fc-today-button {
             background: white;
             border: 1px solid $brand-500;
@@ -22,6 +26,7 @@
             border-radius: $border-md;
             box-shadow: unset;
           }
+
           .fc-button-group {
             display: flex;
             gap: $space-sm;
@@ -39,6 +44,7 @@
               box-shadow: unset;
             }
           }
+
           .fc-toolbar-title {
             font-size: $text-xl;
             font-weight: $semibold;

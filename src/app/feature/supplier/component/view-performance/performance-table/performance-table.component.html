@@ -3,7 +3,8 @@
     <div class="flex justify-between w-[300px] items-center">
       <div class="flex gap-2 items-center">
         <span class="font-bold">{{ title }}</span>
-        <div class="icon-wrapper" [class.show]="!showTable" [pTooltip]="showTable ? 'View less' : 'View more'" tooltipPosition="top">
+        <div class="icon-wrapper" [class.show]="!showTable" [pTooltip]="showTable ? 'View less' : 'View more'"
+             tooltipPosition="top">
           <app-icon svgIcon="nav-arrow-down" className="expand-icon" />
         </div>
       </div>

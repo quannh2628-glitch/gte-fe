@@ -3,7 +3,8 @@
     <div class="flex gap-3">
       <app-button [icon]="'plus-circle'" [label]="'Add Project'" [type]="buttonType.Primary" (click)="onCreate()" />
       <app-button [label]="'Complete'" [type]="buttonType.Secondary" (click)="onComplete()" />
-      <app-button *ngIf="canLock" [label]="'Lock Projects'" [type]="buttonType.Secondary" (click)="onLockPreviousMonth()" />
+      <app-button *ngIf="canLock" [label]="'Lock Projects'" [type]="buttonType.Secondary"
+                  (click)="onLockPreviousMonth()" />
       <app-button [label]="'Export'" [type]="buttonType.Secondary" (click)="onCreate()" />
     </div>
   </ng-template>

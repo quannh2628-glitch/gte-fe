@@ -14,12 +14,13 @@
             <p class="message">This field is required</p>
           </div>
           <p-select
+            [options]="tasks"
             [formControl]="taskType"
             class="w-full"
             appendTo="body"
             optionLabel="label"
             optionValue="value"
-            placeholder="Select Workflow"
+            placeholder="Select Task Type"
           ></p-select>
         </div>
         <div class="field col-span-1" [class.error]="submitted && taskType.errors?.['required']">
@@ -28,12 +29,13 @@
             <p class="message">This field is required</p>
           </div>
           <p-select
+            [options]="previousTasks"
             [formControl]="prevTask"
             class="w-full"
             appendTo="body"
             optionLabel="label"
             optionValue="value"
-            placeholder="Select Workflow"
+            placeholder="Select Previous Task"
           ></p-select>
         </div>
       </div>

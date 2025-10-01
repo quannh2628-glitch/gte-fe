@@ -45,8 +45,8 @@ export class FileMultipleUploadComponent implements OnChanges {
         event.currentFiles.splice(i, 1);
         return;
       }
-      if (!CommonHelper.isValidText(file.name)) {
-        this.toastService.error(`File name does not contain special characters!`);
+      if (!CommonHelper.isValidFilename(file.name)) {
+        this.toastService.error(`File name contains special characters (<, >, :, " ,/, \\, |, ? ,*, ..). Please rename and try again!`);
         event.currentFiles.splice(i, 1);
         return;
       }

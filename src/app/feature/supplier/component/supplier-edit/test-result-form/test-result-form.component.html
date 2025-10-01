@@ -13,7 +13,8 @@
           <div class="top">
             <label class="label">Created Date</label>
           </div>
-          <p-datePicker appendTo="body" styleClass="w-full" [formControl]="createdDate" [showIcon]="true"></p-datePicker>
+          <p-datePicker appendTo="body" styleClass="w-full" [formControl]="createdDate"
+                        [showIcon]="true"></p-datePicker>
         </div>
         <div class="field col-span-1">
           <div class="top">
@@ -91,7 +92,8 @@
         </div>
       </div>
       <div class="grid grid-cols-3 gap-8 mb-4">
-        <div class="field col-span-1" [class.error]="submitted && (score.errors?.['required'] || result.errors?.['required'])">
+        <div class="field col-span-1"
+             [class.error]="submitted && (score.errors?.['required'] || result.errors?.['required'])">
           <div class="top">
             <label class="label require">Result</label>
             <p class="message">This field is required</p>

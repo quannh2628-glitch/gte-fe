@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { ButtonType } from '@enum/button.type';
 import { TableMode } from '@enum/table.enum';
 import { WorkflowTableColumns } from '../../../config/workflow.config';
-import { WorkflowTableModel } from '../../../model/workflow.model';
+import { ProjectTableModel } from '../../../model/project-table.model';
+import { ProjectLangPairModel, WorkflowTableModel } from '../../../model/workflow.model';
 
 @Component({
   selector: 'app-workflow-item',
@@ -10,6 +11,8 @@ import { WorkflowTableModel } from '../../../model/workflow.model';
   styleUrl: './workflow-item.component.scss',
 })
 export class WorkflowItemComponent {
+  @Input() langPair!: ProjectLangPairModel;
+  @Input() project!: ProjectTableModel;
   showTable = true;
   buttonType = ButtonType;
   tableMode = TableMode;

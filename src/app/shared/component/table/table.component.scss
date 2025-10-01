@@ -27,11 +27,10 @@
                     &.action {
                       transition: unset;
                       background: white;
-                      &:hover {
-                        svg {
-                          path {
-                            stroke: $brand-500;
-                          }
+
+                      svg {
+                        path {
+                          stroke: $brand-500;
                         }
                       }
                     }
@@ -154,11 +153,10 @@
 
                 .action {
                   background: white !important;
-                  &:hover {
-                    svg {
-                      path {
-                        stroke: $brand-500;
-                      }
+
+                  svg {
+                    path {
+                      stroke: $brand-500;
                     }
                   }
                 }
@@ -173,6 +171,7 @@
 
                 .action {
                   background: white;
+
                   svg {
                     path {
                       stroke: $brand-500;
@@ -192,11 +191,10 @@
                 &.action {
                   transition: unset;
                   background: $gray-100;
-                  &:hover {
-                    svg {
-                      path {
-                        stroke: $brand-500;
-                      }
+
+                  svg {
+                    path {
+                      stroke: $brand-600;
                     }
                   }
                 }

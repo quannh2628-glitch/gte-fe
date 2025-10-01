@@ -1,3 +1,5 @@
 <div class="workflow">
-  <app-workflow-item></app-workflow-item>
+  <ng-container *ngFor="let pair of languagePairs">
+    <app-workflow-item [langPair]="pair" [project]="project"></app-workflow-item>
+  </ng-container>
 </div>

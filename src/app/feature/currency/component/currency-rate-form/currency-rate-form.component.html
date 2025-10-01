@@ -25,7 +25,8 @@
                 [maxFractionDigits]="5"
               ></p-inputnumber>
             </div>
-            <div class="field col-span-4" [class.error]="submitted && exchange.get('effectiveFrom')?.errors?.['required']">
+            <div class="field col-span-4"
+                 [class.error]="submitted && exchange.get('effectiveFrom')?.errors?.['required']">
               <div class="top">
                 <label class="label require">Effective Date</label>
                 <p class="message">This field is required</p>
@@ -42,7 +43,8 @@
             <div class="field col-span-2 flex flex-col justify-end gap-4">
               <ng-container *ngIf="mode == formType.Create">
                 <div class="flex justify-end gap-4">
-                  <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="onAddExchange()"></app-button>
+                  <app-button icon="green-plus" [type]="buttonType.OutlineSuccess"
+                              (click)="onAddExchange()"></app-button>
                   <app-button
                     *ngIf="idx !== 0 || exchangeList.controls!.length > 1"
                     icon="red-minus"
@@ -53,7 +55,8 @@
               </ng-container>
               <ng-container *ngIf="mode == formType.Update">
                 <div class="save-btn flex justify-end gap-4">
-                  <app-button icon="save-01" [type]="buttonType.OutlineSuccess" (click)="onSaveExchange(exchange)"></app-button>
+                  <app-button icon="save-01" [type]="buttonType.OutlineSuccess"
+                              (click)="onSaveExchange(exchange)"></app-button>
                 </div>
               </ng-container>
             </div>

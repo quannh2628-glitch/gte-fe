@@ -39,7 +39,8 @@
         </app-table>
       </div>
       <div class="footer">
-        <app-button *hasPermission="permissionEnum.VENDOR_SUP_CRE" icon="plus-circle" label="Add Supplier" (click)="onAdd()"></app-button>
+        <app-button *hasPermission="permissionEnum.VENDOR_SUP_CRE" icon="plus-circle" label="Add Supplier"
+                    (click)="onAdd()"></app-button>
         <app-button
           *hasPermission="permissionEnum.VENDOR_SUP_MAIL"
           icon="send-01"
@@ -81,7 +82,8 @@
     <label class="full-name" (click)="onSelectFullName(row)">{{ row.fullName }}</label>
   </div>
 </ng-template>
-<app-supplier-form *ngIf="showSupplierForm" [(visible)]="showSupplierForm" [item]="selectedItem" (reload)="getByPage()" />
+<app-supplier-form *ngIf="showSupplierForm" [(visible)]="showSupplierForm" [item]="selectedItem"
+                   (reload)="getByPage()" />
 <app-supplier-edit *ngIf="showEditForm" [(visible)]="showEditForm" [item]="selectedItem" />
 <app-supplier-view *ngIf="showViewForm" [(visible)]="showViewForm" [item]="selectedItem" />
 <app-supplier-activate *ngIf="showActivateForm" [(visible)]="showActivateForm" [item]="selectedItem" />

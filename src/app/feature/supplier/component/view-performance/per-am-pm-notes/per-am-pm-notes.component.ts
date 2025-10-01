@@ -1,4 +1,5 @@
 import { AfterContentInit, Component, Input, TemplateRef, ViewChild } from '@angular/core';
+import { TableColumModel } from '@model/base/table-colum.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { ITableLayoutComponent } from '../../../../../shared/component/itable-layout.component';
@@ -6,9 +7,6 @@ import { PerAMPMNoteTableColumns } from '../../../config/per-am-pm-note.config';
 import { SupplierTableModel } from '../../../model/supplier-table.model';
 import { PerAMPMNoteModel } from '../../../model/view-performance.model';
 import { SupplierFeedbackService } from '../../../service/supplier-feedback.service';
-import { SupplierProductionInfoService } from '../../../service/supplier-production-info.service';
-import { TableColumModel } from '@model/base/table-colum.model';
-import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-per-am-pm-notes',

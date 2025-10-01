@@ -19,7 +19,7 @@ import { TableMode } from '@enum/table.enum';
 import { TableColumModel } from '@model/base/table-colum.model';
 import { LoadingService } from '@service/loading.service';
 import { ColumnFilter, Table } from 'primeng/table';
-import { delay, map, Observable, of, switchMap } from 'rxjs';
+import { delay, of, switchMap } from 'rxjs';
 import { AppTemplate } from '../../directive/app-template';
 
 @Component({

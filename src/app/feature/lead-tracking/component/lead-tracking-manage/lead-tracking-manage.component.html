@@ -1,12 +1,14 @@
 <app-table-layout tableName="Lead Tracking Management">
   <ng-template appTemplate="header_left">
     <div class="w-[600px] flex items-center gap-3">
-      <app-search-input placeholder="Enter ID, Lead name, Contact person, Email address, or Phone number" (onSearch)="onSearch($event)" />
+      <app-search-input placeholder="Enter ID, Lead name, Contact person, Email address, or Phone number"
+                        (onSearch)="onSearch($event)" />
     </div>
   </ng-template>
   <ng-template appTemplate="header_right">
     <div class="flex gap-4">
-      <app-button *hasPermission="permissionEnum.CRM_LEAD_CRE" icon="plus-circle" label="Add new Lead" (click)="onAdd()" />
+      <app-button *hasPermission="permissionEnum.CRM_LEAD_CRE" icon="plus-circle" label="Add new Lead"
+                  (click)="onAdd()" />
       <app-button
         *hasPermission="permissionEnum.CRM_LEAD_EXP"
         label="Export"
@@ -33,13 +35,16 @@
           <div *hasPermission="permissionEnum.CRM_LEAD_EDT" class="line flex items-center gap-3" (click)="onEdit()">
             <span class="label">Edit Lead</span>
           </div>
-          <div *hasPermission="permissionEnum.CRM_LEAD_QUOTE" class="line flex items-center gap-3" (click)="onCreateQuote()">
+          <div *hasPermission="permissionEnum.CRM_LEAD_QUOTE" class="line flex items-center gap-3"
+               (click)="onCreateQuote()">
             <span class="label">Create Lead Quote</span>
           </div>
-          <div *hasPermission="permissionEnum.CRM_LEAD_TEST" class="line flex items-center gap-3" (click)="onCreateTestProject()">
+          <div *hasPermission="permissionEnum.CRM_LEAD_TEST" class="line flex items-center gap-3"
+               (click)="onCreateTestProject()">
             <span class="label">Create Test Project</span>
           </div>
-          <div *hasPermission="permissionEnum.CRM_LEAD_CONVERT" class="line flex items-center gap-3" (click)="onCreateClient()">
+          <div *hasPermission="permissionEnum.CRM_LEAD_CONVERT" class="line flex items-center gap-3"
+               (click)="onCreateClient()">
             <span class="label">Create Client</span>
           </div>
         </div>

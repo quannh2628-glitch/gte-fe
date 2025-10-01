@@ -5,7 +5,6 @@ import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import * as _ from 'lodash';
 import { IFormLayoutComponent } from '../../../../../shared/component/iform-layout.component';
-import { CommonHelper } from '../../../../../shared/helper/common.helper';
 import { ObjectHelper } from '../../../../../shared/helper/object.helper';
 import { ProductionInfoTableModel } from '../../../model/production-info-table.model';
 import { SupplierDetailModel } from '../../../model/supplier-detail.model';

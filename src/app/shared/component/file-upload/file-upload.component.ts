@@ -3,6 +3,7 @@ import { SizeEnum } from '@enum/size.enum';
 import { FileModel } from '@model/file.model';
 import { ToastService } from '@service/toast.service';
 import * as _ from 'lodash';
+import { CommonHelper } from '../../helper/common.helper';
 
 @Component({
   selector: 'app-file-upload',
@@ -31,7 +32,6 @@ export class FileUploadComponent implements OnChanges {
         lastModified: new Date().getTime(),
       });
     }
-    console.log(fileModel?.currentValue);
   }
 
   onSelectFile(event: any) {
@@ -39,6 +39,12 @@ export class FileUploadComponent implements OnChanges {
       this.file = event.files[0];
       if (this.file!.size > this.maxSize) {
         this.toastService.error(`File size exceeds ${_.round(this.maxSize / (1024 * 1024))} MB`);
+        event.currentFiles.splice(0, 1);
+        this.file = null;
+        return;
+      }
+      if (!CommonHelper.isValidFilename(this.file!.name)) {
+        this.toastService.error(`File name contains special characters (<, >, :, " ,/, \\, |, ? ,*, ..). Please rename and try again!`);
         event.currentFiles.splice(0, 1);
         this.file = null;
         return;

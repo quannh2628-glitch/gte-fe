@@ -32,5 +32,4 @@ export class SupplierViewComponent implements OnChanges {
   }
 
   onChangeTab($event: MouseEvent, number: number) {}
-
 }

@@ -39,17 +39,20 @@
         </ng-container>
         <ng-container>
           <p-tabpanel [value]="2" *ngIf="selectedTab == 2">
-            <app-view-production-info [item]="item!" (visibleChange)="visibleChange.emit($event)" (reload)="reload.emit()" />
+            <app-view-production-info [item]="item!" (visibleChange)="visibleChange.emit($event)"
+                                      (reload)="reload.emit()" />
           </p-tabpanel>
         </ng-container>
         <ng-container>
           <p-tabpanel [value]="3" *ngIf="selectedTab == 3">
-            <app-view-general-info [item]="item!" (visibleChange)="visibleChange.emit($event)" (reload)="reload.emit()" />
+            <app-view-general-info [item]="item!" (visibleChange)="visibleChange.emit($event)"
+                                   (reload)="reload.emit()" />
           </p-tabpanel>
         </ng-container>
         <ng-container>
           <p-tabpanel [value]="4" *ngIf="selectedTab == 4">
-            <app-view-absence-notice [item]="item!" (visibleChange)="visibleChange.emit($event)" (reload)="reload.emit()" />
+            <app-view-absence-notice [item]="item!" (visibleChange)="visibleChange.emit($event)"
+                                     (reload)="reload.emit()" />
           </p-tabpanel>
         </ng-container>
       </p-tabpanels>

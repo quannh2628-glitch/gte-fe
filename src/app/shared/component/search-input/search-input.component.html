@@ -1,5 +1,6 @@
 <div class="search-wrapper">
   <app-icon svgIcon="search-lg" className="search-icon"></app-icon>
-  <input pInputText class="w-full" [(ngModel)]="keyword" placeholder="{{ placeholder }}" (ngModelChange)="onKeywordChange()" />
+  <input pInputText class="w-full" [(ngModel)]="keyword" placeholder="{{ placeholder }}"
+         (ngModelChange)="onKeywordChange()" />
   <app-icon svgIcon="close" className="close-icon" *ngIf="keyword" (click)="onClear()"></app-icon>
 </div>

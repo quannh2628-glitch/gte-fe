@@ -3,7 +3,7 @@ import { DialogSize } from '@enum/dialog.enum';
 import { ActBtnCancel, ActBtnSave } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ToastService } from '@service/toast.service';
-import { SupplierDetailModel, SupplierInstantModel } from '../../model/supplier-detail.model';
+import { SupplierDetailModel } from '../../model/supplier-detail.model';
 import { SupplierTableModel } from '../../model/supplier-table.model';
 import { SupplierService } from '../../service/supplier.service';
 

@@ -28,7 +28,8 @@
           <div *hasPermission="permissionEnum.SYS_CURR_RATE" class="line flex items-center gap-3" (click)="onAddRate()">
             <span class="label">Add rate</span>
           </div>
-          <div *hasPermission="permissionEnum.SYS_CURR_RATE" class="line flex items-center gap-3" (click)="onEditRate()">
+          <div *hasPermission="permissionEnum.SYS_CURR_RATE" class="line flex items-center gap-3"
+               (click)="onEditRate()">
             <span class="label">Edit rate</span>
           </div>
           <div *hasPermission="permissionEnum.SYS_CURR_RATE" class="line flex items-center gap-3" (click)="onShowLog()">
@@ -39,7 +40,8 @@
     </app-table>
   </ng-template>
 </app-table-layout>
-<app-currency-form *ngIf="showCurrencyForm" [(visible)]="showCurrencyForm" [item]="selectedItem" (reload)="getByPage()"></app-currency-form>
+<app-currency-form *ngIf="showCurrencyForm" [(visible)]="showCurrencyForm" [item]="selectedItem"
+                   (reload)="getByPage()"></app-currency-form>
 <app-currency-rate-form
   *ngIf="showRateForm"
   [(visible)]="showRateForm"

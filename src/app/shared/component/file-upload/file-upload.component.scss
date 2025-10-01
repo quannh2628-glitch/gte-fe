@@ -1,4 +1,5 @@
 @import 'variables';
+
 :host::ng-deep {
   .p-fileupload-header {
     display: none;
@@ -10,17 +11,21 @@
     gap: 0;
     border: 1px dashed $gray-300;
     height: 36px;
+
     .p-progressbar {
       display: none;
     }
+
     .no-file {
       color: $gray-500;
     }
+
     .filename {
       font-size: $text-md;
       color: $blue;
       line-height: $line-height-md;
     }
+
     .datetime {
       font-size: $text-xs;
       line-height: $line-height-xs;

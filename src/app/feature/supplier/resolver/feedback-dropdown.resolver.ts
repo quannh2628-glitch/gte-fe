@@ -4,7 +4,6 @@ import { ApiResponseModel } from '@model/base/api-response.model';
 import { ToastService } from '@service/toast.service';
 import { map } from 'rxjs';
 import { SupplierFeedbackService } from '../service/supplier-feedback.service';
-import { SupplierService } from '../service/supplier.service';
 
 @Injectable({
   providedIn: 'root',
