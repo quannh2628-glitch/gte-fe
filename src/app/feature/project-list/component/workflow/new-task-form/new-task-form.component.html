@@ -1,5 +1,5 @@
 <app-form-layout
-  [(visible)]="visible"
+  [visible]="visible"
   (visibleChange)="onClose()"
   [pageTitle]="'Add new Task'"
   [actionList]="actionList"
@@ -13,17 +13,25 @@
             <label class="label require">Task Type</label>
             <p class="message">This field is required</p>
           </div>
-          <p-select
-            [options]="tasks"
-            [formControl]="taskType"
-            class="w-full"
-            appendTo="body"
-            optionLabel="label"
-            optionValue="value"
-            placeholder="Select Task Type"
-          ></p-select>
+          <p-select [options]="tasks" [formControl]="taskType" class="w-full" appendTo="body"
+                    placeholder="Select Task Type">
+            <ng-template #selectedItem let-selectedOption>
+              <div class="flex gap-1">
+                <span>{{ selectedOption.code }}</span>
+                -
+                <span>{{ selectedOption.name }}</span>
+              </div>
+            </ng-template>
+            <ng-template #item let-item>
+              <div class="flex gap-1">
+                <span>{{ item.code }}</span>
+                -
+                <span>{{ item.name }}</span>
+              </div>
+            </ng-template>
+          </p-select>
         </div>
-        <div class="field col-span-1" [class.error]="submitted && taskType.errors?.['required']">
+        <div class="field col-span-1" [class.error]="submitted && prevTask.errors?.['required']">
           <div class="top">
             <label class="label require">Previous Task</label>
             <p class="message">This field is required</p>

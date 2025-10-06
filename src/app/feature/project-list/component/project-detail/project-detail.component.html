@@ -8,9 +8,9 @@
 >
   <ng-template appTemplate="header">
     <div class="w-full flex justify-between">
-      <div>Project Details - {{ this.item?.code }}</div>
+      <div>Project Details - {{ this.project?.code }}</div>
       <div>
-        <span *ngIf="item" class="header-status">{{ item.status }}</span>
+        <span *ngIf="project" class="header-status">{{ project.status }}</span>
       </div>
     </div>
   </ng-template>
@@ -20,7 +20,7 @@
         <ng-container>
           <p-tab [value]="1" (click)="onChangeTab($event, 1)">Project Info</p-tab>
         </ng-container>
-        <ng-container>
+        <ng-container *ngIf="canViewWorkflow">
           <p-tab [value]="2" (click)="onChangeTab($event, 2)">Workflow</p-tab>
         </ng-container>
         <ng-container>
@@ -30,12 +30,12 @@
       <p-tabpanels>
         <ng-container>
           <p-tabpanel [value]="1" *ngIf="selectedTab == 1">
-            <app-project-form [item]="item"></app-project-form>
+            <app-project-form [item]="project"></app-project-form>
           </p-tabpanel>
         </ng-container>
-        <ng-container>
+        <ng-container *ngIf="canViewWorkflow">
           <p-tabpanel [value]="2" *ngIf="selectedTab == 2">
-            <app-workflow [project]="item!"></app-workflow>
+            <app-workflow [project]="project!"></app-workflow>
           </p-tabpanel>
         </ng-container>
         <ng-container>

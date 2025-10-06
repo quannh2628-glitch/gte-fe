@@ -15,10 +15,13 @@ export class WorkflowService {
     return this.http.get(`workflow/all-previous-task/${projectId}?SourceLanguage=${sourceLanguage}&TargetLanguage=${targetLanguage}`);
   }
 
-  getTask(projectId: string, sourceLanguage: number, targetLanguage: number) {
-    return this.http.get(`workflow/tasks-by-project/${projectId}?SourceLanguage=${sourceLanguage}&TargetLanguage=${targetLanguage}`);
-  }
+  // getTask(projectId: string, sourceLanguage: number, targetLanguage: number) {
+  //   return this.http.get(`workflow/tasks-by-project/${projectId}?SourceLanguage=${sourceLanguage}&TargetLanguage=${targetLanguage}`);
+  // }
 
+  getAllTask() {
+    return this.http.get(`task-type/all`);
+  }
   getWorkflowList() {
     return this.http.get(`workflow/workflow-templates`);
   }
@@ -30,5 +33,15 @@ export class WorkflowService {
       sourceLanguage,
       targetLanguage,
     });
+  }
+
+  addTask(body: any) {
+    return this.http.post(`workflow`, body);
+  }
+
+  getPage(body: any) {
+    return this.http.get(
+      `workflow/tasks-by-project/${body.projectId}?SourceLanguage=${body.sourceLanguage}&TargetLanguage=${body.targetLanguage}&PageNumber=${body.pageNumber}&PageSize=${body.pageSize}`,
+    );
   }
 }

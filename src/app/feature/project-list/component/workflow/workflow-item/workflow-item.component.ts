@@ -1,16 +1,22 @@
-import { Component, Input } from '@angular/core';
+import { AfterContentInit, Component, Input, TemplateRef, ViewChild } from '@angular/core';
 import { ButtonType } from '@enum/button.type';
+import { SizeEnum } from '@enum/size.enum';
 import { TableMode } from '@enum/table.enum';
+import { ApiResponseModel } from '@model/base/api-response.model';
+import { TableColumModel } from '@model/base/table-colum.model';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
+import { ToastService } from '@service/toast.service';
 import { WorkflowTableColumns } from '../../../config/workflow.config';
 import { ProjectTableModel } from '../../../model/project-table.model';
 import { ProjectLangPairModel, WorkflowTableModel } from '../../../model/workflow.model';
+import { WorkflowService } from '../../../service/workflow.service';
 
 @Component({
   selector: 'app-workflow-item',
   templateUrl: './workflow-item.component.html',
   styleUrl: './workflow-item.component.scss',
 })
-export class WorkflowItemComponent {
+export class WorkflowItemComponent implements AfterContentInit {
   @Input() langPair!: ProjectLangPairModel;
   @Input() project!: ProjectTableModel;
   showTable = true;
@@ -24,6 +30,24 @@ export class WorkflowItemComponent {
   showNewTask = false;
   showNewWorkflow = false;
   showDuplicate = false;
+  sizeEnum = SizeEnum;
+  @ViewChild('status', { static: true }) statusTmp!: TemplateRef<any>;
+  @ViewChild('autoForward', { static: true }) autoForwardTmp!: TemplateRef<any>;
+  constructor(
+    private workflowService: WorkflowService,
+    private toastService: ToastService,
+    private confirmService: ConfirmDialogService,
+  ) {}
+  ngAfterContentInit(): void {
+    this.columns.forEach((column: TableColumModel) => {
+      if (column.field == 'statusName') {
+        column.template = this.statusTmp;
+      }
+      if (column.field == 'autoNextStep') {
+        column.template = this.autoForwardTmp;
+      }
+    });
+  }
   onAddWorkflow() {
     this.showNewWorkflow = true;
   }
@@ -33,4 +57,36 @@ export class WorkflowItemComponent {
   }
 
   onDuplicateLP() {}
+
+  getByPage(event: any = null) {
+    let pageIndex = this.first / this.pageSize + 1;
+    if (event) {
+      this.first = event.first;
+      this.pageSize = event.rows;
+      pageIndex = event.first / event.rows + 1;
+    }
+
+    const params: any = {
+      pageNumber: pageIndex,
+      pageSize: this.pageSize,
+      sourceLanguage: this.langPair.sourceLanguage,
+      targetLanguage: this.langPair.targetLanguage,
+      projectId: this.project.id,
+    };
+
+    this.workflowService.getPage(params).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.data = res.data as WorkflowTableModel[];
+        this.totalRecords = res.total!;
+        return;
+      }
+      this.toastService.responseError(res);
+    });
+  }
+
+  onView(row: any) {}
+
+  onDuplicate(row: any) {}
+
+  onApproval(row: any) {}
 }

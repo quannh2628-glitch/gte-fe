@@ -186,7 +186,8 @@ export class ResourceRequestManageComponent implements AfterContentInit {
       this.roles.includes(RoleEnum.BOM) ||
       this.roles.includes(RoleEnum.AM) ||
       this.roles.includes(RoleEnum.PM) ||
-      this.roles.includes(RoleEnum.SALES)
+      this.roles.includes(RoleEnum.SALES) ||
+      (this.roles.includes(RoleEnum.VM) && this.user.hasTeamLeadPermission)
     );
   }
   onClaim(row: ResourceRequestTableModel) {
@@ -283,6 +284,9 @@ export class ResourceRequestManageComponent implements AfterContentInit {
     }
     if (this.roles.includes(RoleEnum.SALES) || this.roles.includes(RoleEnum.AM) || this.roles.includes(RoleEnum.PM)) {
       return this.isOwner(row);
+    }
+    if (this.roles.includes(RoleEnum.VM) && this.user.hasTeamLeadPermission) {
+      return true;
     }
     return false;
   }

@@ -4,8 +4,10 @@ import { DialogSize } from '@enum/dialog.enum';
 import { ActBtnCancel, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { OptionModel } from '@model/base/option.model';
+import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { ProjectTableModel } from '../../../model/project-table.model';
+import { TaskOptionModel } from '../../../model/workflow-form.model';
 import { ProjectLangPairModel } from '../../../model/workflow.model';
 import { WorkflowService } from '../../../service/workflow.service';
 
@@ -27,12 +29,13 @@ export class NewTaskFormComponent implements OnChanges {
   ];
   mForm: FormGroup;
   submitted = false;
-  tasks: OptionModel[] = [];
+  tasks: TaskOptionModel[] = [];
   previousTasks: OptionModel[] = [];
   constructor(
     private fb: FormBuilder,
     private workflowService: WorkflowService,
     private toastService: ToastService,
+    private confirmService: ConfirmDialogService,
   ) {
     this.mForm = this.fb.group({
       taskType: [null, [Validators.required]],
@@ -46,22 +49,61 @@ export class NewTaskFormComponent implements OnChanges {
         .getPreviousTask(this.project!.id, this.langPair!.sourceLanguage, this.langPair!.targetLanguage)
         .subscribe((res: ApiResponseModel) => {
           if (res.succeeded) {
-            this.previousTasks = (res.data || []).map((item: any) => ({ value: item.value, label: item.text }));
+            this.previousTasks = [
+              { value: -1, label: 'No previous' },
+              ...(res.data?.tasks || []).map((item: any) => ({ value: item.value, label: item.text })),
+            ];
             return;
           }
           this.toastService.responseError(res);
         });
-      this.workflowService
-        .getTask(this.project!.id, this.langPair!.sourceLanguage, this.langPair!.targetLanguage)
-        .subscribe((res: ApiResponseModel) => {
-          if (res.succeeded) {
-            this.tasks = (res.data || []).map((item: any) => ({ value: item.id, label: item.code }));
-          }
-        });
+      this.workflowService.getAllTask().subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          this.tasks = res.data as TaskOptionModel[];
+        }
+      });
     }
   }
-  onSave() {}
-  onClose() {}
+  onSave() {
+    this.submitted = true;
+    if (this.mForm.invalid) {
+      return;
+    }
+    const body = {
+      projectId: this.project!.id,
+      taskTypeId: this.taskType.value.id,
+      previousTaskId: this.prevTask.value == -1 ? null : this.prevTask.value,
+      sourceLanguage: this.langPair!.sourceLanguage,
+      targetLanguage: this.langPair!.targetLanguage,
+    };
+    this.workflowService.addTask(body).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.toastService.success('Task is added!');
+        this.visibleChange.emit(false);
+        this.reload.emit();
+        return;
+      }
+      this.toastService.responseError(res);
+    });
+  }
+  onClose() {
+    if (this.isChanged()) {
+      this.confirmService.confirmUnsave()?.subscribe((confirmed: boolean) => {
+        if (confirmed) {
+          this.visibleChange.emit(false);
+        }
+      });
+      return;
+    }
+    this.visibleChange.emit(false);
+  }
+
+  isChanged() {
+    if (this.taskType.value || this.prevTask.value) {
+      return true;
+    }
+    return false;
+  }
 
   get taskType() {
     return this.mForm.get('taskType') as FormControl;

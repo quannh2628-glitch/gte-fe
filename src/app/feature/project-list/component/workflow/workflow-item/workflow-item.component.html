@@ -1,11 +1,16 @@
 <div class="workflow-item">
   <div class="top">
     <div class="left">
-      <div class="icon-wrapper" [class.show]="!showTable" [pTooltip]="showTable ? 'View less' : 'View more'"
-           tooltipPosition="top">
-        <app-icon svgIcon="nav-arrow-down" className="expand-icon" />
+      <div
+        class="icon-wrapper"
+        [class.show]="!showTable"
+        [pTooltip]="showTable ? 'View less' : 'View more'"
+        tooltipPosition="top"
+        (click)="showTable = !showTable"
+      >
+        <app-icon svgIcon="nav-arrow-down" className="expand-icon" [size]="sizeEnum.LG" />
       </div>
-      <div>{{ langPair.label }}</div>
+      <div class="font-semibold">{{ langPair.label }}</div>
     </div>
     <div class="right">
       <app-button [icon]="'plus'" [label]="'Add WF'" [type]="buttonType.Primary" (click)="onAddWorkflow()" />
@@ -14,22 +19,52 @@
                   (click)="onDuplicateLP()" />
     </div>
   </div>
-  <div class="bottom">
+  <div class="bottom" *ngIf="showTable">
     <app-table
       [data]="data"
       [columns]="columns"
       [first]="first"
       [pageSize]="pageSize"
       [totalRecords]="totalRecords"
-      [tableMode]="tableMode.White"
-    ></app-table>
+      [tableMode]="tableMode.Gray"
+      (onLoad)="getByPage($event)"
+    >
+      <ng-template appTemplate="action" let-row>
+        <div class="w-[100px] table-action">
+          <div class="line flex items-center gap-3" (click)="onView(row)">
+            <span class="label">View</span>
+          </div>
+          <div class="line flex items-center gap-3" (click)="onDuplicate(row)">
+            <span class="label">Duplicate</span>
+          </div>
+          <div class="line flex items-center gap-3" (click)="onApproval(row)">
+            <span class="label">Approval</span>
+          </div>
+        </div>
+      </ng-template>
+    </app-table>
   </div>
 </div>
+<ng-template #status let-row>
+  <div class="w-[120px]">
+    <span class="status-{{(row.statusName || '').toLowerCase()}}">{{ row.statusName }}</span>
+  </div>
+</ng-template>
+<ng-template #autoForward let-row>
+  <div class="w-200px">
+  </div>
+</ng-template>
 <app-new-workflow-form
   *ngIf="showNewWorkflow"
   [(visible)]="showNewWorkflow"
   [project]="project"
   [langPair]="langPair"
+  (reload)="getByPage()"
 ></app-new-workflow-form>
-<app-new-task-form *ngIf="showNewTask" [(visible)]="showNewTask" [langPair]="langPair"
-                   [project]="project"></app-new-task-form>
+<app-new-task-form
+  *ngIf="showNewTask"
+  [(visible)]="showNewTask"
+  [langPair]="langPair"
+  [project]="project"
+  (reload)="getByPage()"
+></app-new-task-form>

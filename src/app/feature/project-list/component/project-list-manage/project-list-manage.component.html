@@ -21,7 +21,7 @@
     >
       <ng-template appTemplate="action" let-row>
         <div class="w-[100px] table-action">
-          <div class="line flex items-center gap-3" (click)="onView(row)">
+          <div class="line flex items-center gap-3" (click)="onView(row, 1)">
             <span class="label">View</span>
           </div>
           <div class="line flex items-center gap-3">
@@ -33,7 +33,7 @@
           <div *ngIf="row.isLocked && canLock" class="line flex items-center gap-3" (click)="onUnlock(row)">
             <span class="label">Unlock</span>
           </div>
-          <div class="line flex items-center gap-3">
+          <div class="line flex items-center gap-3" (click)="onView(row, 2)">
             <span class="label">Workflow</span>
           </div>
           <div class="line flex items-center gap-3" (click)="onHOtoPM(row)">
@@ -62,4 +62,9 @@
   [(visible)]="showLockPreviousMonthForm"
   (reload)="getByPage()"
 ></app-lock-previous-month>
-<app-project-detail *ngIf="showViewForm" [(visible)]="showViewForm" [item]="selectedItem"></app-project-detail>
+<app-project-detail
+  *ngIf="showViewForm"
+  [(visible)]="showViewForm"
+  [project]="selectedItem"
+  [selectedTab]="viewTab"
+></app-project-detail>

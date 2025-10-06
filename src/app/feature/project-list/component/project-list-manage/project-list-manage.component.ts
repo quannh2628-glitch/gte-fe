@@ -37,6 +37,8 @@ export class ProjectListManageComponent implements AfterContentInit {
   @ViewChild('note', { static: true }) noteTmpl?: TemplateRef<any>;
   user?: UserModel;
   allData = false;
+  viewTab = 1;
+
   constructor(
     private activatedRoute: ActivatedRoute,
     private createDropdownService: CreateDropdownService,
@@ -222,8 +224,9 @@ export class ProjectListManageComponent implements AfterContentInit {
     this.getByPage();
   }
 
-  onView(row: ProjectTableModel) {
+  onView(row: ProjectTableModel, tab: number) {
     this.selectedItem = row;
+    this.viewTab = tab;
     this.showViewForm = true;
   }
 }

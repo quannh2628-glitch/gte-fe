@@ -3,3 +3,9 @@ export interface WorkflowOptionModel {
   name: string;
   description: string;
 }
+
+export interface TaskOptionModel {
+  id: string;
+  code: string;
+  name: string;
+}
