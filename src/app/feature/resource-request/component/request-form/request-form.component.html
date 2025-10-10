@@ -69,8 +69,7 @@
                   <label class="label require">Request Type</label>
                   <p class="message">This field is required</p>
                 </div>
-                <p-select class="w-full" [options]="dropdown.requestTypes" [formControl]="requestType"
-                          placeholder="Select Type"></p-select>
+                <p-select class="w-full" [options]="dropdown.requestTypes" [formControl]="requestType" placeholder="Select Type"></p-select>
               </div>
               <div class="field col-span-1" [class.error]="submitted && deadline.errors?.['required']">
                 <div class="top">
@@ -187,8 +186,7 @@
             </div>
 
             <div formArrayName="priceList">
-              <div class="grid grid-cols-4 gap-8 mb-6" *ngFor="let item of priceList.controls; let i = index"
-                   [formGroupName]="i">
+              <div class="grid grid-cols-4 gap-8 mb-6" *ngFor="let item of priceList.controls; let i = index" [formGroupName]="i">
                 <div
                   class="field col-span-1 grid grid-cols-2 gap-4"
                   [class.error]="submitted && item.get('taskTypeId')?.errors?.['required']"
@@ -205,13 +203,11 @@
                       placeholder="Select Service"
                     ></p-select>
                   </div>
-                  <div class="field col-span-1"
-                       [class.error]="submitted && item.get('numberOfResource')?.errors?.['required']">
+                  <div class="field col-span-1" [class.error]="submitted && item.get('numberOfResource')?.errors?.['required']">
                     <div class="top">
                       <label class="label require">No. of Resources</label>
                     </div>
-                    <p-inputNumber styleClass="w-full" [formControlName]="'numberOfResource'"
-                                   placeholder="Enter Number"></p-inputNumber>
+                    <p-inputNumber styleClass="w-full" [formControlName]="'numberOfResource'" placeholder="Enter Number"></p-inputNumber>
                   </div>
                 </div>
 
@@ -274,8 +270,7 @@
                   </div>
                   <div class="flex gap-3">
                     <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="addPrice(i)"></app-button>
-                    <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger"
-                                (click)="removePrice(i)"></app-button>
+                    <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger" (click)="removePrice(i)"></app-button>
                   </div>
                 </div>
               </div>
@@ -298,8 +293,7 @@
                 <div class="top">
                   <label class="label">CAT Tools</label>
                 </div>
-                <p-select class="w-full" [formControl]="catTools" [options]="dropdown.catTools"
-                          placeholder="Select CAT Tools"></p-select>
+                <p-select class="w-full" [formControl]="catTools" [options]="dropdown.catTools" placeholder="Select CAT Tools"></p-select>
               </div>
               <div class="field col-span-1">
                 <div class="top">
@@ -334,8 +328,7 @@
             </div>
           </div>
           <div class="footer flex justify-end gap-3 pt-3">
-            <app-button *ngIf="!item || item.status == 'Draft'" label="Submit" [type]="buttonType.Primary"
-                        (click)="onSubmit()" />
+            <app-button *ngIf="!item || item.status == 'Draft'" label="Submit" [type]="buttonType.Primary" (click)="onSubmit()" />
             <app-button
               label="Save"
               [type]="!item || item.status == 'Draft' ? buttonType.OutlinePrimary : buttonType.Primary"

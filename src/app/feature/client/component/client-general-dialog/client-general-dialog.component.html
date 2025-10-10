@@ -13,7 +13,7 @@
         <div class="field col-span-1" [class.error]="submitted && clientName.errors?.['required']">
           <div class="top">
             <label class="label require">Company Name</label>
-            <p class="message">This field is required</p>
+            <p class="message">This field is required.</p>
           </div>
           <input pInputText class="w-full" [formControl]="clientName" />
         </div>
@@ -34,10 +34,9 @@
         <div class="field col-span-1" [class.error]="submitted && onboardingDate.errors?.['required']">
           <div class="top">
             <label class="label require">Onboarding Date</label>
-            <p class="message">This field is required</p>
+            <p class="message">This field is required.</p>
           </div>
-          <p-calendar [showIcon]="true" appendTo="body" styleClass="w-full" [formControl]="onboardingDate"
-                      [dateFormat]="pDateFormat" />
+          <p-calendar [showIcon]="true" appendTo="body" styleClass="w-full" [formControl]="onboardingDate" [dateFormat]="pDateFormat" />
         </div>
       </div>
       <div class="grid grid-cols-3 gap-8 mb-4">
@@ -126,8 +125,7 @@
             <div class="top">
               <label class="label">Status</label>
             </div>
-            <p-select class="w-full" [formControl]="status" [options]="clientDataService.status" optionLabel="label"
-                      optionValue="value" />
+            <p-select class="w-full" [formControl]="status" [options]="clientDataService.status" optionLabel="label" optionValue="value" />
           </div>
           <div class="field col-span-1">
             <div class="top">

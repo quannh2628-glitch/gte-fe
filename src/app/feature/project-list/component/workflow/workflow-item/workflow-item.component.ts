@@ -8,7 +8,7 @@ import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { WorkflowTableColumns } from '../../../config/workflow.config';
 import { ProjectTableModel } from '../../../model/project-table.model';
-import { ProjectLangPairModel, WorkflowTableModel } from '../../../model/workflow.model';
+import { ProjectLangPairModel, TaskTableModel } from '../../../model/workflow.model';
 import { WorkflowService } from '../../../service/workflow.service';
 
 @Component({
@@ -23,13 +23,15 @@ export class WorkflowItemComponent implements AfterContentInit {
   buttonType = ButtonType;
   tableMode = TableMode;
   columns = WorkflowTableColumns;
-  data: WorkflowTableModel[] = [];
+  data: TaskTableModel[] = [];
+  selectedItem?: TaskTableModel;
   pageSize = 10;
   first = 0;
   totalRecords = 0;
   showNewTask = false;
   showNewWorkflow = false;
   showDuplicate = false;
+  showView = false;
   sizeEnum = SizeEnum;
   @ViewChild('status', { static: true }) statusTmp!: TemplateRef<any>;
   @ViewChild('autoForward', { static: true }) autoForwardTmp!: TemplateRef<any>;
@@ -76,7 +78,7 @@ export class WorkflowItemComponent implements AfterContentInit {
 
     this.workflowService.getPage(params).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
-        this.data = res.data as WorkflowTableModel[];
+        this.data = res.data as TaskTableModel[];
         this.totalRecords = res.total!;
         return;
       }
@@ -84,9 +86,26 @@ export class WorkflowItemComponent implements AfterContentInit {
     });
   }
 
-  onView(row: any) {}
+  onView(row: any) {
+    this.selectedItem = row;
+    this.showView = true;
+  }
 
-  onDuplicate(row: any) {}
+  onDuplicate(row: any) {
+    this.selectedItem = row;
+    this.confirmService.confirmProcess()?.subscribe((confirm: boolean) => {
+      if (confirm) {
+        this.workflowService.duplicateTask(row.id).subscribe((res: ApiResponseModel) => {
+          if (res.succeeded) {
+            this.toastService.success(`Task is duplicated!`);
+            this.getByPage();
+            return;
+          }
+          this.toastService.responseError(res);
+        });
+      }
+    });
+  }
 
   onApproval(row: any) {}
 }

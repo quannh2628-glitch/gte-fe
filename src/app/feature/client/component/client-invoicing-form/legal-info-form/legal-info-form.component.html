@@ -12,14 +12,14 @@
         <div class="field col-span-1" [class.error]="submitted && legalName.errors?.['required']">
           <div class="top">
             <label class="label require">Legal Name</label>
-            <p class="message">This field is required</p>
+            <p class="message">This field is required.</p>
           </div>
           <input pInputText class="w-full" [formControl]="legalName" placeholder="Type legal name" />
         </div>
         <div class="field col-span-1" [class.error]="submitted && taxNumber.errors?.['required']">
           <div class="top">
             <label class="label require">Tax Number</label>
-            <p class="message">This field is required</p>
+            <p class="message">This field is required.</p>
           </div>
           <input pInputText class="w-full" [formControl]="taxNumber" placeholder="Type tax number" />
         </div>
@@ -35,14 +35,14 @@
         <div class="field col-span-1" [class.error]="submitted && contactName.errors?.['required']">
           <div class="top">
             <label class="label require">Contact Name</label>
-            <p class="message">This field is required</p>
+            <p class="message">This field is required.</p>
           </div>
           <input pInputText class="w-full" [formControl]="contactName" placeholder="Type contact name" />
         </div>
         <div class="field col-span-1" [class.error]="submitted && invoicingEmail.errors?.['required']">
           <div class="top">
             <label class="label col-span-2 require">Invoicing Email</label>
-            <p class="message">This field is required</p>
+            <p class="message">This field is required.</p>
           </div>
           <input pInputText class="w-full" [formControl]="invoicingEmail" placeholder="Type email" />
         </div>
@@ -72,8 +72,7 @@
           ></p-checkbox>
           <label>Monthly</label>
           <span>On the day</span>
-          <p-select [options]="dateInMonthOptions" optionLabel="label" optionValue="value" appendTo="body"
-                    [formControl]="cutOffDate" />
+          <p-select [options]="dateInMonthOptions" optionLabel="label" optionValue="value" appendTo="body" [formControl]="cutOffDate" />
           <span>of the month</span>
         </div>
       </div>

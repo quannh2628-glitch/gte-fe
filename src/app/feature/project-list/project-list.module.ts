@@ -9,8 +9,13 @@ import { ProjectDetailComponent } from './component/project-detail/project-detai
 import { ProjectFormComponent } from './component/project-form/project-form.component';
 import { ProjectKpiComponent } from './component/project-kpi/project-kpi.component';
 import { ProjectListManageComponent } from './component/project-list-manage/project-list-manage.component';
+import { FuzyModeComponent } from './component/workflow/fuzy-mode/fuzy-mode.component';
 import { NewTaskFormComponent } from './component/workflow/new-task-form/new-task-form.component';
 import { NewWorkflowFormComponent } from './component/workflow/new-workflow-form/new-workflow-form.component';
+import { TaskDeliveryComponent } from './component/workflow/task-delivery/task-delivery.component';
+import { TaskDetailComponent } from './component/workflow/task-detail/task-detail.component';
+import { TaskLogsComponent } from './component/workflow/task-logs/task-logs.component';
+import { TaskViewComponent } from './component/workflow/task-view/task-view.component';
 import { ViewWorkflowFormComponent } from './component/workflow/view-workflow-form/view-workflow-form.component';
 import { WorkflowItemComponent } from './component/workflow/workflow-item/workflow-item.component';
 import { WorkflowComponent } from './component/workflow/workflow.component';
@@ -45,6 +50,11 @@ import { TableFilterDropdownResolver } from './resolver/table-filter-dropdown.re
     NewWorkflowFormComponent,
     ViewWorkflowFormComponent,
     ProjectKpiComponent,
+    TaskViewComponent,
+    TaskDetailComponent,
+    TaskDeliveryComponent,
+    TaskLogsComponent,
+    FuzyModeComponent,
   ],
 })
 export class ProjectListModule {}

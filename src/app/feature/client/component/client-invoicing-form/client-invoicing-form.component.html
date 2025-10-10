@@ -3,8 +3,7 @@
     <span class="font-semibold text-xl">{{ detail?.companyName }}</span>
   </div>
   <div class="col-span-3 flex justify-end gap-4">
-    <app-button *ngIf="canEdit" icon="star-01" label="Credit Rating" [type]="buttonType.OutlinePrimary"
-                (click)="onAddRating()" />
+    <app-button *ngIf="canEdit" icon="star-01" label="Credit Rating" [type]="buttonType.OutlinePrimary" (click)="onAddRating()" />
     <app-button icon="file-02" label="Show log" [type]="buttonType.OutlinePrimary" (click)="onShowHistory()" />
   </div>
 </div>
@@ -13,14 +12,9 @@
   <div class="menu col-span-1 flex flex-col gap-3">
     <div class="item label-1" [class.selected]="selectedField == 1" (click)="onScrollToField(1)">Credit Rating</div>
     <div class="item label-2" [class.selected]="selectedField == 2" (click)="onScrollToField(2)">Legal Info</div>
-    <div class="item require label-3" [class.selected]="selectedField == 3" (click)="onScrollToField(3)">Payment
-      Procedure
-    </div>
-    <div class="item require label-4" [class.selected]="selectedField == 4" (click)="onScrollToField(4)">Payment Terms
-    </div>
-    <div class="item require label-5" [class.selected]="selectedField == 5" (click)="onScrollToField(5)">Preferred
-      Payment Method
-    </div>
+    <div class="item require label-3" [class.selected]="selectedField == 3" (click)="onScrollToField(3)">Payment Procedure</div>
+    <div class="item require label-4" [class.selected]="selectedField == 4" (click)="onScrollToField(4)">Payment Terms</div>
+    <div class="item require label-5" [class.selected]="selectedField == 5" (click)="onScrollToField(5)">Preferred Payment Method</div>
     <div class="item label-6" [class.selected]="selectedField == 6" (click)="onScrollToField(6)">Portals & Systems</div>
     <div class="item label-7" [class.selected]="selectedField == 7" (click)="onScrollToField(7)">Other Notes</div>
   </div>
@@ -29,13 +23,11 @@
       <div class="flex justify-start items-center gap-4">
         <span class="label semibold" [class.selected]="selectedField == 1">Credit Rating:</span>
         <p-rating [stars]="3" [ngModel]="detail?.creditRating" [readonly]="true"></p-rating>
-        <app-button icon="file-02" label="Rating history" [type]="buttonType.OutlinePrimary"
-                    (click)="onShowRatingHistory()" />
+        <app-button icon="file-02" label="Rating history" [type]="buttonType.OutlinePrimary" (click)="onShowRatingHistory()" />
       </div>
     </div>
     <div class="mt-4 dialog-table field-2">
-      <app-invoicing-legal-info [canEdit]="canEdit" [client]="item"
-                                [selected]="selectedField == 2"></app-invoicing-legal-info>
+      <app-invoicing-legal-info [canEdit]="canEdit" [client]="item" [selected]="selectedField == 2"></app-invoicing-legal-info>
     </div>
     <div class="field mt-4 field-3" [class.error]="submitted && paymentProcedure.errors?.['required']">
       <div class="top">
@@ -59,8 +51,7 @@
           </div>
         </div>
       </div>
-      <div class="field col-span-6 grid grid-cols-1 field-5"
-           [class.error]="submitted && paymentMethodId.errors?.['required']">
+      <div class="field col-span-6 grid grid-cols-1 field-5" [class.error]="submitted && paymentMethodId.errors?.['required']">
         <div class="top">
           <div class="label require semibold" [class.selected]="selectedField == 5">Preferred Payment Method</div>
           <p class="message">This field is required</p>
@@ -71,8 +62,7 @@
       </div>
     </div>
     <div class="mt-4 dialog-table field-6">
-      <app-invoicing-portal-system [canEdit]="canEdit" [client]="item"
-                                   [selected]="selectedField == 6"></app-invoicing-portal-system>
+      <app-invoicing-portal-system [canEdit]="canEdit" [client]="item" [selected]="selectedField == 6"></app-invoicing-portal-system>
     </div>
     <div class="field mt-4 field-7">
       <div class="top">

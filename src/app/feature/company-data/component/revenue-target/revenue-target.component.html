@@ -1,8 +1,7 @@
 <app-table-layout>
   <ng-template appTemplate="header_left">
     <div class="flex gap-3 items-center">
-      <p-select [options]="years" [(ngModel)]="selectedYear" optionLabel="label" optionValue="value"
-                (ngModelChange)="onChangeYear()" />
+      <p-select [options]="years" [(ngModel)]="selectedYear" optionLabel="label" optionValue="value" (ngModelChange)="onChangeYear()" />
       <span>Currency: <span class="font-bold">USD</span></span>
     </div>
   </ng-template>

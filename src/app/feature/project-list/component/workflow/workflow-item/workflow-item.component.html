@@ -15,8 +15,7 @@
     <div class="right">
       <app-button [icon]="'plus'" [label]="'Add WF'" [type]="buttonType.Primary" (click)="onAddWorkflow()" />
       <app-button [icon]="'plus'" [label]="'Add Task'" [type]="buttonType.Primary" (click)="onAddTask()" />
-      <app-button [icon]="'plus'" [label]="'Duplicate LP'" [type]="buttonType.OutlinePrimary"
-                  (click)="onDuplicateLP()" />
+      <app-button [icon]="'plus'" [label]="'Duplicate LP'" [type]="buttonType.OutlinePrimary" (click)="onDuplicateLP()" />
     </div>
   </div>
   <div class="bottom" *ngIf="showTable">
@@ -26,7 +25,8 @@
       [first]="first"
       [pageSize]="pageSize"
       [totalRecords]="totalRecords"
-      [tableMode]="tableMode.Gray"
+      [tableMode]="tableMode.White"
+      [(selectedRow)]="selectedItem"
       (onLoad)="getByPage($event)"
     >
       <ng-template appTemplate="action" let-row>
@@ -46,13 +46,12 @@
   </div>
 </div>
 <ng-template #status let-row>
-  <div class="w-[120px]">
-    <span class="status-{{(row.statusName || '').toLowerCase()}}">{{ row.statusName }}</span>
+  <div class="w-[200px]">
+    <span class="status-{{ (row.statusName || '').toLowerCase().replace(' ', '-') }}">{{ row.statusName }}</span>
   </div>
 </ng-template>
 <ng-template #autoForward let-row>
-  <div class="w-200px">
-  </div>
+  <div class="w-200px"></div>
 </ng-template>
 <app-new-workflow-form
   *ngIf="showNewWorkflow"
@@ -68,3 +67,4 @@
   [project]="project"
   (reload)="getByPage()"
 ></app-new-task-form>
+<app-task-view *ngIf="showView" [(visible)]="showView" [task]="selectedItem!" [langPair]="langPair" [project]="project"></app-task-view>

@@ -139,8 +139,7 @@
             <div class="top">
               <label class="label">ID/Passport/Comp Register No.</label>
             </div>
-            <input pInputText class="w-full" [formControl]="idNumber"
-                   placeholder="Enter ID/Passport/Comp Register No." />
+            <input pInputText class="w-full" [formControl]="idNumber" placeholder="Enter ID/Passport/Comp Register No." />
           </div>
         </div>
         <div class="grid grid-cols-4 gap-8 mb-4">
@@ -234,8 +233,7 @@
           </div>
         </div>
         <div class="grid grid-cols-4 gap-8 mb-4">
-          <div class="field col-span-1"
-               [class.error]="submitted && (email.errors?.['required'] || email.errors?.['email'])">
+          <div class="field col-span-1" [class.error]="submitted && (email.errors?.['required'] || email.errors?.['email'])">
             <div class="top">
               <label class="label require">Primary Email</label>
               <p class="message" *ngIf="email.errors?.['required']">This field is required</p>
@@ -282,8 +280,7 @@
                   <label class="label">&nbsp;</label>
                 </div>
                 <div class="flex gap-3 items-center mt-[10px]">
-                  <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" [size]="sizeEnum.SM"
-                              (click)="onAddMessenger(idx)">
+                  <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" [size]="sizeEnum.SM" (click)="onAddMessenger(idx)">
                   </app-button>
                   <app-button
                     *ngIf="idx !== 0 && instantMessengers.controls!.length > 1"
@@ -449,8 +446,7 @@
             </div>
             <div class="grid grid-cols-4 gap-8">
               <div class="col-span-1">
-                <p-inputNumber class="w-full" [formControl]="paymentTerm" [min]="0"
-                               [maxFractionDigits]="0"></p-inputNumber>
+                <p-inputNumber class="w-full" [formControl]="paymentTerm" [min]="0" [maxFractionDigits]="0"></p-inputNumber>
               </div>
               <div class="col-span-1">
                 <div class="field col-span-1">

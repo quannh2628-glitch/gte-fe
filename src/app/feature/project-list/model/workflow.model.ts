@@ -1,4 +1,4 @@
-export interface WorkflowTableModel {
+export interface TaskTableModel {
   id: string;
   index: number;
   code: string;
@@ -12,8 +12,42 @@ export interface WorkflowTableModel {
   hasNextStep: boolean;
   deadlineString: string;
 }
-export interface WorkFlowItemModel {
+export interface WorkflowDeadlineModel {
   id: string;
+  deadline: string;
+  deadlineTimezone: string;
+  deliveryTime: string;
+  deliveryTimezone: string;
+  volumeToDeadline: number;
+  note: string;
+}
+export interface TaskDetailModel {
+  title: string;
+  statusName: string;
+  status: number;
+  languagePair: string;
+  previousWorkflowId: string;
+  ho: string;
+  hb: string;
+  hoTimezone: string;
+  hbTimezone: string;
+  translatorId: string;
+  translator: string;
+  serviceId: string;
+  taskTypeId: string;
+  unitPrice: number;
+  currencyId: string;
+  currency: string;
+  unit: string;
+  quantity: number;
+  requiredDeliverablesIds: string[];
+  catToolIds: string[];
+  domainIds: string[];
+  uploadType: number;
+  fileLocation: string;
+  fileComponent: string;
+  instruction: string;
+  workflowDeadlines: WorkflowDeadlineModel[];
 }
 
 export interface ProjectLangPairModel {

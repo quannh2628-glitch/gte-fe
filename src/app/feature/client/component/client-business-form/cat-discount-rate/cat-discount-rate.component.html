@@ -12,14 +12,14 @@
         <div class="field col-span-1" [class.error]="submitted && taskUnit.errors?.['required']">
           <div class="top">
             <label class="label require">Task Unit</label>
-            <p class="message">This field is required</p>
+            <p class="message">This field is required.</p>
           </div>
           <input pInputText class="w-full" [formControl]="taskUnit" placeholder="Type task unit" />
         </div>
         <div class="field col-span-1" [class.error]="submitted && task.errors?.['required']">
           <div class="top">
             <label class="label require">Task</label>
-            <p class="message">This field is required</p>
+            <p class="message">This field is required.</p>
           </div>
           <input pInputText class="w-full" [formControl]="task" placeholder="Type task" />
         </div>
@@ -27,7 +27,7 @@
       <div class="field mb-4" [class.error]="submitted && discountRate.errors?.['required']">
         <div class="top">
           <label class="label require">Discount Rate</label>
-          <p class="message pr-8">This field is required</p>
+          <p class="message pr-8">This field is required.</p>
         </div>
         <div class="flex gap-4">
           <div class="flex-1">

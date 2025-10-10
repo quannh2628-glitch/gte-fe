@@ -41,17 +41,29 @@ export class ProjectFormComponent implements OnInit, OnChanges {
     { ...ActBtnSave, command: () => this.onSave() },
     { ...ActBtnCancel, command: () => this.onClose() },
   ];
+
   selectedClient?: QuickSearchClientModel | string | null;
   clientList: QuickSearchClientModel[] = [];
+  disableQuickSearch = false;
+
   selectedSale?: QuickSearchStaffModel | string | null;
   saleList: QuickSearchStaffModel[] = [];
+  disableQuickSearchSale = false;
+
   pmList: { staff: QuickSearchStaffModel | string | null; contribution?: number }[] = [];
   pmSuggestList: QuickSearchStaffModel[] = [];
+  disableQuickSearchPM = false;
+
   amList: { staff: QuickSearchStaffModel | string | null; contribution?: number }[] = [];
   amSuggestList: QuickSearchStaffModel[] = [];
+  disableQuickSearchAM = false;
+
   lpList: { sourceLanguage: number | null; targetLanguage: number | null }[] = [];
+  disableLP = false;
+
   showMultipleDuplicate = false;
   deadlineList: DeadlineFormModel[] = [];
+  disableDeadlineList = false;
   autoTags: string[] = [];
 
   user?: UserModel;
@@ -134,10 +146,13 @@ export class ProjectFormComponent implements OnInit, OnChanges {
 
   bindFormData() {
     if (this.detail?.clientId) {
+      this.clientId.setValue(this.detail.clientId);
       this.selectedClient = {
         id: this.detail.clientId,
         code: this.detail.clientCode,
         clientName: this.detail.clientName,
+        currencyId: this.detail.currencyId,
+        entityId: this.detail.entityId,
       };
     }
     this.projectId.setValue(this.detail?.code);
@@ -206,6 +221,7 @@ export class ProjectFormComponent implements OnInit, OnChanges {
     }
     this.autoTags = this.detail?.autoTags || [];
     this.tagIds.setValue(this.detail?.tagIds);
+    this.checkControlEditable();
   }
 
   onClose() {
@@ -220,7 +236,7 @@ export class ProjectFormComponent implements OnInit, OnChanges {
     }
 
     const body = {
-      ...this.mForm.value,
+      ...this.mForm.getRawValue(),
       clientId: isObject(this.selectedClient) ? this.selectedClient.id : null,
       entityId: isObject(this.selectedClient) ? this.selectedClient.entityId : null,
       leadId: null,
@@ -254,6 +270,19 @@ export class ProjectFormComponent implements OnInit, OnChanges {
         };
       }),
     };
+    if (this.item) {
+      this.projectService.update(this.item.id, body).subscribe((res: ApiResponseModel) => {
+        if (!res.succeeded) {
+          this.toastService.responseError(res);
+          return;
+        }
+        this.toastService.success('Project is updated!');
+        this.onClose();
+        this.reload.emit();
+        return;
+      });
+      return;
+    }
     this.projectService.create(body).subscribe((res: ApiResponseModel) => {
       if (!res.succeeded) {
         this.toastService.responseError(res);
@@ -442,83 +471,120 @@ export class ProjectFormComponent implements OnInit, OnChanges {
     });
   }
 
+  isObject(o: any) {
+    return CommonHelper.isObject(o);
+  }
+
+  checkControlEditable() {
+    if (this.item?.isLocked) {
+      this.disableForm();
+      return;
+    }
+    const roles = this.user?.roles!;
+    if (roles.includes(RoleEnum.ADMIN) || roles.includes(RoleEnum.BOM) || roles.includes(RoleEnum.ACC)) {
+      return;
+    }
+    if (roles.includes(RoleEnum.SALES)) {
+      const inPrj = this.detail?.saleId == this.user?.id;
+      if (!inPrj) {
+        this.disableForm();
+      } else {
+        this.disableGeneralInfo();
+      }
+    }
+    if (roles.includes(RoleEnum.AM)) {
+    }
+    if (roles.includes(RoleEnum.PM)) {
+    }
+    return true;
+  }
+
+  private disableForm() {
+    this.mForm.disable();
+    this.disableQuickSearch = true;
+    this.disableQuickSearchSale = true;
+    this.disableQuickSearchPM = true;
+    this.disableQuickSearchAM = true;
+    this.disableLP = true;
+    this.disableDeadlineList = true;
+  }
+  private disableGeneralInfo() {
+    this.disableQuickSearch = true;
+    this.projectName.disable();
+    this.projectType.disable();
+    this.projectStatus.disable();
+    this.startDate.disable();
+    this.endDate.disable();
+    this.runningDate.disable();
+    this.serviceId.disable();
+    this.domainIds.disable();
+    this.notes.disable();
+    this.currencyId.disable();
+    this.entityId.disable();
+    this.revenueCredit.disable();
+    this.commType.disable();
+    this.disableQuickSearchSale = true;
+    this.disableQuickSearchPM = true;
+    this.disableQuickSearchAM = true;
+  }
   get deadlinePMList() {
     return this.pmList.filter((item) => item.staff).map((item) => item.staff);
   }
-
   get deadlineAMList() {
     return this.amList.filter((item) => item.staff).map((item) => item.staff);
   }
-
   get clientId() {
     return this.mForm.get('clientId') as FormControl;
   }
   get shortName() {
     return this.mForm.get('shortName') as FormControl;
   }
-
   get projectId() {
     return this.mForm.get('projectId') as FormControl;
   }
-
   get createdBy() {
     return this.mForm.get('createdBy') as FormControl;
   }
-
   get projectName() {
     return this.mForm.get('name') as FormControl;
   }
-
   get projectType() {
     return this.mForm.get('projectType') as FormControl;
   }
-
   get projectStatus() {
     return this.mForm.get('status') as FormControl;
   }
-
   get startDate() {
     return this.mForm.get('startDate') as FormControl;
   }
-
   get endDate() {
     return this.mForm.get('endDate') as FormControl;
   }
-
   get runningDate() {
     return this.mForm.get('runningDate') as FormControl;
   }
-
   get serviceId() {
     return this.mForm.get('serviceId') as FormControl;
   }
-
   get domainIds() {
     return this.mForm.get('domainIds') as FormControl;
   }
-
   get notes() {
     return this.mForm.get('notes') as FormControl;
   }
-
   get currencyId() {
     return this.mForm.get('currencyId') as FormControl;
   }
-
   get entityId() {
     return this.mForm.get('entityId') as FormControl;
   }
-
   get revenueCredit() {
     return this.mForm.get('revenueCredit') as FormControl;
   }
-
   get commType() {
     return this.mForm.get('commType') as FormControl;
   }
   get tagIds() {
     return this.mForm.get('tagIds') as FormControl;
   }
-
-  protected readonly isObject = isObject;
 }

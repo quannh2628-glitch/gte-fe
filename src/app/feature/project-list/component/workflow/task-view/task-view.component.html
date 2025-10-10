@@ -1,0 +1,49 @@
+<app-form-layout
+  [visible]="visible"
+  [isAction]="false"
+  (visibleChange)="onClose()"
+  [layoutWidth]="dialogSize.FULL"
+  [dialogMode]="dialogMode.Gray"
+  className="dialog-full"
+>
+  <ng-template appTemplate="header">
+    <div class="w-full flex justify-between">
+      <div>{{ title }}</div>
+      <div>
+        <span *ngIf="project" class="header-status">{{ task.statusName }}</span>
+      </div>
+    </div>
+  </ng-template>
+  <ng-template appTemplate="content">
+    <p-tabs [(value)]="selectedTab" class="dialog-tab-full">
+      <p-tablist>
+        <ng-container>
+          <p-tab [value]="1" (click)="onChangeTab($event, 1)">Task Detail</p-tab>
+        </ng-container>
+        <ng-container>
+          <p-tab [value]="2" (click)="onChangeTab($event, 2)">Delivery</p-tab>
+        </ng-container>
+        <ng-container>
+          <p-tab [value]="3" (click)="onChangeTab($event, 3)">Task Logs</p-tab>
+        </ng-container>
+      </p-tablist>
+      <p-tabpanels>
+        <ng-container>
+          <p-tabpanel [value]="1" *ngIf="selectedTab == 1">
+            <app-task-detail [project]="project" [langPair]="langPair" [task]="task" (setTitle)="onSetTitle($event)"></app-task-detail>
+          </p-tabpanel>
+        </ng-container>
+        <ng-container>
+          <p-tabpanel [value]="2" *ngIf="selectedTab == 2">
+            <app-task-delivery [project]="project" [langPair]="langPair" [task]="task"></app-task-delivery>
+          </p-tabpanel>
+        </ng-container>
+        <ng-container>
+          <p-tabpanel [value]="3" *ngIf="selectedTab == 3">
+            <app-task-logs [project]="project" [langPair]="langPair" [task]="task"></app-task-logs>
+          </p-tabpanel>
+        </ng-container>
+      </p-tabpanels>
+    </p-tabs>
+  </ng-template>
+</app-form-layout>

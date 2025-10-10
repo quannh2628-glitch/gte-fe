@@ -1,7 +1,6 @@
 <app-table-layout>
   <ng-template appTemplate="header_left">
-    <p-select [options]="years" [(ngModel)]="selectedYear" optionLabel="label" optionValue="value"
-              (ngModelChange)="loadData()" />
+    <p-select [options]="years" [(ngModel)]="selectedYear" optionLabel="label" optionValue="value" (ngModelChange)="loadData()" />
   </ng-template>
   <ng-template appTemplate="header_right">
     <app-button label="Save target" icon="save-01" [type]="buttonType.Primary" (click)="onSave()" />
@@ -12,84 +11,72 @@
 </app-table-layout>
 <ng-template #jan let-row>
   <div class="w-[100px] flex">
-    <p-inputNumber [(ngModel)]="row.jan" styleClass="w-full" [minFractionDigits]="0" [maxFractionDigits]="2"
-                   [min]="0"></p-inputNumber>
+    <p-inputNumber [(ngModel)]="row.jan" styleClass="w-full" [minFractionDigits]="0" [maxFractionDigits]="2" [min]="0"></p-inputNumber>
   </div>
 </ng-template>
 
 <ng-template #feb let-row>
   <div class="w-[100px] flex">
-    <p-inputNumber [(ngModel)]="row.feb" styleClass="w-full" [min]="0" [minFractionDigits]="0"
-                   [maxFractionDigits]="2"></p-inputNumber>
+    <p-inputNumber [(ngModel)]="row.feb" styleClass="w-full" [min]="0" [minFractionDigits]="0" [maxFractionDigits]="2"></p-inputNumber>
   </div>
 </ng-template>
 
 <ng-template #mar let-row>
   <div class="w-[100px] flex">
-    <p-inputNumber [(ngModel)]="row.mar" styleClass="w-full" [min]="0" [minFractionDigits]="0"
-                   [maxFractionDigits]="2"></p-inputNumber>
+    <p-inputNumber [(ngModel)]="row.mar" styleClass="w-full" [min]="0" [minFractionDigits]="0" [maxFractionDigits]="2"></p-inputNumber>
   </div>
 </ng-template>
 
 <ng-template #apr let-row>
   <div class="w-[100px] flex">
-    <p-inputNumber [(ngModel)]="row.apr" styleClass="w-full" [min]="0" [minFractionDigits]="0"
-                   [maxFractionDigits]="2"></p-inputNumber>
+    <p-inputNumber [(ngModel)]="row.apr" styleClass="w-full" [min]="0" [minFractionDigits]="0" [maxFractionDigits]="2"></p-inputNumber>
   </div>
 </ng-template>
 
 <ng-template #may let-row>
   <div class="w-[100px] flex">
-    <p-inputNumber [(ngModel)]="row.may" styleClass="w-full" [min]="0" [minFractionDigits]="0"
-                   [maxFractionDigits]="2"></p-inputNumber>
+    <p-inputNumber [(ngModel)]="row.may" styleClass="w-full" [min]="0" [minFractionDigits]="0" [maxFractionDigits]="2"></p-inputNumber>
   </div>
 </ng-template>
 
 <ng-template #jun let-row>
   <div class="w-[100px] flex">
-    <p-inputNumber [(ngModel)]="row.jun" styleClass="w-full" [min]="0" [minFractionDigits]="0"
-                   [maxFractionDigits]="2"></p-inputNumber>
+    <p-inputNumber [(ngModel)]="row.jun" styleClass="w-full" [min]="0" [minFractionDigits]="0" [maxFractionDigits]="2"></p-inputNumber>
   </div>
 </ng-template>
 
 <ng-template #jul let-row>
   <div class="w-[100px] flex">
-    <p-inputNumber [(ngModel)]="row.jul" styleClass="w-full" [min]="0" [minFractionDigits]="0"
-                   [maxFractionDigits]="2"></p-inputNumber>
+    <p-inputNumber [(ngModel)]="row.jul" styleClass="w-full" [min]="0" [minFractionDigits]="0" [maxFractionDigits]="2"></p-inputNumber>
   </div>
 </ng-template>
 
 <ng-template #aug let-row>
   <div class="w-[100px] flex">
-    <p-inputNumber [(ngModel)]="row.aug" styleClass="w-full" [min]="0" [minFractionDigits]="0"
-                   [maxFractionDigits]="2"></p-inputNumber>
+    <p-inputNumber [(ngModel)]="row.aug" styleClass="w-full" [min]="0" [minFractionDigits]="0" [maxFractionDigits]="2"></p-inputNumber>
   </div>
 </ng-template>
 
 <ng-template #sep let-row>
   <div class="w-[100px] flex">
-    <p-inputNumber [(ngModel)]="row['sep']" styleClass="w-full" [min]="0" [minFractionDigits]="0"
-                   [maxFractionDigits]="2"></p-inputNumber>
+    <p-inputNumber [(ngModel)]="row['sep']" styleClass="w-full" [min]="0" [minFractionDigits]="0" [maxFractionDigits]="2"></p-inputNumber>
   </div>
 </ng-template>
 
 <ng-template #oct let-row>
   <div class="w-[100px] flex">
-    <p-inputNumber [(ngModel)]="row.oct" styleClass="w-full" [min]="0" [minFractionDigits]="0"
-                   [maxFractionDigits]="2"></p-inputNumber>
+    <p-inputNumber [(ngModel)]="row.oct" styleClass="w-full" [min]="0" [minFractionDigits]="0" [maxFractionDigits]="2"></p-inputNumber>
   </div>
 </ng-template>
 
 <ng-template #nov let-row>
   <div class="w-[100px] flex">
-    <p-inputNumber [(ngModel)]="row.nov" styleClass="w-full" [min]="0" [minFractionDigits]="0"
-                   [maxFractionDigits]="2"></p-inputNumber>
+    <p-inputNumber [(ngModel)]="row.nov" styleClass="w-full" [min]="0" [minFractionDigits]="0" [maxFractionDigits]="2"></p-inputNumber>
   </div>
 </ng-template>
 
 <ng-template #dec let-row>
   <div class="w-[100px] flex">
-    <p-inputNumber [(ngModel)]="row.dec" styleClass="w-full" [min]="0" [minFractionDigits]="0"
-                   [maxFractionDigits]="2"></p-inputNumber>
+    <p-inputNumber [(ngModel)]="row.dec" styleClass="w-full" [min]="0" [minFractionDigits]="0" [maxFractionDigits]="2"></p-inputNumber>
   </div>
 </ng-template>

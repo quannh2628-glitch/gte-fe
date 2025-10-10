@@ -1,0 +1,17 @@
+@import 'variables';
+
+:host {
+  overflow: auto;
+
+  .workflow {
+    padding: $space-md;
+    padding-top: $space-lg;
+
+    .wf-item {
+      background: white;
+      padding: $space-md;
+      margin-bottom: $space-lg;
+      border-radius: $border-md;
+    }
+  }
+}

@@ -3,6 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
 import { DialogMode, DialogSize } from '@enum/dialog.enum';
 import { RoleEnum } from '@enum/permission.enum';
+import { SizeEnum } from '@enum/size.enum';
 import { ActBtnCancel, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { UserModel } from '@model/base/user.model';
@@ -43,6 +44,7 @@ export class ProjectDetailComponent implements OnChanges {
   ) {
     this.user = this.appState.profile()!;
   }
+  sizeEnum = SizeEnum;
   ngOnChanges(changes: SimpleChanges): void {
     const { project } = changes;
     if (project && project.currentValue) {

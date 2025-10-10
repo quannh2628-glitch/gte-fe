@@ -13,8 +13,7 @@
             <label class="label require">Task Type</label>
             <p class="message">This field is required</p>
           </div>
-          <p-select [options]="tasks" [formControl]="taskType" class="w-full" appendTo="body"
-                    placeholder="Select Task Type">
+          <p-select [options]="tasks" [formControl]="taskType" class="w-full" appendTo="body" placeholder="Select Task Type">
             <ng-template #selectedItem let-selectedOption>
               <div class="flex gap-1">
                 <span>{{ selectedOption.code }}</span>

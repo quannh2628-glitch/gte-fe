@@ -13,8 +13,7 @@
           <div class="top">
             <label class="label">Created Date</label>
           </div>
-          <p-datePicker appendTo="body" styleClass="w-full" [formControl]="createdDate"
-                        [showIcon]="true"></p-datePicker>
+          <p-datePicker appendTo="body" styleClass="w-full" [formControl]="createdDate" [showIcon]="true"></p-datePicker>
         </div>
         <div class="field col-span-1">
           <div class="top">
@@ -25,7 +24,7 @@
         <div class="field col-span-1" [class.error]="submitted && serviceId.errors?.['required']">
           <div class="top">
             <label class="label require">Service</label>
-            <p class="message">This field is required</p>
+            <p class="message">This field is required.</p>
           </div>
           <p-select
             [formControl]="serviceId"
@@ -42,7 +41,7 @@
         <div class="field col-span-1" [class.error]="submitted && sourceLanguageId.errors?.['required']">
           <div class="top">
             <label class="label require">Source Language</label>
-            <p class="message">This field is required</p>
+            <p class="message">This field is required.</p>
           </div>
           <p-select
             [formControl]="sourceLanguageId"
@@ -59,7 +58,7 @@
         <div class="field col-span-1" [class.error]="submitted && targetLanguageId.errors?.['required']">
           <div class="top">
             <label class="label require">Target Language</label>
-            <p class="message">This field is required</p>
+            <p class="message">This field is required.</p>
           </div>
           <p-select
             [formControl]="targetLanguageId"
@@ -76,7 +75,7 @@
         <div class="field col-span-1" [class.error]="submitted && domainIds.errors?.['required']">
           <div class="top">
             <label class="label require">Domain</label>
-            <p class="message">This field is required</p>
+            <p class="message">This field is required.</p>
           </div>
           <p-multiSelect
             [formControl]="domainIds"
@@ -92,11 +91,10 @@
         </div>
       </div>
       <div class="grid grid-cols-3 gap-8 mb-4">
-        <div class="field col-span-1"
-             [class.error]="submitted && (score.errors?.['required'] || result.errors?.['required'])">
+        <div class="field col-span-1" [class.error]="submitted && (score.errors?.['required'] || result.errors?.['required'])">
           <div class="top">
             <label class="label require">Result</label>
-            <p class="message">This field is required</p>
+            <p class="message">This field is required.</p>
           </div>
           <div class="flex items-center">
             <p-inputNumber

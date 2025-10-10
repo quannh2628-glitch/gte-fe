@@ -12,14 +12,14 @@
         <div class="field col-span-1" [class.error]="submitted && index.errors?.['required']">
           <div class="top">
             <label class="label require">Index</label>
-            <p class="message">This field is required</p>
+            <p class="message">This field is required.</p>
           </div>
           <p-inputNumber class="w-full" [formControl]="index"></p-inputNumber>
         </div>
         <div class="field col-span-1" [class.error]="submitted && name.errors?.['required']">
           <div class="top">
             <label class="label require">Workflow name</label>
-            <p class="message">This field is required</p>
+            <p class="message">This field is required.</p>
           </div>
           <input pInputText class="w-full" [formControl]="name" />
         </div>

@@ -1,0 +1,18 @@
+@import 'variables';
+
+.fuzy-table {
+  border-left: 1px solid $gray-300;
+  border-top: 1px solid $gray-300;
+
+  .cell {
+    border-bottom: 1px solid $gray-300;
+    border-right: 1px solid $gray-300;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .total {
+    padding: $space-md-p;
+  }
+}

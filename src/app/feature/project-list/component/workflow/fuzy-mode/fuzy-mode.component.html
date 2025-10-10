@@ -1,0 +1,37 @@
+<app-form-layout
+  [visible]="visible"
+  pageTitle="Fuzy mode"
+  (visibleChange)="onClose()"
+  (close)="onClose()"
+  (save)="onSave()"
+  [layoutWidth]="dialogSize.SM"
+  [dialogMode]="dialogMode.Gray"
+>
+  <ng-template appTemplate="content">
+    <div class="fuzy-table">
+      <div class="grid grid-cols-4">
+        <div class="cell col-span-1 font-semibold text-center">Match type</div>
+        <div class="cell col-span-1 font-semibold text-center">Match rate %</div>
+        <div class="cell col-span-1 font-semibold text-center">Quantity</div>
+        <div class="cell col-span-1 font-semibold text-center">WWC</div>
+      </div>
+      <ng-container *ngFor="let item of fuzyModeList">
+        <div class="grid grid-cols-4">
+          <div class="cell col-span-1 text-center">{{ item.name }}</div>
+          <div class="cell col-span-1 text-center">{{ item.rate }}</div>
+          <div class="cell col-span-1 text-center p-2">
+            <p-inputNumber [(ngModel)]="item.quantity" (ngModelChange)="onQuantityChange(item)"></p-inputNumber>
+          </div>
+          <div class="cell col-span-1 text-center">
+            {{ item.wwc }}
+          </div>
+        </div>
+      </ng-container>
+      <div class="grid grid-cols-4">
+        <div class="total cell col-span-2 font-semibold text-center">Total</div>
+        <div class="cell col-span-1 text-center">{{ totalQuantity }}</div>
+        <div class="cell col-span-1 text-center">{{ totalWWC }}</div>
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>

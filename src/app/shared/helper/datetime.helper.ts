@@ -9,6 +9,7 @@ export class DatetimeHelper {
   static ANG_DATE_FORMAT = 'MMM dd, YYYY';
   static P_MONTH_FORMAT = 'M - yy';
   static P_DATE_FORMAT = 'M dd, yy';
+  static P_DATE_TIME_FORMAT = 'M dd, yy hh:mm';
   static DATETIME_FORMAT = 'MMM DD, YYYY HH:mm';
   static DATE_FILE_FORMAT = 'DD_MM_YYYY';
   static MONTH_IN_YEAR = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -79,6 +80,13 @@ export class DatetimeHelper {
       return null;
     }
     return moment(date, this.DATE_FORMAT).toDate();
+  }
+
+  static datetimeStrToDate(date: string | null | undefined) {
+    if (!date) {
+      return null;
+    }
+    return moment(date, this.DATETIME_FORMAT).toDate();
   }
 
   static dateInMonthOptions() {

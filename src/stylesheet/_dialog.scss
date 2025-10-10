@@ -140,7 +140,8 @@
     }
 
     &.dialog-full {
-      height: 92vh;
+      width: 92% !important;
+      height: 92% !important;
       max-height: unset;
 
       > .p-dialog-content {

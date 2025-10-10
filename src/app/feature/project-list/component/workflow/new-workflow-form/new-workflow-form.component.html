@@ -12,8 +12,7 @@
           <label class="label require">Workflow</label>
           <p class="message">This field is required</p>
         </div>
-        <p-select [options]="workflowList" [formControl]="workflow" class="w-full" appendTo="body"
-                  placeholder="Select Workflow">
+        <p-select [options]="workflowList" [formControl]="workflow" class="w-full" appendTo="body" placeholder="Select Workflow">
           <ng-template #selectedItem let-selectedOption>
             <div class="flex gap-1">
               <span class="font-medium">{{ selectedOption.name }}</span>

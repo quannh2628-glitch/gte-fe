@@ -1,0 +1,397 @@
+<div class="form" [formGroup]="mForm">
+  <div class="grid grid-cols-4 gap-4 mb-4">
+    <div class="field col-span-1">
+      <div class="top">
+        <label class="label">Language Pair</label>
+      </div>
+      <input pInputText class="w-full" [formControl]="languagePair" />
+    </div>
+    <div class="field col-span-1">
+      <div class="top">
+        <label class="label">Previous Task</label>
+      </div>
+      <p-select
+        [options]="dropdown.previousTasks"
+        [formControl]="previousWorkflowId"
+        class="w-full"
+        appendTo="body"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Select Previous Task"
+      ></p-select>
+    </div>
+    <div class="field col-span-1" [class.error]="submitted && (ho.errors?.['required'] || hoTimezone.errors?.['required'])">
+      <div class="top">
+        <label class="label require">HO</label>
+        <p class="message">This field is required</p>
+      </div>
+      <div class="grid grid-cols-5 gap-2">
+        <div class="col-span-3">
+          <p-datePicker
+            styleClass="w-full"
+            appendTo="body"
+            [dateFormat]="pDateFormat"
+            [showIcon]="true"
+            [showTime]="true"
+            hourFormat="24"
+            [stepMinute]="30"
+            [formControl]="ho"
+            placeholder="Select date & time"
+          ></p-datePicker>
+        </div>
+        <div class="col-span-2">
+          <p-select
+            [options]="dropdown.timezones"
+            [formControl]="hoTimezone"
+            class="w-full"
+            appendTo="body"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select timezone"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="field col-span-1">
+      <div class="top">
+        <label class="label">HB</label>
+      </div>
+      <div class="grid grid-cols-5 gap-2">
+        <div class="col-span-3">
+          <p-datePicker styleClass="w-full" appendTo="body" [dateFormat]="pDateFormat" [showIcon]="true" [formControl]="hb"></p-datePicker>
+        </div>
+        <div class="col-span-2">
+          <p-select
+            [options]="dropdown.timezones"
+            [formControl]="hbTimezone"
+            class="w-full"
+            appendTo="body"
+            optionLabel="label"
+            optionValue="value"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="grid grid-cols-4 gap-4 mb-4">
+    <div class="field col-span-1" [class.error]="submitted && (!selectedQuickItem || !selectedQuickItem?.id)">
+      <div class="top">
+        <label class="label require">Supplier</label>
+        <p class="message">This field is required</p>
+      </div>
+      <div class="any-search" [class.error]="submitted && (!selectedQuickItem || !selectedQuickItem?.id)">
+        <app-quick-search
+          [quickSearchList]="quickSearchList"
+          [(selectedQuickItem)]="selectedQuickItem"
+          [numOfChar]="1"
+          (selectedQuickItemChange)="onSetQuickSearchItem($event)"
+          (search)="onSearch($event)"
+          [placeholder]="'Enter name or ID'"
+        >
+          <ng-template appTemplate="option" let-item>
+            <div class="quick-search-result">
+              <div class="font-medium">{{ item.code }} - {{ item.shortName }}</div>
+              <div>
+                <span class="font-medium">{{ item.fullName }}</span>
+              </div>
+              <div>
+                <span class="font-normal">{{ item.email }}</span>
+              </div>
+            </div>
+          </ng-template>
+        </app-quick-search>
+      </div>
+    </div>
+    <div class="field col-span-1" [class.error]="submitted && serviceId.errors?.['required']">
+      <div class="top">
+        <label class="label require">Service</label>
+        <p class="message">This field is required.</p>
+      </div>
+      <p-select
+        [options]="serviceList"
+        [formControl]="serviceId"
+        (onChange)="onSelectService($event)"
+        class="w-full"
+        appendTo="body"
+        optionLabel="serviceName"
+        optionValue="id"
+        placeholder="Select Service"
+      ></p-select>
+    </div>
+    <div class="field col-span-1" [class.error]="submitted && unitPrice.errors?.['required']">
+      <div class="top">
+        <label class="label require">Unit Price</label>
+        <p class="message">This field is required.</p>
+      </div>
+      <div class="grid grid-cols-5 gap-2">
+        <div class="col-span-3">
+          <p-inputNumber
+            class="w-full"
+            [formControl]="unitPrice"
+            [min]="0"
+            [maxFractionDigits]="3"
+            placeholder="Enter unit price"
+          ></p-inputNumber>
+        </div>
+        <div class="col-span-2">
+          <input pInputText class="w-full" [formControl]="currencyUnit" placeholder="Enter currency unit" />
+        </div>
+      </div>
+    </div>
+    <div class="field col-span-1" [class.error]="submitted && quantity.errors?.['required']">
+      <div class="top">
+        <label class="label require">Volume</label>
+        <p class="message">This field is required</p>
+      </div>
+      <div class="grid grid-cols-5 gap-4">
+        <div class="col-span-4">
+          <input pInputText class="w-full" [formControl]="quantity" />
+        </div>
+        <div class="col-span-1" *ngIf="fuzyModeList.length !== 0">
+          <app-button label="edit" (click)="showFuzyMode = true"></app-button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="grid grid-cols-4 gap-4 mb-4">
+    <div class="field col-span-2" [class.error]="submitted && requiredDeliverablesIds.errors?.['required']">
+      <div class="top">
+        <label class="label require">Required Deliverables</label>
+        <p class="message">This field is required</p>
+      </div>
+      <p-multiSelect
+        [options]="dropdown.requiredDeliverables"
+        [formControl]="requiredDeliverablesIds"
+        class="w-full"
+        appendTo="body"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Select Previous Task"
+      ></p-multiSelect>
+    </div>
+    <div class="field col-span-1" [class.error]="submitted && catToolIds.errors?.['required']">
+      <div class="top">
+        <label class="label require">Tool</label>
+        <p class="message">This field is required</p>
+      </div>
+      <p-multiSelect
+        [options]="dropdown.catTools"
+        [formControl]="catToolIds"
+        class="w-full"
+        appendTo="body"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Select Previous Task"
+      ></p-multiSelect>
+    </div>
+    <div class="field col-span-1">
+      <div class="top">
+        <label class="label">Task Domain</label>
+      </div>
+      <p-multiSelect
+        [options]="dropdown.domains"
+        [formControl]="domainIds"
+        class="w-full"
+        appendTo="body"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Select Previous Task"
+      ></p-multiSelect>
+    </div>
+  </div>
+  <div class="grid grid-cols-1 gap-4 mb-4">
+    <div class="field col-span-1">
+      <div class="top">
+        <label class="label">Upload option</label>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-1">
+          <div class="flex gap-2 mb-4">
+            <p-checkbox
+              [value]="1"
+              [trueValue]="1"
+              [falseValue]="2"
+              [formControl]="uploadType"
+              (onChange)="onCheckboxChange($event)"
+            ></p-checkbox>
+            <label>Upload files</label>
+          </div>
+          <div *ngIf="uploadType.value?.[0] === 1">
+            <div class="field mb-4">
+              <div class="top">
+                <label class="label">Working Files(s)</label>
+              </div>
+              <app-file-multiple-upload
+                [fileModels]="workingFilesModel"
+                [uploadingFiles]="workingFiles"
+                [maxFileNum]="100"
+                (uploadFileChange)="onUploadFileChange($event, 'WorkflowWorking')"
+              ></app-file-multiple-upload>
+            </div>
+            <div class="field mb-4">
+              <div class="top">
+                <label class="label">Reference File(s)</label>
+              </div>
+              <app-file-multiple-upload
+                [fileModels]="referenceFilesModel"
+                [uploadingFiles]="referenceFiles"
+                [maxFileNum]="100"
+                (uploadFileChange)="onUploadFileChange($event, 'WorkflowReference')"
+              ></app-file-multiple-upload>
+            </div>
+            <div class="field">
+              <div class="top">
+                <label class="label">Other File(s)</label>
+              </div>
+              <app-file-multiple-upload
+                [fileModels]="otherFilesModel"
+                [uploadingFiles]="otherFiles"
+                [maxFileNum]="100"
+                (uploadFileChange)="onUploadFileChange($event, 'WorkflowOther')"
+              ></app-file-multiple-upload>
+            </div>
+          </div>
+        </div>
+        <div class="col-span-1">
+          <div class="flex gap-2">
+            <p-checkbox
+              [value]="2"
+              [trueValue]="1"
+              [falseValue]="2"
+              [formControl]="uploadType"
+              (onChange)="onCheckboxChange($event)"
+            ></p-checkbox>
+            <label>Attach link</label>
+          </div>
+          <div *ngIf="uploadType.value?.[0] === 2">
+            <div class="field mb-4">
+              <div class="top">Source File Link</div>
+              <input pInputText class="w-full" [formControl]="fileLocation" />
+            </div>
+            <div class="field">
+              <div class="top">File components</div>
+              <p-editor [style]="{ height: '150px' }" [formControl]="fileComponent"></p-editor>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mb-4">
+    <div class="field">
+      <div class="top">
+        <label class="label">Instruction</label>
+      </div>
+      <p-editor [style]="{ height: '150px' }" [formControl]="instruction"></p-editor>
+    </div>
+  </div>
+  <div formArrayName="workflowDeadlines">
+    <div *ngFor="let item of workflowDeadlines.controls; index as idx" [formGroupName]="idx">
+      <div class="grid grid-cols-4 gap-4 mb-4">
+        <div
+          class="field col-span-1"
+          [class.error]="submitted && (item.get('deadline')?.errors?.['required'] || item.get('deadlineTimezone')?.errors?.['required'])"
+        >
+          <div class="top">
+            <label class="label require">Deadline</label>
+            <p class="message">This field is required</p>
+          </div>
+          <div class="grid grid-cols-5 gap-2">
+            <div class="col-span-3">
+              <p-datePicker
+                styleClass="w-full"
+                appendTo="body"
+                [dateFormat]="pDateFormat"
+                [showIcon]="true"
+                formControlName="deadline"
+                placeholder="Select date & time"
+                [showTime]="true"
+                hourFormat="24"
+                [stepMinute]="30"
+              ></p-datePicker>
+            </div>
+            <div class="col-span-2">
+              <p-select
+                [options]="dropdown.timezones"
+                formControlName="deadlineTimezone"
+                class="w-full"
+                appendTo="body"
+                optionLabel="label"
+                optionValue="value"
+                placeholder="Select timezone"
+                [virtualScroll]="true"
+                [virtualScrollItemSize]="20"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Delivery Time</label>
+          </div>
+          <div class="flex flex-end">
+            <div class="flex-1">
+              <p-datePicker
+                styleClass="w-full"
+                appendTo="body"
+                [dateFormat]="pDateFormat"
+                [showIcon]="true"
+                formControlName="deliveryTime"
+              ></p-datePicker>
+            </div>
+            <div>
+              <p-select
+                [options]="dropdown.timezones"
+                formControlName="deliveryTimezone"
+                class="w-full"
+                appendTo="body"
+                optionLabel="label"
+                optionValue="value"
+                placeholder="Select timezone"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="field col-span-1" [class.error]="submitted && item.get('volumeToDeadline')?.errors?.['required']">
+          <div class="top">
+            <label class="label require">Volume to Deadline</label>
+            <p class="message">This field is required</p>
+          </div>
+          <p-inputNumber class="w-full" formControlName="volumeToDeadline" [maxFractionDigits]="2"></p-inputNumber>
+        </div>
+        <div class="field col-span-1">
+          <div class="top">
+            <label class="label">Note</label>
+          </div>
+          <div class="flex">
+            <div class="flex-1">
+              <input pInputText class="w-full" formControlName="note" />
+            </div>
+            <div class="w-[108px] flex justify-end gap-4">
+              <app-button
+                *ngIf="idx !== 0 || workflowDeadlines.controls!.length > 1"
+                icon="red-minus"
+                [type]="buttonType.Danger"
+                (click)="onRemoveDeadline(idx)"
+              ></app-button>
+              <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="onAddDeadline(idx)"></app-button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="footer flex justify-end">
+  <app-button label="Assign" [type]="buttonType.Primary" (click)="onAssign()"></app-button>
+  <app-button label="Save" [type]="buttonType.Primary" (click)="onSave()"></app-button>
+  <app-button label="Close" [type]="buttonType.Secondary" (click)="onClose()"></app-button>
+</div>
+<app-fuzy-mode
+  *ngIf="showFuzyMode"
+  [(visible)]="showFuzyMode"
+  [serviceId]="selectedServiceId!"
+  [workflowId]="task!.id"
+  [current]="fuzyModeList"
+  (savedFuzyMode)="onSaveFuzyMode($event)"
+></app-fuzy-mode>

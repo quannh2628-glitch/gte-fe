@@ -1,3 +1,4 @@
+import { HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { HttpService } from '@service/http.service';
 
@@ -43,5 +44,51 @@ export class WorkflowService {
     return this.http.get(
       `workflow/tasks-by-project/${body.projectId}?SourceLanguage=${body.sourceLanguage}&TargetLanguage=${body.targetLanguage}&PageNumber=${body.pageNumber}&PageSize=${body.pageSize}`,
     );
+  }
+
+  duplicateTask(id: string) {
+    return this.http.post(`workflow/duplicate/${id}`);
+  }
+
+  getById(id: string) {
+    return this.http.get(`workflow/${id}`);
+  }
+
+  getDropdownForEdit(id: string) {
+    return this.http.get(`workflow/dropdown-items-for-edit-task/${id}`);
+  }
+
+  quickSearchSupplier(query: string) {
+    return this.http.get(`workflow/quick-search-supplier?SearchText=${query}`, {
+      headers: new HttpHeaders({
+        'X-Ignore-Loader': 'true',
+      }),
+    });
+  }
+  serviceBySupplierAndLangPair(supplierId: string, sourceLang: number, targetLang: number) {
+    return this.http.get(
+      `workflow/services-by-supplier-and-language-pair/${supplierId}?SourceLanguage=${sourceLang}&TargetLanguage=${targetLang}`,
+      {
+        headers: new HttpHeaders({
+          'X-Ignore-Loader': 'true',
+        }),
+      },
+    );
+  }
+
+  fuzyMode(serviceId: string, workflowId: string) {
+    return this.http.get(`workflow/fuzzy-mode?TranslatorProductionId=${serviceId}&&WorkflowId=${workflowId}`);
+  }
+
+  uploadTaskFile(id: string, formData: FormData) {
+    return this.http.put(`workflow/upload-task-file/${id}`, formData);
+  }
+
+  updateTask(id: string, body: any) {
+    return this.http.put(`workflow/${id}`, body);
+  }
+
+  assignTask(id: string, body: any) {
+    return this.http.put(`workflow/assign-task/${id}`, body);
   }
 }

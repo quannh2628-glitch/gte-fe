@@ -16,6 +16,7 @@
             [numOfChar]="2"
             (selectedQuickItemChange)="onQuickSetClient($event)"
             (search)="onQuickSearchClient($event)"
+            [disableQuickSearch]="disableQuickSearch"
           >
             <ng-template appTemplate="option" let-item>
               <div class="quick-search-result">
@@ -169,6 +170,7 @@
             [selectedQuickItem]="selectedSale"
             [placeholder]="'Sale Name'"
             [optLabel]="'engName'"
+            [disableQuickSearch]="disableQuickSearchSale"
             (selectedQuickItemChange)="onQuickSetStaff(roleEnum.SALES, $event)"
             (search)="onQuickSearchStaff(roleEnum.SALES, $event)"
           >
@@ -199,6 +201,7 @@
                 [optLabel]="'engName'"
                 (selectedQuickItemChange)="onQuickSetStaff(roleEnum.PM, $event, i)"
                 (search)="onQuickSearchStaff(roleEnum.PM, $event)"
+                [disableQuickSearch]="disableQuickSearchPM"
               >
                 <ng-template appTemplate="option" let-item>
                   <div class="quick-search-result">
@@ -220,16 +223,16 @@
               placeholder="Contribution"
               [(ngModel)]="item.contribution"
               [ngModelOptions]="{ standalone: true }"
+              [disabled]="disableQuickSearchPM"
             ></p-inputNumber>
           </div>
           <div class="field col-span-1">
             <div class="top">
               <label class="label">&nbsp;</label>
             </div>
-            <div class="flex justify-end gap-3">
+            <div class="flex justify-end gap-3" *ngIf="!disableQuickSearchPM">
               <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="onAddPM(i)"></app-button>
-              <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger"
-                          (click)="onRemovePM(i)"></app-button>
+              <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger" (click)="onRemovePM(i)"></app-button>
             </div>
           </div>
         </div>
@@ -246,6 +249,7 @@
                 [selectedQuickItem]="item.staff"
                 [placeholder]="'AM Name'"
                 [optLabel]="'engName'"
+                [disableQuickSearch]="disableQuickSearchAM"
                 (selectedQuickItemChange)="onQuickSetStaff(roleEnum.AM, $event, i)"
                 (search)="onQuickSearchStaff(roleEnum.AM, $event)"
               >
@@ -267,6 +271,7 @@
             <p-inputNumber
               [(ngModel)]="item.contribution"
               [ngModelOptions]="{ standalone: true }"
+              [disabled]="disableQuickSearchAM"
               class="w-full"
               placeholder="Contribution"
             ></p-inputNumber>
@@ -275,10 +280,9 @@
             <div class="top">
               <label class="label">&nbsp;</label>
             </div>
-            <div class="flex justify-end gap-3">
+            <div class="flex justify-end gap-3" *ngIf="!disableQuickSearchAM">
               <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="onAddAM(i)"></app-button>
-              <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger"
-                          (click)="onRemoveAM(i)"></app-button>
+              <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger" (click)="onRemoveAM(i)"></app-button>
             </div>
           </div>
         </div>
@@ -356,6 +360,7 @@
               [virtualScrollItemSize]="20"
               [filter]="true"
               [filterFields]="['label']"
+              [disabled]="disableLP"
               styleClass="w-full"
               placeholder="Select Source Language"
               optionLabel="label"
@@ -378,6 +383,7 @@
               [virtualScrollItemSize]="20"
               [filter]="true"
               [filterFields]="['label']"
+              [disabled]="disableLP"
               styleClass="w-full"
               placeholder="Select Target Language"
               optionLabel="label"
@@ -390,10 +396,9 @@
             <div class="top">
               <label class="label">&nbsp;</label>
             </div>
-            <div class="flex justify-end gap-3">
+            <div class="flex justify-end gap-3" *ngIf="!disableLP">
               <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="onAddLP(i)"></app-button>
-              <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger"
-                          (click)="onRemoveLP(i)"></app-button>
+              <app-button icon="red-minus" *ngIf="i !== 0" [type]="buttonType.Danger" (click)="onRemoveLP(i)"></app-button>
             </div>
           </div>
         </div>
@@ -420,6 +425,7 @@
                   [showIcon]="true"
                   [showTime]="true"
                   [(ngModel)]="item.deadline"
+                  [disabled]="disableDeadlineList"
                   [ngModelOptions]="{ standalone: true }"
                 ></p-datePicker>
               </div>
@@ -430,6 +436,7 @@
                   [ngModelOptions]="{ standalone: true }"
                   [virtualScroll]="true"
                   [virtualScrollItemSize]="20"
+                  [disabled]="disableDeadlineList"
                   styleClass="w-full"
                   placeholder="Select timezone"
                   optionLabel="label"
@@ -448,6 +455,7 @@
             [options]="deadlinePMList"
             [(ngModel)]="item.pmId"
             [ngModelOptions]="{ standalone: true }"
+            [disabled]="disableDeadlineList"
             styleClass="w-full"
             placeholder="Select PM"
             optionLabel="engName"
@@ -500,6 +508,7 @@
                 [options]="deadlineAMList"
                 [(ngModel)]="item.clientFacingId"
                 [ngModelOptions]="{ standalone: true }"
+                [disabled]="disableDeadlineList"
                 styleClass="w-full"
                 placeholder="Select Client Facing"
                 optionLabel="engName"
@@ -514,10 +523,9 @@
         <div class="top">
           <label class="label">&nbsp;</label>
         </div>
-        <div class="flex justify-end gap-3">
+        <div class="flex justify-end gap-3" *ngIf="!disableDeadlineList">
           <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="onAddDeadline(i)"></app-button>
-          <app-button *ngIf="i !== 0" icon="red-minus" [type]="buttonType.Danger"
-                      (click)="onRemoveDeadline(i)"></app-button>
+          <app-button *ngIf="i !== 0" icon="red-minus" [type]="buttonType.Danger" (click)="onRemoveDeadline(i)"></app-button>
           <app-button icon="copy-03" [type]="buttonType.OutlineSuccess" (click)="onMultipleDuplicate()"></app-button>
         </div>
       </div>
@@ -550,10 +558,9 @@
 </div>
 
 <div class="footer flex justify-end">
-  <app-button label="Save" [type]="buttonType.Primary" (click)="onSave()" />
-  <app-button *ngIf="detail" label="HO to PM" [type]="buttonType.OutlinePrimary" (click)="onSave()"></app-button>
+  <app-button *ngIf="!item?.isLocked" label="Save" [type]="buttonType.Primary" (click)="onSave()" />
+  <app-button *ngIf="!item?.isLocked && detail" label="HO to PM" [type]="buttonType.OutlinePrimary" (click)="onSave()"></app-button>
   <app-button label="Close" [type]="buttonType.Secondary" (click)="onClose()"></app-button>
 </div>
-<app-multiple-duplicate-form [(visible)]="showMultipleDuplicate"
-                             (setNum)="onSetNumOfDuplicate($event)"></app-multiple-duplicate-form>
+<app-multiple-duplicate-form [(visible)]="showMultipleDuplicate" (setNum)="onSetNumOfDuplicate($event)"></app-multiple-duplicate-form>
 <app-ho-email-form *ngIf="showHoEmailForm" [(visible)]="showHoEmailForm" [item]="detail!.id" />

@@ -8,7 +8,10 @@
 >
   <ng-template appTemplate="header">
     <div class="w-full flex justify-between">
-      <div>Project Details - {{ this.project?.code }}</div>
+      <div class="flex gap-3 items-center">
+        <div>Project Details - {{ this.project?.code }}</div>
+        <app-icon *ngIf="project?.isLocked" svgIcon="lock-01" [size]="sizeEnum.LG"></app-icon>
+      </div>
       <div>
         <span *ngIf="project" class="header-status">{{ project.status }}</span>
       </div>

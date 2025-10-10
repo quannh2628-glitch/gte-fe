@@ -111,8 +111,7 @@
         </div>
       </div>
       <div class="grid grid-cols-4 gap-8 mb-4">
-        <div class="field col-span-1"
-             [class.error]="submitted && (email.errors?.['required'] || email.errors?.['email'])">
+        <div class="field col-span-1" [class.error]="submitted && (email.errors?.['required'] || email.errors?.['email'])">
           <div class="top">
             <label class="label require">Primary Email</label>
             <p class="message" *ngIf="email.errors?.['required']">This field is required</p>
@@ -128,8 +127,7 @@
           <div class="flex justify-between items-center mt-4">
             <ng-container *ngFor="let item of dropdown.supplierLevels">
               <div class="flex gap-3 items-center">
-                <p-checkbox [value]="item.value" [binary]="false" [formControl]="level"
-                            (onChange)="onSupplierLevelChange(item.value)" />
+                <p-checkbox [value]="item.value" [binary]="false" [formControl]="level" (onChange)="onSupplierLevelChange(item.value)" />
                 <label>{{ item.label }}</label>
               </div>
             </ng-container>

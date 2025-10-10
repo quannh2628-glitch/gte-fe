@@ -73,4 +73,8 @@ export class ProjectService {
   getById(id: string) {
     return this.http.get(`project/${id}`);
   }
+
+  update(id: string, body: any) {
+    return this.http.put(`project/${id}`, body);
+  }
 }

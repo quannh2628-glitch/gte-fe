@@ -50,8 +50,7 @@
           <div class="top">
             <label class="label">Created Date</label>
           </div>
-          <p-datePicker styleClass="w-full" [formControl]="createdDate" [dateFormat]="pDateFormat"
-                        [showIcon]="true"></p-datePicker>
+          <p-datePicker styleClass="w-full" [formControl]="createdDate" [dateFormat]="pDateFormat" [showIcon]="true"></p-datePicker>
         </div>
       </div>
       <div class="grid grid-cols-3 gap-8 mb-4">
@@ -121,8 +120,7 @@
       </div>
       <div class="grid grid-cols-3 gap-8 mb-4">
         <div class="col-span-1 grid grid-cols-5">
-          <div class="field col-span-5"
-               [class.error]="submitted && (amount.errors?.['required'] || currencyId.errors?.['required'])">
+          <div class="field col-span-5" [class.error]="submitted && (amount.errors?.['required'] || currencyId.errors?.['required'])">
             <div class="top">
               <label class="label require">Deal Value</label>
               <p class="message">This field is required.</p>
@@ -175,8 +173,7 @@
           <label class="label require">Latest Updates</label>
           <p class="message">This field is required.</p>
         </div>
-        <textarea pTextarea class="w-full" rows="3" [formControl]="lastActivity"
-                  placeholder="Type latest updates"></textarea>
+        <textarea pTextarea class="w-full" rows="3" [formControl]="lastActivity" placeholder="Type latest updates"></textarea>
       </div>
       <div class="field mb-4">
         <div class="top">
@@ -191,8 +188,7 @@
         ></textarea>
       </div>
       <div class="flex justify-end" *ngIf="detail">
-        <app-button icon="message-chat-square" label="Activity" [type]="buttonType.OutlinePrimary"
-                    (click)="onShowActivity()" />
+        <app-button icon="message-chat-square" label="Activity" [type]="buttonType.OutlinePrimary" (click)="onShowActivity()" />
       </div>
     </div>
   </ng-template>

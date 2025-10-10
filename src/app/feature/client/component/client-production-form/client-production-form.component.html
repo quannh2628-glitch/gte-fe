@@ -9,21 +9,12 @@
 <div class="form grid grid-cols-6 gap-4" [formGroup]="mForm">
   <div class="menu col-span-1 flex flex-col gap-3">
     <div class="item require label-1" [class.selected]="selectedField == 1" (click)="onScrollToField(1)">Overview</div>
-    <div class="item require label-2" [class.selected]="selectedField == 2" (click)="onScrollToField(2)">Scope of Work
-    </div>
+    <div class="item require label-2" [class.selected]="selectedField == 2" (click)="onScrollToField(2)">Scope of Work</div>
     <div class="item label-3" [class.selected]="selectedField == 3" (click)="onScrollToField(3)">Portals & Systems</div>
-    <div class="item require label-4" [class.selected]="selectedField == 4" (click)="onScrollToField(4)">Client's
-      Hand-off Process
-    </div>
-    <div class="item require label-5" [class.selected]="selectedField == 5" (click)="onScrollToField(5)">Client's
-      Hand-back Process
-    </div>
-    <div class="item label-6" [class.selected]="selectedField == 6" (click)="onScrollToField(6)">Reference/Linguistic
-      Materials
-    </div>
-    <div class="item label-7" [class.selected]="selectedField == 7" (click)="onScrollToField(7)">Linguistic Query
-      Management
-    </div>
+    <div class="item require label-4" [class.selected]="selectedField == 4" (click)="onScrollToField(4)">Client's Hand-off Process</div>
+    <div class="item require label-5" [class.selected]="selectedField == 5" (click)="onScrollToField(5)">Client's Hand-back Process</div>
+    <div class="item label-6" [class.selected]="selectedField == 6" (click)="onScrollToField(6)">Reference/Linguistic Materials</div>
+    <div class="item label-7" [class.selected]="selectedField == 7" (click)="onScrollToField(7)">Linguistic Query Management</div>
     <div class="item label-8" [class.selected]="selectedField == 8" (click)="onScrollToField(8)">Technical Support</div>
     <div class="item label-9" [class.selected]="selectedField == 9" (click)="onScrollToField(9)">Resource</div>
     <div class="item label-10" [class.selected]="selectedField == 10" (click)="onScrollToField(10)">Other Notes</div>
@@ -44,8 +35,7 @@
       <ckeditor class="w-full" [formControl]="scopeOfWork" [config]="ckEditorConfig" />
     </div>
     <div class="mb-4 dialog-table field-3">
-      <app-production-portal-system [canEdit]="canEdit" [item]="item!"
-                                    [selected]="selectedField == 3"></app-production-portal-system>
+      <app-production-portal-system [canEdit]="canEdit" [item]="item!" [selected]="selectedField == 3"></app-production-portal-system>
     </div>
     <div class="field mb-4 field-4" [class.error]="submitted && handOffProcess.errors?.['required']">
       <div class="top">

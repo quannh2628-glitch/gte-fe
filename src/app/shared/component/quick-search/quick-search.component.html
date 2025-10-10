@@ -11,6 +11,7 @@
     (completeMethod)="onSearch($event)"
     (ngModelChange)="onQuickSearchChange()"
     (onClear)="onClear()"
+    [disabled]="disableQuickSearch"
   >
     <ng-template let-item pTemplate="item">
       <ng-container *ngTemplateOutlet="optionTemplate; context: { $implicit: item }"></ng-container>

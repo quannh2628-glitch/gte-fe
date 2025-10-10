@@ -11,8 +11,7 @@
       <div formArrayName="bankInfoList">
         <div class="bank-info" *ngFor="let info of bankInfoList.controls; index as idx" [formGroupName]="idx">
           <div class="grid grid-cols-2 gap-8 my-4">
-            <div class="field col-span-1"
-                 [class.error]="submitted && info.get('beneficiaryName')?.errors?.['required']">
+            <div class="field col-span-1" [class.error]="submitted && info.get('beneficiaryName')?.errors?.['required']">
               <div class="top">
                 <label class="label require">Beneficiary Name {{ idx + 1 }}</label>
                 <p class="message">This field is required</p>
@@ -86,8 +85,7 @@
                 <input pInputText class="w-full" formControlName="note" />
               </div>
               <div class="col-span-1 flex justify-end gap-4">
-                <app-button icon="green-plus" [type]="buttonType.OutlineSuccess"
-                            (click)="onAddNewBankInfo()"></app-button>
+                <app-button icon="green-plus" [type]="buttonType.OutlineSuccess" (click)="onAddNewBankInfo()"></app-button>
                 <app-button
                   *ngIf="idx !== 0 || bankInfoList.controls!.length > 1"
                   icon="red-minus"

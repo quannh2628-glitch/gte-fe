@@ -26,6 +26,7 @@ export class QuickSearchComponent implements OnChanges, AfterContentInit {
   @Input() numOfChar = 2;
   @Input() placeholder = 'Enter Name, short name or ID';
   @Input() optLabel = 'fullName';
+  @Input() disableQuickSearch = false;
   @Output() selectedQuickItemChange = new EventEmitter<any>();
   @Output() search = new EventEmitter<any>();
   isQuickSearching = false;

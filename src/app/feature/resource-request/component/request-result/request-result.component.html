@@ -1,7 +1,6 @@
 <div class="result-table">
   <div class="w-full flex justify-end">
-    <app-button *ngIf="canCreate" [icon]="'plus-circle'" [label]="'Add Request Result'" [type]="buttonType.Primary"
-                (click)="onCreate()" />
+    <app-button *ngIf="canCreate" [icon]="'plus-circle'" [label]="'Add Request Result'" [type]="buttonType.Primary" (click)="onCreate()" />
   </div>
   <div class="flex-1">
     <app-table
@@ -43,8 +42,8 @@
 <ng-template #attachment let-row>
   <div class="w-[150px] flex">
     <span *ngIf="row.attachment" class="text-blue-500 cursor-pointer" (click)="onDownloadFile(row.attachment)">{{
-        row.attachment.name
-      }}</span>
+      row.attachment.name
+    }}</span>
   </div>
 </ng-template>
 <ng-template #note let-row>
