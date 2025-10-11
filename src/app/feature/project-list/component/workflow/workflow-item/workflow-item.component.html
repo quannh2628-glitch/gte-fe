@@ -67,4 +67,11 @@
   [project]="project"
   (reload)="getByPage()"
 ></app-new-task-form>
-<app-task-view *ngIf="showView" [(visible)]="showView" [task]="selectedItem!" [langPair]="langPair" [project]="project"></app-task-view>
+<app-task-view
+  *ngIf="showView"
+  [(visible)]="showView"
+  [task]="selectedItem!"
+  [langPair]="langPair"
+  (hoEmail)="onHoEmail($event)"
+></app-task-view>
+<app-task-ho-email *ngIf="showHOEmail" [(visible)]="showHOEmail" [hoEmail]="hoEmail!" (reload)="getByPage()"></app-task-ho-email>

@@ -15,12 +15,13 @@ import { ProjectTableModel } from '../../model/project-table.model';
 import { CreateDropdownService } from '../../resolver/create-dropdown.service';
 import { TableFilterDropdownService } from '../../resolver/table-filter-dropdown.service';
 import { ProjectService } from '../../service/project.service';
+import { WorkflowDataService } from '../../service/workflow-data.service';
 
 @Component({
   selector: 'app-project-list-manage',
   templateUrl: './project-list-manage.component.html',
   styleUrl: './project-list-manage.component.scss',
-  providers: [CreateDropdownService, TableFilterDropdownService],
+  providers: [CreateDropdownService, TableFilterDropdownService, WorkflowDataService],
 })
 export class ProjectListManageComponent implements AfterContentInit {
   columns = _.cloneDeep(ProjectTableColumns);
@@ -43,6 +44,7 @@ export class ProjectListManageComponent implements AfterContentInit {
     private activatedRoute: ActivatedRoute,
     private createDropdownService: CreateDropdownService,
     private tableFilterDropdownService: TableFilterDropdownService,
+    private workflowDataService: WorkflowDataService,
     private projectService: ProjectService,
     private toastService: ToastService,
     private confirmService: ConfirmDialogService,
@@ -226,6 +228,7 @@ export class ProjectListManageComponent implements AfterContentInit {
 
   onView(row: ProjectTableModel, tab: number) {
     this.selectedItem = row;
+    this.workflowDataService.setProject(row);
     this.viewTab = tab;
     this.showViewForm = true;
   }

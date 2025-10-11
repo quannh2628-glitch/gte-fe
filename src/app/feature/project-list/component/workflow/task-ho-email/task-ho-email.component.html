@@ -1,0 +1,76 @@
+<app-form-layout
+  [visible]="visible"
+  pageTitle="HO Template"
+  [actionList]="actionList"
+  (visibleChange)="onClose()"
+  (close)="onClose()"
+  (save)="onSave()"
+  [layoutWidth]="dialogSize.LG"
+  [dialogMode]="dialogMode.Gray"
+>
+  <ng-template appTemplate="content">
+    <div class="form" [formGroup]="mForm">
+      <div class="field mb-4" [class.error]="submitted && sender.errors?.['required']">
+        <div class="top">
+          <label class="label require">Sender</label>
+          <p class="message">This field is required</p>
+        </div>
+        <input pInputText [formControl]="sender" class="w-1/2" />
+      </div>
+      <div class="field mb-4">
+        <div class="top">
+          <label class="label">To</label>
+        </div>
+        <div>
+          <input pInputText [formControl]="to" class="w-full" />
+        </div>
+      </div>
+      <div class="field mb-4">
+        <div class="top">
+          <label class="label">CC</label>
+        </div>
+        <div>
+          <p-multiSelect
+            [options]="cList"
+            [formControl]="cc"
+            styleClass="w-full"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select email(s)"
+            appendTo="body"
+          ></p-multiSelect>
+        </div>
+      </div>
+      <div class="field mb-4">
+        <div class="top">
+          <label class="label">BCC</label>
+        </div>
+        <div class="bg-white rounded-lg">
+          <p-multiSelect
+            [options]="cList"
+            [formControl]="bcc"
+            styleClass="w-full"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select email(s)"
+            appendTo="body"
+          ></p-multiSelect>
+        </div>
+      </div>
+      <div class="field mb-4" [class.error]="submitted && subject.errors?.['required']">
+        <div class="top">
+          <label class="label require">Subject</label>
+          <p class="message">This field is required</p>
+        </div>
+        <input pInputText class="w-full" [formControl]="subject" placeholder="Type Subject" />
+      </div>
+      <div class="field mb-4">
+        <div class="top">
+          <label class="label require">Content</label>
+          <p class="message">This field is required</p>
+        </div>
+        <ckeditor class="w-full" [formControl]="emailContent"></ckeditor>
+      </div>
+    </div>
+  </ng-template>
+</app-form-layout>

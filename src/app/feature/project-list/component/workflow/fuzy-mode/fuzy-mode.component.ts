@@ -1,5 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ButtonType } from '@enum/button.type';
 import { DialogMode, DialogSize } from '@enum/dialog.enum';
+import { ActBtnCancel, ActBtnSave, ActionButtonModel } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ToastService } from '@service/toast.service';
 import { FuzyModeModel } from '../../../model/fuzy-mode.model';
@@ -24,6 +26,10 @@ export class FuzyModeComponent implements OnInit {
   fuzyModeList: FuzyModeModel[] = [];
   totalQuantity: number | null = null;
   totalWWC: number | null = null;
+  actionList: ActionButtonModel[] = [
+    { ...ActBtnSave, command: () => this.onSave() },
+    { ...ActBtnCancel, command: () => this.onClose() },
+  ];
   constructor(
     private workflowService: WorkflowService,
     private toastService: ToastService,
@@ -44,7 +50,7 @@ export class FuzyModeComponent implements OnInit {
   }
 
   onClose() {
-    this.savedFuzyMode.emit([]);
+    // this.savedFuzyMode.emit([]);
     this.visibleChange.emit(false);
   }
 

@@ -2,8 +2,7 @@
   [visible]="visible"
   pageTitle="Fuzy mode"
   (visibleChange)="onClose()"
-  (close)="onClose()"
-  (save)="onSave()"
+  [actionList]="actionList"
   [layoutWidth]="dialogSize.SM"
   [dialogMode]="dialogMode.Gray"
 >

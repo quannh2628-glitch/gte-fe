@@ -10,12 +10,16 @@ import { AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { CheckboxChangeEvent } from 'primeng/checkbox';
 import { SelectChangeEvent } from 'primeng/select';
 import { DatetimeHelper } from '../../../../../shared/helper/datetime.helper';
+import { FileHelper } from '../../../../../shared/helper/file.helper';
+import { TaskStatusEnum } from '../../../enum/workflow.enum';
 import { FuzyModeModel } from '../../../model/fuzy-mode.model';
 import { ProjectTableModel } from '../../../model/project-table.model';
+import { TaskHoEmailModel } from '../../../model/task-ho-email.model';
 import { TaskServiceSupplierModel } from '../../../model/task-service-supplier.model';
 import { TaskSupplierQuicksearchModel } from '../../../model/task-supplier-quicksearch.model';
 import { ProjectLangPairModel, TaskDetailModel, TaskTableModel, WorkflowDeadlineModel } from '../../../model/workflow.model';
 import { TaskDataService } from '../../../service/task-data.service';
+import { WorkflowDataService } from '../../../service/workflow-data.service';
 import { WorkflowService } from '../../../service/workflow.service';
 
 @Component({
@@ -26,11 +30,12 @@ import { WorkflowService } from '../../../service/workflow.service';
 export class TaskDetailComponent implements OnChanges {
   pDateFormat = DatetimeHelper.P_DATE_FORMAT;
   buttonType = ButtonType;
-  @Input() project?: ProjectTableModel;
+  project!: ProjectTableModel;
   @Input() langPair?: ProjectLangPairModel;
   @Input() task!: TaskTableModel;
   @Output() visibleChange = new EventEmitter();
-  @Output() setTitle = new EventEmitter();
+  @Output() setDetail = new EventEmitter();
+  @Output() hoEmail = new EventEmitter();
   detail?: TaskDetailModel;
   mForm!: FormGroup;
   submitted = false;
@@ -46,6 +51,9 @@ export class TaskDetailComponent implements OnChanges {
   otherFilesModel: FileModel[] = [];
   otherFiles: any[] = [];
   fuzyModeList: FuzyModeModel[] = [];
+  disableSupplierSearch = false;
+  taskStatusEnum = TaskStatusEnum;
+  isShowHOEmail = false;
   constructor(
     private workflowService: WorkflowService,
     private toastService: ToastService,
@@ -53,7 +61,9 @@ export class TaskDetailComponent implements OnChanges {
     private fb: FormBuilder,
     private fileService: FileService,
     public dropdown: TaskDataService,
+    private workflowDataService: WorkflowDataService,
   ) {
+    this.project = this.workflowDataService.project!;
     this.mForm = this.fb.group({
       languagePair: [{ value: '', disabled: true }],
       previousWorkflowId: [null],
@@ -79,8 +89,8 @@ export class TaskDetailComponent implements OnChanges {
       this.fb.group({
         deadline: [null, [Validators.required]],
         deadlineTimezone: [null, [Validators.required]],
-        deliveryTime: [null],
-        deliveryTimezone: [null],
+        deliveryTime: [{ value: null, disabled: true }],
+        deliveryTimezone: [{ value: null, disabled: true }],
         volumeToDeadline: [null, [Validators.required]],
         note: [null],
       }),
@@ -121,29 +131,22 @@ export class TaskDetailComponent implements OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
     const { task } = changes;
     if (task && task.currentValue) {
-      this.workflowService.getById(this.task.id).subscribe((res: ApiResponseModel) => {
-        if (res.succeeded) {
-          this.detail = res.data as TaskDetailModel;
-          this.setTitle.emit(this.detail.title);
-          this.bindFormData();
-          return;
-        }
-        this.toastService.responseError(res);
-      });
+      this.getDetail();
     }
   }
 
   bindFormData() {
     this.languagePair.setValue(this.detail!.languagePair);
     this.previousWorkflowId.setValue(this.detail?.previousWorkflowId);
-    this.ho.setValue(DatetimeHelper.datetimeStrToDate(this.detail?.ho));
-    this.hoTimezone.setValue(this.detail?.hoTimezone);
+    this.detail?.ho && this.ho.setValue(DatetimeHelper.datetimeStrToDate(this.detail?.ho));
+    this.detail?.hoTimezone && this.hoTimezone.setValue(this.detail?.hoTimezone);
     this.hb.setValue(DatetimeHelper.datetimeStrToDate(this.detail?.hb));
     this.hbTimezone.setValue(this.detail?.hbTimezone);
     this.selectedQuickItem = {
       id: this.detail?.translatorId!,
       fullName: this.detail?.translator!,
     };
+    this.getServiceBySupplierId(this.detail!.translatorId!);
     this.serviceId.setValue(this.detail?.serviceId);
     this.unitPrice.setValue(this.detail?.unitPrice);
     this.currencyUnit.setValue(`${this.detail?.currency}/${this.detail?.unit}`);
@@ -161,6 +164,14 @@ export class TaskDetailComponent implements OnChanges {
         this.addDeadline(undefined, item);
       });
     }
+    ({ fileObjects: this.workingFilesModel, files: this.workingFiles } = FileHelper.setFiles(this.detail!.workflowWorkings));
+    ({ fileObjects: this.referenceFilesModel, files: this.referenceFiles } = FileHelper.setFiles(this.detail!.workflowReferences));
+    ({ fileObjects: this.otherFilesModel, files: this.otherFiles } = FileHelper.setFiles(this.detail!.workflowOthers));
+    if (this.detail?.statusName == TaskStatusEnum.CONFIRMATION_PENDING) {
+      this.disableSupplierSearch = true;
+      this.previousWorkflowId.disable();
+      this.previousWorkflowId.updateValueAndValidity();
+    }
   }
 
   onAddDeadline(idx: number) {
@@ -175,12 +186,12 @@ export class TaskDetailComponent implements OnChanges {
     if (typeof this.selectedQuickItem == 'string') {
       return;
     }
+    this.getServiceBySupplierId((this.selectedQuickItem as TaskSupplierQuicksearchModel).id);
+  }
+
+  getServiceBySupplierId(id: string) {
     this.workflowService
-      .serviceBySupplierAndLangPair(
-        (this.selectedQuickItem as TaskSupplierQuicksearchModel).id,
-        this.langPair!.sourceLanguage,
-        this.langPair!.targetLanguage,
-      )
+      .serviceBySupplierAndLangPair(id, this.langPair!.sourceLanguage, this.langPair!.targetLanguage)
       .subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
           this.serviceList = (res.data || []) as TaskServiceSupplierModel[];
@@ -293,29 +304,44 @@ export class TaskDetailComponent implements OnChanges {
   }
 
   onAssign() {
+    this.isShowHOEmail = true;
     const body = this.validateData();
     if (!body) {
       return;
     }
-    this.workflowService.assignTask(this.task!.id, body).subscribe((res: ApiResponseModel) => {
-      if (res.succeeded) {
-        this.toastService.success('Task is updated!');
-        this.visibleChange.emit(false);
-        return;
-      }
-      this.toastService.responseError(res);
-    });
+    this.updateTask(body);
   }
 
   onSave() {
+    this.isShowHOEmail = false;
     const body = this.validateData();
     if (!body) {
       return;
     }
+    this.updateTask(body);
+  }
+
+  onSaveAndSendUpdate() {
+    this.isShowHOEmail = true;
+    const body = this.validateData();
+    if (!body) {
+      return;
+    }
+    this.updateTask(body);
+  }
+
+  updateTask(body: any) {
     this.workflowService.updateTask(this.task!.id, body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
         this.toastService.success('Task is updated!');
-        this.visibleChange.emit(false);
+        if (this.isShowHOEmail) {
+          this.isShowHOEmail = false;
+          this.hoEmail.emit(res.data as TaskHoEmailModel);
+          return;
+        }
+
+        this.detail = res.data.taskDetail;
+        this.bindFormData();
         return;
       }
       this.toastService.responseError(res);
@@ -340,8 +366,8 @@ export class TaskDetailComponent implements OnChanges {
         ...i,
         deadline: DatetimeHelper.datetimeToStr(i.deadline),
         deliveryTime: DatetimeHelper.datetimeToStr(i.deliveryTime),
-        fuzyModes: this.fuzyModeList,
       })),
+      fuzyModes: this.fuzyModeList,
       translatorId: this.selectedQuickItem.id,
     };
     return body;
@@ -366,6 +392,69 @@ export class TaskDetailComponent implements OnChanges {
   onSaveFuzyMode(fuzyList: FuzyModeModel[]) {
     this.fuzyModeList = fuzyList;
     this.quantity.setValue(this.fuzyModeList.reduce((total, item) => total + item.wwc, 0));
+  }
+
+  onRemoveSupplier() {
+    this.confirmService.confirmProcess('Are you sure to remove the supplier from this Task?')?.subscribe((confirm: boolean) => {
+      if (confirm) {
+        this.workflowService.removeSupplier(this.task!.id).subscribe((res: ApiResponseModel) => {
+          if (res.succeeded) {
+            this.toastService.success('Supplier is removed!');
+            this.visibleChange.emit(false);
+            return;
+          }
+          this.toastService.responseError(res);
+        });
+      }
+    });
+  }
+
+  onAccept() {
+    this.confirmService
+      .confirmProcess(
+        'This action will change the Task from ‘Confirmation Pending’ to ‘Working’. Are you sure to perform this action for the supplier?',
+      )
+      ?.subscribe((confirm: boolean) => {
+        if (confirm) {
+          this.workflowService.acceptTaskByPM(this.task!.id).subscribe((res: ApiResponseModel) => {
+            if (res.succeeded) {
+              this.toastService.success('Task is accepted for the Supplier!');
+              this.getDetail();
+              return;
+            }
+            this.toastService.responseError(res);
+          });
+        }
+      });
+  }
+
+  getDetail() {
+    this.workflowService.getById(this.task.id).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.detail = res.data as TaskDetailModel;
+        this.setDetail.emit(this.detail);
+        this.bindFormData();
+        return;
+      }
+      this.toastService.responseError(res);
+    });
+  }
+
+  onSendPO() {}
+
+  onAbort() {
+    this.confirmService.confirmProcess('Are you sure to abort this Task?')?.subscribe((confirm: boolean) => {
+      if (confirm) {
+        this.workflowService.abortTask(this.task!.id).subscribe((res: ApiResponseModel) => {
+          if (res.succeeded) {
+            this.toastService.success('Task is aborted. Please cancel the PO if the task is no longer used!');
+            this.getDetail();
+            return;
+          }
+          this.toastService.responseError(res);
+        });
+      }
+    });
   }
 
   get languagePair() {

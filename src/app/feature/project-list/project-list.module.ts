@@ -14,6 +14,7 @@ import { NewTaskFormComponent } from './component/workflow/new-task-form/new-tas
 import { NewWorkflowFormComponent } from './component/workflow/new-workflow-form/new-workflow-form.component';
 import { TaskDeliveryComponent } from './component/workflow/task-delivery/task-delivery.component';
 import { TaskDetailComponent } from './component/workflow/task-detail/task-detail.component';
+import { TaskHoEmailComponent } from './component/workflow/task-ho-email/task-ho-email.component';
 import { TaskLogsComponent } from './component/workflow/task-logs/task-logs.component';
 import { TaskViewComponent } from './component/workflow/task-view/task-view.component';
 import { ViewWorkflowFormComponent } from './component/workflow/view-workflow-form/view-workflow-form.component';
@@ -55,6 +56,7 @@ import { TableFilterDropdownResolver } from './resolver/table-filter-dropdown.re
     TaskDeliveryComponent,
     TaskLogsComponent,
     FuzyModeComponent,
+    TaskHoEmailComponent,
   ],
 })
 export class ProjectListModule {}

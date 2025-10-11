@@ -12,6 +12,7 @@ import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { AppState } from '../../../../shared/state/app.state';
 import { ProjectModel, ProjectTableModel } from '../../model/project-table.model';
 import { ProjectService } from '../../service/project.service';
+import { WorkflowDataService } from '../../service/workflow-data.service';
 
 @Component({
   selector: 'app-project-detail',
@@ -20,7 +21,6 @@ import { ProjectService } from '../../service/project.service';
 })
 export class ProjectDetailComponent implements OnChanges {
   @Input() visible = false;
-  @Input() project?: ProjectTableModel;
   @Input() leadId?: string;
   @Input() selectedTab = 1;
   @Output() visibleChange = new EventEmitter<boolean>();
@@ -36,26 +36,30 @@ export class ProjectDetailComponent implements OnChanges {
     { ...ActBtnCancel, command: () => this.onClose() },
   ];
   user!: UserModel;
+  project!: ProjectTableModel;
   projectDetail!: ProjectModel;
   constructor(
     private appState: AppState,
     private projectService: ProjectService,
     private toastService: ToastService,
+    private workflowDataService: WorkflowDataService,
   ) {
     this.user = this.appState.profile()!;
+    this.project = this.workflowDataService.project!;
+    this.getProjectDetail();
   }
   sizeEnum = SizeEnum;
-  ngOnChanges(changes: SimpleChanges): void {
-    const { project } = changes;
-    if (project && project.currentValue) {
-      this.projectService.getById(this.project!.id).subscribe((res: ApiResponseModel) => {
-        if (res.succeeded) {
-          this.projectDetail = res.data as ProjectModel;
-          return;
-        }
-        this.toastService.responseError(res);
-      });
-    }
+  ngOnChanges(changes: SimpleChanges): void {}
+
+  getProjectDetail() {
+    this.projectService.getById(this.project!.id).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.projectDetail = res.data as ProjectModel;
+        this.workflowDataService.setProjectDetail(this.projectDetail);
+        return;
+      }
+      this.toastService.responseError(res);
+    });
   }
   onClose() {
     this.visibleChange.emit(false);

@@ -84,6 +84,7 @@
           [quickSearchList]="quickSearchList"
           [(selectedQuickItem)]="selectedQuickItem"
           [numOfChar]="1"
+          [disableQuickSearch]="disableSupplierSearch"
           (selectedQuickItemChange)="onSetQuickSearchItem($event)"
           (search)="onSearch($event)"
           [placeholder]="'Enter name or ID'"
@@ -329,8 +330,8 @@
           <div class="top">
             <label class="label">Delivery Time</label>
           </div>
-          <div class="flex flex-end">
-            <div class="flex-1">
+          <div class="grid grid-cols-5 gap-2">
+            <div class="col-span-3">
               <p-datePicker
                 styleClass="w-full"
                 appendTo="body"
@@ -339,7 +340,7 @@
                 formControlName="deliveryTime"
               ></p-datePicker>
             </div>
-            <div>
+            <div class="col-span-2">
               <p-select
                 [options]="dropdown.timezones"
                 formControlName="deliveryTimezone"
@@ -383,8 +384,22 @@
   </div>
 </div>
 <div class="footer flex justify-end">
-  <app-button label="Assign" [type]="buttonType.Primary" (click)="onAssign()"></app-button>
-  <app-button label="Save" [type]="buttonType.Primary" (click)="onSave()"></app-button>
+  <ng-container *ngIf="detail?.statusName == taskStatusEnum.DRAFT || detail?.statusName == taskStatusEnum.BLANK">
+    <app-button label="Assign" [type]="buttonType.Primary" (click)="onAssign()"></app-button>
+    <app-button label="Save" [type]="buttonType.Primary" (click)="onSave()"></app-button>
+  </ng-container>
+  <ng-container *ngIf="detail?.statusName == taskStatusEnum.CONFIRMATION_PENDING">
+    <app-button label="Save & Send Updates" [type]="buttonType.Primary" (click)="onSaveAndSendUpdate()"></app-button>
+    <app-button label="Save" [type]="buttonType.Primary" (click)="onSave()"></app-button>
+    <app-button label="Remove Supplier" [type]="buttonType.Danger" (click)="onRemoveSupplier()"></app-button>
+    <app-button label="Accept" [type]="buttonType.Secondary" (click)="onAccept()"></app-button>
+  </ng-container>
+  <ng-container *ngIf="detail?.statusName == taskStatusEnum.WORKING">
+    <app-button label="Save & Send Updates" [type]="buttonType.Primary" (click)="onSaveAndSendUpdate()"></app-button>
+    <app-button label="Save" [type]="buttonType.Primary" (click)="onSave()"></app-button>
+    <app-button label="Send PO" [type]="buttonType.OutlinePrimary" (click)="onSendPO()"></app-button>
+    <app-button label="Abort" [type]="buttonType.Danger" (click)="onAbort()"></app-button>
+  </ng-container>
   <app-button label="Close" [type]="buttonType.Secondary" (click)="onClose()"></app-button>
 </div>
 <app-fuzy-mode

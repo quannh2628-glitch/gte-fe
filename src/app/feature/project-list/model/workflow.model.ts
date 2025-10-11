@@ -1,3 +1,5 @@
+import { FileModel } from '@model/file.model';
+
 export interface TaskTableModel {
   id: string;
   index: number;
@@ -48,6 +50,9 @@ export interface TaskDetailModel {
   fileComponent: string;
   instruction: string;
   workflowDeadlines: WorkflowDeadlineModel[];
+  workflowOthers: FileModel[];
+  workflowReferences: FileModel[];
+  workflowWorkings: FileModel[];
 }
 
 export interface ProjectLangPairModel {

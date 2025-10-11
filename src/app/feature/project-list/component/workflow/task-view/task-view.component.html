@@ -8,9 +8,9 @@
 >
   <ng-template appTemplate="header">
     <div class="w-full flex justify-between">
-      <div>{{ title }}</div>
+      <div>{{ detail?.title }}</div>
       <div>
-        <span *ngIf="project" class="header-status">{{ task.statusName }}</span>
+        <span *ngIf="project" class="header-status">{{ detail?.statusName }}</span>
       </div>
     </div>
   </ng-template>
@@ -30,7 +30,13 @@
       <p-tabpanels>
         <ng-container>
           <p-tabpanel [value]="1" *ngIf="selectedTab == 1">
-            <app-task-detail [project]="project" [langPair]="langPair" [task]="task" (setTitle)="onSetTitle($event)"></app-task-detail>
+            <app-task-detail
+              [langPair]="langPair"
+              [task]="task"
+              (setDetail)="onSetDetail($event)"
+              (visibleChange)="onClose()"
+              (hoEmail)="onHoEmail($event)"
+            ></app-task-detail>
           </p-tabpanel>
         </ng-container>
         <ng-container>

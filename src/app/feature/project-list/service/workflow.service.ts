@@ -91,4 +91,20 @@ export class WorkflowService {
   assignTask(id: string, body: any) {
     return this.http.put(`workflow/assign-task/${id}`, body);
   }
+
+  seHoEmail(formData: FormData) {
+    return this.http.post(`workflow/send-ho-email`, formData);
+  }
+
+  removeSupplier(id: string) {
+    return this.http.post(`workflow/remove-supplier-from-task/${id}`);
+  }
+
+  acceptTaskByPM(id: string) {
+    return this.http.post(`workflow/accept-task-by-pm/${id}`);
+  }
+
+  abortTask(id: string) {
+    return this.http.post(`workflow/abort-task/${id}`);
+  }
 }

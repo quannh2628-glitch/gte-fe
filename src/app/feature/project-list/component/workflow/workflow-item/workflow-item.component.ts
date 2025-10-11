@@ -8,7 +8,9 @@ import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { WorkflowTableColumns } from '../../../config/workflow.config';
 import { ProjectTableModel } from '../../../model/project-table.model';
+import { TaskHoEmailModel } from '../../../model/task-ho-email.model';
 import { ProjectLangPairModel, TaskTableModel } from '../../../model/workflow.model';
+import { WorkflowDataService } from '../../../service/workflow-data.service';
 import { WorkflowService } from '../../../service/workflow.service';
 
 @Component({
@@ -18,7 +20,7 @@ import { WorkflowService } from '../../../service/workflow.service';
 })
 export class WorkflowItemComponent implements AfterContentInit {
   @Input() langPair!: ProjectLangPairModel;
-  @Input() project!: ProjectTableModel;
+  project!: ProjectTableModel;
   showTable = true;
   buttonType = ButtonType;
   tableMode = TableMode;
@@ -33,13 +35,19 @@ export class WorkflowItemComponent implements AfterContentInit {
   showDuplicate = false;
   showView = false;
   sizeEnum = SizeEnum;
+  showHOEmail = false;
+  hoEmail?: TaskHoEmailModel;
   @ViewChild('status', { static: true }) statusTmp!: TemplateRef<any>;
   @ViewChild('autoForward', { static: true }) autoForwardTmp!: TemplateRef<any>;
   constructor(
     private workflowService: WorkflowService,
     private toastService: ToastService,
     private confirmService: ConfirmDialogService,
-  ) {}
+    private workflowDataService: WorkflowDataService,
+  ) {
+    this.project = this.workflowDataService.project!;
+  }
+
   ngAfterContentInit(): void {
     this.columns.forEach((column: TableColumModel) => {
       if (column.field == 'statusName') {
@@ -108,4 +116,9 @@ export class WorkflowItemComponent implements AfterContentInit {
   }
 
   onApproval(row: any) {}
+
+  onHoEmail(hoEmail: TaskHoEmailModel) {
+    this.hoEmail = hoEmail;
+    this.showHOEmail = true;
+  }
 }

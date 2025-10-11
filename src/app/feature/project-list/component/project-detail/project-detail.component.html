@@ -9,11 +9,11 @@
   <ng-template appTemplate="header">
     <div class="w-full flex justify-between">
       <div class="flex gap-3 items-center">
-        <div>Project Details - {{ this.project?.code }}</div>
-        <app-icon *ngIf="project?.isLocked" svgIcon="lock-01" [size]="sizeEnum.LG"></app-icon>
+        <div>Project Details - {{ this.project!.code }}</div>
+        <app-icon *ngIf="project!.isLocked" svgIcon="lock-01" [size]="sizeEnum.LG"></app-icon>
       </div>
       <div>
-        <span *ngIf="project" class="header-status">{{ project.status }}</span>
+        <span *ngIf="project" class="header-status">{{ project!.status }}</span>
       </div>
     </div>
   </ng-template>
@@ -38,7 +38,7 @@
         </ng-container>
         <ng-container *ngIf="canViewWorkflow">
           <p-tabpanel [value]="2" *ngIf="selectedTab == 2">
-            <app-workflow [project]="project!"></app-workflow>
+            <app-workflow></app-workflow>
           </p-tabpanel>
         </ng-container>
         <ng-container>

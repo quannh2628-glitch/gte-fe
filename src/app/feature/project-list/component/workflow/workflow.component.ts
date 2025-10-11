@@ -1,8 +1,9 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ToastService } from '@service/toast.service';
 import { ProjectTableModel } from '../../model/project-table.model';
 import { ProjectLangPairModel } from '../../model/workflow.model';
+import { WorkflowDataService } from '../../service/workflow-data.service';
 import { WorkflowService } from '../../service/workflow.service';
 
 @Component({
@@ -11,12 +12,15 @@ import { WorkflowService } from '../../service/workflow.service';
   styleUrl: './workflow.component.scss',
 })
 export class WorkflowComponent implements OnInit {
-  @Input() project!: ProjectTableModel;
   languagePairs: ProjectLangPairModel[] = [];
+  project!: ProjectTableModel;
   constructor(
     private workflowService: WorkflowService,
     private toastService: ToastService,
-  ) {}
+    private workflowDataService: WorkflowDataService,
+  ) {
+    this.project = this.workflowDataService.project!;
+  }
   ngOnInit(): void {
     this.workflowService.getLanguagePairs(this.project.id).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
