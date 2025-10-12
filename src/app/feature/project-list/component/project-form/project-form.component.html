@@ -559,7 +559,7 @@
 
 <div class="footer flex justify-end">
   <app-button *ngIf="!item?.isLocked" label="Save" [type]="buttonType.Primary" (click)="onSave()" />
-  <app-button *ngIf="!item?.isLocked && detail" label="HO to PM" [type]="buttonType.OutlinePrimary" (click)="onSave()"></app-button>
+  <app-button *ngIf="!item?.isLocked && detail" label="HO to PM" [type]="buttonType.OutlinePrimary" (click)="onHOToPM()"></app-button>
   <app-button label="Close" [type]="buttonType.Secondary" (click)="onClose()"></app-button>
 </div>
 <app-multiple-duplicate-form [(visible)]="showMultipleDuplicate" (setNum)="onSetNumOfDuplicate($event)"></app-multiple-duplicate-form>

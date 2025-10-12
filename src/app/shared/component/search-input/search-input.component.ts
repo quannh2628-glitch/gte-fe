@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { BehaviorSubject, debounceTime, skip } from 'rxjs';
 
 @Component({
@@ -6,7 +6,7 @@ import { BehaviorSubject, debounceTime, skip } from 'rxjs';
   templateUrl: './search-input.component.html',
   styleUrl: './search-input.component.scss',
 })
-export class SearchInputComponent implements OnInit {
+export class SearchInputComponent implements OnInit, OnDestroy {
   @Input() enterToSearch = true;
   @Output() onSearch = new EventEmitter();
   @Input() placeholder = 'Keyword';
@@ -26,5 +26,9 @@ export class SearchInputComponent implements OnInit {
   onClear() {
     this.keyword = '';
     this.onSearch.emit(this.keyword);
+  }
+
+  ngOnDestroy(): void {
+    this.debounceDelay$.unsubscribe();
   }
 }

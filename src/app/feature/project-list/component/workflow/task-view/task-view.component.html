@@ -41,7 +41,10 @@
         </ng-container>
         <ng-container>
           <p-tabpanel [value]="2" *ngIf="selectedTab == 2">
-            <app-task-delivery [project]="project" [langPair]="langPair" [task]="task"></app-task-delivery>
+            <app-task-delivery
+              [langPair]="langPair"
+              [task]="task"
+            ></app-task-delivery>
           </p-tabpanel>
         </ng-container>
         <ng-container>

@@ -3,7 +3,7 @@ import { TableColumModel } from '@model/base/table-colum.model';
 
 export const WorkflowTableColumns: TableColumModel[] = [
   { field: 'index', label: 'No', type: ColumnType.Text, width: '50px' },
-  { field: 'code', label: 'Task ID', type: ColumnType.Text, width: '200px' },
+  { field: 'code', label: 'Task ID', type: ColumnType.Template },
   { field: 'supplierName', label: 'Supplier Name', type: ColumnType.Text, width: '150px' },
   { field: 'assigner', label: 'Assigner', type: ColumnType.Text, width: '150px' },
   { field: 'deadlineString', label: 'Deadline', type: ColumnType.Text, width: '200px' },

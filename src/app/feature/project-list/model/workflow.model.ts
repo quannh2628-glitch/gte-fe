@@ -49,6 +49,7 @@ export interface TaskDetailModel {
   fileLocation: string;
   fileComponent: string;
   instruction: string;
+  isAborted: boolean;
   workflowDeadlines: WorkflowDeadlineModel[];
   workflowOthers: FileModel[];
   workflowReferences: FileModel[];

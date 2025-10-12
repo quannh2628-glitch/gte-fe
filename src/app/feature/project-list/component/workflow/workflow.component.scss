@@ -1,11 +1,21 @@
 @import 'variables';
 
 :host {
-  overflow: auto;
+  height: 100%;
+  overflow: hidden;
 
   .workflow {
-    padding: $space-md;
-    padding-top: $space-lg;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+
+    .content {
+      flex: 1;
+      overflow: auto;
+      padding: $space-md;
+      padding-top: $space-lg;
+    }
 
     .wf-item {
       background: white;

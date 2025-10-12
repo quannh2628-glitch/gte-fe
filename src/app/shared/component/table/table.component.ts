@@ -55,6 +55,8 @@ export class TableComponent implements OnChanges, OnInit, AfterContentInit {
   sizeEnum = SizeEnum;
   pageOptions = [5, 10, 20, 50, 100];
   loading$ = of(true);
+  firstLoad = true;
+
   constructor(private loadingService: LoadingService) {
     this.loading$ = this.loadingService.loading$.pipe(
       switchMap((loading) => {
@@ -117,6 +119,10 @@ export class TableComponent implements OnChanges, OnInit, AfterContentInit {
   }
 
   onChangePageSize() {
+    if (this.firstLoad) {
+      this.firstLoad = false;
+      return;
+    }
     this.table.onLazyLoad.emit({
       first: this.first,
       rows: this.pageSize,

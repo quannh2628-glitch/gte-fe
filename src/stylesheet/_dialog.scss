@@ -160,5 +160,32 @@
         }
       }
     }
+
+    &.dialog-fit-body {
+      width: 100% !important;
+      height: 100% !important;
+      max-height: unset;
+      max-width: unset !important;
+      border-radius: unset !important;
+      > .p-dialog-header {
+        border-radius: unset !important;
+      }
+
+      > .p-dialog-content {
+        padding: 0;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding-right: $space-md;
+        padding-left: $space-md;
+
+        .body {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+        }
+      }
+    }
   }
 }

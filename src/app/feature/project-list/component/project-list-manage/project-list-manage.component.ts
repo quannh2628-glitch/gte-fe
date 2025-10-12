@@ -97,6 +97,7 @@ export class ProjectListManageComponent implements AfterContentInit {
     this.getByPage();
   }
   getByPage(event: any = null) {
+    console.trace('getByPage');
     let pageIndex = this.first / this.pageSize + 1;
     if (event) {
       this.first = event.first;

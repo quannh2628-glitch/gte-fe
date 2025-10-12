@@ -117,6 +117,7 @@ export class TaskDetailComponent implements OnChanges {
       this.workflowDeadlines.insert(
         idx + 1,
         this.fb.group({
+          id: [item.id],
           deadline: [item.deadline, [Validators.required]],
           deadlineTimezone: [item.deadlineTimezone, [Validators.required]],
           deliveryTime: [{ value: item.deliveryTime, disabled: true }],
@@ -309,7 +310,21 @@ export class TaskDetailComponent implements OnChanges {
     if (!body) {
       return;
     }
-    this.updateTask(body);
+    this.workflowService.assignTask(this.task!.id, body).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.toastService.success('Task is assigned and HO email is sent to the Supplier!');
+        if (this.isShowHOEmail) {
+          this.isShowHOEmail = false;
+          this.hoEmail.emit(res.data as TaskHoEmailModel);
+          return;
+        }
+
+        this.detail = res.data.taskDetail;
+        this.bindFormData();
+        return;
+      }
+      this.toastService.responseError(res);
+    });
   }
 
   onSave() {
@@ -336,7 +351,7 @@ export class TaskDetailComponent implements OnChanges {
         this.toastService.success('Task is updated!');
         if (this.isShowHOEmail) {
           this.isShowHOEmail = false;
-          this.hoEmail.emit(res.data as TaskHoEmailModel);
+          this.hoEmail.emit(res.data.hoEmail as TaskHoEmailModel);
           return;
         }
 

@@ -40,6 +40,9 @@
           <div class="line flex items-center gap-3" (click)="onApproval(row)">
             <span class="label">Approval</span>
           </div>
+          <div class="line flex items-center gap-3" (click)="onDelete(row)">
+            <span class="label">Delete</span>
+          </div>
         </div>
       </ng-template>
     </app-table>
@@ -49,6 +52,9 @@
   <div class="w-[200px]">
     <span class="status-{{ (row.statusName || '').toLowerCase().replace(' ', '-') }}">{{ row.statusName }}</span>
   </div>
+</ng-template>
+<ng-template #taskId let-row>
+  <div class="link" (click)="onView(row)">{{ row.code }}</div>
 </ng-template>
 <ng-template #autoForward let-row>
   <div class="w-200px"></div>

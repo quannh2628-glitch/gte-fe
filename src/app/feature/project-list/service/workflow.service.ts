@@ -105,6 +105,14 @@ export class WorkflowService {
   }
 
   abortTask(id: string) {
-    return this.http.post(`workflow/abort-task/${id}`);
+    return this.http.put(`workflow/abort-task/${id}`);
+  }
+
+  deadlinesByTask(id: string) {
+    return this.http.get(`workflow/task-deadlines-delivery-files/${id}`);
+  }
+
+  deleteTask(id: string) {
+    return this.http.delete(`workflow/${id}`);
   }
 }

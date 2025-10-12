@@ -39,6 +39,7 @@ export class WorkflowItemComponent implements AfterContentInit {
   hoEmail?: TaskHoEmailModel;
   @ViewChild('status', { static: true }) statusTmp!: TemplateRef<any>;
   @ViewChild('autoForward', { static: true }) autoForwardTmp!: TemplateRef<any>;
+  @ViewChild('taskId', { static: true }) taskIdTmp!: TemplateRef<any>;
   constructor(
     private workflowService: WorkflowService,
     private toastService: ToastService,
@@ -55,6 +56,9 @@ export class WorkflowItemComponent implements AfterContentInit {
       }
       if (column.field == 'autoNextStep') {
         column.template = this.autoForwardTmp;
+      }
+      if (column.field == 'code') {
+        column.template = this.taskIdTmp;
       }
     });
   }
@@ -120,5 +124,21 @@ export class WorkflowItemComponent implements AfterContentInit {
   onHoEmail(hoEmail: TaskHoEmailModel) {
     this.hoEmail = hoEmail;
     this.showHOEmail = true;
+  }
+
+  onDelete(row: any) {
+    this.selectedItem = row;
+    this.confirmService.confirmProcess()?.subscribe((confirm: boolean) => {
+      if (confirm) {
+        this.workflowService.deleteTask(row.id).subscribe((res: ApiResponseModel) => {
+          if (res.succeeded) {
+            this.toastService.success(`Task is deleted!`);
+            this.getByPage();
+            return;
+          }
+          this.toastService.responseError(res);
+        });
+      }
+    });
   }
 }
