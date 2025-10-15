@@ -1,0 +1,7 @@
+@import 'variables';
+
+.item {
+  display: flex;
+  gap: $space-md;
+  margin-bottom: $space-sm;
+}

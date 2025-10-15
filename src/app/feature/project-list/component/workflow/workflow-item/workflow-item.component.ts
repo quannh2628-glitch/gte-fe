@@ -7,6 +7,7 @@ import { TableColumModel } from '@model/base/table-colum.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { WorkflowTableColumns } from '../../../config/workflow.config';
+import { TaskStatusEnum } from '../../../enum/workflow.enum';
 import { ProjectTableModel } from '../../../model/project-table.model';
 import { TaskHoEmailModel } from '../../../model/task-ho-email.model';
 import { ProjectLangPairModel, TaskTableModel } from '../../../model/workflow.model';
@@ -37,6 +38,7 @@ export class WorkflowItemComponent implements AfterContentInit {
   sizeEnum = SizeEnum;
   showHOEmail = false;
   hoEmail?: TaskHoEmailModel;
+  showDuplicateLangPairs = false;
   @ViewChild('status', { static: true }) statusTmp!: TemplateRef<any>;
   @ViewChild('autoForward', { static: true }) autoForwardTmp!: TemplateRef<any>;
   @ViewChild('taskId', { static: true }) taskIdTmp!: TemplateRef<any>;
@@ -70,7 +72,9 @@ export class WorkflowItemComponent implements AfterContentInit {
     this.showNewTask = true;
   }
 
-  onDuplicateLP() {}
+  onDuplicateLP() {
+    this.showDuplicateLangPairs = true;
+  }
 
   getByPage(event: any = null) {
     let pageIndex = this.first / this.pageSize + 1;
@@ -140,5 +144,19 @@ export class WorkflowItemComponent implements AfterContentInit {
         });
       }
     });
+  }
+
+  onAutoForwardChange(row: any) {
+    this.workflowService.updateAutoForward(row!.id).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.toastService.success(`Autoforward is ${row.autoForward ? 'enabled' : 'disabled'}!`);
+        return;
+      }
+      this.toastService.responseError(res);
+    });
+  }
+
+  canAutoForward(row: TaskTableModel) {
+    row.statusName === TaskStatusEnum.CONFIRMATION_PENDING || row.statusName === TaskStatusEnum.WORKING;
   }
 }

@@ -30,10 +30,9 @@
             </ng-template>
           </p-select>
         </div>
-        <div class="field col-span-1" [class.error]="submitted && prevTask.errors?.['required']">
+        <div class="field col-span-1">
           <div class="top">
             <label class="label require">Previous Task</label>
-            <p class="message">This field is required</p>
           </div>
           <p-select
             [options]="previousTasks"

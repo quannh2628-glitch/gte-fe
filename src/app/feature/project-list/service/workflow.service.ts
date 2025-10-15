@@ -1,6 +1,7 @@
 import { HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { HttpService } from '@service/http.service';
+import { ProjectLangPairModel } from '../model/workflow.model';
 
 @Injectable({
   providedIn: 'root',
@@ -104,8 +105,8 @@ export class WorkflowService {
     return this.http.post(`workflow/accept-task-by-pm/${id}`);
   }
 
-  abortTask(id: string) {
-    return this.http.put(`workflow/abort-task/${id}`);
+  abortTask(id: string, isAborted: boolean) {
+    return this.http.put(`workflow/abort-task/${id}?isAbort=${isAborted}`);
   }
 
   deadlinesByTask(id: string) {
@@ -114,5 +115,34 @@ export class WorkflowService {
 
   deleteTask(id: string) {
     return this.http.delete(`workflow/${id}`);
+  }
+
+  allTaskCodesByLanguagePair(id: string, sourceLanguage: number, targetLanguage: number) {
+    return this.http.get(
+      `workflow/all-task-codes-by-language-pair?ProjectId=${id}&SourceLanguage=${sourceLanguage}&TargetLanguage=${targetLanguage}`,
+    );
+  }
+
+  duplicateLangPair(
+    checkLangPairs: ProjectLangPairModel[],
+    checkTasks: {
+      id: string;
+      code: string;
+      checked?: boolean;
+    }[],
+  ) {
+    const body = {
+      languagePairs: checkLangPairs.map((item: any) => ({ sourceLanguage: item.sourceLanguage, targetLanguage: item.targetLanguage })),
+      taskIds: checkTasks.map((item: any) => item.id),
+    };
+    return this.http.post(`workflow/duplicate-language-pair`, body);
+  }
+
+  updateAutoForward(id: string) {
+    return this.http.post(`workflow/set-autoforward/${id}`);
+  }
+
+  taskLogs(id: string) {
+    return this.http.get(`workflow/task-logs/${id}`);
   }
 }

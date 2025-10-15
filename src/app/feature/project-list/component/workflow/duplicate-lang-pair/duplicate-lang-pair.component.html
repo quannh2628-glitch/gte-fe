@@ -1,0 +1,28 @@
+<app-form-layout
+  [visible]="visible"
+  (visibleChange)="onClose()"
+  [pageTitle]="'Duplicate Language Pair Task(s)'"
+  [actionList]="actionList"
+  [layoutWidth]="dialogSize.MD"
+>
+  <ng-template appTemplate="content">
+    <div class="lang-pair">
+      <div class="require mb-2">Duplicate to Language Pair(s)</div>
+      <ng-container *ngFor="let item of langPairs">
+        <div class="item">
+          <p-checkbox [binary]="true" [(ngModel)]="item.checked" (ngModelChange)="onToggleLangPair(item)"></p-checkbox>
+          <label>{{ item.label }}</label>
+        </div>
+      </ng-container>
+    </div>
+    <div class="tasks">
+      <div class="require my-2">Task(s) to Duplicate</div>
+      <ng-container *ngFor="let item of allTaskCodes">
+        <div class="item">
+          <p-checkbox [binary]="true" [(ngModel)]="item.checked" (ngModelChange)="onToggleTask(item)"></p-checkbox>
+          <label>{{ item.code }}</label>
+        </div>
+      </ng-container>
+    </div>
+  </ng-template>
+</app-form-layout>

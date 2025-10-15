@@ -215,6 +215,16 @@
   font-weight: $medium;
 }
 
+.header-abort {
+  font-size: $text-md;
+  padding: $space-sm-p $space-lg;
+  background: $error-500;
+  border-radius: $border-lg;
+  color: white;
+  font-weight: $medium;
+  margin-right: 8px;
+}
+
 .text-black {
   color: $black;
 }

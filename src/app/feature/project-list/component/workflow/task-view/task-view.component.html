@@ -10,6 +10,7 @@
     <div class="w-full flex justify-between">
       <div>{{ detail?.title }}</div>
       <div>
+        <span *ngIf="detail?.isAborted" class="header-abort">Abort</span>
         <span *ngIf="project" class="header-status">{{ detail?.statusName }}</span>
       </div>
     </div>
@@ -41,15 +42,12 @@
         </ng-container>
         <ng-container>
           <p-tabpanel [value]="2" *ngIf="selectedTab == 2">
-            <app-task-delivery
-              [langPair]="langPair"
-              [task]="task"
-            ></app-task-delivery>
+            <app-task-delivery [langPair]="langPair" [task]="task"></app-task-delivery>
           </p-tabpanel>
         </ng-container>
         <ng-container>
           <p-tabpanel [value]="3" *ngIf="selectedTab == 3">
-            <app-task-logs [project]="project" [langPair]="langPair" [task]="task"></app-task-logs>
+            <app-task-logs [project]="project" [langPair]="langPair" [task]="task" (visibleChange)="onClose()"></app-task-logs>
           </p-tabpanel>
         </ng-container>
       </p-tabpanels>

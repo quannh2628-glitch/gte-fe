@@ -143,10 +143,15 @@ export class TaskDetailComponent implements OnChanges {
     this.detail?.hoTimezone && this.hoTimezone.setValue(this.detail?.hoTimezone);
     this.hb.setValue(DatetimeHelper.datetimeStrToDate(this.detail?.hb));
     this.hbTimezone.setValue(this.detail?.hbTimezone);
-    this.selectedQuickItem = {
-      id: this.detail?.translatorId!,
-      fullName: this.detail?.translator!,
-    };
+    if (this.detail?.translatorId) {
+      this.selectedQuickItem = {
+        id: this.detail?.translatorId!,
+        fullName: this.detail?.translator!,
+      };
+      this.disableSupplierSearch = true;
+    } else {
+      this.disableSupplierSearch = false;
+    }
     this.getServiceBySupplierId(this.detail!.translatorId!);
     this.serviceId.setValue(this.detail?.serviceId);
     this.unitPrice.setValue(this.detail?.unitPrice);
@@ -196,6 +201,11 @@ export class TaskDetailComponent implements OnChanges {
       .subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
           this.serviceList = (res.data || []) as TaskServiceSupplierModel[];
+          this.selectedServiceId = undefined;
+          this.serviceId.setValue(null);
+          this.unitPrice.setValue(null);
+          this.currencyUnit.setValue(null);
+          this.quantity.setValue(null);
           return;
         }
         this.toastService.responseError(res);
@@ -218,7 +228,15 @@ export class TaskDetailComponent implements OnChanges {
     this.unitPrice.setValue(service?.rate);
     this.currencyUnit.setValue(`${service?.currencyName} / ${service?.unit}`);
     if (service?.unit == 'Word') {
-      this.showFuzyMode = true;
+      this.workflowService.fuzyMode(this.selectedServiceId!, this.task.id).subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          if ((res.data || []).length === 0) {
+            return;
+          }
+          this.showFuzyMode = true;
+        }
+        this.toastService.responseError(res);
+      });
     }
   }
 
@@ -354,7 +372,6 @@ export class TaskDetailComponent implements OnChanges {
           this.hoEmail.emit(res.data.hoEmail as TaskHoEmailModel);
           return;
         }
-
         this.detail = res.data.taskDetail;
         this.bindFormData();
         return;
@@ -415,7 +432,7 @@ export class TaskDetailComponent implements OnChanges {
         this.workflowService.removeSupplier(this.task!.id).subscribe((res: ApiResponseModel) => {
           if (res.succeeded) {
             this.toastService.success('Supplier is removed!');
-            this.visibleChange.emit(false);
+            this.getDetail();
             return;
           }
           this.toastService.responseError(res);
@@ -458,18 +475,24 @@ export class TaskDetailComponent implements OnChanges {
   onSendPO() {}
 
   onAbort() {
-    this.confirmService.confirmProcess('Are you sure to abort this Task?')?.subscribe((confirm: boolean) => {
-      if (confirm) {
-        this.workflowService.abortTask(this.task!.id).subscribe((res: ApiResponseModel) => {
-          if (res.succeeded) {
-            this.toastService.success('Task is aborted. Please cancel the PO if the task is no longer used!');
-            this.getDetail();
-            return;
-          }
-          this.toastService.responseError(res);
-        });
-      }
-    });
+    this.confirmService
+      .confirmProcess(`Are you sure to ${this.detail?.isAborted ? 'undo abort' : 'abort'} this Task?`)
+      ?.subscribe((confirm: boolean) => {
+        if (confirm) {
+          this.workflowService.abortTask(this.task!.id, !this.detail!.isAborted).subscribe((res: ApiResponseModel) => {
+            if (res.succeeded) {
+              if (this.detail!.isAborted) {
+                this.toastService.success('Task is resumed!');
+              } else {
+                this.toastService.success('Task is aborted. Please cancel the PO if the task is no longer used!');
+              }
+              this.getDetail();
+              return;
+            }
+            this.toastService.responseError(res);
+          });
+        }
+      });
   }
 
   get languagePair() {

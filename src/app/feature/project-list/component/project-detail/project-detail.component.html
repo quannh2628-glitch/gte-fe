@@ -33,15 +33,12 @@
       <p-tabpanels>
         <ng-container>
           <p-tabpanel [value]="1" *ngIf="selectedTab == 1">
-            <app-project-form
-              [item]="project"
-              (visibleChange)="onClose()"
-            ></app-project-form>
+            <app-project-form [item]="project" (visibleChange)="onClose()"></app-project-form>
           </p-tabpanel>
         </ng-container>
         <ng-container *ngIf="canViewWorkflow">
           <p-tabpanel [value]="2" *ngIf="selectedTab == 2">
-            <app-workflow></app-workflow>
+            <app-workflow (visibleChange)="onClose()"></app-workflow>
           </p-tabpanel>
         </ng-container>
         <ng-container>

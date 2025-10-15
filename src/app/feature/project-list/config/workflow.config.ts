@@ -12,3 +12,11 @@ export const WorkflowTableColumns: TableColumModel[] = [
   { field: 'statusName', label: 'Status', type: ColumnType.Template, width: '200px' },
   { field: 'autoNextStep', label: 'Auto forward', type: ColumnType.Template },
 ];
+
+export const TaskLogTableColumns: TableColumModel[] = [
+  { field: 'index', label: 'No', type: ColumnType.Text, width: '50px' },
+  { field: 'actorName', label: 'Name', type: ColumnType.Text, width: '150px' },
+  { field: 'date', label: 'Date', type: ColumnType.Text, width: '200px' },
+  { field: 'action', label: 'Action', type: ColumnType.Text, width: '150px' },
+  { field: 'note', label: 'Details', type: ColumnType.Text },
+];

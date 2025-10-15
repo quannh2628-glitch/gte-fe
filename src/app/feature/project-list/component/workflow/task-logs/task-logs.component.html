@@ -1,1 +1,8 @@
-<p>task-logs works!</p>
+<div class="task-logs">
+  <div class="table">
+    <app-table [data]="data" [columns]="columns" [action]="false" [paging]="false" [tableMode]="tableMode.Gray"></app-table>
+  </div>
+  <div class="footer flex justify-end">
+    <app-button label="Close" [type]="buttonType.Secondary" (click)="onClose()"></app-button>
+  </div>
+</div>

@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { ButtonType } from '@enum/button.type';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ToastService } from '@service/toast.service';
 import { ProjectTableModel } from '../../model/project-table.model';
@@ -14,6 +15,7 @@ import { WorkflowService } from '../../service/workflow.service';
 export class WorkflowComponent implements OnInit {
   languagePairs: ProjectLangPairModel[] = [];
   project!: ProjectTableModel;
+  @Output() visibleChange = new EventEmitter<boolean>();
   constructor(
     private workflowService: WorkflowService,
     private toastService: ToastService,
@@ -29,5 +31,11 @@ export class WorkflowComponent implements OnInit {
       }
       this.toastService.responseError(res);
     });
+  }
+
+  protected readonly buttonType = ButtonType;
+
+  onClose() {
+    this.visibleChange.emit(false);
   }
 }

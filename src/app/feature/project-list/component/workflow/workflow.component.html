@@ -1,10 +1,12 @@
 <div class="workflow">
   <div class="content">
-  <ng-container *ngFor="let pair of languagePairs">
-    <div class="wf-item">
-      <app-workflow-item [langPair]="pair"></app-workflow-item>
-    </div>
-  </ng-container>
+    <ng-container *ngFor="let pair of languagePairs">
+      <div class="wf-item">
+        <app-workflow-item [langPair]="pair"></app-workflow-item>
+      </div>
+    </ng-container>
   </div>
-  <div class="h-[16px]"></div>
+  <div class="footer flex justify-end">
+    <app-button label="Close" [type]="buttonType.Secondary" (click)="onClose()"></app-button>
+  </div>
 </div>

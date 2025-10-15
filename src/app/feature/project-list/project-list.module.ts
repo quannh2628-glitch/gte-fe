@@ -9,6 +9,7 @@ import { ProjectDetailComponent } from './component/project-detail/project-detai
 import { ProjectFormComponent } from './component/project-form/project-form.component';
 import { ProjectKpiComponent } from './component/project-kpi/project-kpi.component';
 import { ProjectListManageComponent } from './component/project-list-manage/project-list-manage.component';
+import { DuplicateLangPairComponent } from './component/workflow/duplicate-lang-pair/duplicate-lang-pair.component';
 import { FuzyModeComponent } from './component/workflow/fuzy-mode/fuzy-mode.component';
 import { NewTaskFormComponent } from './component/workflow/new-task-form/new-task-form.component';
 import { NewWorkflowFormComponent } from './component/workflow/new-workflow-form/new-workflow-form.component';
@@ -57,6 +58,7 @@ import { TableFilterDropdownResolver } from './resolver/table-filter-dropdown.re
     TaskLogsComponent,
     FuzyModeComponent,
     TaskHoEmailComponent,
+    DuplicateLangPairComponent,
   ],
 })
 export class ProjectListModule {}

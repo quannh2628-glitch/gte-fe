@@ -57,7 +57,9 @@
   <div class="link" (click)="onView(row)">{{ row.code }}</div>
 </ng-template>
 <ng-template #autoForward let-row>
-  <div class="w-200px"></div>
+  <div class="w-200px" *ngIf="row.hasNextStep && canAutoForward(row)">
+    <p-toggle-switch [(ngModel)]="row.autoForward" (ngModelChange)="onAutoForwardChange(row)"></p-toggle-switch>
+  </div>
 </ng-template>
 <app-new-workflow-form
   *ngIf="showNewWorkflow"
@@ -79,5 +81,13 @@
   [task]="selectedItem!"
   [langPair]="langPair"
   (hoEmail)="onHoEmail($event)"
+  (reload)="getByPage()"
 ></app-task-view>
 <app-task-ho-email *ngIf="showHOEmail" [(visible)]="showHOEmail" [hoEmail]="hoEmail!" (reload)="getByPage()"></app-task-ho-email>
+<app-duplicate-lang-pair
+  *ngIf="showDuplicateLangPairs"
+  [(visible)]="showDuplicateLangPairs"
+  [project]="project"
+  [langPair]="langPair"
+  (reload)="getByPage()"
+></app-duplicate-lang-pair>

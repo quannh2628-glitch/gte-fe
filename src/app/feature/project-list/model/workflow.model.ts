@@ -60,4 +60,6 @@ export interface ProjectLangPairModel {
   sourceLanguage: number;
   targetLanguage: number;
   label: string;
+  tasks: { id: string; code: string; checked?: boolean }[];
+  checked?: boolean;
 }

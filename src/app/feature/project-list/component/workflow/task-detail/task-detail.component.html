@@ -135,7 +135,7 @@
           ></p-inputNumber>
         </div>
         <div class="col-span-2">
-          <input pInputText class="w-full" [formControl]="currencyUnit" placeholder="Enter currency unit" />
+          <input pInputText class="w-full" [formControl]="currencyUnit" />
         </div>
       </div>
     </div>
@@ -398,7 +398,7 @@
     <app-button label="Save & Send Updates" [type]="buttonType.Primary" (click)="onSaveAndSendUpdate()"></app-button>
     <app-button label="Save" [type]="buttonType.Primary" (click)="onSave()"></app-button>
     <app-button label="Send PO" [type]="buttonType.OutlinePrimary" (click)="onSendPO()"></app-button>
-    <app-button label="Abort" [type]="buttonType.Danger" (click)="onAbort()"></app-button>
+    <app-button label="{{ detail?.isAborted ? 'Undo Abort' : 'Abort' }}" [type]="buttonType.Danger" (click)="onAbort()"></app-button>
   </ng-container>
   <app-button label="Close" [type]="buttonType.Secondary" (click)="onClose()"></app-button>
 </div>
