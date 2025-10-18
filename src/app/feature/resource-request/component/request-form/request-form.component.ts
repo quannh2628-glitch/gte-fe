@@ -2,6 +2,7 @@ import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output, S
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
 import { DialogSize } from '@enum/dialog.enum';
+import { RoleEnum } from '@enum/permission.enum';
 import { ActBtnCancel, ActBtnSave } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { UserModel } from '@model/base/user.model';
@@ -14,6 +15,7 @@ import { AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { ObjectHelper } from '../../../../shared/helper/object.helper';
 import { AppState } from '../../../../shared/state/app.state';
+import { StatusCompleted, StatusConfirmationPending } from '../../config/resource-request.config';
 import {
   QuickSearchModel,
   ResourceRequestItemModel,
@@ -368,6 +370,32 @@ export class RequestFormComponent implements OnChanges {
     });
   }
 
+  get canSave() {
+    if (!this.item) {
+      return true;
+    }
+    const roles = this.user.roles;
+    if (roles.includes(RoleEnum.ADMIN) || roles.includes(RoleEnum.BOM)) {
+      return true;
+    }
+    if (roles.includes(RoleEnum.SALES) || roles.includes(RoleEnum.AM) || roles.includes(RoleEnum.PM)) {
+      if (this.item?.status == StatusConfirmationPending) {
+        return true;
+      }
+      return this.isOwner();
+    }
+    if (roles.includes(RoleEnum.VM) && this.user.hasTeamLeadPermission) {
+      if (this.item?.status == StatusCompleted) {
+        return false;
+      }
+      return this.isOwner();
+    }
+    return false;
+  }
+
+  isOwner() {
+    return this.user.id === this.item?.requestorId;
+  }
   get requestId() {
     return this.mForm.get('requestId') as FormControl;
   }

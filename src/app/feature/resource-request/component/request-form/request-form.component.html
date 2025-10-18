@@ -332,6 +332,7 @@
             <app-button
               label="Save"
               [type]="!item || item.status == 'Draft' ? buttonType.OutlinePrimary : buttonType.Primary"
+              *ngIf="canSave"
               (click)="onSave()"
             ></app-button>
             <app-button label="Close" [type]="buttonType.Secondary" (click)="onClose()"></app-button>

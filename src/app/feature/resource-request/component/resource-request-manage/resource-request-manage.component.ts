@@ -20,6 +20,7 @@ import {
   ResourceRequestTableColumns,
   StatusCancelled,
   StatusDraft,
+  StatusInProgress,
 } from '../../config/resource-request.config';
 import { ResourceRequestTableModel } from '../../model/resource-request.model';
 import { CreateDropdownService } from '../../resolver/create-dropdown.service';
@@ -205,10 +206,10 @@ export class ResourceRequestManageComponent implements AfterContentInit {
     this.showCompleteForm = true;
   }
 
-  canEdit(row: ResourceRequestTableModel) {
+  canView(row: ResourceRequestTableModel) {
     if (row.status === StatusCancelled || row.status === StatusDraft) {
-      if (this.roles.includes(RoleEnum.VM)) {
-        return false;
+      if (this.roles.includes(RoleEnum.VM) && this.hasTeamLeadPermission) {
+        return this.isOwner(row);
       }
       if (this.roles.includes(RoleEnum.SALES) || this.roles.includes(RoleEnum.AM) || this.roles.includes(RoleEnum.PM)) {
         return this.isOwner(row);
@@ -232,6 +233,9 @@ export class ResourceRequestManageComponent implements AfterContentInit {
     if (this.roles.includes(RoleEnum.SALES) || this.roles.includes(RoleEnum.AM) || this.roles.includes(RoleEnum.PM)) {
       return this.isOwner(row);
     }
+    if (this.roles.includes(RoleEnum.VM) && this.hasTeamLeadPermission) {
+      return this.isOwner(row);
+    }
     return false;
   }
 
@@ -243,10 +247,13 @@ export class ResourceRequestManageComponent implements AfterContentInit {
       return true;
     }
     if (this.roles.includes(RoleEnum.SALES) || this.roles.includes(RoleEnum.AM) || this.roles.includes(RoleEnum.PM)) {
-      if (row.status === StatusDraft || row.status === StatusCancelled) {
+      if (row.status === StatusDraft) {
         return this.isOwner(row);
       }
       return true;
+    }
+    if (this.roles.includes(RoleEnum.VM) && this.hasTeamLeadPermission) {
+      return this.isOwner(row);
     }
     return false;
   }
@@ -255,7 +262,17 @@ export class ResourceRequestManageComponent implements AfterContentInit {
     if (!ActionRules[ActionClaim].includes(row.status)) {
       return false;
     }
+
     if (this.roles.includes(RoleEnum.VM)) {
+      if (this.hasTeamLeadPermission) {
+        if (row.status === StatusInProgress) {
+          return this.isOwner(row);
+        }
+        return true;
+      }
+      if (row.status === StatusInProgress) {
+        return false;
+      }
       return true;
     }
     return false;
@@ -286,7 +303,7 @@ export class ResourceRequestManageComponent implements AfterContentInit {
       return this.isOwner(row);
     }
     if (this.roles.includes(RoleEnum.VM) && this.user.hasTeamLeadPermission) {
-      return true;
+      return this.isOwner(row);
     }
     return false;
   }

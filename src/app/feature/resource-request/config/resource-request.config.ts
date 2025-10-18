@@ -114,7 +114,6 @@ export const ActionAssign = 'Assign';
 export const ActionComplete = 'Complete';
 export const ActionRules = {
   [ActionDuplicate]: [
-    StatusCancelled,
     StatusDraft,
     StatusConfirmationPending,
     StatusInProgress,
@@ -124,7 +123,7 @@ export const ActionRules = {
     StatusCompleted,
   ],
   [ActionCancel]: [StatusDraft, StatusConfirmationPending, StatusInProgress],
-  [ActionClaim]: [StatusConfirmationPending],
+  [ActionClaim]: [StatusConfirmationPending, StatusInProgress],
   [ActionAssign]: [StatusConfirmationPending, StatusInProgress],
   [ActionComplete]: [StatusPartiallyDeliver, StatusFullDeliver, StatusNoResources, StatusCompleted],
 };
