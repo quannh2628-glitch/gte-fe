@@ -1,12 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ButtonType } from '@enum/button.type';
-import { PermissionEnum } from '@enum/permission.enum';
+import { PermissionEnum, RoleEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { DropdownFilterModel } from '@model/base/filter.model';
 import { OptionModel } from '@model/base/option.model';
 import { PTableLoadModel } from '@model/base/p-table-load.model';
 import { TableColumModel } from '@model/base/table-colum.model';
+import { UserModel } from '@model/base/user.model';
 import { ClientTableModel, QuickClientModel } from '@model/client/client.model';
 import { ClientService } from '@service/client.service';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
@@ -15,6 +16,7 @@ import { AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
 import { DownloadHelper } from '../../../../shared/helper/download.helper';
+import { AppState } from '../../../../shared/state/app.state';
 import { ClientTableColumns } from '../../config/client.config';
 import { ClientDataService } from '../../service/client-data.service';
 
@@ -38,14 +40,17 @@ export class ClientManageComponent implements OnInit {
   selectedQuickClient?: QuickClientModel | string;
   quickClientList: QuickClientModel[] = [];
   permissionEnum = PermissionEnum;
-
+  user!: UserModel;
+  selectedTab = 1;
   constructor(
     public clientDataService: ClientDataService,
     private clientService: ClientService,
     private activatedRoute: ActivatedRoute,
     private confirmService: ConfirmDialogService,
     private toastService: ToastService,
+    private appState: AppState,
   ) {
+    this.user = this.appState.profile()!;
     const dropdownData = this.activatedRoute.snapshot.data['dropdownItems'];
     this.clientDataService.setAccountSizes(dropdownData);
     this.clientDataService.setAccountStages(dropdownData);
@@ -102,8 +107,9 @@ export class ClientManageComponent implements OnInit {
     });
   }
 
-  onViewClientInfo() {
+  onViewClientInfo(num: number) {
     this.leadId = undefined;
+    this.selectedTab = num;
     this.showClientForm = true;
   }
 
@@ -128,7 +134,8 @@ export class ClientManageComponent implements OnInit {
     });
   }
 
-  onQuickSearchChange() {
+  onQuickSearchChange(event: any) {
+    this.selectedQuickClient = event;
     if (typeof this.selectedQuickClient == 'string') {
       return;
     }
@@ -145,9 +152,6 @@ export class ClientManageComponent implements OnInit {
       switch (column.field) {
         case 'entity':
           column.filterData = this.toDropdownFilterItemModel(this.clientDataService.entities);
-          break;
-        case 'stage':
-          column.filterData = this.toDropdownFilterItemModel(this.clientDataService.accountStages);
           break;
         case 'size':
           column.filterData = this.toDropdownFilterItemModel(this.clientDataService.accountSizes);
@@ -213,23 +217,22 @@ export class ClientManageComponent implements OnInit {
       clientName: this.columns[2].filterData,
       shortName: this.columns[3].filterData,
       entities: this.getCheckedItems(this.columns[4].filterData),
-      clientStages: this.getCheckedItems(this.columns[5].filterData),
-      clientSizes: this.getCheckedItems(this.columns[6].filterData),
-      clientStatus: this.getCheckedItems(this.columns[8].filterData),
-      cF1s: this.getCheckedItems(this.columns[9].filterData),
-      cF2s: this.getCheckedItems(this.columns[10].filterData),
-      pMs: this.getCheckedItems(this.columns[11].filterData),
-      industries: this.getCheckedItems(this.columns[12].filterData),
-      leadSourceTypes: this.getCheckedItems(this.columns[13].filterData),
-      countries: this.getCheckedItems(this.columns[21].filterData),
+      clientSizes: this.getCheckedItems(this.columns[5].filterData),
+      clientStatus: this.getCheckedItems(this.columns[7].filterData),
+      cF1s: this.getCheckedItems(this.columns[8].filterData),
+      cF2s: this.getCheckedItems(this.columns[9].filterData),
+      pMs: this.getCheckedItems(this.columns[10].filterData),
+      industries: this.getCheckedItems(this.columns[11].filterData),
+      leadSourceTypes: this.getCheckedItems(this.columns[12].filterData),
+      countries: this.getCheckedItems(this.columns[20].filterData),
     };
 
-    const obDateFilter = this.columns[14].filterData;
+    const obDateFilter = this.columns[13].filterData;
     if (obDateFilter && obDateFilter?.length !== 0) {
       filter['onboardingDateFrom'] = DatetimeHelper.dateToDateStr(obDateFilter[0], DatetimeHelper.DATE_FORMAT, true);
       filter['onboardingDateTo'] = DatetimeHelper.dateToDateStr(obDateFilter[1], DatetimeHelper.DATE_FORMAT, true);
     }
-    const lastAssignedDateFilter = this.columns[15].filterData;
+    const lastAssignedDateFilter = this.columns[14].filterData;
     if (lastAssignedDateFilter && lastAssignedDateFilter?.length !== 0) {
       filter['lastAssignedDateFrom'] = DatetimeHelper.dateToDateStr(lastAssignedDateFilter[0], DatetimeHelper.DATE_FORMAT, true);
       filter['lastAssignedDateTo'] = DatetimeHelper.dateToDateStr(lastAssignedDateFilter[1], DatetimeHelper.DATE_FORMAT, true);

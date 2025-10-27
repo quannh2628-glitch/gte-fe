@@ -149,14 +149,10 @@ export class TaskDetailComponent implements OnChanges {
         fullName: this.detail?.translator!,
       };
       this.disableSupplierSearch = true;
+      this.getServiceBySupplierId(this.detail!.translatorId!, true);
     } else {
       this.disableSupplierSearch = false;
     }
-    this.getServiceBySupplierId(this.detail!.translatorId!);
-    this.serviceId.setValue(this.detail?.serviceId);
-    this.unitPrice.setValue(this.detail?.unitPrice);
-    this.currencyUnit.setValue(`${this.detail?.currency}/${this.detail?.unit}`);
-    this.quantity.setValue(this.detail?.quantity);
     this.requiredDeliverablesIds.setValue(this.detail?.requiredDeliverablesIds || []);
     this.catToolIds.setValue(this.detail?.catToolIds || []);
     this.domainIds.setValue(this.detail?.domainIds || []);
@@ -195,17 +191,25 @@ export class TaskDetailComponent implements OnChanges {
     this.getServiceBySupplierId((this.selectedQuickItem as TaskSupplierQuicksearchModel).id);
   }
 
-  getServiceBySupplierId(id: string) {
+  getServiceBySupplierId(id: string, formDetail = false) {
     this.workflowService
       .serviceBySupplierAndLangPair(id, this.langPair!.sourceLanguage, this.langPair!.targetLanguage)
       .subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
           this.serviceList = (res.data || []) as TaskServiceSupplierModel[];
-          this.selectedServiceId = undefined;
-          this.serviceId.setValue(null);
-          this.unitPrice.setValue(null);
-          this.currencyUnit.setValue(null);
-          this.quantity.setValue(null);
+          if (formDetail) {
+            this.selectedServiceId = this.detail?.serviceId;
+            this.serviceId.setValue(this.detail?.serviceId);
+            this.unitPrice.setValue(this.detail?.unitPrice);
+            this.currencyUnit.setValue(`${this.detail?.currency}/${this.detail?.unit}`);
+            this.quantity.setValue(this.detail?.quantity);
+          } else {
+            this.selectedServiceId = undefined;
+            this.serviceId.setValue(null);
+            this.unitPrice.setValue(null);
+            this.currencyUnit.setValue(null);
+            this.quantity.setValue(null);
+          }
           return;
         }
         this.toastService.responseError(res);
@@ -391,7 +395,7 @@ export class TaskDetailComponent implements OnChanges {
     const uploadType = this.uploadType.value.length == 0 ? null : this.uploadType.value[0];
 
     const body = {
-      ...this.mForm.value,
+      ...this.mForm.getRawValue(),
       uploadType,
       ho: DatetimeHelper.datetimeToStr(this.mForm.value.ho),
       workflowDeadlines: this.mForm.value.workflowDeadlines.map((i: any) => ({

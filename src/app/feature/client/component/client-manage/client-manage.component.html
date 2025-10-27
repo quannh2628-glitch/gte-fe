@@ -1,17 +1,17 @@
 <app-table-layout tableName="Client Management">
   <ng-template appTemplate="header_left">
-    <div class="any-search flex items-center gap-3">
-      <p-autoComplete
-        styleClass="any-search"
-        placeholder="Type Client name, short name, ID, or email"
-        optionLabel="clientName"
-        [minLength]="3"
-        [(ngModel)]="selectedQuickClient"
-        (ngModelChange)="onQuickSearchChange()"
-        [suggestions]="quickClientList"
-        (completeMethod)="onSearchClient($event)"
+    <div class="any-search w-full">
+      <app-quick-search
+        [quickSearchList]="quickClientList"
+        [selectedQuickItem]="selectedQuickClient"
+        [placeholder]="'Client Full name'"
+        [optLabel]="'clientName'"
+        [numOfChar]="2"
+        (selectedQuickItemChange)="onQuickSearchChange($event)"
+        (search)="onSearchClient($event)"
+        [disableQuickSearch]="false"
       >
-        <ng-template let-client #item>
+        <ng-template appTemplate="option" let-client>
           <div>
             <div class="font-semibold">{{ client.code }} - {{ client.shortName }}</div>
             <div>{{ client.clientName }}</div>
@@ -21,8 +21,7 @@
             </div>
           </div>
         </ng-template>
-      </p-autoComplete>
-      <app-icon svgIcon="repeat-04" (click)="onRefreshQuickSearch()" />
+      </app-quick-search>
     </div>
   </ng-template>
   <ng-template appTemplate="header_right">
@@ -49,8 +48,17 @@
     >
       <ng-template appTemplate="action" let-row>
         <div class="w-[150px] table-action">
-          <div *ngIf="canViewClientInfo" class="line flex items-center gap-3" (click)="onViewClientInfo()">
+          <div *ngIf="canViewClientInfo" class="line flex items-center gap-3" (click)="onViewClientInfo(1)">
             <span class="label">Client info</span>
+          </div>
+          <div class="line flex items-center gap-3" (click)="onViewClientInfo(2)">
+            <span class="label">Business Profile</span>
+          </div>
+          <div class="line flex items-center gap-3" (click)="onViewClientInfo(3)">
+            <span class="label">Production Profile</span>
+          </div>
+          <div class="line flex items-center gap-3" (click)="onViewClientInfo(4)">
+            <span class="label">Invoicing Profile</span>
           </div>
           <div *hasPermission="permissionEnum.CRM_CLI_DEL" class="line flex items-center gap-3" (click)="onDeleteClient()">
             <span class="label">Delete</span>

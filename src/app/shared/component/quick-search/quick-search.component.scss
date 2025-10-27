@@ -2,9 +2,18 @@
 
 :host {
   width: 100%;
+  position: relative;
 }
 
 :host::ng-deep {
+  app-icon {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    left: 8px;
+    top: 8px;
+    z-index: 1;
+  }
   p-autocomplete {
     width: 100%;
 
@@ -12,6 +21,7 @@
       width: 100%;
 
       .p-inputtext {
+        padding-left: 32px;
         width: 100%;
         border: 1px solid $gray-300;
         border-radius: $border-md;
