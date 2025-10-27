@@ -21,6 +21,10 @@ export class StaffService implements CrudService {
     return this.http.get('staff/active-sales-am-pm');
   }
 
+  getSaleAMPMNA(): Observable<any> {
+    return this.http.get('staff/active-sales-am-pm-na');
+  }
+
   getSaleAM(): Observable<any> {
     return this.http.get(`staff/active-sales-am`);
   }
@@ -35,6 +39,10 @@ export class StaffService implements CrudService {
 
   getPM(): Observable<any> {
     return this.http.get(`staff/active-pm`);
+  }
+
+  getPMNA(): Observable<any> {
+    return this.http.get(`staff/active-pm-na`);
   }
 
   create(body: any, opt?: any): Observable<any> {

@@ -7,7 +7,6 @@ import { OptionModel } from '@model/base/option.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
 import { TaskHoEmailModel } from '../../../model/task-ho-email.model';
-import { WorkflowDataService } from '../../../service/workflow-data.service';
 import { WorkflowService } from '../../../service/workflow.service';
 
 @Component({

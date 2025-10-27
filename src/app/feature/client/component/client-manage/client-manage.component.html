@@ -68,7 +68,13 @@
     </app-table>
   </ng-template>
 </app-table-layout>
-<app-client-form *ngIf="showClientForm" [(visible)]="showClientForm" [item]="selectedRow" (reload)="getData()" />
+<app-client-form
+  *ngIf="showClientForm"
+  [(visible)]="showClientForm"
+  [item]="selectedRow"
+  [selectedTab]="selectedTab"
+  (reload)="getData()"
+/>
 <app-client-general-dialog
   *ngIf="showClientGeneralForm"
   [(visible)]="showClientGeneralForm"

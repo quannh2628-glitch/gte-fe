@@ -54,7 +54,6 @@ export class ClientGeneralDialogComponent implements OnChanges {
       industryId: ['', [Validators.required]],
       status: [{ value: this._defaultValue(this.clientDataService.status), disabled: true }, [Validators.required]],
       leadSource: [{ value: '', disabled: true }],
-      stage: [{ value: this._defaultValue(this.clientDataService.accountStages), disabled: true }],
       size: [this._defaultValue(this.clientDataService.accountSizes), [Validators.required]],
       facingStaff1: ['', [Validators.required]],
       sales: [''],
@@ -104,7 +103,6 @@ export class ClientGeneralDialogComponent implements OnChanges {
     this.industryId.setValue(this.detail!.industryId);
     this.status.setValue(this.detail!.status);
     this.leadSource.setValue(this.detail!.leadSource);
-    this.stage.setValue(this.detail!.stage);
     this.size.setValue(this.detail!.size);
     this.facingStaff1.setValue(this.detail!.facingStaff1);
     this.facingStaff2.setValue(this.detail!.facingStaff2);
@@ -217,10 +215,6 @@ export class ClientGeneralDialogComponent implements OnChanges {
 
   get leadSource() {
     return this.mForm.get('leadSource') as FormControl;
-  }
-
-  get stage() {
-    return this.mForm.get('stage') as FormControl;
   }
 
   get size() {

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ButtonType } from '@enum/button.type';
-import { PermissionEnum, RoleEnum } from '@enum/permission.enum';
+import { PermissionEnum } from '@enum/permission.enum';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { DropdownFilterModel } from '@model/base/filter.model';
 import { OptionModel } from '@model/base/option.model';

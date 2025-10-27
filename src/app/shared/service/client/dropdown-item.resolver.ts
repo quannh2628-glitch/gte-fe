@@ -18,10 +18,10 @@ export class DropdownItemResolver implements Resolve<any> {
   resolve(): Observable<any> {
     return forkJoin([
       this.clientService.getDropdownItems(),
-      this.staffService.getSaleAMPM(),
+      this.staffService.getSaleAMPMNA(),
       this.staffService.getSaleAM(),
       this.staffService.getSaleAMNA(),
-      this.staffService.getPM(),
+      this.staffService.getPMNA(),
     ]).pipe(
       map(([dropdownItemsResult, saleAMPM, saleAMResult, saleAMNAResult, pmResult]) => {
         if (

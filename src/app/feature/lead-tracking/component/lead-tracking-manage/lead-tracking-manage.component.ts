@@ -15,12 +15,13 @@ import { DownloadHelper } from '../../../../shared/helper/download.helper';
 import { LeadTrackingTableColumns } from '../../config/lead-tracking.config';
 import { ShortNameType } from '../../config/short-name.type';
 import { LeadTrackingDataService } from '../../service/lead-tracking-data.service';
+import { TableFilterDataService } from '../../service/table-filter-data.service';
 
 @Component({
   selector: 'app-lead-tracking',
   templateUrl: './lead-tracking-manage.component.html',
   styleUrl: './lead-tracking-manage.component.scss',
-  providers: [LeadTrackingDataService],
+  providers: [LeadTrackingDataService, TableFilterDataService],
 })
 export class LeadTrackingComponent implements OnInit, AfterViewInit {
   columns: TableColumModel[] = LeadTrackingTableColumns;
@@ -42,6 +43,7 @@ export class LeadTrackingComponent implements OnInit, AfterViewInit {
 
   constructor(
     public leadTrackingDataService: LeadTrackingDataService,
+    public tableFilterDataService: TableFilterDataService,
     private leadTrackingService: LeadTrackingService,
     private staffService: StaffService,
     private router: Router,
@@ -58,6 +60,24 @@ export class LeadTrackingComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.loadDropdownData();
+    this.loadFilterTableDropdown();
+  }
+
+  loadFilterTableDropdown() {
+    this.leadTrackingService.getFilterTableDropdown().subscribe((response: ApiResponseModel) => {
+      if (response.succeeded) {
+        const dropdownData = response.data;
+        this.tableFilterDataService.setCompanySizes(dropdownData);
+        this.tableFilterDataService.setEntities(dropdownData);
+        this.tableFilterDataService.setLeadCategories(dropdownData);
+        this.tableFilterDataService.setLeadStages(dropdownData);
+        this.tableFilterDataService.setLeadScores(dropdownData);
+        this.tableFilterDataService.setIndustries(dropdownData);
+        this.tableFilterDataService.setCountries(dropdownData);
+        this.tableFilterDataService.setLeadSources(dropdownData);
+        this.addColumnFilterData();
+      }
+    });
   }
 
   loadDropdownData() {
@@ -129,28 +149,28 @@ export class LeadTrackingComponent implements OnInit, AfterViewInit {
     this.columns.forEach((column: TableColumModel) => {
       switch (column.field) {
         case 'companySize':
-          column.filterData = this.toDropdownFilterItemModel(this.leadTrackingDataService.companySizes);
+          column.filterData = this.toDropdownFilterItemModel(this.tableFilterDataService.companySizes);
           break;
         case 'entity':
-          column.filterData = this.toDropdownFilterItemModel(this.leadTrackingDataService.entities);
+          column.filterData = this.toDropdownFilterItemModel(this.tableFilterDataService.entities);
           break;
         case 'leadCategory':
-          column.filterData = this.toDropdownFilterItemModel(this.leadTrackingDataService.leadCategories);
+          column.filterData = this.toDropdownFilterItemModel(this.tableFilterDataService.leadCategories);
           break;
         case 'leadSourceType':
-          column.filterData = this.toDropdownFilterItemModel(this.leadTrackingDataService.leadSourceTypes);
+          column.filterData = this.toDropdownFilterItemModel(this.tableFilterDataService.leadSources);
           break;
         case 'leadStage':
-          column.filterData = this.toDropdownFilterItemModel(this.leadTrackingDataService.leadStages);
+          column.filterData = this.toDropdownFilterItemModel(this.tableFilterDataService.leadStages);
           break;
         case 'leadScore':
-          column.filterData = this.toDropdownFilterItemModel(this.leadTrackingDataService.leadScores);
+          column.filterData = this.toDropdownFilterItemModel(this.tableFilterDataService.leadScores);
           break;
         case 'industry':
-          column.filterData = this.toDropdownFilterItemModel(this.leadTrackingDataService.industries);
+          column.filterData = this.toDropdownFilterItemModel(this.tableFilterDataService.industries);
           break;
         case 'country':
-          column.filterData = this.toDropdownFilterItemModel(this.leadTrackingDataService.countries);
+          column.filterData = this.toDropdownFilterItemModel(this.tableFilterDataService.countries);
           break;
       }
     });
@@ -246,21 +266,20 @@ export class LeadTrackingComponent implements OnInit, AfterViewInit {
     const filter: any = {
       code: this.columns[1].filterData,
       companyName: this.columns[2].filterData,
-      companySizes: this.getCheckedItems(this.columns[3].filterData),
-      entities: this.getCheckedItems(this.columns[4].filterData),
-      leadCategories: this.getCheckedItems(this.columns[5].filterData),
-      leadSourceTypes: this.getCheckedItems(this.columns[6].filterData),
-      leadStages: this.getCheckedItems(this.columns[7].filterData),
-      leadScores: this.getCheckedItems(this.columns[8].filterData),
-      handledBy: this.getCheckedItems(this.columns[9].filterData),
-      industries: this.getCheckedItems(this.columns[10].filterData),
-      contactPerson: this.columns[11].filterData,
-      email: this.columns[12].filterData,
-      countries: this.getCheckedItems(this.columns[13].filterData),
-      clientId: this.columns[16].filterData,
+      entities: this.getCheckedItems(this.columns[3].filterData),
+      leadCategories: this.getCheckedItems(this.columns[4].filterData),
+      leadSourceTypes: this.getCheckedItems(this.columns[5].filterData),
+      leadStages: this.getCheckedItems(this.columns[6].filterData),
+      leadScores: this.getCheckedItems(this.columns[7].filterData),
+      handledBy: this.getCheckedItems(this.columns[8].filterData),
+      industries: this.getCheckedItems(this.columns[9].filterData),
+      contactPerson: this.columns[10].filterData,
+      email: this.columns[11].filterData,
+      countries: this.getCheckedItems(this.columns[12].filterData),
+      clientId: this.columns[13].filterData,
     };
 
-    const obDateFilter = this.columns[15].filterData;
+    const obDateFilter = this.columns[14].filterData;
     if (obDateFilter && obDateFilter?.length !== 0) {
       filter['onboardingDateFrom'] = DatetimeHelper.dateToDateStr(obDateFilter[0], DatetimeHelper.DATE_FORMAT, true);
       filter['onboardingDateTo'] = DatetimeHelper.dateToDateStr(obDateFilter[1], DatetimeHelper.DATE_FORMAT, true);

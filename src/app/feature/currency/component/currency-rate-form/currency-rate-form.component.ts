@@ -45,6 +45,7 @@ export class CurrencyRateFormComponent extends IFormLayoutComponent<CurrencyRate
           this.fb.group({
             id: [item.id],
             value: [item.value, [Validators.required]],
+            valueUsd: [item.valueUsd, [Validators.required]],
             effectiveFrom: [DatetimeHelper.dateStrToDate(item.effectiveFrom), [Validators.required]],
           }),
         );
@@ -106,7 +107,8 @@ export class CurrencyRateFormComponent extends IFormLayoutComponent<CurrencyRate
     this.exchangeList.push(
       this.fb.group({
         id: [],
-        value: ['', [Validators.required]],
+        value: [null, [Validators.required]],
+        valueUsd: [null, [Validators.required]],
         effectiveFrom: [null, [Validators.required]],
       }),
     );

@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { TableColumModel } from '@model/base/table-colum.model';
 import { BusinessEndClientPriceTableModel } from '@model/client/business-end-client-price.model';
+import { ClientBusinessModel } from '@model/client/client-business.model';
 import { ClientTableModel } from '@model/client/client.model';
 import { ClientBpProductLineService } from '@service/client/client-bp-product-line.service';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
@@ -16,6 +17,7 @@ import { BusinessEndClientPriceTableColumns } from '../../../config/business-end
 })
 export class BusinessEndClientPriceComponent extends ITableLayoutComponent<BusinessEndClientPriceTableModel> {
   @Input() client!: ClientTableModel;
+  @Input() detail!: ClientBusinessModel;
   @Input() selected = false;
   @Input() canEdit = false;
   columns: TableColumModel[] = [...BusinessEndClientPriceTableColumns];

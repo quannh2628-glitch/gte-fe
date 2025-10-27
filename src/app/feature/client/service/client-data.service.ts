@@ -26,7 +26,7 @@ export class ClientDataService {
   staffToOptionModel(data: any[]): OptionModel[] {
     return (data || []).map((item) => ({
       value: item.id,
-      label: item.name,
+      label: (item.name || '').trim() ? item.name : 'N/A',
     }));
   }
 

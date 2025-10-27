@@ -14,4 +14,5 @@ export interface ClientBusinessModel {
   handOffProcess: string;
   handBackProcess: string;
   testimonial: BusinessTestimonialModel[];
+  currencyCode: string;
 }

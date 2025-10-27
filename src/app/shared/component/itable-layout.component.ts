@@ -22,7 +22,7 @@ export abstract class ITableLayoutComponent<T> {
   protected pageSize = 10;
   protected first = 0;
   protected totalRecords = 0;
-
+  protected paging = true;
   keyword = '';
   showForm = false;
   selectedItem?: T;

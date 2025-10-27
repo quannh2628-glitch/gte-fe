@@ -71,4 +71,8 @@ export class LeadTrackingService {
   syncManualContact(id: string): Observable<any> {
     return this.http.get(`lead-tracking/email-contact/manual-sync/${id}`);
   }
+
+  getFilterTableDropdown() {
+    return this.http.get('lead-tracking/dropdown-items-for-filter');
+  }
 }

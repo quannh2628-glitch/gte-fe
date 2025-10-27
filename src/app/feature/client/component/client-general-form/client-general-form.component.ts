@@ -55,7 +55,6 @@ export class ClientGeneralFormComponent implements OnChanges {
       industryId: ['', [Validators.required]],
       status: [{ value: '', disabled: true }, [Validators.required]],
       leadSource: [{ value: '', disabled: true }],
-      stage: [{ value: '', disabled: true }],
       size: ['', [Validators.required]],
       facingStaff1: ['', [Validators.required]],
       sales: [''],
@@ -97,7 +96,6 @@ export class ClientGeneralFormComponent implements OnChanges {
     this.industryId.setValue(this.detail!.industryId);
     this.status.setValue(this.detail!.status);
     this.leadSource.setValue(this.detail!.leadSource);
-    this.stage.setValue(this.detail!.stage);
     this.size.setValue(this.detail!.size);
     this.facingStaff1.setValue(this.detail!.facingStaff1);
     this.facingStaff2.setValue(this.detail!.facingStaff2);
@@ -165,9 +163,6 @@ export class ClientGeneralFormComponent implements OnChanges {
       return true;
     }
     if (this.detail.size !== this.size.value) {
-      return true;
-    }
-    if (this.detail.stage !== this.stage.value) {
       return true;
     }
     if (this.detail.status !== this.status.value) {
@@ -278,10 +273,6 @@ export class ClientGeneralFormComponent implements OnChanges {
 
   get leadSource() {
     return this.mForm.get('leadSource') as FormControl;
-  }
-
-  get stage() {
-    return this.mForm.get('stage') as FormControl;
   }
 
   get size() {
