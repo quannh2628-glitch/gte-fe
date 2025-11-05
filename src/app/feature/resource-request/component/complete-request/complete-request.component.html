@@ -1,10 +1,8 @@
 <app-form-layout
   [visible]="visible"
-  [actionList]="actionList"
+  [isAction]="false"
   pageTitle="Complete Resource Request - {{ item?.requestID }}"
   (visibleChange)="onClose()"
-  (close)="onClose()"
-  (save)="onSave()"
   [layoutWidth]="dialogSize.LG"
 >
   <ng-template appTemplate="header">
@@ -17,93 +15,65 @@
   </ng-template>
   <ng-template appTemplate="content">
     <div class="form" [formGroup]="mForm">
-      <div class="grid grid-cols-3 gap-4">
+      <div class="grid grid-cols-3 gap-4 mb-4">
         <div class="col-span-1">
-          <div class="field w-full mb-4">
+          <div class="field w-full mb-4" [class.error]="submitted && (!overallPoint || overallPoint === 0)">
             <div class="top">
-              <label class="label require" [pTooltip]="tooltipCommunication" tooltipPosition="bottom">Communication</label>
+              <label class="label require">Request Rating</label>
+              <p class="message">This field is required</p>
             </div>
             <div class="grid grid-cols-3">
               <div class="col-span-2 flex items-center">
-                <app-rating [totalStar]="5" [(rating)]="communicationRate" (ratingChange)="calcAverage()"></app-rating>
+                <app-rating [isInteger]="true" [totalStar]="5" [(rating)]="overallPoint"></app-rating>
               </div>
               <div class="col-span-1 flex justify-end p-2 border border-gray-300 rounded-md">
-                {{ communicationRate === 0 ? 'No rating' : communicationRate }}
+                {{ overallPoint === 0 ? 'No rating' : overallPoint }}
               </div>
             </div>
-          </div>
-          <div class="field w-full mb-4">
-            <div class="top">
-              <label class="label require" [pTooltip]="tooltipDeadlineCompliance" tooltipPosition="bottom">Deadline Compliance</label>
-            </div>
-            <div class="grid grid-cols-3">
-              <div class="col-span-2 flex items-center">
-                <app-rating [totalStar]="5" [(rating)]="deadlineComplianceRate" (ratingChange)="calcAverage()"></app-rating>
-              </div>
-              <div class="col-span-1 flex justify-end p-2 border border-gray-300 rounded-md">
-                {{ deadlineComplianceRate === 0 ? 'No rating' : deadlineComplianceRate }}
-              </div>
-            </div>
-          </div>
-          <div class="field w-full mb-4">
-            <div class="top">
-              <label class="label require" [pTooltip]="tooltipDeliverablesQuality" tooltipPosition="bottom">Deliverables Quality</label>
-            </div>
-            <div class="grid grid-cols-3">
-              <div class="col-span-2 flex items-center">
-                <app-rating [totalStar]="5" [(rating)]="deliverablesQualityRate" (ratingChange)="calcAverage()"></app-rating>
-              </div>
-              <div class="col-span-1 flex justify-end p-2 border border-gray-300 rounded-md">
-                {{ deliverablesQualityRate === 0 ? 'No rating' : deliverablesQualityRate }}
-              </div>
-            </div>
-          </div>
-          <div class="w-full flex justify-between items-center">
-            <div class="top">
-              <label class="label require">Average</label>
-            </div>
-            <div class="bg-primary px-3 py-2 rounded-md">{{ average | number: '1.2-2' }}</div>
           </div>
         </div>
         <div class="col-span-2">
-          <div class="field w-full" [class.error]="submitted && feedback.errors?.['required']">
+          <div class="field w-full mb-4" [class.error]="submitted && feedback.errors?.['required']">
             <div class="top">
               <label class="label require">Feedback</label>
               <p class="message">This field is required</p>
             </div>
             <textarea pTextarea class="w-full" rows="8" [formControl]="feedback" placeholder="Enter Feedback"></textarea>
-            <p class="text-sm">* Feedback is required when there is any criteria under 4 stars.</p>
           </div>
+          <div class="flex justify-end gap-3">
+            <app-button
+              *ngIf="editable"
+              icon="message-chat-square"
+              label="Complete & Close"
+              [type]="buttonType.Primary"
+              (click)="onSave()"
+            />
+            <app-button label="{{ editable ? 'Cancel' : 'Close' }}" [type]="buttonType.Secondary" (click)="onSave()" />
+          </div>
+        </div>
+      </div>
+      <div class="w-full table">
+        <div class="line grid grid-cols-6">
+          <div class="cell col-span-1">5 stars</div>
+          <div class="cell col-span-5">Fully supports business/production goal</div>
+        </div>
+        <div class="line grid grid-cols-6">
+          <div class="cell col-span-1">4 stars</div>
+          <div class="cell col-span-5">Partially supports - at High level</div>
+        </div>
+        <div class="line grid grid-cols-6">
+          <div class="cell col-span-1">3 stars</div>
+          <div class="cell col-span-5">Partially supports - at Low level</div>
+        </div>
+        <div class="line grid grid-cols-6">
+          <div class="cell col-span-1">2 stars</div>
+          <div class="cell col-span-5">Fail to support business/production goal</div>
+        </div>
+        <div class="line grid grid-cols-6">
+          <div class="cell col-span-1">1 star</div>
+          <div class="cell col-span-5">Unconnected impact</div>
         </div>
       </div>
     </div>
   </ng-template>
 </app-form-layout>
-
-<ng-template #tooltipCommunication>
-  <div class="w-[400px]">
-    <div><span class="font-bold">5-Very Good:</span> Timely, clear, bring good result.</div>
-    <div><span class="font-bold">4-Good:</span> Slight delay, some unclear information, still a good result.</div>
-    <div><span class="font-bold">3-Average:</span> Delay, frequent clarifications needed, average result.</div>
-    <div><span class="font-bold">2-Poor:</span> Delay, lack of information, bring little value.</div>
-    <div><span class="font-bold">1-Very Poor:</span> Delay, missing or incorrect information, bring no value.</div>
-  </div>
-</ng-template>
-<ng-template #tooltipDeadlineCompliance>
-  <div class="w-[400px]">
-    <div><span class="font-bold">5-Very Good:</span> On-time delivery.</div>
-    <div><span class="font-bold">4-Good:</span> Slight delay, does not affect the outcome.</div>
-    <div><span class="font-bold">3-Average:</span> Delay, slightly affects outcome.</div>
-    <div><span class="font-bold">2-Poor:</span> Significant delay, negatively affects the outcome.</div>
-    <div><span class="font-bold">1-Very Poor:</span> Result very late, leading to no outcome.</div>
-  </div>
-</ng-template>
-<ng-template #tooltipDeliverablesQuality>
-  <div class="w-[400px]">
-    <div><span class="font-bold">5-Very Good:</span> Meet requirements, no issues.</div>
-    <div><span class="font-bold">4-Good:</span> Meet most requirements, minor issues, still a good result.</div>
-    <div><span class="font-bold">3-Average:</span> Meet some requirements, several issues, average result.</div>
-    <div><span class="font-bold">2-Poor:</span> Fail some requirements, major issues, little value.</div>
-    <div><span class="font-bold">1-Very Poor:</span> Fail to meet requirements, critical issues, no value.</div>
-  </div>
-</ng-template>

@@ -68,6 +68,17 @@ export class CommonHelper {
     return null;
   }
 
+  static defaultWithLabel(list: OptionModel[], label: string) {
+    if (list?.length > 0) {
+      const existed = list.find((item) => item.label === label);
+      if (existed) {
+        return existed.value;
+      }
+      return list[0].value;
+    }
+    return null;
+  }
+
   static dropdownToOptionModels(data: any[]): OptionModel[] {
     return (data || []).map((item) => ({
       value: item.value,

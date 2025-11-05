@@ -8,7 +8,7 @@ import { OptionModel } from '@model/base/option.model';
 import { PTableLoadModel } from '@model/base/p-table-load.model';
 import { TableColumModel } from '@model/base/table-colum.model';
 import { UserModel } from '@model/base/user.model';
-import { ClientTableModel, QuickClientModel } from '@model/client/client.model';
+import { ClientModel, ClientTableModel, QuickClientModel } from '@model/client/client.model';
 import { ClientService } from '@service/client.service';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
@@ -33,6 +33,7 @@ export class ClientManageComponent implements OnInit {
   pageSize = 10;
   totalRecords = 0;
   selectedRow?: ClientTableModel;
+  detail?: ClientModel;
   showClientForm = false;
   showClientGeneralForm: boolean = false;
   leadId?: string;
@@ -109,8 +110,15 @@ export class ClientManageComponent implements OnInit {
 
   onViewClientInfo(num: number) {
     this.leadId = undefined;
-    this.selectedTab = num;
-    this.showClientForm = true;
+    this.clientService.getClientById(this.selectedRow!.id).subscribe((res: ApiResponseModel) => {
+      if (res.succeeded) {
+        this.detail = res.data as ClientModel;
+        this.selectedTab = num;
+        this.showClientForm = true;
+        return;
+      }
+      this.toastService.responseError(res);
+    });
   }
 
   onSearchClient(event: AutoCompleteCompleteEvent) {

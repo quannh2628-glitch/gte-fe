@@ -53,7 +53,7 @@ export const LeadTrackingTableColumns: TableColumModel[] = [
     filterData: [],
   },
   {
-    field: 'leadSourceType',
+    field: 'leadSource',
     label: 'Lead Source',
     type: ColumnType.Text,
     width: '150px',

@@ -30,7 +30,6 @@ export class FileMultipleUploadComponent implements OnChanges {
 
   ngOnChanges(changes: SimpleChanges): void {
     const { uploadingFiles, fileModels } = _.cloneDeep(changes);
-    console.log(fileModels, uploadingFiles);
     if (uploadingFiles && uploadingFiles.currentValue) {
       this._uploadingFiles = this.uploadingFiles;
     }

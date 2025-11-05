@@ -97,7 +97,6 @@ export class ProjectFormComponent implements OnInit, OnChanges {
     if (item && item.currentValue) {
       this.projectService.getById(this.item!.id).subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
-          console.log(res.data);
           this.detail = res.data as ProjectModel;
           this.bindFormData();
           return;

@@ -1,7 +1,7 @@
 <app-form-layout
   [visible]="visible"
   [actionList]="actionList"
-  pageTitle="{{ item ? 'Update deal' : 'Add new Deal' }}"
+  pageTitle="{{ selectedItem ? 'Update deal' : 'Add new Deal' }}"
   (visibleChange)="onClose()"
   [layoutWidth]="dialogSize.LG"
   (close)="onClose()"
@@ -187,10 +187,10 @@
           placeholder="Type next step & timeline to perform it"
         ></textarea>
       </div>
-      <div class="flex justify-end" *ngIf="detail">
-        <app-button icon="message-chat-square" label="Activity" [type]="buttonType.OutlinePrimary" (click)="onShowActivity()" />
+      <div class="flex justify-end mb-4" *ngIf="detail">
+        <app-button icon="message-chat-square" label="Activity" [type]="buttonType.OutlinePrimary" (click)="onToggleActivity()" />
       </div>
+      <app-deal-activity *ngIf="showActivity" [(visible)]="showActivity" [item]="selectedItem!" />
     </div>
   </ng-template>
 </app-form-layout>
-<app-deal-activity *ngIf="showActivity" [(visible)]="showActivity" [item]="item" />

@@ -1,11 +1,19 @@
 <div class="production-info">
   <div>
-    <app-pro-service-rate />
+    <app-pro-service-rate [dataList]="detail?.approvedServiceAndRate || []" />
   </div>
   <div>
-    <app-pro-self-claim />
+    <app-pro-self-claim [dataList]="detail?.vendorSelfClaimServiceAndRate || []" />
+  </div>
+  <div class="section">
+    <div class="header mb-3">CAT Tool</div>
+    <div class="cat-tool-wrapper">
+      <ng-container *ngFor="let tool of detail?.catTools || []">
+        <div class="item">{{ tool }}</div>
+      </ng-container>
+    </div>
   </div>
 </div>
-<div class="flex justify-end">
+<div class="flex justify-end pt-3">
   <app-button label="Close" [type]="buttonType.Secondary" (click)="onClose()" />
 </div>

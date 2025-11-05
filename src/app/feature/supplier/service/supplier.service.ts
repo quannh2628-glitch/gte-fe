@@ -123,4 +123,8 @@ export class SupplierService implements CrudService {
   activateAccount(id: string) {
     return this.http.put(`supplier/active-account/${id}`);
   }
+
+  productionInfo(id: string) {
+    return this.http.get(`supplier/production-info/${id}`);
+  }
 }

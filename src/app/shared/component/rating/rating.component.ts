@@ -8,6 +8,7 @@ import { SizeEnum } from '@enum/size.enum';
 })
 export class RatingComponent implements OnChanges {
   @Input() totalStar = 5;
+  @Input() isInteger = false;
   @Input() rating = 0;
   @Output() ratingChange = new EventEmitter();
   star: number[] = [];
@@ -47,7 +48,7 @@ export class RatingComponent implements OnChanges {
     const point = currentX - startX;
     const starNum = Math.floor(point / (this.starLength + this.padding));
     const less = point - starNum * (this.starLength + this.padding);
-    if (less > this.starLength / 2) {
+    if (this.isInteger || less > this.starLength / 2) {
       this.star = this._generateArr(starNum + 1);
       this.half = [];
       this.less = this._generateArr(this.totalStar - starNum - 1);

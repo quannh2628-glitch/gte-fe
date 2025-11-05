@@ -51,7 +51,6 @@ export class ProductLinePriceFormComponent extends IFormLayoutComponent<Business
   }
 
   isChanged(): boolean {
-    console.log(this.item, this._getBody());
     if (!this.detail && ObjectHelper.isTrulyEmpty(this._getBody())) {
       return false;
     }

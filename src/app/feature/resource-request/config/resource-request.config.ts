@@ -112,6 +112,7 @@ export const ActionCancel = 'Cancel';
 export const ActionClaim = 'Claim';
 export const ActionAssign = 'Assign';
 export const ActionComplete = 'Complete';
+export const ActionShowRate = 'ShowRate';
 export const ActionRules = {
   [ActionDuplicate]: [
     StatusDraft,
@@ -126,4 +127,5 @@ export const ActionRules = {
   [ActionClaim]: [StatusConfirmationPending, StatusInProgress],
   [ActionAssign]: [StatusConfirmationPending, StatusInProgress],
   [ActionComplete]: [StatusPartiallyDeliver, StatusFullDeliver, StatusNoResources, StatusCompleted],
+  [ActionShowRate]: [StatusCompleted],
 };

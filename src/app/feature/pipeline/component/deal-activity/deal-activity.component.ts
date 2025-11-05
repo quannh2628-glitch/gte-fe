@@ -17,7 +17,7 @@ import { ActivityMessageModel } from '../../model/activity-message.model';
 })
 export class DealActivityComponent implements OnChanges, OnInit {
   @Input() visible = false;
-  @Input() item?: DealCardModel;
+  @Input() item!: DealCardModel;
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() reload = new EventEmitter<boolean>();
   messageList: ActivityMessageModel[] = [];

@@ -95,7 +95,7 @@ export class LeadTrackingComponent implements OnInit, AfterViewInit {
         this.leadTrackingDataService.setLeadSourcesMKT(dropdownData);
         this.leadTrackingDataService.setLeadSourcesSale(dropdownData);
         this.leadTrackingDataService.setCurrencies(dropdownData);
-        this.addColumnFilterData();
+        // this.addColumnFilterData();
       }
     });
 
@@ -171,6 +171,9 @@ export class LeadTrackingComponent implements OnInit, AfterViewInit {
           break;
         case 'country':
           column.filterData = this.toDropdownFilterItemModel(this.tableFilterDataService.countries);
+          break;
+        case 'leadSource':
+          column.filterData = this.toDropdownFilterItemModel(this.tableFilterDataService.leadSources);
           break;
       }
     });

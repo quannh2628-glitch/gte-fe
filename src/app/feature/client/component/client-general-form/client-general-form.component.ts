@@ -23,7 +23,6 @@ export class ClientGeneralFormComponent implements OnChanges {
   @Input() visible = false;
   @Input() item?: ClientTableModel;
   @Output() visibleChange = new EventEmitter();
-  @Output() generalDetail = new EventEmitter<ClientModel>();
 
   mForm: FormGroup;
   submitted = false;
@@ -73,7 +72,6 @@ export class ClientGeneralFormComponent implements OnChanges {
       this.clientService.getClientById(this.item!.id).subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
           this.detail = res.data as ClientModel;
-          this.generalDetail.emit(this.detail);
           this.processClientData();
           this._checkPermission();
           return;

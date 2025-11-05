@@ -1,13 +1,6 @@
 <div class="section mb-4">
   <div class="header mb-4">Vendor Self-Claim Service & Rate</div>
   <div>
-    <app-table
-      [columns]="columns"
-      [data]="data"
-      [first]="first"
-      [pageSize]="pageSize"
-      [totalRecords]="totalRecords"
-      [tableMode]="tableMode.White"
-    ></app-table>
+    <app-table [columns]="columns" [data]="data" [paging]="false" [action]="false" [tableMode]="tableMode.White"></app-table>
   </div>
 </div>

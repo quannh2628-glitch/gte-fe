@@ -1,3 +1,4 @@
+import { HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { ParamModel } from '@model/base/filter.model';
 import { HttpService } from '@service/http.service';
@@ -42,7 +43,11 @@ export class ClientService {
       pageSize: 10,
       searchText: query,
     };
-    return this.http.post('client/quick-search', body);
+    return this.http.post('client/quick-search', body, {
+      headers: new HttpHeaders({
+        'X-Ignore-Loader': 'true',
+      }),
+    });
   }
 
   export(body: any) {

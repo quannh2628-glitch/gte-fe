@@ -1,10 +1,9 @@
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { ButtonType } from '@enum/button.type';
 import { DialogSize } from '@enum/dialog.enum';
-import { ActBtnCancel, ActBtnSave } from '@model/base/action-button.model';
 import { ApiResponseModel } from '@model/base/api-response.model';
 import { ToastService } from '@service/toast.service';
-import { conditionalRequiredValidator } from '../../../../shared/validator/conditional-required.validator';
 import { CompleteRequestModel } from '../../model/request-result.model';
 import { ResourceRequestTableModel } from '../../model/resource-request.model';
 import { ResourceRequestService } from '../../service/resource-request.service';
@@ -17,21 +16,15 @@ import { ResourceRequestService } from '../../service/resource-request.service';
 export class CompleteRequestComponent implements OnChanges {
   @Input() visible = false;
   @Input() item?: ResourceRequestTableModel;
-
+  @Input() editable = false;
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() reload = new EventEmitter<void>();
   dialogSize = DialogSize;
   mForm: FormGroup;
   submitted = false;
-  communicationRate = 0;
-  deadlineComplianceRate = 0;
-  deliverablesQualityRate = 0;
-  average = 0;
+  overallPoint = 0;
   detail?: CompleteRequestModel;
-  actionList = [
-    { ...ActBtnSave, label: 'Complete & Close', command: () => this.onSave() },
-    { ...ActBtnCancel, command: () => this.onClose() },
-  ];
+  buttonType = ButtonType;
 
   constructor(
     private fb: FormBuilder,
@@ -40,14 +33,7 @@ export class CompleteRequestComponent implements OnChanges {
     private cdr: ChangeDetectorRef,
   ) {
     this.mForm = this.fb.group({
-      feedback: [
-        '',
-        [
-          conditionalRequiredValidator(
-            () => this.communicationRate < 4 || this.deadlineComplianceRate < 4 || this.deliverablesQualityRate < 4,
-          ),
-        ],
-      ],
+      feedback: ['', [Validators.required]],
     });
   }
 
@@ -59,21 +45,12 @@ export class CompleteRequestComponent implements OnChanges {
     this.resourceRequestService.getCompleteRequest(this.item!.id).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
         this.detail = res.data;
-        this.communicationRate = res.data.communicationRate;
-        this.deadlineComplianceRate = res.data.deadlineComplianceRate;
-        this.deliverablesQualityRate = res.data.deliverablesQualityRate;
-        this.calcAverage();
-        this.feedback.setValue(res.data.feedback);
-        this.feedback?.updateValueAndValidity();
+        this.overallPoint = res.data?.overallPoint || 0;
+        this.feedback.setValue(res.data?.feedback || '');
         return;
       }
       this.toastService.responseError(res);
     });
-  }
-
-  calcAverage() {
-    this.average = (this.communicationRate + this.deadlineComplianceRate + this.deliverablesQualityRate) / 3;
-    this.feedback?.updateValueAndValidity();
   }
 
   onClose() {
@@ -88,9 +65,7 @@ export class CompleteRequestComponent implements OnChanges {
     const body = {
       resourceRequestId: this.item!.id,
       feedback: this.feedback.value,
-      communicationRate: this.communicationRate,
-      deadlineComplianceRate: this.deadlineComplianceRate,
-      deliverablesQualityRate: this.deliverablesQualityRate,
+      overallPoint: this.overallPoint,
     };
     this.resourceRequestService.completeRequest(body).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {

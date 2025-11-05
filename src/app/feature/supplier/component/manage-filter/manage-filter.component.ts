@@ -25,7 +25,6 @@ export class ManageFilterComponent {
   @Output() filter = new EventEmitter();
   @Output() clear = new EventEmitter();
   isSearched = false;
-  isQuickSearching = false;
 
   constructor(
     private fb: FormBuilder,
@@ -53,8 +52,12 @@ export class ManageFilterComponent {
     });
   }
 
-  onQuickSearchChange() {
-    this.isQuickSearching = false;
+  onQuickSearchChange(event: any) {
+    this.selectedQuickSupplier = event;
+    if (event == null) {
+      this.onRefreshQuickSearch();
+      return;
+    }
     if (typeof this.selectedQuickSupplier == 'string') {
       return;
     }
@@ -63,13 +66,11 @@ export class ManageFilterComponent {
   }
 
   onSearchSupplier(event: AutoCompleteCompleteEvent) {
-    this.isQuickSearching = false;
     if (!event.query || event.query.length < 2) {
       return;
     }
     this.supplierService.quickSearch(event.query).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
-        this.isQuickSearching = true;
         this.quickSupplierList = (res.data || []) as QuickSupplierModel[];
         this.cdr.detectChanges();
         return;

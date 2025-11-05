@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ButtonType } from '@enum/button.type';
 import { DialogMode, DialogSize } from '@enum/dialog.enum';
@@ -19,7 +19,7 @@ import { SupplierFeedbackService } from '../../service/supplier-feedback.service
   templateUrl: './manage-feedback.component.html',
   styleUrl: './manage-feedback.component.scss',
 })
-export class ManageFeedbackComponent implements OnInit {
+export class ManageFeedbackComponent implements OnInit, OnChanges {
   @Input() visible = false;
   @Input() item?: SupplierTableModel;
   @Output() visibleChange = new EventEmitter();
@@ -49,8 +49,38 @@ export class ManageFeedbackComponent implements OnInit {
       feedbacks: this.fb.array([]),
     });
   }
+  ngOnChanges(changes: SimpleChanges): void {
+    const { item } = changes;
+    if (item && item.currentValue) {
+      this.service.getFeedbacks(this.item!.id).subscribe((res: ApiResponseModel) => {
+        if (res.succeeded) {
+          (res.data || []).forEach((item: any) => {
+            this.feedbacks.push(
+              this.fb.group({
+                id: [item.id],
+                vm: [{ value: this.user?.engName, disabled: true }],
+                dateCreated: [{ value: DatetimeHelper.dateStrToDate(item.dateCreated), disabled: true }],
+                sourceLanguage: [item.sourceLanguage, [Validators.required]],
+                targetLanguage: [item.targetLanguage, [Validators.required]],
+                domainIds: [item.domainIds],
+                content: [item.content],
+              }),
+            );
+            this.submitted.push(true);
+          });
+          if (this.submitted.length === 0) {
+            this.initFeedback();
+          }
+          return;
+        }
+        this.toastService.responseError(res);
+      });
+    }
+  }
 
-  ngOnInit(): void {
+  ngOnInit(): void {}
+
+  initFeedback() {
     this.feedbacks.push(
       this.fb.group({
         id: [null],
@@ -64,7 +94,6 @@ export class ManageFeedbackComponent implements OnInit {
     );
     this.submitted.push(false);
   }
-
   onClose() {
     this.visibleChange.emit(false);
   }

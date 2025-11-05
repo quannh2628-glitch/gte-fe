@@ -20,6 +20,7 @@ import { ClientProductionFormComponent } from '../client-production-form/client-
 export class ClientFormComponent implements OnChanges, OnInit, AfterViewInit {
   @Input() visible = false;
   @Input() item?: ClientTableModel;
+  @Input() detail!: ClientModel;
   @Input() leadId?: string;
   @Input() selectedTab = 1;
   @Output() reload = new EventEmitter();
@@ -32,7 +33,6 @@ export class ClientFormComponent implements OnChanges, OnInit, AfterViewInit {
   @ViewChild('tab') tab!: Tabs;
   dialogSize = DialogSize;
   permissionEnum = PermissionEnum;
-  generalDetail?: ClientModel;
   user!: UserModel;
   canView = false;
   canViewInvoicing = false;
@@ -82,7 +82,6 @@ export class ClientFormComponent implements OnChanges, OnInit, AfterViewInit {
   onChangeTab(event: any, newIndex: number) {
     event && event.preventDefault();
     event && event.stopPropagation();
-    console.log(newIndex);
     if (this._selectedTab == -1 || !event) {
       this._selectedTab = newIndex;
       this.tab.value.set(newIndex);
@@ -218,29 +217,24 @@ export class ClientFormComponent implements OnChanges, OnInit, AfterViewInit {
     this.visibleChange.emit(false);
   }
 
-  onSetGeneralDetail(event: ClientModel) {
-    this.generalDetail = event;
-    this._checkTabPermission();
-  }
-
   private _checkTabPermission() {
     const roles = this.user?.roles || [];
     const userId = this.user.id;
 
     if (roles.includes(RoleEnum.SALES)) {
       this.canView = this.canViewInvoicing = !(
-        userId !== this.generalDetail!.facingStaff1 &&
-        userId !== this.generalDetail!.facingStaff2 &&
-        userId !== this.generalDetail!.facingStaff3
+        userId !== this.detail!.facingStaff1 &&
+        userId !== this.detail!.facingStaff2 &&
+        userId !== this.detail!.facingStaff3
       );
     }
     if (roles.includes(RoleEnum.AM) || roles.includes(RoleEnum.PM)) {
       this.canView = this.canViewInvoicing = !(
-        userId !== this.generalDetail!.facingStaff1 &&
-        userId !== this.generalDetail!.facingStaff2 &&
-        userId !== this.generalDetail!.facingStaff3 &&
-        userId !== this.generalDetail!.am &&
-        !this.generalDetail!.pMs.includes(userId)
+        userId !== this.detail!.facingStaff1 &&
+        userId !== this.detail!.facingStaff2 &&
+        userId !== this.detail!.facingStaff3 &&
+        userId !== this.detail!.am &&
+        !this.detail!.pMs.includes(userId)
       );
     }
     if (roles.includes(RoleEnum.BOM) || roles.includes(RoleEnum.ADMIN)) {

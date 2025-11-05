@@ -11,7 +11,9 @@ import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { PipelineService } from '@service/pipeline.service';
 import { ToastService } from '@service/toast.service';
 import { AutoCompleteCompleteEvent } from 'primeng/autocomplete';
+import { CommonHelper } from '../../../../shared/helper/common.helper';
 import { DatetimeHelper } from '../../../../shared/helper/datetime.helper';
+import { ObjectHelper } from '../../../../shared/helper/object.helper';
 import { PipelineDataService } from '../../service/pipeline-data.service';
 
 @Component({
@@ -21,7 +23,7 @@ import { PipelineDataService } from '../../service/pipeline-data.service';
 })
 export class DealFormComponent implements OnChanges {
   @Input() visible = false;
-  @Input() item?: DealCardModel;
+  @Input() selectedItem?: DealCardModel;
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() reload = new EventEmitter<boolean>();
   dialogSize = DialogSize;
@@ -56,11 +58,11 @@ export class DealFormComponent implements OnChanges {
       email: ['', [Validators.required]],
       phone: [''],
       dealName: [''],
-      ownerId: ['', [Validators.required]],
-      priority: ['', [Validators.required]],
-      amount: ['', [Validators.required]],
-      currencyId: ['', [Validators.required]],
-      type: ['', [Validators.required]],
+      ownerId: [null, [Validators.required]],
+      priority: [null, [Validators.required]],
+      amount: [0],
+      currencyId: [CommonHelper.defaultWithLabel(pipelineDataService.currencies, 'USD'), [Validators.required]],
+      type: [null, [Validators.required]],
       closeDate: [new Date(), [Validators.required]],
       lastActivity: ['', [Validators.required]],
       nextStep: [''],
@@ -68,9 +70,9 @@ export class DealFormComponent implements OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    const { item } = changes;
-    if (item && item.currentValue) {
-      this.pipelineService.getDetail(this.item!.id).subscribe((res: ApiResponseModel) => {
+    const { selectedItem } = changes;
+    if (selectedItem && selectedItem.currentValue) {
+      this.pipelineService.getDetail(this.selectedItem!.id).subscribe((res: ApiResponseModel) => {
         if (res.succeeded) {
           this.detail = res.data as DealModel;
           this.fillToForm();
@@ -159,6 +161,9 @@ export class DealFormComponent implements OnChanges {
   }
 
   private _isChanged() {
+    if (!this.selectedItem) {
+      return !ObjectHelper.isTrulyEmpty(this.mForm.value);
+    }
     if (this.detail?.amount !== this.amount.value) {
       return true;
     }
@@ -245,7 +250,7 @@ export class DealFormComponent implements OnChanges {
   onDelete() {
     this.dialogService.confirmDelete()?.subscribe((confirmed: boolean) => {
       if (confirmed) {
-        this.pipelineService.delete(this.item!.id).subscribe((res: ApiResponseModel) => {
+        this.pipelineService.delete(this.selectedItem!.id).subscribe((res: ApiResponseModel) => {
           if (res.succeeded) {
             this.toastService.success('Deal is deleted!');
             this.visibleChange.emit(false);
@@ -258,8 +263,8 @@ export class DealFormComponent implements OnChanges {
     });
   }
 
-  onShowActivity() {
-    this.showActivity = true;
+  onToggleActivity() {
+    this.showActivity = !this.showActivity;
   }
 
   private _toLeadScoreStr(leadScore: number) {

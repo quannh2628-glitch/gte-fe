@@ -33,8 +33,5 @@ export interface RequestResultItemModel {
 export interface CompleteRequestModel {
   resourceRequestId: string;
   feedback: string;
-  communicationRate: number;
-  deadlineComplianceRate: number;
-  deliverablesQualityRate: number;
-  overallPoint: number;
+  requestRating: number;
 }

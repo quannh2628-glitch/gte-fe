@@ -316,7 +316,7 @@
                         ></p-checkbox>
                         <label>MKT</label>
                       </div>
-                      <div class="field absolute-message col-span-2" [class.error]="isMKT() && submitted && !isLeadSourceValid()">
+                      <div class="field absolute-message col-span-3" [class.error]="isMKT() && submitted && !isLeadSourceValid()">
                         <div class="top">
                           <p class="message error">This field is required.</p>
                         </div>
@@ -331,17 +331,11 @@
                           appendTo="body"
                         ></p-select>
                       </div>
-                      <div class="field absolute-message col-span-4" [class.error]="isMKT() && submitted && !isLeadSourceNoteValid()">
+                      <div class="field absolute-message col-span-3" [class.error]="isMKT() && submitted && !isLeadSourceNoteValid()">
                         <div class="top">
                           <p class="message error">This field is required.</p>
                         </div>
-                        <input
-                          *ngIf="isMKT()"
-                          pInputText
-                          class="w-full"
-                          [formControl]="leadSourceNote"
-                          placeholder="Company Referral Notes"
-                        />
+                        <input *ngIf="isMKT()" pInputText class="w-full" [formControl]="leadSourceNote" placeholder="Channel Notes" />
                       </div>
                     </div>
                     <div class="grid grid-cols-7 h-[36px] gap-8">
@@ -355,7 +349,7 @@
                         ></p-checkbox>
                         <label>Sales</label>
                       </div>
-                      <div class="field absolute-message col-span-2" [class.error]="isSales() && submitted && !isLeadSourceValid()">
+                      <div class="field absolute-message col-span-3" [class.error]="isSales() && submitted && !isLeadSourceValid()">
                         <div class="top">
                           <p class="message error">This field is required.</p>
                         </div>
@@ -370,7 +364,7 @@
                           appendTo="body"
                         ></p-select>
                       </div>
-                      <div class="field absolute-message col-span-4" [class.error]="isSales() && submitted && !isLeadSourceOeIdValid()">
+                      <div class="field absolute-message col-span-3" [class.error]="isSales() && submitted && !isLeadSourceOeIdValid()">
                         <div class="top">
                           <p class="message error">This field is required.</p>
                         </div>

@@ -1,12 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { TableColumModel } from '@model/base/table-colum.model';
 import { ConfirmDialogService } from '@service/confirm-dialog.service';
 import { ToastService } from '@service/toast.service';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { ITableLayoutComponent } from '../../../../../shared/component/itable-layout.component';
 import { ProServiceRateTableColumns } from '../../../config/pro-service-rate.config';
-import { PerTestResultModel } from '../../../model/view-performance.model';
-import { ProSelfClaimModel } from '../../../model/view-product.model';
+import { VendorSelfClaimServiceAndRateTableModel } from '../../../model/production-info.model';
 import { ProSelfClaimService } from '../../../service/pro-self-claim.service';
 
 @Component({
@@ -15,7 +14,8 @@ import { ProSelfClaimService } from '../../../service/pro-self-claim.service';
   styleUrl: './pro-self-claim.component.scss',
   providers: [ProSelfClaimService],
 })
-export class ProSelfClaimComponent extends ITableLayoutComponent<ProSelfClaimModel> {
+export class ProSelfClaimComponent extends ITableLayoutComponent<VendorSelfClaimServiceAndRateTableModel> {
+  @Input() dataList: VendorSelfClaimServiceAndRateTableModel[] = [];
   columns: TableColumModel[] = ProServiceRateTableColumns;
   deleteConfirmMessage = '';
   deleteSuccessMessage = '';
@@ -25,14 +25,16 @@ export class ProSelfClaimComponent extends ITableLayoutComponent<ProSelfClaimMod
   }
 
   override identify() {
-    throw new Error('Method not implemented.');
+    return null;
   }
 
   override getByPage$(param: any): Observable<any> {
-    throw new Error('Method not implemented.');
+    return of({ success: true, data: this.dataList });
   }
 
-  override toTableModel(item: any, index?: number): PerTestResultModel {
-    throw new Error('Method not implemented.');
+  override toTableModel(item: any, index?: number): VendorSelfClaimServiceAndRateTableModel {
+    return {
+      ...item,
+    };
   }
 }

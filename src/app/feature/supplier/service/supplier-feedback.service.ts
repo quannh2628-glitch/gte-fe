@@ -39,4 +39,8 @@ export class SupplierFeedbackService implements CrudService {
   delete(id: string) {
     return this.http.delete(`supplier/translator-feedback/${id}`);
   }
+
+  getFeedbacks(id: string) {
+    return this.http.get(`supplier/all-translator-feedbacks/${id}`);
+  }
 }

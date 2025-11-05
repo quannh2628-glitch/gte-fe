@@ -2,19 +2,17 @@
   <div class="grid grid-cols-3 gap-8 mb-4">
     <div class="col-span-1">
       <div class="any-search">
-        <p-autoComplete
-          placeholder="Enter Supplier name, Short name, ID, or email"
-          optionLabel="fullName"
-          [minLength]="2"
-          [(ngModel)]="selectedQuickSupplier"
-          (ngModelChange)="onQuickSearchChange()"
-          [suggestions]="quickSupplierList"
-          [showEmptyMessage]="true"
-          (completeMethod)="onSearchSupplier($event)"
-          [ngModelOptions]="{ standalone: true }"
-          appendTo="body"
+        <app-quick-search
+          [quickSearchList]="quickSupplierList"
+          [selectedQuickItem]="selectedQuickSupplier"
+          [placeholder]="'Enter Supplier name, Short name, ID, or email'"
+          [optLabel]="'fullName'"
+          [numOfChar]="2"
+          (selectedQuickItemChange)="onQuickSearchChange($event)"
+          (search)="onSearchSupplier($event)"
+          [disableQuickSearch]="false"
         >
-          <ng-template let-supplier pTemplate="item">
+          <ng-template let-supplier appTemplate="option">
             <div class="quick-search-result">
               <div class="font-medium">{{ supplier.code }} - {{ supplier.shortName }}</div>
               <div>
@@ -23,9 +21,7 @@
               </div>
             </div>
           </ng-template>
-        </p-autoComplete>
-        <div *ngIf="isQuickSearching && quickSupplierList.length == 0" class="no-record">No records found</div>
-        <app-icon svgIcon="repeat-04" (click)="onRefreshQuickSearch()" />
+        </app-quick-search>
       </div>
     </div>
     <div class="more-filter col-span-1 col-start-3 flex justify-end" [class.rotate]="showMoreFilter">

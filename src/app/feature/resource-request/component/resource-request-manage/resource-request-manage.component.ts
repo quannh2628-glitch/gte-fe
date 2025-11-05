@@ -17,6 +17,7 @@ import {
   ActionComplete,
   ActionDuplicate,
   ActionRules,
+  ActionShowRate,
   ResourceRequestTableColumns,
   StatusCancelled,
   StatusDraft,
@@ -50,6 +51,7 @@ export class ResourceRequestManageComponent implements AfterContentInit {
   showClaimForm = false;
   showAssignForm = false;
   showCompleteForm = false;
+  canEditableRate = false;
   permissionEnum = PermissionEnum;
 
   constructor(
@@ -201,9 +203,10 @@ export class ResourceRequestManageComponent implements AfterContentInit {
     this.showAssignForm = true;
   }
 
-  onComplete(row: ResourceRequestTableModel) {
+  onComplete(row: ResourceRequestTableModel, editable: boolean) {
     this.selectedItem = row;
     this.showCompleteForm = true;
+    this.canEditableRate = editable;
   }
 
   canView(row: ResourceRequestTableModel) {
@@ -303,6 +306,22 @@ export class ResourceRequestManageComponent implements AfterContentInit {
       return this.isOwner(row);
     }
     if (this.roles.includes(RoleEnum.VM) && this.user.hasTeamLeadPermission) {
+      return this.isOwner(row);
+    }
+    return false;
+  }
+
+  canShowRate(row: ResourceRequestTableModel) {
+    if (!ActionRules[ActionShowRate].includes(row.status)) {
+      return false;
+    }
+    if (this.roles.includes(RoleEnum.ADMIN) || this.roles.includes(RoleEnum.BOM)) {
+      return true;
+    }
+    if (this.roles.includes(RoleEnum.VM) && this.user.hasTeamLeadPermission) {
+      return true;
+    }
+    if (this.roles.includes(RoleEnum.VM) && !this.user.hasTeamLeadPermission) {
       return this.isOwner(row);
     }
     return false;

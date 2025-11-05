@@ -27,7 +27,6 @@ export class TaskDeliveryComponent {
   ngOnInit(): void {
     this.workflowService.deadlinesByTask(this.task.id).subscribe((res: ApiResponseModel) => {
       if (res.succeeded) {
-        console.log(res.data);
         return;
       }
       this.toastService.responseError(res);

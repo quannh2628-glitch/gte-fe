@@ -71,6 +71,7 @@
 <app-client-form
   *ngIf="showClientForm"
   [(visible)]="showClientForm"
+  [detail]="detail!"
   [item]="selectedRow"
   [selectedTab]="selectedTab"
   (reload)="getData()"

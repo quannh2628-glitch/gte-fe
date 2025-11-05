@@ -27,8 +27,11 @@
           <div *ngIf="canAssign(row)" class="line flex items-center gap-3" (click)="onAssign(row)">
             <span class="label">Assign</span>
           </div>
-          <div *ngIf="canComplete(row)" class="line flex items-center gap-3" (click)="onComplete(row)">
+          <div *ngIf="canComplete(row)" class="line flex items-center gap-3" (click)="onComplete(row, true)">
             <span class="label">Complete</span>
+          </div>
+          <div *ngIf="canShowRate(row)" class="line flex items-center gap-3" (click)="onComplete(row, false)">
+            <span class="label">Show Rate</span>
           </div>
           <div *ngIf="canCancel(row)" class="line flex items-center gap-3" (click)="onCancel(row)">
             <span class="label">Cancel</span>
@@ -42,4 +45,10 @@
 <app-cancel-request *ngIf="showCancelForm" [(visible)]="showCancelForm" [item]="selectedItem" (reload)="getByPage()" />
 <app-claim-request *ngIf="showClaimForm" [(visible)]="showClaimForm" [item]="selectedItem" (reload)="getByPage()" />
 <app-assign-request *ngIf="showAssignForm" [(visible)]="showAssignForm" [item]="selectedItem" (reload)="getByPage()" />
-<app-complete-request *ngIf="showCompleteForm" [(visible)]="showCompleteForm" [item]="selectedItem" (reload)="getByPage()" />
+<app-complete-request
+  *ngIf="showCompleteForm"
+  [(visible)]="showCompleteForm"
+  [item]="selectedItem"
+  [editable]="canEditableRate"
+  (reload)="getByPage()"
+/>

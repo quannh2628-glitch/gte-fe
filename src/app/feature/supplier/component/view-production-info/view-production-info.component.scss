@@ -1,3 +1,4 @@
+@import 'variables';
 :host {
   flex: 1;
   overflow: hidden;
@@ -9,5 +10,17 @@
     overflow: auto;
     display: flex;
     flex-direction: column;
+  }
+  .cat-tool-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-md;
+    .item {
+      padding: $space-sm $space-md-p;
+      border-radius: $space-md;
+      background: white;
+      color: $black;
+      border: 1px solid $gray-300;
+    }
   }
 }
